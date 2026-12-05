@@ -1,9 +1,9 @@
 #!/bin/bash
 set -euo pipefail
-ALLOWED_REPOSITORY=nightly-labs/openbot
+ALLOWED_REPOSITORY=cvsz/zopb
 
 refuse() {
-  echo "openbot-ci refuses this job: $1" >&2
+  echo "zopb-ci refuses this job: $1" >&2
   exit 1
 }
 

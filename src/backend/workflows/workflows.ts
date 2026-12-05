@@ -1,6 +1,6 @@
-import { isAgentProvider } from "@openbot/contracts/agent-providers";
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { isAgentProvider } from "@zopb/contracts/agent-providers";
+import { attachmentMimeTypeForName } from "@zopb/contracts/attachment-files";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   type AgentEvent,
   type AgentReasoningEffort,
@@ -57,10 +57,10 @@ import {
   workflowMediaKind,
   workflowMediaModel,
   workflowMediaSpecs,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { type DynamicRecord, isOneOf } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger } from "@zopb/logging";
 import {
   Cause,
   Context,
@@ -198,7 +198,7 @@ import {
   walksAlike,
 } from "./workflow-walk";
 
-const logger = createOpenBotLogger("workflows");
+const logger = createZopbLogger("workflows");
 
 const GITHUB_CHAIN_RUNS = 3;
 const GITHUB_CHAIN_WINDOW_MS = 10 * 60_000;
@@ -207,7 +207,7 @@ const CREDIT_MEDIA_AT_ONCE = 4;
 const SUBSCRIPTION_MEDIA_AT_ONCE = 2;
 
 const paysWithCredits = (provider: WorkflowMediaProvider) =>
-  provider === "sunra" || provider === "higgsfield" || provider === "openbot";
+  provider === "sunra" || provider === "higgsfield" || provider === "zopb";
 
 class WorkflowFailed extends Schema.TaggedError<WorkflowFailed>()("WorkflowFailed", {
   cause: Schema.Defect(),
@@ -444,7 +444,7 @@ interface WorkflowsShape {
   working(): boolean;
 }
 
-class Workflows extends Context.Service<Workflows, WorkflowsShape>()("openbot/backend/Workflows") {
+class Workflows extends Context.Service<Workflows, WorkflowsShape>()("zopb/backend/Workflows") {
   static layer(dependencies: WorkflowsDependencies) {
     return Layer.effect(
       Workflows,
@@ -756,7 +756,7 @@ class Workflows extends Context.Service<Workflows, WorkflowsShape>()("openbot/ba
               ? (yield* mediaCatalog(service)).models.flatMap((entry) => workflowCatalogMediaModel(entry) ?? [])
               : [];
             const model = workflowMediaModel(node.fields, live);
-            if (resumed && model?.provider !== "openbot") {
+            if (resumed && model?.provider !== "zopb") {
               settle(step, { status: "failed", error: sourceText("error.workflow.interrupted") });
               return yield* requestSweep();
             }
@@ -765,7 +765,7 @@ class Workflows extends Context.Service<Workflows, WorkflowsShape>()("openbot/ba
               runs.recordUsedSettings(step.id, usedMediaSettings(kind, model, specs));
             const recorded = runs.step(step.id) ?? step;
             const earlier =
-              model?.provider === "openbot"
+              model?.provider === "zopb"
                 ? earlierJobIds(recorded, runs.earlierAttempts(recorded, EARLIER_JOB_LOOKUPS))
                 : [];
             const result = empty
@@ -777,7 +777,7 @@ class Workflows extends Context.Service<Workflows, WorkflowsShape>()("openbot/ba
                   : yield* (paysWithCredits(model.provider) ? creditMedia : subscriptionMedia)
                       .withPermit(
                         Effect.suspend(() => {
-                          if (model.provider === "openbot") paidMedia.add(step.id);
+                          if (model.provider === "zopb") paidMedia.add(step.id);
                           return generateMedia({
                             jobId: step.id,
                             earlierJobIds: earlier,

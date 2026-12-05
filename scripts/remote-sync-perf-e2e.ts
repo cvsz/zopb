@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
-import type { RemoteRequestRecord } from "@openbot/team-client/sync-profile";
+import { isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
+import { createZopbLogger } from "@zopb/logging";
+import type { RemoteRequestRecord } from "@zopb/team-client/sync-profile";
 import { type Browser, type BrowserContext, chromium, type Page } from "playwright-core";
 import { argument, WAIT_MS } from "./channel-e2e-support";
 import { type Spread, spread } from "./dev-automation/bench-stats";
@@ -15,18 +15,18 @@ import { addNetworkLatency, delay, instrumentRemotePeer, readSyncSink, signInDev
 
 const NAME = "remote-sync-perf";
 const ROOT = resolve(import.meta.dirname, "..");
-const MARK_PREFIX = "openbot:remote-";
+const MARK_PREFIX = "zopb:remote-";
 const SYNC_FILE = "dev-sync-profile.ndjson";
 const SETTLE_GAP_MS = 500;
 const POLL_MS = 250;
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
-const logger = createOpenBotLogger(NAME);
+const logger = createZopbLogger(NAME);
 
 const runs = Number(argument("runs") ?? "5");
 assert.ok(Number.isInteger(runs) && runs >= 1, "--runs takes a whole number, 1 or more.");
 const label = argument("label") ?? "baseline";
 assert.match(label, /^\w[\w.-]*$/, "--label takes a folder name, not a path.");
-const OUT = resolve(ROOT, ".openbot-build", NAME, label);
+const OUT = resolve(ROOT, ".zopb-build", NAME, label);
 const api = (argument("api") ?? "http://localhost:3100").replace(/\/$/, "");
 const clients = new Set((argument("clients") ?? "web,desktop").split(","));
 for (const client of clients)
@@ -37,8 +37,8 @@ const hostId = argument("host-id");
 const allowMutations = process.argv.includes("--allow-mutations");
 const latencyMs = Number(argument("latency") ?? "0");
 assert.ok(Number.isInteger(latencyMs) && latencyMs >= 0, "--latency takes a whole number of milliseconds.");
-const FRAME_KEY_PREFIX = "openbot:remote-frame:";
-const TIMEZONE_CHECK_KEY_PREFIX = "openbot:routine-timezone-checked:";
+const FRAME_KEY_PREFIX = "zopb:remote-frame:";
+const TIMEZONE_CHECK_KEY_PREFIX = "zopb:routine-timezone-checked:";
 const TIMEZONE_CHECK_WAIT_MS = 30_000;
 
 type Client = "web" | "web-warm" | "desktop-cold" | "desktop-reload" | "desktop-start";
@@ -246,7 +246,7 @@ function isRequestRecord(value: unknown): value is RemoteRequestRecord {
   );
 }
 
-const SELECTED_SERVER_PREFIX = "openbot.web.selected-server:";
+const SELECTED_SERVER_PREFIX = "zopb.web.selected-server:";
 
 async function selectHost(page: Page, id: string): Promise<void> {
   await page.waitForFunction(
@@ -482,7 +482,7 @@ function testClientInstance(): DevInstanceRecord {
   assert.equal(
     instances.length,
     1,
-    "Start `OPENBOT_DEV_SYNC_PROFILE=1 bun run dev:test-client` in this worktree first.",
+    "Start `ZOPB_DEV_SYNC_PROFILE=1 bun run dev:test-client` in this worktree first.",
   );
   const [instance] = instances;
   assert.ok(instance);
@@ -582,7 +582,7 @@ async function desktopRuns(): Promise<Run[]> {
   const instance = testClientInstance();
   const userData = join(resolveDevelopmentAppDataRoot(), instance.profile);
   const syncPath = join(userData, SYNC_FILE);
-  assert.ok(existsSync(syncPath), `${syncPath} is missing. Start the stack with OPENBOT_DEV_SYNC_PROFILE=1.`);
+  assert.ok(existsSync(syncPath), `${syncPath} is missing. Start the stack with ZOPB_DEV_SYNC_PROFILE=1.`);
   const session = await connectToDevApp(instance.remoteDebuggingPort, logger, {
     expectedRendererPort: instance.rendererPort,
     ownerPid: instance.pid,
@@ -750,7 +750,7 @@ if (clients.has("desktop-start")) all.push(...(await desktopStartRuns()));
 for (const run of all) assertNoIds(run);
 for (const roundTrip of desktopRoundTrips)
   if (roundTrip !== latencyMs)
-    logger.warn(`The test client runs with OPENBOT_DEV_RTT_MS=${roundTrip}, not --latency=${latencyMs}.`);
+    logger.warn(`The test client runs with ZOPB_DEV_RTT_MS=${roundTrip}, not --latency=${latencyMs}.`);
 
 const byClient = new Map<Client, Run[]>();
 for (const run of all) byClient.set(run.client, [...(byClient.get(run.client) ?? []), run]);

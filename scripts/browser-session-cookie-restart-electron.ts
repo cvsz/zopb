@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { dirname, join } from "node:path";
-import type { AgentBrowserProfile } from "@openbot/contracts/ipc";
-import { redactText } from "@openbot/logging";
+import type { AgentBrowserProfile } from "@zopb/contracts/ipc";
+import { redactText } from "@zopb/logging";
 import { app, BrowserWindow, type Cookie, session, type WebContents, webContents } from "electron";
 import { z } from "zod";
 import { BrowserHost } from "../src/backend/browser-host";
@@ -22,8 +22,8 @@ const runId = argument("run-id");
 const stage = z.enum(["sign-in", "after-restart"]).parse(argument("stage"));
 
 const statePath = join(fixtureRoot, "tabs.json");
-const SHARED_PARTITION = "persist:openbot-browser";
-const AGENT_PARTITION = `persist:openbot-browser-agent-${agentBrowserSessionKey("agent-a")}`;
+const SHARED_PARTITION = "persist:zopb-browser";
+const AGENT_PARTITION = `persist:zopb-browser-agent-${agentBrowserSessionKey("agent-a")}`;
 const hostOptions = {
   browserProfile: (agentId: string): AgentBrowserProfile =>
     agentId === "agent-a" ? { kind: "agent" } : { kind: "shared" },

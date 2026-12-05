@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { dirname, resolve } from "node:path";
-import type { BillingDetailsRequest } from "@openbot/contracts/billing-details";
+import type { BillingDetailsRequest } from "@zopb/contracts/billing-details";
 import { Effect, Result } from "effect";
 import {
   applyStripeVatCheck,
@@ -14,7 +14,7 @@ import {
 import { StripeClient } from "../src/server/stripe-client";
 import { ViesClient, type ViesTiming } from "../src/server/vies-client";
 
-const OUT = resolve(import.meta.dirname, "../../../.openbot-build/vies-check-e2e.json");
+const OUT = resolve(import.meta.dirname, "../../../.zopb-build/vies-check-e2e.json");
 const TIMING: ViesTiming = { deadlineMs: 1_500, attemptTimeoutMs: 400, minAttemptMs: 100, retryDelayMs: 50 };
 const VAT_ID = "DE123456789";
 const REQUESTER = "PL1234567890";
@@ -140,7 +140,7 @@ function subscriptionBody(subscription: FakeSubscription) {
     status: "active",
     currency: "eur",
     cancel_at_period_end: false,
-    metadata: { openbot_vat_treatment: subscription.treatment },
+    metadata: { zopb_vat_treatment: subscription.treatment },
     default_tax_rates: subscription.rates.map((id) => ({ id })),
     items: { data: [] },
   };
@@ -166,14 +166,14 @@ function fakeStripe(customer: FakeCustomer) {
       return stripeReply({ data: (customer.subscriptions ?? []).map(subscriptionBody) });
     const subscription = customer.subscriptions?.find((item) => url.pathname === `/v1/subscriptions/${item.id}`);
     if (subscription && init.method === "POST") {
-      subscription.treatment = form.get("metadata[openbot_vat_treatment]") ?? subscription.treatment;
+      subscription.treatment = form.get("metadata[zopb_vat_treatment]") ?? subscription.treatment;
       subscription.rates = [...form.entries()]
         .filter(([key, value]) => key.startsWith("default_tax_rates[") && value)
         .map(([, value]) => value);
       return stripeReply(subscriptionBody(subscription));
     }
     if (url.pathname === "/v1/tax_rates")
-      return stripeReply({ data: [{ id: PL_RATE, metadata: { openbot_vat: "pl_standard" } }] });
+      return stripeReply({ data: [{ id: PL_RATE, metadata: { zopb_vat: "pl_standard" } }] });
     if (url.pathname === `/v1/customers/${CUSTOMER}/tax_ids` && init.method === "POST") {
       const taxId = { id: `txi_${customer.taxIds.length}`, type: "eu_vat", value: form.get("value") ?? "" };
       customer.taxIds.push(taxId);
@@ -259,7 +259,7 @@ const unansweredCustomer = (): FakeCustomer => ({
 const pendingCustomer = (): FakeCustomer => ({
   country: "DE",
   taxExempt: "reverse",
-  metadata: { openbot_vat_id: VAT_ID, openbot_vat_pending: VAT_ID },
+  metadata: { zopb_vat_id: VAT_ID, zopb_vat_pending: VAT_ID },
   taxIds: [{ id: "txi_pending", type: "eu_vat", value: VAT_ID, verification: { status: "pending" } }],
   subscriptions: [{ id: "sub_vat", treatment: "reverse", rates: [] }],
 });
@@ -381,8 +381,8 @@ try {
   assert.equal(confirmed.status, "saved");
   assert.equal(confirmed.savedVatId, VAT_ID);
   assert.equal(confirmed.customer.taxExempt, "reverse");
-  assert.equal(confirmed.customer.metadata.openbot_vat_id, VAT_ID);
-  assert.equal(confirmed.customer.metadata.openbot_vat_pending, "");
+  assert.equal(confirmed.customer.metadata.zopb_vat_id, VAT_ID);
+  assert.equal(confirmed.customer.metadata.zopb_vat_pending, "");
   assert.deepEqual(confirmed.alerts, []);
   detailsCases.push(confirmed);
 
@@ -395,14 +395,14 @@ try {
   assert.equal(unanswered.savedVatId, VAT_ID);
   assert.equal(unanswered.customer.country, "DE");
   assert.equal(unanswered.customer.taxExempt, "reverse");
-  assert.equal(unanswered.customer.metadata.openbot_vat_id, VAT_ID);
-  assert.equal(unanswered.customer.metadata.openbot_vat_pending, VAT_ID);
-  assert.equal(unanswered.customer.metadata.openbot_vat_checked_at, "");
+  assert.equal(unanswered.customer.metadata.zopb_vat_id, VAT_ID);
+  assert.equal(unanswered.customer.metadata.zopb_vat_pending, VAT_ID);
+  assert.equal(unanswered.customer.metadata.zopb_vat_checked_at, "");
   assert.deepEqual(
     unanswered.customer.taxIds.map((taxId) => taxId.value),
     [VAT_ID],
   );
-  assert.equal(unanswered.customer.metadata.openbot_business_saved, "");
+  assert.equal(unanswered.customer.metadata.zopb_business_saved, "");
   assert.equal(unanswered.alerts.length, 1);
   assert.match(unanswered.alerts[0] ?? "", /^VAT check: VIES did not answer .*reverse charge until VIES answers/);
   assert(unanswered.alerts[0]?.includes(CUSTOMER) && unanswered.alerts[0].includes(VAT_ID));
@@ -415,7 +415,7 @@ try {
   );
   assert.equal(resaved.status, "saved");
   assert.equal(resaved.customer.taxExempt, "reverse");
-  assert.equal(resaved.customer.metadata.openbot_vat_pending, VAT_ID);
+  assert.equal(resaved.customer.metadata.zopb_vat_pending, VAT_ID);
   assert.deepEqual(
     resaved.customer.taxIds.map((taxId) => taxId.value),
     [VAT_ID],
@@ -429,14 +429,14 @@ try {
     {
       country: "DE",
       taxExempt: "reverse",
-      metadata: { openbot_vat_id: VAT_ID, openbot_vies_request: "WAPI-OLD", openbot_vat_checked_at: "2026-11-01" },
+      metadata: { zopb_vat_id: VAT_ID, zopb_vies_request: "WAPI-OLD", zopb_vat_checked_at: "2026-11-01" },
       taxIds: [{ id: "txi_old", type: "eu_vat", value: VAT_ID }],
     },
   );
   assert.equal(kept.status, "saved");
   assert.equal(kept.savedVatId, VAT_ID);
   assert.equal(kept.customer.taxExempt, "reverse");
-  assert.equal(kept.customer.metadata.openbot_vies_request, "WAPI-OLD");
+  assert.equal(kept.customer.metadata.zopb_vies_request, "WAPI-OLD");
   assert.deepEqual(
     kept.customer.taxIds.map((taxId) => taxId.id),
     ["txi_old"],
@@ -453,7 +453,7 @@ try {
       name: "Max Muster",
       lines: { line1: "Hauptstraße 1", postal_code: "10115", city: "Berlin" },
       taxExempt: "reverse",
-      metadata: { openbot_vat_id: VAT_ID, openbot_vies_request: "WAPI-OLD", openbot_vat_checked_at: "2026-11-01" },
+      metadata: { zopb_vat_id: VAT_ID, zopb_vies_request: "WAPI-OLD", zopb_vat_checked_at: "2026-11-01" },
       taxIds: [{ id: "txi_old", type: "eu_vat", value: VAT_ID }],
     },
   );
@@ -499,7 +499,7 @@ try {
   assert.deepEqual(business.savedAddress, BUSINESS.address);
   assert.equal(business.customer.country, "DE");
   assert.equal(business.customer.name, "Muster GmbH");
-  assert.equal(business.customer.metadata.openbot_business_saved, "true");
+  assert.equal(business.customer.metadata.zopb_business_saved, "true");
   assert.deepEqual(business.customer.lines, {
     line1: "Hauptstraße 1",
     line2: "",
@@ -520,7 +520,7 @@ try {
   const noBusiness = await runCheckoutCase(
     "checkout: a confirmed VAT ID with no address keeps the address open",
     ["serverError"],
-    { ...unansweredCustomer(), taxExempt: "reverse", metadata: { openbot_vat_id: VAT_ID } },
+    { ...unansweredCustomer(), taxExempt: "reverse", metadata: { zopb_vat_id: VAT_ID } },
   );
   assert.equal(noBusiness.addressLocked, false);
   checkoutCases.push(noBusiness);
@@ -531,7 +531,7 @@ try {
     {
       ...unansweredCustomer(),
       taxExempt: "reverse",
-      metadata: { openbot_vat_id: VAT_ID },
+      metadata: { zopb_vat_id: VAT_ID },
       name: "Max Muster",
       lines: { line1: "Hauptstraße 1", postal_code: "10115", city: "Berlin" },
     },
@@ -558,17 +558,17 @@ try {
   assert.equal(removedVatId.savedVatId, null);
   assert.equal(removedVatId.savedCompany, null);
   assert.equal(removedVatId.savedAddress, null);
-  assert.equal(removedVatId.customer.metadata.openbot_business_saved, "");
+  assert.equal(removedVatId.customer.metadata.zopb_business_saved, "");
   assert.deepEqual(removedVatId.customer.taxIds, []);
   detailsCases.push(removedVatId);
 
   const paidSession = (metadata: Record<string, string>) => ({
     id: "cs_vies_e2e",
-    metadata: { openbot_vat_country: "DE", openbot_vat_treatment: "reverse", ...metadata },
+    metadata: { zopb_vat_country: "DE", zopb_vat_treatment: "reverse", ...metadata },
     customer_details: { address: { country: "FR" } },
   });
   assert.match(checkoutCountryMismatch(paidSession({})) ?? "", /took the VAT of DE .* is in FR/);
-  assert.equal(checkoutCountryMismatch(paidSession({ openbot_address_locked: "true" })), null);
+  assert.equal(checkoutCountryMismatch(paidSession({ zopb_address_locked: "true" })), null);
 
   const busyCheckout = await runCheckoutCase(
     "checkout: VIES answers for an unconfirmed VAT ID: reverse charge on the customer and its subscriptions",
@@ -577,8 +577,8 @@ try {
   );
   assert.equal(busyCheckout.treatment, "reverse");
   assert.equal(busyCheckout.customer.taxExempt, "reverse");
-  assert.equal(busyCheckout.customer.metadata.openbot_vat_id, VAT_ID);
-  assert.equal(busyCheckout.customer.metadata.openbot_vat_checked_at, "2026-11-26T16:05:00.000Z");
+  assert.equal(busyCheckout.customer.metadata.zopb_vat_id, VAT_ID);
+  assert.equal(busyCheckout.customer.metadata.zopb_vat_checked_at, "2026-11-26T16:05:00.000Z");
   assert.deepEqual(busyCheckout.customer.subscriptions, [{ id: "sub_vat", treatment: "reverse", rates: [] }]);
   assert.match(busyCheckout.alerts[0] ?? "", /^VAT check: VIES confirmed VAT ID .* at checkout/);
   assert.match(busyCheckout.alerts[1] ?? "", /sub_vat .* from standard to reverse/);
@@ -591,7 +591,7 @@ try {
   );
   assert.equal(silentCheckout.treatment, "reverse");
   assert.equal(silentCheckout.customer.taxExempt, "reverse");
-  assert.equal(silentCheckout.customer.metadata.openbot_vat_pending, VAT_ID);
+  assert.equal(silentCheckout.customer.metadata.zopb_vat_pending, VAT_ID);
   assert.deepEqual(silentCheckout.customer.subscriptions, [{ id: "sub_vat", treatment: "reverse", rates: [] }]);
   assert.match(silentCheckout.alerts[0] ?? "", /^VAT check: VIES did not answer .*reverse charge until VIES answers/);
   checkoutCases.push(silentCheckout);
@@ -602,7 +602,7 @@ try {
     pendingCustomer(),
   );
   assert.equal(pendingSilent.treatment, "reverse");
-  assert.equal(pendingSilent.customer.metadata.openbot_vat_pending, VAT_ID);
+  assert.equal(pendingSilent.customer.metadata.zopb_vat_pending, VAT_ID);
   assert.deepEqual(pendingSilent.alerts, []);
   checkoutCases.push(pendingSilent);
 
@@ -612,27 +612,27 @@ try {
     pendingCustomer(),
   );
   assert.equal(pendingConfirmed.treatment, "reverse");
-  assert.equal(pendingConfirmed.customer.metadata.openbot_vat_pending, "");
-  assert.equal(pendingConfirmed.customer.metadata.openbot_vat_checked_at, "2026-11-26T16:05:00.000Z");
+  assert.equal(pendingConfirmed.customer.metadata.zopb_vat_pending, "");
+  assert.equal(pendingConfirmed.customer.metadata.zopb_vat_checked_at, "2026-11-26T16:05:00.000Z");
   assert.equal(pendingConfirmed.alerts.length, 1);
   checkoutCases.push(pendingConfirmed);
 
   const pendingInvalid = await runCheckoutCase(
     "checkout: VIES says a pending VAT ID is invalid: Polish VAT on the customer and its subscriptions",
     ["invalidInput"],
-    { ...pendingCustomer(), metadata: { ...pendingCustomer().metadata, openbot_business_saved: "true" } },
+    { ...pendingCustomer(), metadata: { ...pendingCustomer().metadata, zopb_business_saved: "true" } },
   );
   assert.equal(pendingInvalid.treatment, "standard");
-  assert.equal(pendingInvalid.customer.metadata.openbot_business_saved, "");
+  assert.equal(pendingInvalid.customer.metadata.zopb_business_saved, "");
   assert.equal(pendingInvalid.customer.taxExempt, "none");
-  assert.equal(pendingInvalid.customer.metadata.openbot_vat_id, "");
-  assert.equal(pendingInvalid.customer.metadata.openbot_vat_pending, "");
+  assert.equal(pendingInvalid.customer.metadata.zopb_vat_id, "");
+  assert.equal(pendingInvalid.customer.metadata.zopb_vat_pending, "");
   assert.deepEqual(pendingInvalid.customer.subscriptions, [{ id: "sub_vat", treatment: "standard", rates: [PL_RATE] }]);
   assert.deepEqual(pendingInvalid.customer.taxIds, []);
   assert.equal(pendingInvalid.addressLocked, false);
   assert.match(
     pendingInvalid.alerts[0] ?? "",
-    /^VAT check: VIES says that VAT ID .* is not valid, so OpenBot removed it/,
+    /^VAT check: VIES says that VAT ID .* is not valid, so Zopb removed it/,
   );
   checkoutCases.push(pendingInvalid);
 
@@ -662,7 +662,7 @@ try {
   const confirmedCheckout = await runCheckoutCase("checkout: a confirmed VAT ID does not call VIES", ["serverError"], {
     ...unansweredCustomer(),
     taxExempt: "reverse",
-    metadata: { openbot_vat_id: VAT_ID },
+    metadata: { zopb_vat_id: VAT_ID },
   });
   assert.equal(confirmedCheckout.treatment, "reverse");
   assert.deepEqual(confirmedCheckout.alerts, []);
@@ -677,7 +677,7 @@ try {
     },
   );
   assert.equal(stripeLater.customer.taxExempt, "reverse");
-  assert.equal(stripeLater.customer.metadata.openbot_vat_id, VAT_ID);
+  assert.equal(stripeLater.customer.metadata.zopb_vat_id, VAT_ID);
   assert.deepEqual(stripeLater.customer.subscriptions, [{ id: "sub_vat", treatment: "reverse", rates: [] }]);
   assert.match(stripeLater.alerts[0] ?? "", /^VAT check: Stripe confirmed VAT ID/);
   checkoutCases.push(stripeLater);
@@ -690,7 +690,7 @@ try {
     },
   );
   assert.equal(stripePending.customer.taxExempt, "reverse");
-  assert.equal(stripePending.customer.metadata.openbot_vat_pending, "");
+  assert.equal(stripePending.customer.metadata.zopb_vat_pending, "");
   assert.equal(stripePending.alerts.length, 1);
   checkoutCases.push(stripePending);
 
@@ -700,16 +700,16 @@ try {
     pendingCustomer(),
   );
   assert.equal(stripeInvalid.customer.taxExempt, "none");
-  assert.equal(stripeInvalid.customer.metadata.openbot_vat_id, "");
+  assert.equal(stripeInvalid.customer.metadata.zopb_vat_id, "");
   assert.deepEqual(stripeInvalid.customer.taxIds, []);
   assert.deepEqual(stripeInvalid.customer.subscriptions, [{ id: "sub_vat", treatment: "standard", rates: [PL_RATE] }]);
   assert.match(stripeInvalid.alerts[0] ?? "", /^VAT check: Stripe's VIES check says .* is not valid/);
   checkoutCases.push(stripeInvalid);
 
   const stripeInvalidConfirmed = await runStripeCheckCase(
-    "Stripe finds an ID that VIES confirmed invalid: OpenBot's VIES check stays",
+    "Stripe finds an ID that VIES confirmed invalid: Zopb's VIES check stays",
     "unverified",
-    { ...pendingCustomer(), metadata: { openbot_vat_id: VAT_ID, openbot_vat_checked_at: "2026-11-01" } },
+    { ...pendingCustomer(), metadata: { zopb_vat_id: VAT_ID, zopb_vat_checked_at: "2026-11-01" } },
   );
   assert.equal(stripeInvalidConfirmed.customer.taxExempt, "reverse");
   assert.deepEqual(stripeInvalidConfirmed.alerts, []);

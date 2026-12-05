@@ -4,12 +4,12 @@ import Intents
 import os
 import UserNotifications
 
-/// Opens a notification that an OpenBot host sealed, before iOS shows it. The host sends the agent
-/// name and the text through the OpenBot relay and Apple, sealed with keys that only this phone and
+/// Opens a notification that an Zopb host sealed, before iOS shows it. The host sends the agent
+/// name and the text through the Zopb relay and Apple, sealed with keys that only this phone and
 /// the host know, so the relay and Apple see the app name only. The app writes the keys of each
 /// server into the App Group (`push-notification-keys.ts`).
 ///
-/// The seal is the one of `live-activity-seal.ts` in `@openbot/team-client`: a keystream of
+/// The seal is the one of `live-activity-seal.ts` in `@zopb/team-client`: a keystream of
 /// HMAC-SHA256 blocks over a 16-byte nonce and a 32-bit counter, then a 16-byte HMAC-SHA256 tag
 /// over the nonce and the ciphertext, as base64url.
 final class NotificationService: UNNotificationServiceExtension {
@@ -115,7 +115,7 @@ enum AgentSender {
 
   private static func picture(serverId: String, agentId: String) -> INImage? {
     guard
-      let group = Bundle.main.object(forInfoDictionaryKey: "OpenBotAppGroup") as? String,
+      let group = Bundle.main.object(forInfoDictionaryKey: "ZopbAppGroup") as? String,
       let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group),
       let data = try? Data(contentsOf: container.appendingPathComponent(directoryFile)),
       let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
@@ -150,7 +150,7 @@ enum PushInbox {
 
   static func store(id: String, serverId: String, sealed: String) {
     guard
-      let group = Bundle.main.object(forInfoDictionaryKey: "OpenBotAppGroup") as? String,
+      let group = Bundle.main.object(forInfoDictionaryKey: "ZopbAppGroup") as? String,
       let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
     else { return }
     let directory = container.appendingPathComponent(folder, isDirectory: true)
@@ -281,7 +281,7 @@ struct NotificationKeys {
 
   static func appGroupFile(_ name: String) -> URL? {
     guard
-      let group = Bundle.main.object(forInfoDictionaryKey: "OpenBotAppGroup") as? String,
+      let group = Bundle.main.object(forInfoDictionaryKey: "ZopbAppGroup") as? String,
       let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
     else { return nil }
     return container.appendingPathComponent(name)
@@ -347,10 +347,10 @@ enum UnopenedReason: String, Error {
 }
 
 enum UnopenedNotifications {
-  static let threadIdentifier = "openbot.unopened"
+  static let threadIdentifier = "zopb.unopened"
   private static let file = "push-notification-failures.json"
   private static let limit = 50
-  private static let logger = Logger(subsystem: "run.openbot.mobile.NotificationService", category: "notifications")
+  private static let logger = Logger(subsystem: "run.zopb.mobile.NotificationService", category: "notifications")
 
   static func record(_ reason: UnopenedReason, servers: Int) {
     logger.warning("Notification not opened: \(reason.rawValue, privacy: .public), servers \(servers, privacy: .public)")

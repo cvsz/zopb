@@ -1,4 +1,4 @@
-import { parseBillingPlanChangeRequest } from "@openbot/contracts/billing";
+import { parseBillingPlanChangeRequest } from "@zopb/contracts/billing";
 import { createFileRoute } from "@tanstack/solid-router";
 import { Effect } from "effect";
 import { runApiResponse } from "../../../../../server/effect-runtime";

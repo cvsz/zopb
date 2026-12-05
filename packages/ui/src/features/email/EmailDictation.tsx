@@ -1,4 +1,4 @@
-import type { AgentProviderRef } from "@openbot/contracts/ipc";
+import type { AgentProviderRef } from "@zopb/contracts/ipc";
 import type { VoicePhase } from "../conversation/VoiceRecordingMorph";
 
 export interface EmailVoiceTarget {

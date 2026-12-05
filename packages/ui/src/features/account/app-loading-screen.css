@@ -2,12 +2,12 @@
   --app-loading-at: 0s;
   --app-loading-exit-delay: 300ms;
   position: absolute;
-  z-index: var(--openbot-layer-dialog);
+  z-index: var(--zopb-layer-dialog);
   inset: 0;
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: var(--openbot-bg-canvas);
+  background: var(--zopb-bg-canvas);
   -webkit-app-region: drag;
 }
 
@@ -56,8 +56,8 @@
 .app-loading-status {
   min-height: 20px;
   margin: 0;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-md);
+  color: var(--zopb-text-muted);
+  font-size: var(--zopb-text-md);
 }
 
 .app-loading-line {
@@ -68,18 +68,18 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--openbot-space-1-5);
+  gap: var(--zopb-space-1-5);
 }
 
 .app-loading-status[data-detailed] {
-  color: var(--openbot-text-primary);
-  font-weight: var(--openbot-weight-medium);
+  color: var(--zopb-text-primary);
+  font-weight: var(--zopb-weight-medium);
 }
 
 .app-loading-detail {
   margin: 0;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--zopb-text-muted);
+  font-size: var(--zopb-text-sm);
   font-variant-numeric: tabular-nums;
 }
 
@@ -89,7 +89,7 @@
 }
 
 .app-loading:is([data-phase="fade"], [data-phase="exit"]) {
-  animation: app-loading-exit var(--openbot-duration-overlay) var(--openbot-ease-in-out) forwards;
+  animation: app-loading-exit var(--zopb-duration-overlay) var(--zopb-ease-in-out) forwards;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -99,12 +99,12 @@
   }
 
   .app-loading-stage {
-    animation: app-loading-enter var(--openbot-duration-overlay) var(--openbot-ease-out)
+    animation: app-loading-enter var(--zopb-duration-overlay) var(--zopb-ease-out)
       calc(250ms - var(--app-loading-at)) both;
   }
 
   .app-loading-line {
-    animation: app-loading-line-in 280ms var(--openbot-ease-out);
+    animation: app-loading-line-in 280ms var(--zopb-ease-out);
   }
 
   .app-loading[data-scene="quiet"] .app-loading-stage,
@@ -129,7 +129,7 @@
   }
 
   .app-loading:not([data-phase="loading"]) .app-loading-copy {
-    animation: app-loading-fade 200ms var(--openbot-ease-out) forwards;
+    animation: app-loading-fade 200ms var(--zopb-ease-out) forwards;
   }
 }
 
@@ -163,22 +163,22 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--openbot-space-3);
-  padding: var(--openbot-space-3);
-  background: var(--openbot-bg-canvas);
-  border-bottom: 1px solid var(--openbot-border);
+  gap: var(--zopb-space-3);
+  padding: var(--zopb-space-3);
+  background: var(--zopb-bg-canvas);
+  border-bottom: 1px solid var(--zopb-border);
 }
 .server-connection-notice p {
   margin: 0;
 }
 .server-connection-detail {
-  color: var(--openbot-text-muted);
+  color: var(--zopb-text-muted);
   font-variant-numeric: tabular-nums;
   text-wrap: pretty;
 }
 .server-connection-actions {
   display: flex;
-  gap: var(--openbot-space-2);
+  gap: var(--zopb-space-2);
   -webkit-app-region: no-drag;
 }
 
@@ -188,31 +188,31 @@
 .server-connection-toast {
   position: relative;
   display: grid;
-  gap: var(--openbot-space-2);
-  padding: var(--openbot-space-4) var(--openbot-space-4) var(--openbot-space-2);
-  border-radius: var(--openbot-radius-card);
-  background: var(--openbot-bg-surface-raised);
-  box-shadow: 0 0 0 1px var(--openbot-border);
-  color: var(--openbot-text-primary);
-  font-family: var(--openbot-font-sans);
-  font-size: var(--openbot-text-md);
-  line-height: var(--openbot-leading-md);
+  gap: var(--zopb-space-2);
+  padding: var(--zopb-space-4) var(--zopb-space-4) var(--zopb-space-2);
+  border-radius: var(--zopb-radius-card);
+  background: var(--zopb-bg-surface-raised);
+  box-shadow: 0 0 0 1px var(--zopb-border);
+  color: var(--zopb-text-primary);
+  font-family: var(--zopb-font-sans);
+  font-size: var(--zopb-text-md);
+  line-height: var(--zopb-leading-md);
 }
 .server-connection-toast-title {
-  padding-right: var(--openbot-space-1);
-  font-weight: var(--openbot-weight-semibold);
+  padding-right: var(--zopb-space-1);
+  font-weight: var(--zopb-weight-semibold);
   text-wrap: balance;
 }
 .server-connection-toast-body {
   margin: 0;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
+  color: var(--zopb-text-secondary);
+  font-size: var(--zopb-text-sm);
+  line-height: var(--zopb-leading-sm);
   font-variant-numeric: tabular-nums;
   text-wrap: pretty;
 }
 .server-connection-toast-actions {
-  margin-top: var(--openbot-space-1);
+  margin-top: var(--zopb-space-1);
 }
 .server-connection-content {
   position: relative;

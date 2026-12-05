@@ -2,11 +2,11 @@ import {
   DISCONNECTED_GITHUB_CONNECTOR,
   type GitHubConnectorRepositories,
   type GitHubConnectorStatus,
-} from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import type { GitHubConnectorPanelProps } from "@openbot/ui/features/settings/GitHubConnectorPanel";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/contracts/ipc";
+import { classifyFailure } from "@zopb/telemetry";
+import { toast } from "@zopb/ui";
+import type { GitHubConnectorPanelProps } from "@zopb/ui/features/settings/GitHubConnectorPanel";
+import { currentText } from "@zopb/ui/text";
 import { createEffect, createSignal, onCleanup, onSettled } from "solid-js";
 import {
   type ConnectorAnalyticsAction,

@@ -1,6 +1,6 @@
 services:
-  openbot:
-    image: ghcr.io/nightly-labs/openbot:latest
+  zopb:
+    image: ghcr.io/cvsz/zopb:latest
     restart: unless-stopped
     security_opt:
       - seccomp=./seccomp.json
@@ -8,7 +8,7 @@ services:
     shm_size: 1g
     stop_grace_period: 60s
     volumes:
-      - openbot-data:/data
+      - zopb-data:/data
 
 volumes:
-  openbot-data:
+  zopb-data:

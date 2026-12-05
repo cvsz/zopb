@@ -10,16 +10,16 @@ import type {
   CustomProviderHarness,
   ProviderAccountStatus,
   UpdateAgentInput,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   AGENT_PROVIDERS,
   composedCustomModelId,
   DEFAULT_PROVIDER_ACCOUNT_ID,
   defaultProviderModel,
   sameAgentModelChoice,
-} from "@openbot/contracts/ipc";
-import { CLAUDE_API_KEY_ACCOUNT_ID } from "@openbot/contracts/team-protocol/claude-api-key-v1";
-import { matchingSourceKeys, sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { CLAUDE_API_KEY_ACCOUNT_ID } from "@zopb/contracts/team-protocol/claude-api-key-v1";
+import { matchingSourceKeys, sourceText } from "@zopb/i18n/source";
 import type { AgentProvider } from "../agent-client";
 import { isEncodedModelOf } from "../encoded-model-id";
 import { shortenDiagnostic } from "../stderr-diagnostics";

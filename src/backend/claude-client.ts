@@ -26,19 +26,19 @@ import {
   tool,
 } from "@anthropic-ai/claude-agent-sdk";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { attachmentMimeTypeForName } from "@zopb/contracts/attachment-files";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   type AgentContextCategoryUsage,
   agentProviderName,
   defaultProviderModel,
   isTurnRetryWait,
   type TurnRetryWait,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
-import { classifyFailure } from "@openbot/telemetry";
+} from "@zopb/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, redactText } from "@zopb/logging";
+import { classifyFailure } from "@zopb/telemetry";
 import { Deferred, Effect, Exit, Fiber, Option, Schema, Scope } from "effect";
 import { z } from "zod";
 import { advertisedZodShape } from "./agent/advertised-json-schema";
@@ -92,7 +92,7 @@ import {
   RequestTimeoutError,
   reportsMissingClaudeSession,
 } from "./agent-client";
-import { OPENBOT_BROWSER_NAMESPACE } from "./browser-tools";
+import { ZOPB_BROWSER_NAMESPACE } from "./browser-tools";
 import { CHANNEL_TOOL_DEFINITIONS } from "./channel-tools";
 import { claudeContextCategories } from "./claude-context-categories";
 import {
@@ -320,18 +320,18 @@ function isClaudeAutoToolSearch(value: string | undefined): boolean {
 const TOOL_DESCRIPTION_LIMIT = 120;
 const LABELLED_TOOLS: ReadonlySet<string> = new Set(["Bash", "Task", "Agent"]);
 
-const OPENBOT_CLAUDE_CLIENT = {
-  CLAUDE_AGENT_SDK_CLIENT_APP: "openbot/0.1.0",
+const ZOPB_CLAUDE_CLIENT = {
+  CLAUDE_AGENT_SDK_CLIENT_APP: "zopb/0.1.0",
   CLAUDE_CODE_ARTIFACT: "0",
-  CLAUDE_CODE_ENTRYPOINT: "openbot",
+  CLAUDE_CODE_ENTRYPOINT: "zopb",
   CLAUDE_CODE_SILENT_TURN_REMINDER: "0",
   CLAUDE_CODE_TODO_REMINDER_MODE: "off",
 };
 const CLAUDE_TERMINAL_CHANNEL_TOOLS: readonly string[] = [
-  "mcp__openbot__channel_result",
-  "mcp__openbot__channel_reply",
+  "mcp__zopb__channel_result",
+  "mcp__zopb__channel_reply",
 ];
-const CLAUDE_TERMINAL_NO_UPDATE_TOOL = `mcp__openbot__${ROUTINE_NO_UPDATE_TOOL}`;
+const CLAUDE_TERMINAL_NO_UPDATE_TOOL = `mcp__zopb__${ROUTINE_NO_UPDATE_TOOL}`;
 
 function claudeTerminalTools(channelTools: boolean): readonly string[] {
   return channelTools
@@ -340,7 +340,7 @@ function claudeTerminalTools(channelTools: boolean): readonly string[] {
 }
 
 function terminalToolRefusal(namespace: string, name: string, content: CallToolResult["content"]): boolean {
-  if (namespace !== "openbot" || !claudeTerminalTools(true).includes(`mcp__openbot__${name}`)) return false;
+  if (namespace !== "zopb" || !claudeTerminalTools(true).includes(`mcp__zopb__${name}`)) return false;
   const [first] = content;
   if (first?.type !== "text") return false;
   try {
@@ -354,12 +354,12 @@ function terminalToolRefusal(namespace: string, name: string, content: CallToolR
 function withClaudeClientLabels(environment: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   return {
     ...environment,
-    ...OPENBOT_CLAUDE_CLIENT,
+    ...ZOPB_CLAUDE_CLIENT,
     ...(environment.ANTHROPIC_API_KEY ? { CLAUDE_CODE_ENTRYPOINT: "sdk-ts" } : {}),
   };
 }
 const CLAUDE_MCP_USER_AGENT = "claude-code-mcp-client";
-const CLAUDE_SESSION_TITLE = "OpenBot";
+const CLAUDE_SESSION_TITLE = "Zopb";
 
 interface ClientEvents {
   notification: [notification: AppServerNotification];
@@ -532,7 +532,7 @@ const STALLED_HOST_CALL_RESULT: CallToolResult = {
   content: [
     {
       type: "text",
-      text: `OpenBot stopped this tool call because it sent no answer for ${CLAUDE_TOOL_STALL_MS / 60_000} minutes. Its action can be incomplete. Check the result before you call the tool again.`,
+      text: `Zopb stopped this tool call because it sent no answer for ${CLAUDE_TOOL_STALL_MS / 60_000} minutes. Its action can be incomplete. Check the result before you call the tool again.`,
     },
   ],
   isError: true,
@@ -609,7 +609,7 @@ function lostBackgroundTaskLine(task: ClaudeBackgroundTask): string {
 function lostBackgroundWorkNote(tasks: readonly ClaudeBackgroundTask[]): string {
   return [
     `<${LOST_BACKGROUND_WORK_TAG}>`,
-    "OpenBot note, not a message from the user. Your Claude Code process exited unexpectedly while this chat was idle. This background work stopped, or it ended but its result did not reach you, and it does not report back on its own:",
+    "Zopb note, not a message from the user. Your Claude Code process exited unexpectedly while this chat was idle. This background work stopped, or it ended but its result did not reach you, and it does not report back on its own:",
     ...tasks.map(lostBackgroundTaskLine),
     "Tell the user in one short line what stopped. Then resume or restart only the work that the user's request still needs, and wait for its result. A step possibly finished before the stop: check its result before you do it again. This note does not approve a risky action.",
     USER_LANGUAGE_LINE,
@@ -709,7 +709,7 @@ type QueryFactory = (params: Parameters<typeof query>[0]) => ClaudeQuery;
 type SessionHistoryReader = (sessionId: string, options?: { dir?: string }) => Promise<SessionMessage[]>;
 type ClaudeEffortCapability = { supported: ClaudeEffort[]; defaultEffort: ClaudeEffort } | null;
 
-const queryLogger = createOpenBotLogger("claude-query");
+const queryLogger = createZopbLogger("claude-query");
 const lastAuthStatuses = new Map<string, DynamicRecord>();
 
 function claudeSettingSources(
@@ -728,7 +728,7 @@ const readClaudeSettingsFile = Effect.fn("readClaudeSettingsFile")(function* (pa
   try {
     parsed = JSON.parse(text.value);
   } catch {
-    queryLogger.warn("OpenBot reads no values from a Claude settings file: the file is not valid JSON.", { path });
+    queryLogger.warn("Zopb reads no values from a Claude settings file: the file is not valid JSON.", { path });
     return {};
   }
   const record: DynamicRecord = isDynamicRecord(parsed) ? parsed : {};
@@ -1043,7 +1043,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
 
   #emitBackgroundWork(runtime: ThreadRuntime, closed = false): void {
     this.emit("notification", {
-      method: "openbot/background-work",
+      method: "zopb/background-work",
       params: {
         threadId: runtime.id,
         running: runtime.backgroundTasks > 0,
@@ -1166,7 +1166,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     if (stopped) return;
     for (const turnId of new Set(unread.map((steer) => steer.turnId)))
       this.emit("notification", {
-        method: "openbot/unread-steers",
+        method: "zopb/unread-steers",
         params: {
           threadId: runtime.id,
           turnId,
@@ -1196,7 +1196,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       if (turn.hostCallsStoppedAt === null) {
         if (silentFor < limit) continue;
         if (turn.hostToolCalls.size > 0) {
-          queryLogger.warn("Stopped OpenBot tool calls that sent nothing past the stall limit.", {
+          queryLogger.warn("Stopped Zopb tool calls that sent nothing past the stall limit.", {
             threadId: runtime.id,
             silentForMinutes: Math.floor(silentFor / 60_000),
             openHostRequests: turn.hostRequests,
@@ -1792,7 +1792,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     }).pipe(
       Effect.catch((error) =>
         Effect.sync(() =>
-          queryLogger.warn("OpenBot could not save the drop of a refused Claude message.", {
+          queryLogger.warn("Zopb could not save the drop of a refused Claude message.", {
             error: redactText(String(error)),
           }),
         ),
@@ -1923,7 +1923,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     const homeSetup = userSetup ? yield* this.#homeSetupEffect() : null;
     const plugins = [skillPlugin, homeSkillPlugin, ...(homeSetup?.plugins ?? [])].filter((plugin) => plugin !== null);
     const launchPath = yield* cliLaunchPath(this.#cli.executable, this.#cli.source);
-    const openBotServers = handoff ? this.#createOpenBotServers(threadId, config.channelTools) : {};
+    const zopbServers = handoff ? this.#createZopbServers(threadId, config.channelTools) : {};
     const nodeOptions = this.#agentEnvironment?.().NODE_OPTIONS;
     const nodeOptionsSettings: Settings = nodeOptions ? { env: { NODE_OPTIONS: nodeOptions } } : {};
     const settingSources = claudeSettingSources(config, userSetup);
@@ -1933,7 +1933,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       ...this.#environment(this.#onApiKey),
     };
     const {
-      settings: openBotSettings,
+      settings: zopbSettings,
       firstPartyApi,
       customApiHost,
     } = config.profileGeneration
@@ -1955,10 +1955,10 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
           config.excludedInstructionFiles,
         );
     const flagSettings: Settings = {
-      ...openBotSettings,
+      ...zopbSettings,
       ...nodeOptionsSettings,
-      ...(openBotSettings.env || nodeOptionsSettings.env
-        ? { env: { ...openBotSettings.env, ...nodeOptionsSettings.env } }
+      ...(zopbSettings.env || nodeOptionsSettings.env
+        ? { env: { ...zopbSettings.env, ...nodeOptionsSettings.env } }
         : {}),
     };
     const sandbox = config.workspaceOnly
@@ -1973,8 +1973,8 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
               threadId,
               {
                 ...signInSettings,
-                ...openBotSettings,
-                env: { ...signInSettings.env, ...openBotSettings.env, ...nodeOptionsSettings.env },
+                ...zopbSettings,
+                env: { ...signInSettings.env, ...zopbSettings.env, ...nodeOptionsSettings.env },
                 ...(sandbox ? { sandbox } : {}),
               },
               homeHooks,
@@ -2026,7 +2026,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       return yield* providerFailure(new Error("Claude Agent SDK is not running."));
     }
     if (handoff) this.#reportMcpDrops?.(this.provider, handoff.dropped);
-    const mcpServers = claudeServers ? { ...(mcpConfigFile ? {} : claudeServers), ...openBotServers } : {};
+    const mcpServers = claudeServers ? { ...(mcpConfigFile ? {} : claudeServers), ...zopbServers } : {};
     const extraArgs: Record<string, string | null> = {
       ...(claudeTakesPromptSnapshotFlag(this.#cli.version) ? { "system-prompt-snapshot": "off" } : {}),
       ...(mcpConfigFile ? { "mcp-config": mcpConfigFile } : {}),
@@ -2466,7 +2466,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
         );
     } else if (turn.unprompted && origin !== turn.id)
       this.emit("notification", {
-        method: "openbot/turn-continues",
+        method: "zopb/turn-continues",
         params: { threadId: runtime.id, turnId: turn.id, continues: origin, ...(report ? { report } : {}) },
       });
   }
@@ -2610,7 +2610,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
 
   #emitTurnProgress(runtime: ThreadRuntime, turn: ActiveTurn, detail: string, retry?: TurnRetryWait): void {
     this.emit("notification", {
-      method: "openbot/turn-progress",
+      method: "zopb/turn-progress",
       params: { threadId: runtime.id, turnId: turn.id, detail, ...(retry ? { retry } : {}) },
     });
   }
@@ -2668,7 +2668,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
               : null;
       if (status) runtime.compacting = status === "running";
       if (status)
-        this.emit("notification", { method: "openbot/context-compaction", params: { threadId: runtime.id, status } });
+        this.emit("notification", { method: "zopb/context-compaction", params: { threadId: runtime.id, status } });
       return;
     }
     if (message.type === "system" && message.subtype === "model_refusal_no_fallback") {
@@ -2767,7 +2767,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       runtime.compacting = false;
       this.#turnContext.noteCompaction(runtime.id);
       this.emit("notification", {
-        method: "openbot/context-compaction",
+        method: "zopb/context-compaction",
         params: {
           threadId: runtime.id,
           status: "completed",
@@ -3011,7 +3011,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
       runtime.usageCost = message.total_cost_usd ?? runtime.usageCost;
     if (runtime.activeTurn && message.modelUsage) {
       this.emit("notification", {
-        method: "openbot/usage",
+        method: "zopb/usage",
         params: {
           threadId: runtime.id,
           turnId: runtime.activeTurn.id,
@@ -3177,8 +3177,8 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
   ): void {
     const turn = runtime.activeTurn;
     if (!turn) return;
-    const bridged = name === "mcp__openbot__tool_call" && isRecord(input) && input.name === "openbot.send_message";
-    const message = name === "mcp__openbot__send_message" ? input : bridged ? input.arguments : undefined;
+    const bridged = name === "mcp__zopb__tool_call" && isRecord(input) && input.name === "zopb.send_message";
+    const message = name === "mcp__zopb__send_message" ? input : bridged ? input.arguments : undefined;
     const recipients =
       isRecord(message) && Array.isArray(message.recipientAgentIds)
         ? { recipientAgentIds: message.recipientAgentIds }
@@ -3217,7 +3217,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
             : {}),
           ...(recipients === null
             ? {}
-            : { arguments: bridged ? { name: "openbot.send_message", arguments: recipients } : recipients }),
+            : { arguments: bridged ? { name: "zopb.send_message", arguments: recipients } : recipients }),
         },
       },
     });
@@ -3400,7 +3400,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     if (runtime.compacting && status !== "completed") {
       runtime.compacting = false;
       this.emit("notification", {
-        method: "openbot/context-compaction",
+        method: "zopb/context-compaction",
         params: { threadId: runtime.id, status: "failed" },
       });
     }
@@ -3604,20 +3604,20 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
     return { thread: { id: threadId, turns } };
   });
 
-  #createOpenBotServers(threadId: string, channelTools: boolean) {
+  #createZopbServers(threadId: string, channelTools: boolean) {
     const call = (namespace: string, name: string, args: unknown) =>
       runCauseEffect(this.#callDynamicTool(threadId, namespace, name, args));
     return {
-      openbot: createSdkMcpServer({
-        name: "openbot",
+      zopb: createSdkMcpServer({
+        name: "zopb",
         version: "0.1.0",
-        tools: claudeOpenBotTools((name, args) => call("openbot", name, args), channelTools),
+        tools: claudeZopbTools((name, args) => call("zopb", name, args), channelTools),
       }),
-      [OPENBOT_BROWSER_NAMESPACE]: createSdkMcpServer({
-        name: OPENBOT_BROWSER_NAMESPACE,
+      [ZOPB_BROWSER_NAMESPACE]: createSdkMcpServer({
+        name: ZOPB_BROWSER_NAMESPACE,
         version: "0.1.0",
         alwaysLoad: true,
-        tools: claudeBrowserTools((name, args) => call(OPENBOT_BROWSER_NAMESPACE, name, args)),
+        tools: claudeBrowserTools((name, args) => call(ZOPB_BROWSER_NAMESPACE, name, args)),
       }),
     };
   }
@@ -3819,7 +3819,7 @@ export class ClaudeAgentClient extends EventEmitter<ClientEvents> {
 type ClaudeSdkLaunch = Pick<Options, "pathToClaudeCodeExecutable" | "spawnClaudeCodeProcess">;
 
 const BROWSER_PERSON_TOOLS: ReadonlySet<string> = new Set(
-  ["request_takeover", "submit_secret"].map((tool) => `mcp__${OPENBOT_BROWSER_NAMESPACE}__${tool}`),
+  ["request_takeover", "submit_secret"].map((tool) => `mcp__${ZOPB_BROWSER_NAMESPACE}__${tool}`),
 );
 
 function isToolHeartbeat(message: ClaudeStreamMessage): boolean {
@@ -3901,13 +3901,13 @@ const writeClaudeFlagSettings = Effect.fn("ClaudeAgentClient.writeFlagSettings")
   return file;
 });
 
-export function claudeOpenBotTools(
+export function claudeZopbTools(
   call: (name: string, args: unknown) => Promise<CallToolResult>,
   channelTools = false,
 ) {
   const channel = channelTools
     ? CHANNEL_TOOL_DEFINITIONS.filter((definition) =>
-        CLAUDE_TERMINAL_CHANNEL_TOOLS.includes(`mcp__openbot__${definition.name}`),
+        CLAUDE_TERMINAL_CHANNEL_TOOLS.includes(`mcp__zopb__${definition.name}`),
       )
     : [];
   const claudeTool = (definition: (typeof channel)[number], extras?: { alwaysLoad: true }) => {
@@ -4000,11 +4000,11 @@ function claudeTurnError(
   error: unknown,
   apiKey: boolean,
   claudeAccount: boolean,
-  openBotKey: boolean,
+  zopbKey: boolean,
   signInRefused: boolean,
 ): string {
   const text = String(error);
-  if (!openBotKey && CLAUDE_EXTERNAL_KEY_REFUSED.test(text))
+  if (!zopbKey && CLAUDE_EXTERNAL_KEY_REFUSED.test(text))
     return sourceText("error.provider.claudeExternalApiKeyRefused");
   if (apiKey && CLAUDE_API_CREDIT_EMPTY.test(text)) return sourceText("error.provider.claudeApiKeyNoCredit");
   if (claudeAccount && CLAUDE_API_CREDIT_EMPTY.test(text)) return sourceText("error.provider.claudeAccountNoCredit");

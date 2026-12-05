@@ -1,5 +1,5 @@
-import type { RoutineCalendar } from "@openbot/contracts/ipc";
-import type { WatchAgent, WatchSnapshot, WatchWait } from "@openbot/contracts/watch-protocol";
+import type { RoutineCalendar } from "@zopb/contracts/ipc";
+import type { WatchAgent, WatchSnapshot, WatchWait } from "@zopb/contracts/watch-protocol";
 import type { MobileText } from "@/shared/lib/text";
 import { widgetChatUrl, widgetHomeUrl, widgetRoutinesUrl } from "./widget-links";
 

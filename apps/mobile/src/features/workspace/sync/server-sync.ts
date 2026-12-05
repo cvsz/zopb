@@ -1,13 +1,13 @@
-import type { SyncCollectionSpec, SyncLogSpec } from "@openbot/contracts/team-protocol/sync-collections";
+import type { SyncCollectionSpec, SyncLogSpec } from "@zopb/contracts/team-protocol/sync-collections";
 import {
   decodeSyncServerMessage,
   SYNC_CAPABILITY,
   type SyncClientMessage,
   syncName,
-} from "@openbot/contracts/team-protocol/sync-v1";
-import { sourceText } from "@openbot/i18n/source";
-import type { RemoteTeamConnectionUpdate } from "@openbot/team-client/remote-peer";
-import { createSyncClient, type SyncClient, type SyncCollection, type SyncLog } from "@openbot/team-client/sync-client";
+} from "@zopb/contracts/team-protocol/sync-v1";
+import { sourceText } from "@zopb/i18n/source";
+import type { RemoteTeamConnectionUpdate } from "@zopb/team-client/remote-peer";
+import { createSyncClient, type SyncClient, type SyncCollection, type SyncLog } from "@zopb/team-client/sync-client";
 import { supportLog, supportLogValue } from "@/features/support/model/support-log";
 
 export interface SyncBinding<Handle> {

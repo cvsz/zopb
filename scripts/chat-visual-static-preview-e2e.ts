@@ -8,8 +8,8 @@ import { z } from "zod";
 import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const outDir = join(projectRoot, ".openbot-build/chat-visual-static-preview-e2e");
-const buildRoot = await mkdtemp(join(tmpdir(), "openbot-visual-preview-"));
+const outDir = join(projectRoot, ".zopb-build/chat-visual-static-preview-e2e");
+const buildRoot = await mkdtemp(join(tmpdir(), "zopb-visual-preview-"));
 const runId = randomUUID();
 
 function run(command: string, args: string[]): Promise<void> {

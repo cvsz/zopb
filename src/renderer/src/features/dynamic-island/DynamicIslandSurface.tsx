@@ -3,13 +3,13 @@ import type {
   DynamicIslandAction,
   DynamicIslandPreference,
   DynamicIslandPresentation,
-} from "@openbot/contracts/ipc";
-import { DEFAULT_DYNAMIC_ISLAND_PREFERENCE, IDLE_DYNAMIC_ISLAND_PRESENTATION } from "@openbot/contracts/ipc";
-import { presentationPriority } from "@openbot/team-client/dynamic-island-presentation";
-import type { DynamicIslandNotchSize, DynamicIslandStateChangeReason, DynamicIslandViewState } from "@openbot/ui";
-import { OpenBotDynamicIsland } from "@openbot/ui/features/dynamic-island/OpenBotDynamicIsland";
-import { useText } from "@openbot/ui/text";
-import { errorReference, type UserErrorDetails } from "@openbot/user-errors";
+} from "@zopb/contracts/ipc";
+import { DEFAULT_DYNAMIC_ISLAND_PREFERENCE, IDLE_DYNAMIC_ISLAND_PRESENTATION } from "@zopb/contracts/ipc";
+import { presentationPriority } from "@zopb/team-client/dynamic-island-presentation";
+import type { DynamicIslandNotchSize, DynamicIslandStateChangeReason, DynamicIslandViewState } from "@zopb/ui";
+import { ZopbDynamicIsland } from "@zopb/ui/features/dynamic-island/ZopbDynamicIsland";
+import { useText } from "@zopb/ui/text";
+import { errorReference, type UserErrorDetails } from "@zopb/user-errors";
 import { createEffect, createSignal, onSettled, Show } from "solid-js";
 import { currentDevicePlatform } from "../../send-shortcut-preference";
 import { windowShape } from "../../window-shape";
@@ -311,7 +311,7 @@ export function DynamicIslandSurface() {
           onFocusOut={leaveFocusInteraction}
           onPointerDown={(event) => void requestKeyboard(event)}
         >
-          <OpenBotDynamicIsland
+          <ZopbDynamicIsland
             presentation={presentation()}
             state={viewState()}
             displayMode={displayMode}

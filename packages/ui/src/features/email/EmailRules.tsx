@@ -1,4 +1,4 @@
-import { EMAIL_LIMITS, type EmailOverview, emailDomainOf } from "@openbot/contracts/ipc";
+import { EMAIL_LIMITS, type EmailOverview, emailDomainOf } from "@zopb/contracts/ipc";
 import {
   AtSign,
   Button,
@@ -14,8 +14,8 @@ import {
   Trash2,
   UserRound,
   X,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { FolderMark } from "./EmailParts";
 import { type EmailSenderMatch, emailSenderMatch } from "./email-model";

@@ -1,5 +1,5 @@
-import { isKnownAgentProvider } from "@openbot/contracts/agent-providers";
-import type { AgentRuntimeSnapshot, AttachmentSummary } from "@openbot/contracts/ipc";
+import { isKnownAgentProvider } from "@zopb/contracts/agent-providers";
+import type { AgentRuntimeSnapshot, AttachmentSummary } from "@zopb/contracts/ipc";
 import {
   type AgentStatus,
   type AgentTask,
@@ -25,38 +25,38 @@ import {
   sidebarFolderParents,
   sidebarFolderTreeOrder,
   type TeamRole,
-} from "@openbot/contracts/ipc";
-import { guardedListDecoder } from "@openbot/contracts/ipc-decoding";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@zopb/contracts/ipc";
+import { guardedListDecoder } from "@zopb/contracts/ipc-decoding";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
 import {
   AGENT_COLORS_CAPABILITY,
   AGENT_COLORS_ROUTES,
   decodeAgentColorsSnapshot,
-} from "@openbot/contracts/team-protocol/agent-colors-v1";
-import { AGENT_CREATE_OPERATION_CAPABILITY } from "@openbot/contracts/team-protocol/agent-create-operation-v1";
-import { AGENT_TASKS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-tasks-v1";
-import { AGENT_THREAD_FILES_CAPABILITY } from "@openbot/contracts/team-protocol/agent-thread-files-v1";
-import { AGENT_THREAD_READS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-thread-reads-v1";
-import { AGENT_WELCOME_CAPABILITY, TEAM_AGENT_CREATE_MODEL_CAPABILITY } from "@openbot/contracts/team-protocol/current";
+} from "@zopb/contracts/team-protocol/agent-colors-v1";
+import { AGENT_CREATE_OPERATION_CAPABILITY } from "@zopb/contracts/team-protocol/agent-create-operation-v1";
+import { AGENT_TASKS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-tasks-v1";
+import { AGENT_THREAD_FILES_CAPABILITY } from "@zopb/contracts/team-protocol/agent-thread-files-v1";
+import { AGENT_THREAD_READS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-thread-reads-v1";
+import { AGENT_WELCOME_CAPABILITY, TEAM_AGENT_CREATE_MODEL_CAPABILITY } from "@zopb/contracts/team-protocol/current";
 import {
   SIDEBAR_FOLDERS_CAPABILITY,
   SIDEBAR_FOLDERS_ROUTES,
-} from "@openbot/contracts/team-protocol/sidebar-folders-v1";
-import { SIDEBAR_PINS_CAPABILITY } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
-import type { SyncClientMessage, SyncServerMessage } from "@openbot/contracts/team-protocol/sync-v1";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import { VOICE_TRANSCRIPTION_CAPABILITY } from "@openbot/contracts/team-protocol/voice-transcription-v1";
-import { runTeamEffect } from "@openbot/team-client";
-import { bytesToBase64 } from "@openbot/team-client/base64";
-import { createClientSync } from "@openbot/team-client/client-sync";
+} from "@zopb/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_PINS_CAPABILITY } from "@zopb/contracts/team-protocol/sidebar-pins-v1";
+import type { SyncClientMessage, SyncServerMessage } from "@zopb/contracts/team-protocol/sync-v1";
+import type { TeamProtocolV2Json } from "@zopb/contracts/team-protocol/v2";
+import { VOICE_TRANSCRIPTION_CAPABILITY } from "@zopb/contracts/team-protocol/voice-transcription-v1";
+import { runTeamEffect } from "@zopb/team-client";
+import { bytesToBase64 } from "@zopb/team-client/base64";
+import { createClientSync } from "@zopb/team-client/client-sync";
 import {
   MOBILE_ATTACHMENT_BYTES,
   type RemoteTeamConnectionUpdate,
   type RemoteTeamEvent,
-} from "@openbot/team-client/remote-peer";
-import { retryOperationIds } from "@openbot/team-client/retry-operation-id";
-import { readSidebarPins, setAgentColor } from "@openbot/team-client/team-admin-requests";
+} from "@zopb/team-client/remote-peer";
+import { retryOperationIds } from "@zopb/team-client/retry-operation-id";
+import { readSidebarPins, setAgentColor } from "@zopb/team-client/team-admin-requests";
 import {
   discardAttachmentDraft,
   listAgentTasks,
@@ -68,10 +68,10 @@ import {
   TeamRequestError,
   teamChannelsApi,
   uploadAttachmentDraft,
-} from "@openbot/team-client/team-api-requests";
-import { createAgentInitialMessage } from "@openbot/ui/features/agents/agent-initial-message";
-import type { FirstAgentDraft } from "@openbot/ui/features/agents/FirstAgentSetup";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/team-client/team-api-requests";
+import { createAgentInitialMessage } from "@zopb/ui/features/agents/agent-initial-message";
+import type { FirstAgentDraft } from "@zopb/ui/features/agents/FirstAgentSetup";
+import { currentText } from "@zopb/ui/text";
 import { createStore, flush } from "solid-js";
 import { type AgentPicture, createAgentPictures } from "./agent-pictures";
 import { createAgentSettingsApi } from "./agent-settings";

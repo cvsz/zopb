@@ -12,7 +12,7 @@ interface StoredAnswer {
 }
 
 const CACHE_NAME = "truth-answers";
-const CACHE_URL = "https://openbot.run/__openbot/truth-answers/v1/";
+const CACHE_URL = "https://zopb.zeaz.dev/__zopb/truth-answers/v1/";
 const CACHE_MAX_AGE_S = 60;
 const MEMO_LIMIT = 10_000;
 const REWRITE_GAP_MS = 10_000;
@@ -27,7 +27,7 @@ function openCache(): Effect.Effect<Cache | null> {
 }
 
 function cacheRequest(key: string) {
-  return sha256(`openbot-truth-answer:v1:${key}`).pipe(Effect.map((digest) => new Request(`${CACHE_URL}${digest}`)));
+  return sha256(`zopb-truth-answer:v1:${key}`).pipe(Effect.map((digest) => new Request(`${CACHE_URL}${digest}`)));
 }
 
 export function locationTruthAnswerCache(memoLimit: number = MEMO_LIMIT): TruthAnswerCache {

@@ -1,57 +1,57 @@
-import type { AgentProviderId } from "@openbot/contracts/agent-providers";
-import { chatVisualReply } from "@openbot/contracts/chat-visual";
+import type { AgentProviderId } from "@zopb/contracts/agent-providers";
+import { chatVisualReply } from "@zopb/contracts/chat-visual";
 import {
   type AgentApproval,
   type ConversationMessageSender,
   LOCAL_SERVER_ID,
   type MessageReaction,
-} from "@openbot/contracts/ipc";
-import { speechTextFromMarkdown } from "@openbot/contracts/speech-text";
-import { FEEDBACK_WITHDRAW_CAPABILITY } from "@openbot/contracts/team-protocol/feedback-withdraw-v1";
-import type { ConversationUiBlock } from "@openbot/contracts/ui-blocks";
-import { feedbackApproval } from "@openbot/team-client/feedback-approval";
-import { Button } from "@openbot/ui";
-import type { AgentMessage, ChatActionMarkerModel, MessageKind } from "@openbot/ui/data";
-import { ChannelActivityIndicator, type ChannelWorker } from "@openbot/ui/features/channels/ChannelActivityIndicator";
-import { AgentActivityIndicator, nextAgentActivityLabel } from "@openbot/ui/features/conversation/AgentActivity";
-import { AgentChatEmptyState } from "@openbot/ui/features/conversation/AgentChatEmptyState";
+} from "@zopb/contracts/ipc";
+import { speechTextFromMarkdown } from "@zopb/contracts/speech-text";
+import { FEEDBACK_WITHDRAW_CAPABILITY } from "@zopb/contracts/team-protocol/feedback-withdraw-v1";
+import type { ConversationUiBlock } from "@zopb/contracts/ui-blocks";
+import { feedbackApproval } from "@zopb/team-client/feedback-approval";
+import { Button } from "@zopb/ui";
+import type { AgentMessage, ChatActionMarkerModel, MessageKind } from "@zopb/ui/data";
+import { ChannelActivityIndicator, type ChannelWorker } from "@zopb/ui/features/channels/ChannelActivityIndicator";
+import { AgentActivityIndicator, nextAgentActivityLabel } from "@zopb/ui/features/conversation/AgentActivity";
+import { AgentChatEmptyState } from "@zopb/ui/features/conversation/AgentChatEmptyState";
 import {
   type AgentStep,
   AgentStepsDisclosure,
   type AgentStepsTrace,
-} from "@openbot/ui/features/conversation/AgentSteps";
-import { AttachmentCards } from "@openbot/ui/features/conversation/AttachmentCards";
-import { agentActivityExitDelay, agentActivityExitDuration } from "@openbot/ui/features/conversation/activity-timing";
-import { UsageLimitAskCard } from "@openbot/ui/features/conversation/BackupModels";
-import { branchPointIds } from "@openbot/ui/features/conversation/branch-points";
-import { ChatActionMarker } from "@openbot/ui/features/conversation/ChatActionMarker";
-import { type ChatMessageAuthor, ChatMessageRow } from "@openbot/ui/features/conversation/ChatMessageRow";
-import { ChatRowBoundary } from "@openbot/ui/features/conversation/ChatRowBoundary";
-import { ChatScrollRail, createChatScrollRail } from "@openbot/ui/features/conversation/ChatScrollRail";
-import { ChatSearch } from "@openbot/ui/features/conversation/ChatSearch";
-import { ContextCompactionMarker, type ContextCompactionView } from "@openbot/ui/features/conversation/ContextUsage";
-import { dayMarkerLabel } from "@openbot/ui/features/conversation/chat-day-markers";
-import { CHAT_TIME_GAP_MS, continuesSenderRun } from "@openbot/ui/features/conversation/chat-grouping";
-import { type MessageImageFile, markdownPlainText } from "@openbot/ui/features/conversation/MarkdownMessageText";
-import { ReplyReturnButton, ScrollToLatestButton } from "@openbot/ui/features/conversation/MessageNavigation";
+} from "@zopb/ui/features/conversation/AgentSteps";
+import { AttachmentCards } from "@zopb/ui/features/conversation/AttachmentCards";
+import { agentActivityExitDelay, agentActivityExitDuration } from "@zopb/ui/features/conversation/activity-timing";
+import { UsageLimitAskCard } from "@zopb/ui/features/conversation/BackupModels";
+import { branchPointIds } from "@zopb/ui/features/conversation/branch-points";
+import { ChatActionMarker } from "@zopb/ui/features/conversation/ChatActionMarker";
+import { type ChatMessageAuthor, ChatMessageRow } from "@zopb/ui/features/conversation/ChatMessageRow";
+import { ChatRowBoundary } from "@zopb/ui/features/conversation/ChatRowBoundary";
+import { ChatScrollRail, createChatScrollRail } from "@zopb/ui/features/conversation/ChatScrollRail";
+import { ChatSearch } from "@zopb/ui/features/conversation/ChatSearch";
+import { ContextCompactionMarker, type ContextCompactionView } from "@zopb/ui/features/conversation/ContextUsage";
+import { dayMarkerLabel } from "@zopb/ui/features/conversation/chat-day-markers";
+import { CHAT_TIME_GAP_MS, continuesSenderRun } from "@zopb/ui/features/conversation/chat-grouping";
+import { type MessageImageFile, markdownPlainText } from "@zopb/ui/features/conversation/MarkdownMessageText";
+import { ReplyReturnButton, ScrollToLatestButton } from "@zopb/ui/features/conversation/MessageNavigation";
 import {
   DeleteMessageDialog,
   MessageActions,
   MessageMenu,
   MessageMenuItems,
   type MessageMenuItemsProps,
-} from "@openbot/ui/features/conversation/MessageRendering";
-import { countableTimelineMessage } from "@openbot/ui/features/conversation/new-message-tally";
-import { ownMessageAuthor } from "@openbot/ui/features/conversation/own-bubble";
-import { PendingSendStatus } from "@openbot/ui/features/conversation/PendingSendStatus";
-import { SubagentDock, SubagentGroup } from "@openbot/ui/features/conversation/Subagents";
-import { TaskList } from "@openbot/ui/features/conversation/TaskList";
-import { MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
-import { UnreadMessagesBanner, UnreadMessagesDivider } from "@openbot/ui/features/conversation/UnreadMessages";
-import { VoicePlayer } from "@openbot/ui/features/conversation/VoicePlayer";
-import { teamMemberName } from "@openbot/ui/features/team/TeamPersonAvatar";
-import { NearPaymentRecordCard } from "@openbot/ui/features/vault/NearPaymentRecordCard";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui/features/conversation/MessageRendering";
+import { countableTimelineMessage } from "@zopb/ui/features/conversation/new-message-tally";
+import { ownMessageAuthor } from "@zopb/ui/features/conversation/own-bubble";
+import { PendingSendStatus } from "@zopb/ui/features/conversation/PendingSendStatus";
+import { SubagentDock, SubagentGroup } from "@zopb/ui/features/conversation/Subagents";
+import { TaskList } from "@zopb/ui/features/conversation/TaskList";
+import { MAIN_THREAD_ID } from "@zopb/ui/features/conversation/threads/thread-types";
+import { UnreadMessagesBanner, UnreadMessagesDivider } from "@zopb/ui/features/conversation/UnreadMessages";
+import { VoicePlayer } from "@zopb/ui/features/conversation/VoicePlayer";
+import { teamMemberName } from "@zopb/ui/features/team/TeamPersonAvatar";
+import { NearPaymentRecordCard } from "@zopb/ui/features/vault/NearPaymentRecordCard";
+import { useText } from "@zopb/ui/text";
 import { Portal } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, Loading, onSettled, Show, untrack } from "solid-js";
 import { useShowAgentSteps } from "../../agent-steps-preference";
@@ -662,7 +662,7 @@ export function ConversationTimeline() {
       return {
         agentId,
         serverId: server.id,
-        listRuns: (input) => window.openbot.agent.listRoutineRuns(input, server.id),
+        listRuns: (input) => window.zopb.agent.listRoutineRuns(input, server.id),
       };
     },
     { equals: (left, right) => left?.agentId === right?.agentId && left?.serverId === right?.serverId },

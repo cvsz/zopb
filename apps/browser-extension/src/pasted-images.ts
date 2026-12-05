@@ -1,7 +1,7 @@
-import { attachmentFileExtension, IMAGE_ATTACHMENT_EXTENSIONS } from "@openbot/contracts/attachment-files";
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import { AGENT_THREAD_FILES_LIMIT } from "@openbot/contracts/team-protocol/agent-thread-files-v1";
-import type { ComposerPendingImage } from "@openbot/ui/features/conversation/ComposerAttachmentRow";
+import { attachmentFileExtension, IMAGE_ATTACHMENT_EXTENSIONS } from "@zopb/contracts/attachment-files";
+import type { AttachmentSummary } from "@zopb/contracts/ipc";
+import { AGENT_THREAD_FILES_LIMIT } from "@zopb/contracts/team-protocol/agent-thread-files-v1";
+import type { ComposerPendingImage } from "@zopb/ui/features/conversation/ComposerAttachmentRow";
 import { createSignal } from "solid-js";
 
 const IMAGE_EXTENSION_BY_TYPE: Readonly<Record<string, string>> = {

@@ -7,9 +7,9 @@ const FETCH_TIMEOUT_MILLISECONDS = 5_000;
 const DEFAULT_WORKER_HEALTH_PORT_BASE = 9650;
 const WEBHOOK_ANSWER_STATUSES = ["200", "202", "400", "401", "404", "413", "415", "429", "503"] as const;
 const WEBHOOK_COUNTERS = [
-  ["webhook_waits", "openbot_remote_webhook_waits_total"],
-  ["webhook_wait_ms", "openbot_remote_webhook_wait_milliseconds_total"],
-  ["webhook_slow_waits", "openbot_remote_webhook_slow_waits_total"],
+  ["webhook_waits", "zopb_remote_webhook_waits_total"],
+  ["webhook_wait_ms", "zopb_remote_webhook_wait_milliseconds_total"],
+  ["webhook_slow_waits", "zopb_remote_webhook_slow_waits_total"],
 ] as const;
 const ALLOCATION_TYPES = new Map([
   ["UDP", "udp"],
@@ -45,7 +45,7 @@ function samples(page: string, name: string): Sample[] {
 function webhookCounters(page: string): Map<string, number> {
   const counters = new Map<string, number>();
   for (const status of WEBHOOK_ANSWER_STATUSES) counters.set(`webhook_answers_${status}`, 0);
-  for (const sample of samples(page, "openbot_remote_webhook_answers_total")) {
+  for (const sample of samples(page, "zopb_remote_webhook_answers_total")) {
     const key = `webhook_answers_${sample.status}`;
     if (counters.has(key)) counters.set(key, sample.value);
   }
@@ -54,7 +54,7 @@ function webhookCounters(page: string): Map<string, number> {
 }
 
 function webhookInterval(page: string, previous: Map<string, number>, current: Map<string, number>) {
-  if (!page.includes("openbot_remote_webhook_answers_total")) return {};
+  if (!page.includes("zopb_remote_webhook_answers_total")) return {};
   const restarted = [...current].some(([key, value]) => value < (previous.get(key) ?? 0));
   const delta = (key: string) => (current.get(key) ?? 0) - (restarted ? 0 : (previous.get(key) ?? 0));
   const properties: Record<string, number> = {};
@@ -129,8 +129,8 @@ function cpuCorePct(previous: CpuSample | null, current: CpuSample | null) {
 }
 
 const eventLoopLag = (page: string) =>
-  page.includes("openbot_remote_event_loop_lag_max_milliseconds")
-    ? total(page, "openbot_remote_event_loop_lag_max_milliseconds")
+  page.includes("zopb_remote_event_loop_lag_max_milliseconds")
+    ? total(page, "zopb_remote_event_loop_lag_max_milliseconds")
     : null;
 
 function processInterval(page: string, previous: CpuSample | null, current: CpuSample | null) {
@@ -143,11 +143,11 @@ function processInterval(page: string, previous: CpuSample | null, current: CpuS
 }
 
 function cpuSample(page: string): CpuSample | null {
-  return page.includes("openbot_remote_process_cpu_seconds_total")
+  return page.includes("zopb_remote_process_cpu_seconds_total")
     ? {
-        seconds: total(page, "openbot_remote_process_cpu_seconds_total"),
+        seconds: total(page, "zopb_remote_process_cpu_seconds_total"),
         at: Date.now(),
-        startedAt: total(page, "openbot_remote_process_start_time_seconds"),
+        startedAt: total(page, "zopb_remote_process_start_time_seconds"),
       }
     : null;
 }
@@ -225,7 +225,7 @@ function readConfig(environment: Record<string, string | undefined>): ReporterCo
   const turnHost = environment.TURN_DOMAIN?.trim();
   if (!clientId || !clientSecret || !signalMetricsToken || !turnHost) return null;
   return {
-    trackUrl: environment.OPENPANEL_TRACK_URL ?? "https://analytics.openbot.run/api/track",
+    trackUrl: environment.OPENPANEL_TRACK_URL ?? "https://analytics.zopb.zeaz.dev/api/track",
     clientId,
     clientSecret,
     turnMetricsUrl: environment.TURN_METRICS_URL ?? "http://127.0.0.1:9641/metrics",
@@ -261,8 +261,8 @@ function workerProperties(config: ReporterConfig, pages: Option.Option<string>[]
       return;
     }
     up += 1;
-    sockets += total(page.value, "openbot_remote_signal_sockets");
-    peerConnections += total(page.value, "openbot_remote_peer_connections");
+    sockets += total(page.value, "zopb_remote_signal_sockets");
+    peerConnections += total(page.value, "zopb_remote_peer_connections");
     const sample = cpuSample(page.value);
     const pct = cpuCorePct(base.workerCpu.get(worker.id) ?? null, sample);
     base.workerCpu.set(worker.id, sample);
@@ -297,8 +297,8 @@ const report = Effect.fn("CapacityReport.report")(function* (config: ReporterCon
     event_schema_version: SCHEMA_VERSION,
     turn_host: config.turnHost,
     turn_allocations: total(turn, "turn_total_allocations"),
-    signal_sockets: total(signal, "openbot_remote_signal_sockets"),
-    signal_peer_connections: total(signal, "openbot_remote_peer_connections"),
+    signal_sockets: total(signal, "zopb_remote_signal_sockets"),
+    signal_peer_connections: total(signal, "zopb_remote_peer_connections"),
   };
   const counters = webhookCounters(signal);
   const previous = base.webhook;

@@ -8,7 +8,7 @@ import { CONTABO_SELF_PREPARE_STALE_MS, refillContaboPool } from "../src/server/
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "hosted-pool-refill-e2e");
+const OUT = join(ROOT, ".zopb-build", "hosted-pool-refill-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const MINUTE = 60_000;
 const OPERATOR_KEYS = ["ssh-ed25519 AAAAoperatorOne one", "ssh-ed25519 AAAAoperatorTwo two"];
@@ -85,8 +85,8 @@ function fakeContabo() {
     }
     if (method === "GET" && path === "/secrets") {
       return page([
-        { secretId: 11, name: "openbot-operator-aaaa" },
-        { secretId: 12, name: "openbot-operator-bbbb" },
+        { secretId: 11, name: "zopb-operator-aaaa" },
+        { secretId: 12, name: "zopb-operator-bbbb" },
         { secretId: 13, name: "someone-else" },
       ]);
     }
@@ -201,7 +201,7 @@ async function run() {
           contabo.fetch,
         ),
         alert: (text) => Effect.sync(() => void alerts.push(text)),
-        authApiUrl: "https://api.openbot.run",
+        authApiUrl: "https://api.zopb.zeaz.dev",
         now,
       }),
     );
@@ -278,7 +278,7 @@ async function run() {
   const reinstalled = contabo.reinstalls.slice(1);
   const files = decodeUserData(String(reinstalled[0]?.body.userData ?? ""));
   const preparedRow = row(`contabo:${reinstalled[0]?.instanceId}`);
-  const token = (files.get("/etc/openbot-pool-prepare/token") ?? "").trim();
+  const token = (files.get("/etc/zopb-pool-prepare/token") ?? "").trim();
   const tokenHash = token
     ? Buffer.from(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token))).toString("base64url")
     : "";
@@ -293,15 +293,15 @@ async function run() {
   );
   check(
     "the user data names the machine and the account service, holds the operator keys, and D1 has only the hash of its token",
-    files.get("/etc/openbot-pool-prepare/prepare.env") ===
-      `HOST=contabo:${reinstalled[0]?.instanceId}\nAUTH_API=https://api.openbot.run\n` &&
-      Buffer.from(files.get("/etc/openbot-pool-prepare/operator-keys") ?? "", "base64").toString("utf8") ===
+    files.get("/etc/zopb-pool-prepare/prepare.env") ===
+      `HOST=contabo:${reinstalled[0]?.instanceId}\nAUTH_API=https://api.zopb.zeaz.dev\n` &&
+      Buffer.from(files.get("/etc/zopb-pool-prepare/operator-keys") ?? "", "base64").toString("utf8") ===
         `${OPERATOR_KEYS.join("\n")}\n` &&
       /^[A-Za-z0-9_-]{43}$/u.test(token) &&
       preparedRow?.assign_token_hash === tokenHash &&
       preparedRow?.seen_at === null &&
       preparedRow?.prepare_requested_at === t0 + 10 * MINUTE &&
-      (files.get("/usr/local/sbin/openbot-pool-self-prepare") ?? "").includes("move-from-boat.sh prepare"),
+      (files.get("/usr/local/sbin/zopb-pool-self-prepare") ?? "").includes("move-from-boat.sh prepare"),
     { files: [...files.keys()], row: preparedRow },
   );
   check(

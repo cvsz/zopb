@@ -1,10 +1,10 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface UsagePort {
-  agent: Pick<OpenBotDesktopApi["agent"], "getHostAnalytics" | "listAgents" | "onScopedEvent">;
-  servers: Pick<OpenBotDesktopApi["servers"], "onEvent">;
+  agent: Pick<ZopbDesktopApi["agent"], "getHostAnalytics" | "listAgents" | "onScopedEvent">;
+  servers: Pick<ZopbDesktopApi["servers"], "onEvent">;
 }
 
 export function usagePort(): UsagePort {
-  return window.openbot;
+  return window.zopb;
 }

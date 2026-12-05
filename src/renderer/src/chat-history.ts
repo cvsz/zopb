@@ -1,5 +1,5 @@
-import type { AppTextKey } from "@openbot/i18n";
-import type { ShortcutKeyEvent } from "@openbot/ui/features/settings/keyboard-shortcuts";
+import type { AppTextKey } from "@zopb/i18n";
+import type { ShortcutKeyEvent } from "@zopb/ui/features/settings/keyboard-shortcuts";
 import { createStore } from "solid-js";
 import { matchesShortcut, shortcutLabel } from "./keyboard-shortcut-preference";
 

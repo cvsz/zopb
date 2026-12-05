@@ -93,7 +93,7 @@ export function withEventPromptMultiSelect(
 }
 
 function routePath(path: string): string {
-  return new URL(path, "http://openbot.invalid").pathname;
+  return new URL(path, "http://zopb.invalid").pathname;
 }
 
 export function withChannelPromptMultiSelect(

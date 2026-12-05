@@ -42,9 +42,9 @@ import type {
   EmailTemplateResult,
   EmailThread,
   EmailThreadInput,
-} from "@openbot/contracts/ipc";
-import { canSendFromEmailAddress, EMAIL_LIMITS, EMAIL_PICTURE_ERROR } from "@openbot/contracts/ipc";
-import { registerSecretValue } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { canSendFromEmailAddress, EMAIL_LIMITS, EMAIL_PICTURE_ERROR } from "@zopb/contracts/ipc";
+import { registerSecretValue } from "@zopb/logging";
 import { Deferred, Effect, Exit, Result, Scope, Semaphore } from "effect";
 import type { EmailAccountEntry, StoredEmailAccount } from "./email-account-store";
 import { EmailAccountStore } from "./email-account-store";

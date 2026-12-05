@@ -1,30 +1,30 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface ProvidersPort {
-  cancelProviderCodeLogin: OpenBotDesktopApi["cancelProviderCodeLogin"];
-  connectProvider: OpenBotDesktopApi["connectProvider"];
-  connectProviderInMainlandChina: OpenBotDesktopApi["connectProviderInMainlandChina"];
-  cancelProviderSignIn: OpenBotDesktopApi["cancelProviderSignIn"];
-  refreshAgentProviders: OpenBotDesktopApi["refreshAgentProviders"];
-  setProviderOn: OpenBotDesktopApi["setProviderOn"];
-  restartProvider: OpenBotDesktopApi["restartProvider"];
-  cancelProviderRestart: OpenBotDesktopApi["cancelProviderRestart"];
-  chooseInstalledCli: OpenBotDesktopApi["chooseInstalledCli"];
-  startProviderCodeLogin: OpenBotDesktopApi["startProviderCodeLogin"];
-  providerRuntimes: OpenBotDesktopApi["providerRuntimes"];
-  connectProviderAccount: OpenBotDesktopApi["connectProviderAccount"];
-  connectProviderAccountKey: OpenBotDesktopApi["connectProviderAccountKey"];
-  cancelProviderAccountSignIn: OpenBotDesktopApi["cancelProviderAccountSignIn"];
-  renameProviderAccount: OpenBotDesktopApi["renameProviderAccount"];
-  removeProviderAccount: OpenBotDesktopApi["removeProviderAccount"];
-  setProviderAccountPool: OpenBotDesktopApi["setProviderAccountPool"];
-  setLiveVoiceAccount: OpenBotDesktopApi["setLiveVoiceAccount"];
-  signOutProvider: OpenBotDesktopApi["signOutProvider"];
-  providerUsageResets: OpenBotDesktopApi["providerUsageResets"];
-  resetProviderUsage: OpenBotDesktopApi["resetProviderUsage"];
-  providerAdmin: OpenBotDesktopApi["providerAdmin"];
+  cancelProviderCodeLogin: ZopbDesktopApi["cancelProviderCodeLogin"];
+  connectProvider: ZopbDesktopApi["connectProvider"];
+  connectProviderInMainlandChina: ZopbDesktopApi["connectProviderInMainlandChina"];
+  cancelProviderSignIn: ZopbDesktopApi["cancelProviderSignIn"];
+  refreshAgentProviders: ZopbDesktopApi["refreshAgentProviders"];
+  setProviderOn: ZopbDesktopApi["setProviderOn"];
+  restartProvider: ZopbDesktopApi["restartProvider"];
+  cancelProviderRestart: ZopbDesktopApi["cancelProviderRestart"];
+  chooseInstalledCli: ZopbDesktopApi["chooseInstalledCli"];
+  startProviderCodeLogin: ZopbDesktopApi["startProviderCodeLogin"];
+  providerRuntimes: ZopbDesktopApi["providerRuntimes"];
+  connectProviderAccount: ZopbDesktopApi["connectProviderAccount"];
+  connectProviderAccountKey: ZopbDesktopApi["connectProviderAccountKey"];
+  cancelProviderAccountSignIn: ZopbDesktopApi["cancelProviderAccountSignIn"];
+  renameProviderAccount: ZopbDesktopApi["renameProviderAccount"];
+  removeProviderAccount: ZopbDesktopApi["removeProviderAccount"];
+  setProviderAccountPool: ZopbDesktopApi["setProviderAccountPool"];
+  setLiveVoiceAccount: ZopbDesktopApi["setLiveVoiceAccount"];
+  signOutProvider: ZopbDesktopApi["signOutProvider"];
+  providerUsageResets: ZopbDesktopApi["providerUsageResets"];
+  resetProviderUsage: ZopbDesktopApi["resetProviderUsage"];
+  providerAdmin: ZopbDesktopApi["providerAdmin"];
 }
 
 export function providersPort(): ProvidersPort {
-  return window.openbot;
+  return window.zopb;
 }

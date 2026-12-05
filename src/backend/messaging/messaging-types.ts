@@ -1,12 +1,12 @@
-import { AGENT_PROVIDERS, agentProviderName } from "@openbot/contracts/agent-providers";
-import type { MessagingConnectionState, MessagingPlatform } from "@openbot/contracts/ipc";
-import type { DiscordApiRequest, DiscordDelivery, DiscordEmbed } from "@openbot/contracts/signal-protocol/discord-api";
+import { AGENT_PROVIDERS, agentProviderName } from "@zopb/contracts/agent-providers";
+import type { MessagingConnectionState, MessagingPlatform } from "@zopb/contracts/ipc";
+import type { DiscordApiRequest, DiscordDelivery, DiscordEmbed } from "@zopb/contracts/signal-protocol/discord-api";
 import type {
   TelegramCallMethod,
   TelegramCallParams,
   TelegramCallResult,
-} from "@openbot/contracts/signal-protocol/telegram-route";
-import { isFixedSourceText, matchingSourceKeys, sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/signal-protocol/telegram-route";
+import { isFixedSourceText, matchingSourceKeys, sourceText } from "@zopb/i18n/source";
 import { Context, type Effect, Schema } from "effect";
 import type { MessagingOperationFailed } from "./messaging-service";
 import type { MessagingAnswerFile } from "./messaging-threads";
@@ -265,7 +265,7 @@ export class TelegramCallError extends Error {
   }
 }
 
-export const WhatsAppPostNeedsConfirmation = Context.Reference<boolean>("openbot/WhatsAppPostNeedsConfirmation", {
+export const WhatsAppPostNeedsConfirmation = Context.Reference<boolean>("zopb/WhatsAppPostNeedsConfirmation", {
   defaultValue: () => false,
 });
 

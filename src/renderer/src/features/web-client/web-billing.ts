@@ -1,28 +1,28 @@
-import { parseBillingPlanChangePreview, parseBillingSessionUrl, parseBillingState } from "@openbot/contracts/billing";
-import { parseBillingDetails } from "@openbot/contracts/billing-details";
-import { type CreditMediaCatalog, parseCreditMediaCatalog } from "@openbot/contracts/credit-media";
+import { parseBillingPlanChangePreview, parseBillingSessionUrl, parseBillingState } from "@zopb/contracts/billing";
+import { parseBillingDetails } from "@zopb/contracts/billing-details";
+import { type CreditMediaCatalog, parseCreditMediaCatalog } from "@zopb/contracts/credit-media";
 import {
   parseCreditActivity,
   parseCreditCheckoutUrl,
   parseCreditRedeemResult,
   parseCreditsState,
-} from "@openbot/contracts/credits";
+} from "@zopb/contracts/credits";
 import {
   PRICING_ORDER_PARAMS,
   type PricingOrder,
   parseLicenseCheckoutUrl,
   parseLicenseState,
   parsePricingOrder,
-} from "@openbot/contracts/license";
-import { readPromotionCode } from "@openbot/contracts/promotion-code";
-import { parseReferralState } from "@openbot/contracts/referral";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import type { BillingDetailsCalls } from "@openbot/ui/features/billing/BillingDetailsFields";
-import type { BillingCalls } from "@openbot/ui/features/billing/billing-store";
-import type { LicenseCalls } from "@openbot/ui/features/billing/license-store";
-import type { CreditsCalls } from "@openbot/ui/features/credits/credits-store";
-import type { ReferralCalls } from "@openbot/ui/features/referral/referral-store";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/contracts/license";
+import { readPromotionCode } from "@zopb/contracts/promotion-code";
+import { parseReferralState } from "@zopb/contracts/referral";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import type { BillingDetailsCalls } from "@zopb/ui/features/billing/BillingDetailsFields";
+import type { BillingCalls } from "@zopb/ui/features/billing/billing-store";
+import type { LicenseCalls } from "@zopb/ui/features/billing/license-store";
+import type { CreditsCalls } from "@zopb/ui/features/credits/credits-store";
+import type { ReferralCalls } from "@zopb/ui/features/referral/referral-store";
+import { currentText } from "@zopb/ui/text";
 
 const REQUEST_TIMEOUT_MS = 15_000;
 const DETAILS_SAVE_TIMEOUT_MS = 30_000;
@@ -187,7 +187,7 @@ function browserRequest(accountFetch: typeof fetch) {
       credentials: "same-origin",
       cache: "no-store",
       signal: AbortSignal.timeout(timeoutMs),
-      headers: post ? { "Content-Type": "application/json", "X-OpenBot-Browser": "1" } : {},
+      headers: post ? { "Content-Type": "application/json", "X-Zopb-Browser": "1" } : {},
       ...(post ? { body } : {}),
     }).catch(() => {
       throw new Error(errorMessage(null));

@@ -1,4 +1,4 @@
-import { type CreditServerWallet, creditsFromTenths, creditsMovable, creditTenths } from "@openbot/contracts/credits";
+import { type CreditServerWallet, creditsFromTenths, creditsMovable, creditTenths } from "@zopb/contracts/credits";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import ArrowUpDown from "lucide-react-native/icons/arrow-up-down";
@@ -142,11 +142,11 @@ function MoveCreditsForm({
   const reducedMotion = useReducedMotion();
   const server = useMobileWorkspaceSelector((current) => current.servers.find((item) => item.id === wallet.serverId));
   const [foreground, muted, danger, grouped, starFill] = useCSSVariable([
-    "--openbot-text-primary",
-    "--openbot-text-grouped-secondary",
-    "--openbot-danger-text",
-    "--openbot-bg-grouped",
-    "--openbot-credit-star-fill",
+    "--zopb-text-primary",
+    "--zopb-text-grouped-secondary",
+    "--zopb-danger-text",
+    "--zopb-bg-grouped",
+    "--zopb-credit-star-fill",
   ]);
   const [toServer, setToServer] = useState(() => movable > 0 || wallet.balance <= 0);
   const [turns, setTurns] = useState(0);

@@ -1,4 +1,4 @@
-import { encodedModelId, isAgentModel } from "@openbot/contracts/ipc";
+import { encodedModelId, isAgentModel } from "@zopb/contracts/ipc";
 
 export { encodedModelId };
 

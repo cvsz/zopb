@@ -3,7 +3,7 @@ import {
   chatVisualAppTheme,
   chatVisualDocument,
   chatVisualStaticDocument,
-} from "@openbot/contracts/chat-visual";
+} from "@zopb/contracts/chat-visual";
 import * as Linking from "expo-linking";
 import { useMemo, useRef } from "react";
 import { Platform, View } from "react-native";

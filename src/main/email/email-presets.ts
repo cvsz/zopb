@@ -1,4 +1,4 @@
-import type { EmailAuthKind, EmailServer } from "@openbot/contracts/ipc";
+import type { EmailAuthKind, EmailServer } from "@zopb/contracts/ipc";
 
 export interface EmailPreset {
   providerId: string;

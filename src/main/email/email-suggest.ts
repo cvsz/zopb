@@ -7,8 +7,8 @@ import {
   type EmailSuggestInput,
   type EmailSuggestResult,
   isAgentProvider,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect, Option, Schema } from "effect";
 import type { DictationGenerator } from "./email-dictation";
 import { EmailError } from "./email-operations";

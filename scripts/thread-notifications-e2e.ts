@@ -12,33 +12,33 @@ import type {
   ConversationPage,
   ConversationSnapshot,
   NotificationRules,
-} from "@openbot/contracts/ipc";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
-import { NOTIFICATION_SEALED_LIMIT } from "@openbot/contracts/notification-relay";
+} from "@zopb/contracts/ipc";
+import type { LiveActivityRelayPush } from "@zopb/contracts/live-activity-relay";
+import { NOTIFICATION_SEALED_LIMIT } from "@zopb/contracts/notification-relay";
 import {
   TEAM_BOOTSTRAP_CAPABILITIES,
   TEAM_CURRENT_CAPABILITIES,
   TEAM_PROTOCOL_V9_ONLY_CAPABILITIES,
   teamCapabilitiesForProtocol,
-} from "@openbot/contracts/team-protocol/current";
-import { optionalRouteCodec } from "@openbot/contracts/team-protocol/optional-routes";
+} from "@zopb/contracts/team-protocol/current";
+import { optionalRouteCodec } from "@zopb/contracts/team-protocol/optional-routes";
 import {
   PUSH_NOTIFICATION_THREADS_CAPABILITY,
   PUSH_NOTIFICATION_THREADS_ROUTES,
-} from "@openbot/contracts/team-protocol/push-notification-threads-v1";
-import { createOpenBotLogger } from "@openbot/logging";
-import { type AgentLiveActivityProps, readLiveActivityLink } from "@openbot/team-client/live-activity-props";
+} from "@zopb/contracts/team-protocol/push-notification-threads-v1";
+import { createZopbLogger } from "@zopb/logging";
+import { type AgentLiveActivityProps, readLiveActivityLink } from "@zopb/team-client/live-activity-props";
 import {
   encodeLiveActivityBytes,
   LIVE_ACTIVITY_SECRET_BYTES,
   liveActivityKeys,
-} from "@openbot/team-client/live-activity-seal";
-import { defaultNotificationDefaults } from "@openbot/team-client/notification-rules";
+} from "@zopb/team-client/live-activity-seal";
+import { defaultNotificationDefaults } from "@zopb/team-client/notification-rules";
 import {
   openPushNotification,
   type PushNotificationContent,
   pushNotificationKeys,
-} from "@openbot/team-client/push-notification-seal";
+} from "@zopb/team-client/push-notification-seal";
 import { Effect } from "effect";
 import {
   liveActivityRoute,
@@ -58,7 +58,7 @@ import { LiveActivityPushService } from "../src/main/live-activity-push";
 import { PushNotificationStore } from "../src/main/push-notification-store";
 import { type NotificationRelayRequest, PushNotificationService } from "../src/main/push-notifications";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/thread-notifications-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/thread-notifications-e2e");
 const STEP_DEADLINE_MS = 20_000;
 const LIVE_ACTIVITY_CHANGE_INTERVAL_MS = 30_000;
 const MEMBER = "fixture-member";
@@ -78,7 +78,7 @@ const NEW_PHONE = "new-phone-session";
 const OLD_PHONE = "old-phone-session";
 const IPHONE = "iphone-session";
 const RULES_PHONE = "rules-phone-session";
-const logger = createOpenBotLogger("thread-notifications-e2e");
+const logger = createZopbLogger("thread-notifications-e2e");
 const readOptions = {
   excludeRoutineEvents: true,
   excludeRoutineRunEvents: true,
@@ -221,7 +221,7 @@ const liveActivity = new LiveActivityPushService({
   now: () => Date.now() + liveActivityClockOffset,
 });
 
-const directory = mkdtempSync(join(tmpdir(), "openbot-thread-notifications-"));
+const directory = mkdtempSync(join(tmpdir(), "zopb-thread-notifications-"));
 const storePath = join(directory, "push-notifications.json");
 const store = new PushNotificationStore(storePath);
 
@@ -626,7 +626,7 @@ try {
         level: "all",
         mutedUntil: null,
         preview: true,
-        sound: "openbot",
+        sound: "zopb",
         liveActivityStartedAt: Math.floor(Date.now() / 1000),
       },
     },
@@ -703,7 +703,7 @@ try {
       "shows the work of the agent's own chat",
       (props) => props.mode === "working" && props.tapUrl !== side.tapUrl,
     );
-    assert.equal(chat.tapUrl, `openbot://live-activity?${new URLSearchParams({ server: SERVER, agent: AGENT })}`);
+    assert.equal(chat.tapUrl, `zopb://live-activity?${new URLSearchParams({ server: SERVER, agent: AGENT })}`);
     state.workTurn = null;
     return { side: side.tapUrl, chat: chat.tapUrl };
   });
@@ -735,7 +735,7 @@ try {
     resetLiveActivityActions();
     const openedTargets: (OutsideTarget | null)[] = [];
     const chatOpened: boolean[] = [];
-    const link = `openbot://live-activity?${new URLSearchParams({ server: SERVER, agent: AGENT, thread: SIDE_THREAD })}`;
+    const link = `zopb://live-activity?${new URLSearchParams({ server: SERVER, agent: AGENT, thread: SIDE_THREAD })}`;
     assert.equal(liveActivityRoute(link, true), `/chat/${AGENT}?serverId=${SERVER}`);
     const stop = setLiveActivityNavigator((opened, routeOpenedChat) => {
       openedTargets.push(opened);
@@ -746,7 +746,7 @@ try {
     assert.equal(liveActivityRoute(link, false), null);
     assert.deepEqual(openedTargets, [target(SIDE_THREAD), target(SIDE_THREAD)]);
     assert.deepEqual(chatOpened, [true, false]);
-    const plain = `openbot://live-activity?${new URLSearchParams({ server: SERVER, agent: AGENT })}`;
+    const plain = `zopb://live-activity?${new URLSearchParams({ server: SERVER, agent: AGENT })}`;
     assert.equal(liveActivityRoute(plain, true), `/chat/${AGENT}?serverId=${SERVER}`);
     assert.equal(liveActivityRoute(plain, false), null);
     assert.deepEqual(openedTargets.at(-1), target(null));

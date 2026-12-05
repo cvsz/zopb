@@ -1,4 +1,4 @@
-import { hasImageSignature } from "@openbot/contracts/avatar-images";
+import { hasImageSignature } from "@zopb/contracts/avatar-images";
 import {
   CREDIT_MEDIA_FAILURE_REASONS,
   CREDIT_MEDIA_INPUT_LIMIT_BYTES,
@@ -21,10 +21,10 @@ import {
   creditMediaRequiredInput,
   parseCreditMediaJobRequest,
   parseCreditMediaModel,
-} from "@openbot/contracts/credit-media";
-import { creditsFromTenths } from "@openbot/contracts/credits";
-import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/credit-media";
+import { creditsFromTenths } from "@zopb/contracts/credits";
+import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect, Result } from "effect";
 import type { AccountAnalytics } from "./account-analytics";
 import { BillingError, BillingOperationError, billingCall } from "./billing-errors";

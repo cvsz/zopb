@@ -1,4 +1,4 @@
-import type { HostTimezoneSettings } from "@openbot/contracts/ipc";
+import type { HostTimezoneSettings } from "@zopb/contracts/ipc";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import {

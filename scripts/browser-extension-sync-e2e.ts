@@ -3,16 +3,16 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
+import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
+import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@zopb/contracts/team-protocol/sync-collections";
 import {
   CHANNEL_MESSAGES_SYNC_LOG,
   CHANNEL_PAGE_META_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-logs";
-import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
-import { type RemoteRequestRecord, routeTemplate } from "@openbot/team-client/sync-profile";
+} from "@zopb/contracts/team-protocol/sync-logs";
+import { translateFor } from "@zopb/i18n";
+import { createZopbLogger } from "@zopb/logging";
+import { type RemoteRequestRecord, routeTemplate } from "@zopb/team-client/sync-profile";
 import { chromium, type Locator, type Page } from "playwright-core";
 import { argument, connectChannelE2e, WAIT_MS, writeReport } from "./channel-e2e-support";
 import { instrumentRemotePeer, literal, pageNow, settleNetwork, signInDevHost, waitMark } from "./remote-perf-support";
@@ -25,10 +25,10 @@ declare global {
 }
 
 const NAME = "browser-extension-sync-e2e";
-const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
+const OUT = resolve(import.meta.dirname, `../.zopb-build/${NAME}`);
 const EXTENSION = resolve(import.meta.dirname, "../apps/browser-extension");
 const english = translateFor("en");
-const logger = createOpenBotLogger(NAME);
+const logger = createZopbLogger(NAME);
 const authApi = argument("auth-api")?.replace(/\/$/, "");
 assert.ok(authApi, "Pass --auth-api=<url> from the dev stack log.");
 const browserExecutable = argument("browser-executable");
@@ -95,12 +95,12 @@ const host = await connectChannelE2e(NAME);
 mkdirSync(OUT, { recursive: true });
 const build = spawnSync("bun", ["run", "build", "--", "--mode", "development"], {
   cwd: EXTENSION,
-  env: { ...process.env, VITE_OPENBOT_API_URL: authApi },
+  env: { ...process.env, VITE_ZOPB_API_URL: authApi },
   stdio: "inherit",
 });
 assert.equal(build.status, 0, "The extension build failed.");
 const dist = resolve(EXTENSION, "dist");
-const profile = mkdtempSync(resolve(tmpdir(), "openbot-extension-sync-e2e-"));
+const profile = mkdtempSync(resolve(tmpdir(), "zopb-extension-sync-e2e-"));
 const context = await chromium.launchPersistentContext(profile, {
   ...(browserExecutable ? { executablePath: browserExecutable } : { channel: "chromium" }),
   viewport: { width: 360, height: 720 },
@@ -155,7 +155,7 @@ await context.addInitScript(() => {
 });
 
 const target = await host.page.evaluate(async () => {
-  const agent = (await window.openbot.agent.listAgents())[0];
+  const agent = (await window.zopb.agent.listAgents())[0];
   if (!agent) throw new Error("The host has no agent.");
   return { agentId: agent.id, name: agent.name };
 });
@@ -166,7 +166,7 @@ let channelId: string | null = null;
 function postHostChannelMessage(text: string): Promise<void> {
   return host.page.evaluate(
     async ({ channelId, text }) => {
-      await window.openbot.agent.channelCommand({
+      await window.zopb.agent.channelCommand({
         type: "send",
         operationId: crypto.randomUUID(),
         channelId,
@@ -209,7 +209,7 @@ async function waitReconnected(page: Page, peersBefore: number): Promise<void> {
 }
 
 async function renameHostAgent(name: string): Promise<void> {
-  await host.page.evaluate(({ agentId, name }) => window.openbot.agent.updateAgent({ agentId, name }), {
+  await host.page.evaluate(({ agentId, name }) => window.zopb.agent.updateAgent({ agentId, name }), {
     agentId: target.agentId,
     name,
   });
@@ -276,7 +276,7 @@ try {
     async () => {
       channelId = await host.page.evaluate(async (name) => {
         const id = crypto.randomUUID();
-        await window.openbot.agent.channelCommand({
+        await window.zopb.agent.channelCommand({
           type: "save",
           operationId: crypto.randomUUID(),
           channelId: id,
@@ -340,7 +340,7 @@ try {
 } finally {
   if (renamed) await renameHostAgent(target.name).catch(() => undefined);
   if (channelId)
-    await host.page.evaluate((id) => window.openbot.agent.deleteChannel(id), channelId).catch(() => undefined);
+    await host.page.evaluate((id) => window.zopb.agent.deleteChannel(id), channelId).catch(() => undefined);
   logger.info(`Report: ${writeReport(NAME, report)}`);
   await context.close();
   rmSync(profile, { recursive: true, force: true });

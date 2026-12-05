@@ -1,4 +1,4 @@
-import { isExtensionSignInSnoozedForever } from "@openbot/contracts/extension-sign-in";
+import { isExtensionSignInSnoozedForever } from "@zopb/contracts/extension-sign-in";
 import { Button, Spinner, Typography } from "heroui-native";
 import { useState } from "react";
 import { turnOnExtensionSignIn } from "@/features/auth/api/extension-sign-in";

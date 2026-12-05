@@ -6,8 +6,8 @@ import {
   type ComputerUsePermission,
   type ComputerUsePermissionApp,
   type ComputerUseState,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord, isOneOf, isString } from "@zopb/contracts/runtime-values";
 
 export function decodeComputerUseState(value: unknown): ComputerUseState {
   if (

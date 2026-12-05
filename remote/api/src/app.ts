@@ -3,14 +3,14 @@ import {
   AUTH_EVENT_STORE_VERSION,
   AUTH_EVENT_STORED_HEADER,
   type RemoteAuthEvent,
-} from "@openbot/contracts/signal-protocol/auth-events";
+} from "@zopb/contracts/signal-protocol/auth-events";
 import {
   DISCORD_UPLOAD_BYTES_LIMIT,
   type DiscordApiErrorBody,
   type DiscordApiErrorCode,
   type DiscordApiRequest,
-} from "@openbot/contracts/signal-protocol/discord-api";
-import { DISCORD_API_PATH } from "@openbot/contracts/signal-protocol/discord-route";
+} from "@zopb/contracts/signal-protocol/discord-api";
+import { DISCORD_API_PATH } from "@zopb/contracts/signal-protocol/discord-route";
 import {
   GITHUB_DELIVERY_BODY_BYTES_LIMIT,
   GITHUB_DELIVERY_HEADER,
@@ -20,13 +20,13 @@ import {
   GITHUB_EVENTS_PATH,
   GITHUB_SIGNATURE_HEADER,
   GITHUB_SIGNATURE_PATTERN,
-} from "@openbot/contracts/signal-protocol/github-route";
-import type { IngressRoute } from "@openbot/contracts/signal-protocol/ingress-queue";
+} from "@zopb/contracts/signal-protocol/github-route";
+import type { IngressRoute } from "@zopb/contracts/signal-protocol/ingress-queue";
 import {
   WEBHOOK_DELIVERY_BODY_BYTES_LIMIT,
   type WebhookDeliveryStatus,
-} from "@openbot/contracts/signal-protocol/messages";
-import { SLACK_EVENTS_PATH } from "@openbot/contracts/signal-protocol/slack-route";
+} from "@zopb/contracts/signal-protocol/messages";
+import { SLACK_EVENTS_PATH } from "@zopb/contracts/signal-protocol/slack-route";
 import {
   TELEGRAM_BOT_ID_PATTERN,
   TELEGRAM_CHAT_ID_PATTERN,
@@ -37,14 +37,14 @@ import {
   TELEGRAM_UPDATES_PATH,
   TELEGRAM_UPLOADS_PATH,
   type TelegramUploadAnswer,
-} from "@openbot/contracts/signal-protocol/telegram-route";
+} from "@zopb/contracts/signal-protocol/telegram-route";
 import {
   decodeWatchRelayHttpRequest,
   WATCH_RELAY_BODY_BYTES_LIMIT,
   WATCH_RELAY_PATH,
   WATCH_RELAY_VERSION,
   type WatchRelayHttpReply,
-} from "@openbot/contracts/signal-protocol/watch-relay";
+} from "@zopb/contracts/signal-protocol/watch-relay";
 import {
   STANDARD_WEBHOOK_HEADER_SETS,
   STANDARD_WEBHOOK_SIGNATURE_PATTERN,
@@ -58,7 +58,7 @@ import {
   WEBHOOK_TIMESTAMP_HEADER,
   WEBHOOK_TIMESTAMP_PATTERN,
   type WebhookSignatureFormat,
-} from "@openbot/contracts/signal-protocol/webhook-route";
+} from "@zopb/contracts/signal-protocol/webhook-route";
 import { Effect, type ManagedRuntime, Result } from "effect";
 import { Elysia } from "elysia";
 import { z } from "zod";
@@ -190,7 +190,7 @@ const authEventSchema = z.discriminatedUnion("type", [
   }),
 ]) satisfies z.ZodType<RemoteAuthEvent>;
 
-export const HANDOFF_NOT_HELD_HEADER = "OpenBot-Handoff";
+export const HANDOFF_NOT_HELD_HEADER = "Zopb-Handoff";
 export const HANDOFF_NOT_HELD = "not-held";
 
 export interface AppHandoff {
@@ -296,19 +296,19 @@ export function createRemoteApiApp(
     return entry.isEntry ? "keep" : "unavailable";
   };
   const app = new Elysia()
-    .get("/health/live", () => ({ service: "openbot-remote-api", status: "live", commit: config.sourceCommit }))
-    .get("/health/ready", () => ({ service: "openbot-remote-api", status: "ready" }))
+    .get("/health/live", () => ({ service: "zopb-remote-api", status: "live", commit: config.sourceCommit }))
+    .get("/health/ready", () => ({ service: "zopb-remote-api", status: "ready" }))
     .get("/health/turn", async ({ set }) => {
       const result = await runtime.runPromise(turnRelays.localProbe.pipe(Effect.result));
-      if (Result.isSuccess(result)) return { service: "openbot-turn", status: "ready" };
+      if (Result.isSuccess(result)) return { service: "zopb-turn", status: "ready" };
       set.status = 503;
       return result.failure.reason === "full"
         ? { error: { code: "turn_full", message: "The TURN relay has no free allocation." } }
         : { error: { code: "turn_unavailable", message: "The TURN relay did not allocate a relay address." } };
     })
     .post("/internal/auth-events", async ({ request, set }) => {
-      const timestamp = request.headers.get("OpenBot-Timestamp") ?? "";
-      const signature = request.headers.get("OpenBot-Signature") ?? "";
+      const timestamp = request.headers.get("Zopb-Timestamp") ?? "";
+      const signature = request.headers.get("Zopb-Signature") ?? "";
       const bytes = await readBody(request, AUTH_EVENT_BODY_BYTES_LIMIT);
       if (!bytes) {
         set.status = 413;
@@ -1041,80 +1041,80 @@ export function prometheusMetrics(
   return [
     ...(entry.enabled
       ? [
-          "# TYPE openbot_remote_signal_entry gauge",
-          `openbot_remote_signal_entry${entryLabel} ${entry.isEntry ? 1 : 0}`,
+          "# TYPE zopb_remote_signal_entry gauge",
+          `zopb_remote_signal_entry${entryLabel} ${entry.isEntry ? 1 : 0}`,
         ]
       : []),
-    "# TYPE openbot_remote_turn_relay_available gauge",
-    ...relays.map((relay) => `openbot_remote_turn_relay_available{host="${relay.host}"} ${relay.available ? 1 : 0}`),
-    "# TYPE openbot_remote_signal_sockets gauge",
-    `openbot_remote_signal_sockets ${metrics.activeSockets}`,
-    "# TYPE openbot_remote_peer_connections gauge",
-    `openbot_remote_peer_connections ${metrics.activePeerConnections}`,
-    "# TYPE openbot_remote_signal_messages_total counter",
-    `openbot_remote_signal_messages_total ${metrics.relayedMessages}`,
-    "# TYPE openbot_remote_auth_failures_total counter",
-    `openbot_remote_auth_failures_total ${metrics.authenticationFailures}`,
-    "# TYPE openbot_remote_auth_failure_reasons_total counter",
+    "# TYPE zopb_remote_turn_relay_available gauge",
+    ...relays.map((relay) => `zopb_remote_turn_relay_available{host="${relay.host}"} ${relay.available ? 1 : 0}`),
+    "# TYPE zopb_remote_signal_sockets gauge",
+    `zopb_remote_signal_sockets ${metrics.activeSockets}`,
+    "# TYPE zopb_remote_peer_connections gauge",
+    `zopb_remote_peer_connections ${metrics.activePeerConnections}`,
+    "# TYPE zopb_remote_signal_messages_total counter",
+    `zopb_remote_signal_messages_total ${metrics.relayedMessages}`,
+    "# TYPE zopb_remote_auth_failures_total counter",
+    `zopb_remote_auth_failures_total ${metrics.authenticationFailures}`,
+    "# TYPE zopb_remote_auth_failure_reasons_total counter",
     ...AUTHENTICATION_FAILURE_REASONS.map(
       (reason) =>
-        `openbot_remote_auth_failure_reasons_total{reason="${reason}"} ${metrics.authenticationFailureReasons[reason]}`,
+        `zopb_remote_auth_failure_reasons_total{reason="${reason}"} ${metrics.authenticationFailureReasons[reason]}`,
     ),
-    "# TYPE openbot_remote_auth_unavailable_total counter",
-    `openbot_remote_auth_unavailable_total ${metrics.authenticationUnavailable}`,
-    "# TYPE openbot_remote_auth_unavailable_reasons_total counter",
+    "# TYPE zopb_remote_auth_unavailable_total counter",
+    `zopb_remote_auth_unavailable_total ${metrics.authenticationUnavailable}`,
+    "# TYPE zopb_remote_auth_unavailable_reasons_total counter",
     ...AUTHENTICATION_UNAVAILABLE_REASONS.map(
       (reason) =>
-        `openbot_remote_auth_unavailable_reasons_total{reason="${reason}"} ${metrics.authenticationUnavailableReasons[reason]}`,
+        `zopb_remote_auth_unavailable_reasons_total{reason="${reason}"} ${metrics.authenticationUnavailableReasons[reason]}`,
     ),
-    "# TYPE openbot_remote_protocol_failures_total counter",
-    `openbot_remote_protocol_failures_total ${metrics.protocolFailures}`,
-    "# TYPE openbot_remote_slack_deliveries_total counter",
-    `openbot_remote_slack_deliveries_total ${metrics.slackDeliveries}`,
-    "# TYPE openbot_remote_slack_deliveries_unavailable_total counter",
-    `openbot_remote_slack_deliveries_unavailable_total ${metrics.slackDeliveriesUnavailable}`,
-    "# TYPE openbot_remote_webhook_answers_total counter",
+    "# TYPE zopb_remote_protocol_failures_total counter",
+    `zopb_remote_protocol_failures_total ${metrics.protocolFailures}`,
+    "# TYPE zopb_remote_slack_deliveries_total counter",
+    `zopb_remote_slack_deliveries_total ${metrics.slackDeliveries}`,
+    "# TYPE zopb_remote_slack_deliveries_unavailable_total counter",
+    `zopb_remote_slack_deliveries_unavailable_total ${metrics.slackDeliveriesUnavailable}`,
+    "# TYPE zopb_remote_webhook_answers_total counter",
     ...WEBHOOK_ANSWER_STATUSES.map(
-      (status) => `openbot_remote_webhook_answers_total{status="${status}"} ${metrics.webhookAnswers[status]}`,
+      (status) => `zopb_remote_webhook_answers_total{status="${status}"} ${metrics.webhookAnswers[status]}`,
     ),
-    "# TYPE openbot_remote_webhook_waits_total counter",
-    `openbot_remote_webhook_waits_total ${metrics.webhookWaits}`,
-    "# TYPE openbot_remote_webhook_wait_milliseconds_total counter",
-    `openbot_remote_webhook_wait_milliseconds_total ${metrics.webhookWaitMilliseconds}`,
-    "# TYPE openbot_remote_webhook_slow_waits_total counter",
-    `openbot_remote_webhook_slow_waits_total ${metrics.webhookSlowWaits}`,
-    "# TYPE openbot_remote_github_deliveries_total counter",
-    `openbot_remote_github_deliveries_total ${metrics.githubDeliveries}`,
-    "# TYPE openbot_remote_github_deliveries_unavailable_total counter",
-    `openbot_remote_github_deliveries_unavailable_total ${metrics.githubDeliveriesUnavailable}`,
-    "# TYPE openbot_remote_telegram_deliveries_total counter",
-    `openbot_remote_telegram_deliveries_total ${metrics.telegramDeliveries}`,
-    "# TYPE openbot_remote_telegram_deliveries_unrouted_total counter",
-    `openbot_remote_telegram_deliveries_unrouted_total ${metrics.telegramDeliveriesUnrouted}`,
-    "# TYPE openbot_remote_telegram_calls_total counter",
-    `openbot_remote_telegram_calls_total ${metrics.telegramCalls}`,
-    "# TYPE openbot_remote_telegram_calls_refused_total counter",
-    `openbot_remote_telegram_calls_refused_total ${metrics.telegramCallsRefused}`,
-    "# TYPE openbot_remote_queued_deliveries_total counter",
-    `openbot_remote_queued_deliveries_total ${metrics.queuedDeliveries}`,
-    "# TYPE openbot_remote_queued_deliveries_flushed_total counter",
-    `openbot_remote_queued_deliveries_flushed_total ${metrics.queuedDeliveriesFlushed}`,
-    "# TYPE openbot_remote_discord_deliveries_total counter",
-    `openbot_remote_discord_deliveries_total ${metrics.discordDeliveries}`,
-    "# TYPE openbot_remote_discord_deliveries_unavailable_total counter",
-    `openbot_remote_discord_deliveries_unavailable_total ${metrics.discordDeliveriesUnavailable}`,
-    "# TYPE openbot_remote_discord_api_calls_total counter",
-    `openbot_remote_discord_api_calls_total ${metrics.discordApiCalls}`,
-    "# TYPE openbot_remote_discord_api_failures_total counter",
-    `openbot_remote_discord_api_failures_total ${metrics.discordApiFailures}`,
+    "# TYPE zopb_remote_webhook_waits_total counter",
+    `zopb_remote_webhook_waits_total ${metrics.webhookWaits}`,
+    "# TYPE zopb_remote_webhook_wait_milliseconds_total counter",
+    `zopb_remote_webhook_wait_milliseconds_total ${metrics.webhookWaitMilliseconds}`,
+    "# TYPE zopb_remote_webhook_slow_waits_total counter",
+    `zopb_remote_webhook_slow_waits_total ${metrics.webhookSlowWaits}`,
+    "# TYPE zopb_remote_github_deliveries_total counter",
+    `zopb_remote_github_deliveries_total ${metrics.githubDeliveries}`,
+    "# TYPE zopb_remote_github_deliveries_unavailable_total counter",
+    `zopb_remote_github_deliveries_unavailable_total ${metrics.githubDeliveriesUnavailable}`,
+    "# TYPE zopb_remote_telegram_deliveries_total counter",
+    `zopb_remote_telegram_deliveries_total ${metrics.telegramDeliveries}`,
+    "# TYPE zopb_remote_telegram_deliveries_unrouted_total counter",
+    `zopb_remote_telegram_deliveries_unrouted_total ${metrics.telegramDeliveriesUnrouted}`,
+    "# TYPE zopb_remote_telegram_calls_total counter",
+    `zopb_remote_telegram_calls_total ${metrics.telegramCalls}`,
+    "# TYPE zopb_remote_telegram_calls_refused_total counter",
+    `zopb_remote_telegram_calls_refused_total ${metrics.telegramCallsRefused}`,
+    "# TYPE zopb_remote_queued_deliveries_total counter",
+    `zopb_remote_queued_deliveries_total ${metrics.queuedDeliveries}`,
+    "# TYPE zopb_remote_queued_deliveries_flushed_total counter",
+    `zopb_remote_queued_deliveries_flushed_total ${metrics.queuedDeliveriesFlushed}`,
+    "# TYPE zopb_remote_discord_deliveries_total counter",
+    `zopb_remote_discord_deliveries_total ${metrics.discordDeliveries}`,
+    "# TYPE zopb_remote_discord_deliveries_unavailable_total counter",
+    `zopb_remote_discord_deliveries_unavailable_total ${metrics.discordDeliveriesUnavailable}`,
+    "# TYPE zopb_remote_discord_api_calls_total counter",
+    `zopb_remote_discord_api_calls_total ${metrics.discordApiCalls}`,
+    "# TYPE zopb_remote_discord_api_failures_total counter",
+    `zopb_remote_discord_api_failures_total ${metrics.discordApiFailures}`,
     ...(ingressForward
       ? [
-          "# TYPE openbot_remote_ingress_forwards_total counter",
-          `openbot_remote_ingress_forwards_total{result="forwarded"} ${ingressForward.metrics.forwarded}`,
-          `openbot_remote_ingress_forwards_total{result="failed"} ${ingressForward.metrics.failed}`,
-          "# TYPE openbot_remote_ingress_forwards_received_total counter",
-          `openbot_remote_ingress_forwards_received_total{result="accepted"} ${ingressForward.metrics.received}`,
-          `openbot_remote_ingress_forwards_received_total{result="refused"} ${ingressForward.metrics.refused}`,
+          "# TYPE zopb_remote_ingress_forwards_total counter",
+          `zopb_remote_ingress_forwards_total{result="forwarded"} ${ingressForward.metrics.forwarded}`,
+          `zopb_remote_ingress_forwards_total{result="failed"} ${ingressForward.metrics.failed}`,
+          "# TYPE zopb_remote_ingress_forwards_received_total counter",
+          `zopb_remote_ingress_forwards_received_total{result="accepted"} ${ingressForward.metrics.received}`,
+          `zopb_remote_ingress_forwards_received_total{result="refused"} ${ingressForward.metrics.refused}`,
         ]
       : []),
     ...processLines,

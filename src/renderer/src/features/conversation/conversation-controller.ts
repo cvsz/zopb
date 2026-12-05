@@ -6,10 +6,10 @@ import type {
   BrowserTab,
   MarketplaceSkillDetail,
   TurnRetryOffer,
-} from "@openbot/contracts/ipc";
-import type { AgentActivityLabel } from "@openbot/ui/features/conversation/AgentActivity";
-import { currentText } from "@openbot/ui/text";
-import type { UserErrorDetails } from "@openbot/user-errors";
+} from "@zopb/contracts/ipc";
+import type { AgentActivityLabel } from "@zopb/ui/features/conversation/AgentActivity";
+import { currentText } from "@zopb/ui/text";
+import type { UserErrorDetails } from "@zopb/user-errors";
 import { createEffect, createSignal, createStore, onCleanup, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { readSidePanelWidth } from "../../components/side-panel-width";

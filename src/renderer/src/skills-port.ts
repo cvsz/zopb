@@ -4,14 +4,14 @@ import {
   type InstallSkillInput,
   type LibrarySkill,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
+  type ZopbDesktopApi,
   type SetEnabledSkillInput,
   type UninstallSkillInput,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 
 export interface SkillsPort {
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    ZopbDesktopApi["agent"],
     | "addMarketplaceAgent"
     | "cancelMcpSignIn"
     | "completeMcpSignInRelay"
@@ -42,11 +42,11 @@ export interface SkillsPort {
     | "testMcpServer"
     | "uninstallAgentSkill"
   >;
-  hostAdmin: Pick<OpenBotDesktopApi["hostAdmin"], "getAgentAccess">;
-  marketplaceAgents: Pick<OpenBotDesktopApi["marketplaceAgents"], "get" | "getListing" | "install" | "list">;
-  macAutomation: Pick<OpenBotDesktopApi["macAutomation"], "request">;
+  hostAdmin: Pick<ZopbDesktopApi["hostAdmin"], "getAgentAccess">;
+  marketplaceAgents: Pick<ZopbDesktopApi["marketplaceAgents"], "get" | "getListing" | "install" | "list">;
+  macAutomation: Pick<ZopbDesktopApi["macAutomation"], "request">;
   skills: Pick<
-    OpenBotDesktopApi["skills"],
+    ZopbDesktopApi["skills"],
     | "get"
     | "getBySlug"
     | "install"
@@ -62,7 +62,7 @@ export interface SkillsPort {
 }
 
 export function skillsPort(): SkillsPort {
-  return window.openbot;
+  return window.zopb;
 }
 
 export type SkillCatalogCalls = Pick<SkillsPort["skills"], "get" | "list">;

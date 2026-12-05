@@ -45,7 +45,7 @@ const LINUX_BUNDLED_LIBRARIES: Readonly<Record<string, string>> = {
 
 const lock = await loadNativeRuntimeLock();
 const outputRoot = resolve("build/remote-desktop-runtime", platform, architecture);
-const workRoot = await mkdtemp(join(tmpdir(), "openbot-remote-desktop-build-"));
+const workRoot = await mkdtemp(join(tmpdir(), "zopb-remote-desktop-build-"));
 
 try {
   const sunshineSource = await downloadAndExtract(
@@ -60,8 +60,8 @@ try {
   );
   await preparePinnedCheckout(sunshineSource, lock.remoteDesktop.sunshine, requiredSunshineSubmodules(platform));
   await preparePinnedCheckout(moonlightSource, lock.remoteDesktop.moonlightWeb);
-  await prepareOpenBotSource(sunshineSource, lock.remoteDesktop.sunshine);
-  await prepareOpenBotSource(moonlightSource, lock.remoteDesktop.moonlightWeb);
+  await prepareZopbSource(sunshineSource, lock.remoteDesktop.sunshine);
+  await prepareZopbSource(moonlightSource, lock.remoteDesktop.moonlightWeb);
   auditNpmDependencies(sunshineSource);
   auditNpmDependencies(moonlightSource);
 
@@ -74,7 +74,7 @@ try {
   const sunshineBinary = findSunshineBinary(sunshineSource);
   const executableSuffix = platform === "win32" ? ".exe" : "";
   if (platform === "darwin") {
-    await cp(join(sunshineSource, "build-openbot", "Sunshine.app"), join(outputRoot, "Sunshine.app"), {
+    await cp(join(sunshineSource, "build-zopb", "Sunshine.app"), join(outputRoot, "Sunshine.app"), {
       recursive: true,
     });
   } else {
@@ -135,7 +135,7 @@ async function packageCorrespondingSource(
     "--exclude=node_modules",
     "--exclude=target",
     "--exclude=dist",
-    "--exclude=build-openbot",
+    "--exclude=build-zopb",
   ];
   execFileSync(
     tarExecutable,
@@ -153,7 +153,7 @@ async function packageCorrespondingSource(
     tarExecutable,
     [
       "-czf",
-      join(sourceOutput, `moonlight-web-stream-${lock.remoteDesktop.moonlightWeb.version}-openbot-source.tar.gz`),
+      join(sourceOutput, `moonlight-web-stream-${lock.remoteDesktop.moonlightWeb.version}-zopb-source.tar.gz`),
       ...exclusions,
       "-C",
       moonlightSource,
@@ -163,18 +163,18 @@ async function packageCorrespondingSource(
   );
   await cp(
     resolve(lock.remoteDesktop.sunshine.patch.path),
-    join(sourceOutput, lock.remoteDesktop.sunshine.patch.path.split("/").at(-1) ?? "sunshine-openbot.patch"),
+    join(sourceOutput, lock.remoteDesktop.sunshine.patch.path.split("/").at(-1) ?? "sunshine-zopb.patch"),
   );
   await cp(
     resolve(lock.remoteDesktop.moonlightWeb.patch.path),
-    join(sourceOutput, lock.remoteDesktop.moonlightWeb.patch.path.split("/").at(-1) ?? "moonlight-openbot.patch"),
+    join(sourceOutput, lock.remoteDesktop.moonlightWeb.patch.path.split("/").at(-1) ?? "moonlight-zopb.patch"),
   );
   for (const vendored of lock.remoteDesktop.moonlightWeb.vendoredSources ?? []) {
     execFileSync(
       tarExecutable,
       [
         "-czf",
-        join(sourceOutput, `${vendored.name}-${vendored.commit}-openbot-source.tar.gz`),
+        join(sourceOutput, `${vendored.name}-${vendored.commit}-zopb-source.tar.gz`),
         ...exclusions,
         "-C",
         join(dirname(moonlightSource), vendored.name),
@@ -186,7 +186,7 @@ async function packageCorrespondingSource(
   }
   await writeFile(
     join(sourceOutput, "README.txt"),
-    "These archives are the corresponding source used to build the bundled GPL-3.0 Sunshine and Moonlight Web programs. All archives already contain the OpenBot changes. Moonlight Web builds with the webrtc-rs archive: extract it next to the Moonlight Web source, in a directory named webrtc-rs. The separate patches show the OpenBot changes against the pinned upstream versions.\n",
+    "These archives are the corresponding source used to build the bundled GPL-3.0 Sunshine and Moonlight Web programs. All archives already contain the Zopb changes. Moonlight Web builds with the webrtc-rs archive: extract it next to the Moonlight Web source, in a directory named webrtc-rs. The separate patches show the Zopb changes against the pinned upstream versions.\n",
   );
 }
 
@@ -256,7 +256,7 @@ function requiredSunshineSubmodules(targetPlatform: "darwin" | "win32" | "linux"
 }
 
 function buildSunshine(source: string, version: string, commit: string): void {
-  const build = join(source, "build-openbot");
+  const build = join(source, "build-zopb");
   const generator = process.env.CMAKE_GENERATOR ?? (hasExecutable("ninja") ? "Ninja" : "Unix Makefiles");
   const buildEnvironment = {
     ...process.env,
@@ -277,7 +277,7 @@ function buildSunshine(source: string, version: string, commit: string): void {
       "-DCMAKE_BUILD_TYPE=Release",
       "-DBUILD_DOCS=OFF",
       "-DBUILD_TESTS=ON",
-      "-DOPENBOT_SECURITY_TESTS=ON",
+      "-DZOPB_SECURITY_TESTS=ON",
       "-DBUILD_WERROR=OFF",
       ...(platform === "linux" ? LINUX_SUNSHINE_OPTIONS : []),
     ],
@@ -304,10 +304,10 @@ function buildSunshine(source: string, version: string, commit: string): void {
     },
   );
   if (platform === "darwin") {
-    execFileSync("cmake", ["--build", build, "--config", "Release", "--target", "openbot-setup-test"], {
+    execFileSync("cmake", ["--build", build, "--config", "Release", "--target", "zopb-setup-test"], {
       stdio: "inherit",
     });
-    execFileSync(join(build, "openbot-setup-test"), [], { stdio: "inherit" });
+    execFileSync(join(build, "zopb-setup-test"), [], { stdio: "inherit" });
   }
 }
 
@@ -331,7 +331,7 @@ function moonlightCargoEnvironment(): NodeJS.ProcessEnv {
   return { ...process.env, [variable]: flags };
 }
 
-async function applyOpenBotPatch(source: string, entry: { path: string; sha256: string }): Promise<void> {
+async function applyZopbPatch(source: string, entry: { path: string; sha256: string }): Promise<void> {
   const patch = resolve(entry.path);
   if (sha256(await readFile(patch)) !== entry.sha256) {
     throw new Error(`Runtime patch checksum failed for ${entry.path}.`);
@@ -340,15 +340,15 @@ async function applyOpenBotPatch(source: string, entry: { path: string; sha256: 
   execFileSync("git", ["apply", patch], { cwd: source, stdio: "inherit" });
 }
 
-async function prepareOpenBotSource(
+async function prepareZopbSource(
   source: string,
   runtime: Awaited<ReturnType<typeof loadNativeRuntimeLock>>["remoteDesktop"]["sunshine"],
 ): Promise<void> {
   if (runtime.sourceMode === "upstream-with-patch") {
-    await applyOpenBotPatch(source, runtime.patch);
+    await applyZopbPatch(source, runtime.patch);
     await applyRuntimeOverrides(source, runtime.overrides);
   } else if (runtime.overrides.length > 0) {
-    throw new Error(`The OpenBot fork must include its overrides: ${runtime.repository}.`);
+    throw new Error(`The Zopb fork must include its overrides: ${runtime.repository}.`);
   }
   await prepareVendoredSources(source, runtime.vendoredSources ?? []);
 }
@@ -364,7 +364,7 @@ async function prepareVendoredSources(source: string, entries: VendoredSource[])
       entry.sourceSha256,
       join(dirname(source), entry.name),
     );
-    await applyOpenBotPatch(destination, entry.patch);
+    await applyZopbPatch(destination, entry.patch);
   }
 }
 
@@ -438,10 +438,10 @@ function signMacRuntime(root: string, bundledLibraries: string[] = []): void {
 function findSunshineBinary(source: string): string {
   const suffix = platform === "win32" ? ".exe" : "";
   const candidates = [
-    join(source, "build-openbot", `sunshine${suffix}`),
-    join(source, "build-openbot", "sunshine", `sunshine${suffix}`),
-    join(source, "build-openbot", "Release", `sunshine${suffix}`),
-    join(source, "build-openbot", "Sunshine.app", "Contents", "MacOS", "Sunshine"),
+    join(source, "build-zopb", `sunshine${suffix}`),
+    join(source, "build-zopb", "sunshine", `sunshine${suffix}`),
+    join(source, "build-zopb", "Release", `sunshine${suffix}`),
+    join(source, "build-zopb", "Sunshine.app", "Contents", "MacOS", "Sunshine"),
   ];
   for (const candidate of candidates) {
     try {

@@ -1,14 +1,14 @@
-import type { CentralAuthUser } from "@openbot/contracts/ipc";
+import type { CentralAuthUser } from "@zopb/contracts/ipc";
 import {
   heatLevel,
   heatmapMonths,
   heatmapWeeks,
   type ProfileDay,
   type ProfileStats,
-} from "@openbot/team-client/profile-stats";
-import { userInitials } from "@openbot/ui";
-import { usageCompact } from "@openbot/ui/features/usage/usage-format";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/team-client/profile-stats";
+import { userInitials } from "@zopb/ui";
+import { usageCompact } from "@zopb/ui/features/usage/usage-format";
+import { currentText } from "@zopb/ui/text";
 import { drawLogo, ellipsize, FONT } from "../agent-templates/agent-template-card";
 
 const WIDTH = 1200;
@@ -62,14 +62,14 @@ function shareColors(): ShareColors {
     return value;
   };
   return {
-    surface: token("--openbot-paper"),
-    text: token("--openbot-paper-text"),
-    muted: token("--openbot-paper-text-muted"),
-    border: token("--openbot-paper-border"),
-    accent: token("--openbot-accent"),
-    accentSoft: token("--openbot-accent-soft"),
-    logo: token("--openbot-logo-production"),
-    logoEye: token("--openbot-logo-production-eye"),
+    surface: token("--zopb-paper"),
+    text: token("--zopb-paper-text"),
+    muted: token("--zopb-paper-text-muted"),
+    border: token("--zopb-paper-border"),
+    accent: token("--zopb-accent"),
+    accentSoft: token("--zopb-accent-soft"),
+    logo: token("--zopb-logo-production"),
+    logoEye: token("--zopb-logo-production-eye"),
   };
 }
 

@@ -13,9 +13,9 @@ import {
   billingListPrices,
   storageTierGb,
   storageTierListPrices,
-} from "@openbot/contracts/billing";
-import type { BillingDetails } from "@openbot/contracts/billing-details";
-import type { BillingDesktopApi } from "@openbot/contracts/ipc";
+} from "@zopb/contracts/billing";
+import type { BillingDetails } from "@zopb/contracts/billing-details";
+import type { BillingDesktopApi } from "@zopb/contracts/ipc";
 
 const DAY = 24 * 60 * 60_000;
 

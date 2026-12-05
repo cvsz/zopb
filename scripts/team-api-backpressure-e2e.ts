@@ -3,12 +3,12 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { connect, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentEvent, AgentRuntimeSnapshot, BrowserTab } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@openbot/contracts/team-protocol";
-import { TEAM_CURRENT_CAPABILITIES } from "@openbot/contracts/team-protocol/current";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { AgentEvent, AgentRuntimeSnapshot, BrowserTab } from "@zopb/contracts/ipc";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
+import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@zopb/contracts/team-protocol";
+import { TEAM_CURRENT_CAPABILITIES } from "@zopb/contracts/team-protocol/current";
+import { createZopbLogger } from "@zopb/logging";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { setPerfProbeSink } from "../src/backend/perf-probe-hooks";
@@ -16,7 +16,7 @@ import type { TeamApiAgents, TeamApiBrowser, TeamApiMailbox } from "../src/main/
 import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/team-api-backpressure-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/team-api-backpressure-e2e");
 const DEADLINE_MS = 60_000;
 const BURST = 300;
 const TABS_PER_EVENT = 32;
@@ -152,7 +152,7 @@ async function openSlowClient(port: number, token: string): Promise<{ socket: So
       "Connection: Upgrade",
       `Sec-WebSocket-Key: ${randomBytes(16).toString("base64")}`,
       "Sec-WebSocket-Version: 13",
-      `Sec-WebSocket-Protocol: ${TEAM_PROTOCOL_V1_WEBSOCKET}, openbot-token.${token}`,
+      `Sec-WebSocket-Protocol: ${TEAM_PROTOCOL_V1_WEBSOCKET}, zopb-token.${token}`,
       "",
       "",
     ].join("\r\n"),
@@ -208,7 +208,7 @@ async function openFastClient(port: number, token: string): Promise<{ socket: We
   const received: Received = { steps: [], userControlAfterStep: null, runtimeSnapshots: 0, wake: null };
   const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
     TEAM_PROTOCOL_V1_WEBSOCKET,
-    `openbot-token.${token}`,
+    `zopb-token.${token}`,
   ]);
   socket.addEventListener("message", (message) => receive(received, String(message.data)));
   await new Promise<void>((resolveOpen, reject) => {
@@ -220,7 +220,7 @@ async function openFastClient(port: number, token: string): Promise<{ socket: We
   return { socket, received };
 }
 
-const root = mkdtempSync(join(tmpdir(), "openbot-team-api-backpressure-e2e-"));
+const root = mkdtempSync(join(tmpdir(), "zopb-team-api-backpressure-e2e-"));
 const logged: string[] = [];
 const agentEventListeners = new Set<(event: AgentEvent, memberId?: string) => void>();
 
@@ -388,7 +388,7 @@ try {
     agents: fakeAgents,
     mailbox,
     browser,
-    logger: createOpenBotLogger("team-api-backpressure-e2e", (line) => logged.push(line)),
+    logger: createZopbLogger("team-api-backpressure-e2e", (line) => logged.push(line)),
   });
   const port = await Effect.runPromise(server.start());
   const slow = await openSlowClient(port, slowSession.sessionToken);

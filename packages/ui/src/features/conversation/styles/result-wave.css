@@ -5,8 +5,8 @@
 }
 
 .result-wave-stack:has(.approval-card) {
-  margin: var(--openbot-space-3) 0 var(--openbot-space-6);
-  animation: approval-card-in var(--openbot-duration-slow) var(--openbot-ease-out) both;
+  margin: var(--zopb-space-3) 0 var(--zopb-space-6);
+  animation: approval-card-in var(--zopb-duration-slow) var(--zopb-ease-out) both;
 }
 
 :is(.agent-dock-card, .browser-dock-island-card) .result-wave-stack {
@@ -45,8 +45,8 @@
   align-self: start;
   justify-self: start;
   overflow: hidden;
-  border-radius: var(--openbot-radius-bubble);
-  background: var(--openbot-bg-surface);
+  border-radius: var(--zopb-radius-bubble);
+  background: var(--zopb-bg-surface);
   isolation: isolate;
 }
 
@@ -65,8 +65,8 @@
 }
 
 .result-wave[data-media][data-moving] > .result-wave-card {
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-bg-control);
+  border-radius: var(--zopb-radius-lg);
+  background: var(--zopb-bg-control);
 }
 
 .result-wave[data-media][data-moving] > .result-wave-card .media-generation-meta,
@@ -86,11 +86,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .result-wave-caption {
-    transition: opacity var(--openbot-duration-normal) var(--openbot-ease-out);
+    transition: opacity var(--zopb-duration-normal) var(--zopb-ease-out);
   }
 
   .result-wave-caption[data-next] {
-    animation: result-wave-caption-in var(--openbot-duration-overlay) var(--openbot-ease-out);
+    animation: result-wave-caption-in var(--zopb-duration-overlay) var(--zopb-ease-out);
   }
 }
 

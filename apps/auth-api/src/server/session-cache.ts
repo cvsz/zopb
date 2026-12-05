@@ -12,9 +12,9 @@ const SESSION_ANSWER_MAX_AGE_MS = 60_000;
 export const SESSION_CHANGES_RETENTION_MS = 60 * 60_000;
 
 const CACHE_NAME = "auth-sessions";
-const CACHE_ORIGIN = "https://openbot.run";
-const ENTRY_PATH = "/__openbot/auth-session/v1/";
-const CHANGES_PATH = "/__openbot/auth-session-changes/v2";
+const CACHE_ORIGIN = "https://zopb.zeaz.dev";
+const ENTRY_PATH = "/__zopb/auth-session/v1/";
+const CHANGES_PATH = "/__zopb/auth-session-changes/v2";
 const MEMO_LIMIT = 5_000;
 const CHANGES_LIMIT = 10_000;
 
@@ -85,7 +85,7 @@ const openCache = Effect.fn("SessionCache.open")(function* () {
 });
 
 const entryRequest = Effect.fn("SessionCache.entryRequest")(function* (key: SessionCacheKey) {
-  const digest = yield* sha256(`openbot-auth-session-cache:v1:${key}`);
+  const digest = yield* sha256(`zopb-auth-session-cache:v1:${key}`);
   return new Request(`${CACHE_ORIGIN}${ENTRY_PATH}${digest}`);
 });
 

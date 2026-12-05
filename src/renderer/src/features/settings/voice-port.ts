@@ -1,9 +1,9 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface VoicePort {
-  voice: OpenBotDesktopApi["voice"];
+  voice: ZopbDesktopApi["voice"];
 }
 
 export function voicePort(): VoicePort {
-  return window.openbot;
+  return window.zopb;
 }

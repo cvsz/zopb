@@ -10,7 +10,7 @@ import {
   takeXWaylandRestartMarker,
 } from "../src/main/linux-wayland-output";
 
-const reportFile = process.env.OPENBOT_E2E_REPORT ?? "";
+const reportFile = process.env.ZOPB_E2E_REPORT ?? "";
 
 function record(value: unknown): void {
   appendFileSync(reportFile, `${JSON.stringify(value)}\n`);
@@ -62,5 +62,5 @@ async function showOverlay(): Promise<void> {
   });
 }
 
-if (process.env.OPENBOT_E2E_SCENARIO === "restart") void checkRestart();
+if (process.env.ZOPB_E2E_SCENARIO === "restart") void checkRestart();
 else void showOverlay();

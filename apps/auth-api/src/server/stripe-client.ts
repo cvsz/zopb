@@ -5,10 +5,10 @@ import {
   type BillingInterval,
   type BillingStorageTier,
   parseStorageTierPrice,
-} from "@openbot/contracts/billing";
-import { type BillingAddress, type BillingBusiness, parseBillingAddress } from "@openbot/contracts/billing-details";
-import { LICENSE_LOOKUP_KEYS, LICENSE_METADATA, LICENSE_METADATA_KIND } from "@openbot/contracts/license";
-import { isOneOf } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/billing";
+import { type BillingAddress, type BillingBusiness, parseBillingAddress } from "@zopb/contracts/billing-details";
+import { LICENSE_LOOKUP_KEYS, LICENSE_METADATA, LICENSE_METADATA_KIND } from "@zopb/contracts/license";
+import { isOneOf } from "@zopb/contracts/runtime-values";
 import { Effect, Option, Result, Schema } from "effect";
 import type { CheckoutTax } from "./billing-tax";
 import { constantTimeEqual, hexToBytes, importHmacSha256Key } from "./crypto";
@@ -94,9 +94,9 @@ const taxRateListSchema = Schema.Struct({
 const promotionCodeListSchema = Schema.Struct({ data: Schema.Array(Schema.Struct({ id: Schema.String })) });
 
 export const VAT_METADATA = {
-  country: "openbot_vat_country",
-  treatment: "openbot_vat_treatment",
-  addressLocked: "openbot_address_locked",
+  country: "zopb_vat_country",
+  treatment: "zopb_vat_treatment",
+  addressLocked: "zopb_address_locked",
 } as const;
 
 function checkoutAddressFields(tax: CheckoutTax | null): Record<string, string> {
@@ -111,7 +111,7 @@ function checkoutAddressFields(tax: CheckoutTax | null): Record<string, string> 
   };
 }
 
-export const EARLY_START_METADATA = "openbot_early_start_at";
+export const EARLY_START_METADATA = "zopb_early_start_at";
 
 export interface StripeCustomerTax {
   deleted: boolean;
@@ -1063,7 +1063,7 @@ export class StripeClient {
       duration: "forever",
       name: input.name,
     });
-    return (yield* this.#requestEffect("POST", "/v1/coupons", body, couponSchema, `openbot-coupon-${input.id}`)).id;
+    return (yield* this.#requestEffect("POST", "/v1/coupons", body, couponSchema, `zopb-coupon-${input.id}`)).id;
   }).bind(this);
 
   readonly cardFingerprints = Effect.fn("StripeClient.cardFingerprints")(function* (

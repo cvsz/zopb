@@ -1,9 +1,9 @@
-import { agentProviderName, isAgentProvider } from "@openbot/contracts/ipc";
-import { matchingSourceKeys } from "@openbot/i18n";
-import { sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
-import { currentText } from "@openbot/ui/text";
-import { userErrorKeepsDetails } from "@openbot/user-errors";
+import { agentProviderName, isAgentProvider } from "@zopb/contracts/ipc";
+import { matchingSourceKeys } from "@zopb/i18n";
+import { sourceText } from "@zopb/i18n/source";
+import { redactText } from "@zopb/logging";
+import { currentText } from "@zopb/ui/text";
+import { userErrorKeepsDetails } from "@zopb/user-errors";
 
 const RETRY_NOTICE_KEYS: ReadonlySet<string> = new Set([
   "error.backend.providerRetrying",

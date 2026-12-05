@@ -1,4 +1,4 @@
-import type { AttachmentSummary, AvatarColor, ConversationReaction, InstalledSkill } from "@openbot/contracts/ipc";
+import type { AttachmentSummary, AvatarColor, ConversationReaction, InstalledSkill } from "@zopb/contracts/ipc";
 import {
   Bubble,
   BubbleContent,
@@ -9,7 +9,7 @@ import {
   MessageContent,
   MessageHeader,
   Pin,
-} from "@openbot/ui";
+} from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
 import { children, createMemo, For, Show } from "solid-js";
 import { avatarHeadColor } from "../../bloub-avatar";

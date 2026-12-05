@@ -5,8 +5,8 @@ import {
   type McpServerConfig,
   RESERVED_MCP_SERVER_NAMES,
   type Routine,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
 import { Effect } from "effect";
 import { isMissingFileError } from "../backend/file-errors";
 import type { AnalyticsInventoryDayStore } from "./analytics";
@@ -34,8 +34,8 @@ export function analyticsInventoryDayStore(path: string): AnalyticsInventoryDayS
   };
 }
 
-const CURATED_SKILL_PREFIX = "openbot-curated-skill-";
-const CURATED_AGENT_PREFIX = "openbot-curated-agent-";
+const CURATED_SKILL_PREFIX = "zopb-curated-skill-";
+const CURATED_AGENT_PREFIX = "zopb-curated-agent-";
 const BUILTIN_SERVER_NAMES = new Set<string>([...RESERVED_MCP_SERVER_NAMES, COMPUTER_USE_MCP_SERVER_NAME]);
 
 export interface AnalyticsInventorySources {

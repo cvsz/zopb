@@ -1,11 +1,11 @@
 import {
   createAgentTemplateShareUrl,
-  OPENBOT_AGENT_TEMPLATE_PATH_PREFIX,
+  ZOPB_AGENT_TEMPLATE_PATH_PREFIX,
   parseAgentTemplateUrl,
-} from "@openbot/contracts/agent-template-links";
-import { parseInviteUrl, selfHostedApiOrigin } from "@openbot/contracts/invite-links";
-import { parseMobileConnectUrl } from "@openbot/contracts/mobile-connect";
-import { createPluginShareUrl, parsePluginUrl } from "@openbot/contracts/plugin-links";
+} from "@zopb/contracts/agent-template-links";
+import { parseInviteUrl, selfHostedApiOrigin } from "@zopb/contracts/invite-links";
+import { parseMobileConnectUrl } from "@zopb/contracts/mobile-connect";
+import { createPluginShareUrl, parsePluginUrl } from "@zopb/contracts/plugin-links";
 
 export type IncomingLink =
   | { kind: "invite"; url: string }
@@ -39,7 +39,7 @@ function isInviteLink(value: string): boolean {
   } catch {}
   try {
     const url = new URL(value);
-    if (url.protocol !== "openbot:") return false;
+    if (url.protocol !== "zopb:") return false;
     parseInviteUrl(value, { selfHostedApiOrigin: selfHostedApiOrigin(url.searchParams.get("api") ?? undefined) });
     return true;
   } catch {
@@ -77,14 +77,14 @@ export function pendingSignInLinkId(): string | undefined {
 }
 
 export function redirectIncomingLink(path: string, initial: boolean): string | null {
-  if (path === "openbot://" || path === "openbot:///" || path === "openbot:") return initial ? "/" : null;
+  if (path === "zopb://" || path === "zopb:///" || path === "zopb:") return initial ? "/" : null;
   if (/^exps?:\/\//u.test(path)) return path;
   if (path.startsWith("/") && !path.startsWith("//")) {
-    const url = new URL(path, "https://openbot.run");
+    const url = new URL(path, "https://zopb.zeaz.dev");
     if (
       url.pathname !== "/join" &&
       !url.pathname.startsWith("/plugins/") &&
-      !url.pathname.startsWith(OPENBOT_AGENT_TEMPLATE_PATH_PREFIX)
+      !url.pathname.startsWith(ZOPB_AGENT_TEMPLATE_PATH_PREFIX)
     )
       return path;
     path = url.toString();

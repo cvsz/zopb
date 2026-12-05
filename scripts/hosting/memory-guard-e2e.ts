@@ -2,18 +2,18 @@ import { spawn } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 
 const NAME = "memory-guard-e2e";
-const logger = createOpenBotLogger(NAME);
+const logger = createZopbLogger(NAME);
 const HOSTING = import.meta.dirname;
-const REPORT_DIRECTORY = join(process.cwd(), ".openbot-build", NAME);
-const REMOTE = `/tmp/openbot-${NAME}`;
-const LEAK_DIRECTORY = `/usr/local/lib/openbot-${NAME}`;
+const REPORT_DIRECTORY = join(process.cwd(), ".zopb-build", NAME);
+const REMOTE = `/tmp/zopb-${NAME}`;
+const LEAK_DIRECTORY = `/usr/local/lib/zopb-${NAME}`;
 const LEAK_PROGRAM = `${LEAK_DIRECTORY}/leak.py`;
 const GROWN_MB = 1024;
-const UNIT = `openbot-${NAME}.service`;
-const GUARD_CONFIG = "/etc/systemd/oomd.conf.d/50-openbot.conf";
+const UNIT = `zopb-${NAME}.service`;
+const GUARD_CONFIG = "/etc/systemd/oomd.conf.d/50-zopb.conf";
 const SSH_OPTIONS = [
   "-o",
   "BatchMode=yes",
@@ -24,7 +24,7 @@ const SSH_OPTIONS = [
   "-o",
   "ControlMaster=auto",
   "-o",
-  `ControlPath=/tmp/openbot-${NAME}-${process.pid}`,
+  `ControlPath=/tmp/zopb-${NAME}-${process.pid}`,
   "-o",
   "ControlPersist=120",
 ];
@@ -85,8 +85,8 @@ async function main(): Promise<void> {
   const expect: Expect = (name, actual, expected) => {
     checks.push({ name, expected, actual: actual ?? "", pass: actual === expected });
   };
-  const guardConfig = await readFile(join(HOSTING, "openbot-oomd.conf"), "utf8");
-  const serviceUnit = await readFile(join(HOSTING, "openbot.service"), "utf8");
+  const guardConfig = await readFile(join(HOSTING, "zopb-oomd.conf"), "utf8");
+  const serviceUnit = await readFile(join(HOSTING, "zopb.service"), "utf8");
   const guardedSettings = serviceUnit.split("\n").filter((line) => GUARDED_SETTINGS.test(line));
   let leak: LeakResult | undefined;
   let error: string | undefined;
@@ -122,12 +122,12 @@ async function runSteps(
   guardConfig: string,
   guardedSettings: readonly string[],
 ): Promise<LeakResult | undefined> {
-  const installed = await ssh(options.host, "test -e /opt/OpenBot && echo yes || echo no");
+  const installed = await ssh(options.host, "test -e /opt/Zopb && echo yes || echo no");
   if (installed.stdout.trim() !== "no") {
-    throw new Error("The host has OpenBot installed. Run this test only on a test machine.");
+    throw new Error("The host has Zopb installed. Run this test only on a test machine.");
   }
-  await upload(options.host, "openbot-hosted-update", await readFile(join(HOSTING, "openbot-hosted-update"), "utf8"));
-  await upload(options.host, "openbot-oomd.conf", guardConfig);
+  await upload(options.host, "zopb-hosted-update", await readFile(join(HOSTING, "zopb-hosted-update"), "utf8"));
+  await upload(options.host, "zopb-oomd.conf", guardConfig);
   await upload(options.host, "leak.py", LEAK);
 
   if (options.fresh) {
@@ -170,7 +170,7 @@ async function runSteps(
 async function installGuard(host: string): Promise<CommandResult> {
   const result = await ssh(
     host,
-    `set -euo pipefail; source ${REMOTE}/openbot-hosted-update; set +e; install_memory_guard ${REMOTE}`,
+    `set -euo pipefail; source ${REMOTE}/zopb-hosted-update; set +e; install_memory_guard ${REMOTE}`,
   );
   if (result.code !== 0) logger.error("The guard install failed.", { stderr: result.stderr.slice(-2000) });
   return result;

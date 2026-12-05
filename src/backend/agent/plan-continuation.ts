@@ -4,7 +4,7 @@ import {
   type ConversationPlan,
   type ConversationPlanStep,
   isPlanStoppedNotice,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   compactionContinuationPrompt,
   finishCheckContinuationPrompt,

@@ -1,4 +1,4 @@
-import { MOBILE_ATTACHMENT_BYTES } from "@openbot/team-client/remote-peer";
+import { MOBILE_ATTACHMENT_BYTES } from "@zopb/team-client/remote-peer";
 import { stoppedBeforeSend } from "@/features/workspace/model/connection-waits";
 import type { ChatAttachment } from "../components/use-chat-attachments";
 import {

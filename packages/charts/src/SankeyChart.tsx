@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import {
   type SankeyNode as LayoutNodeOf,
@@ -302,10 +302,10 @@ export function SankeyChart(props: SankeyChartProps) {
   };
 
   return (
-    <figure class="openbot-chart openbot-chart-sankey" aria-busy={ariaFlag(props.loading === true)}>
+    <figure class="zopb-chart zopb-chart-sankey" aria-busy={ariaFlag(props.loading === true)}>
       <div
         ref={measure}
-        class="openbot-chart-plot openbot-chart-sankey-plot"
+        class="zopb-chart-plot zopb-chart-sankey-plot"
         style={plotStyle(props)}
         role="img"
         aria-label={props.title}
@@ -324,7 +324,7 @@ export function SankeyChart(props: SankeyChartProps) {
       >
         <Show when={props.loading !== true} fallback={<ChartSkeleton kind="bars-horizontal" />}>
           <Show when={ready()}>
-            <svg class="openbot-chart-svg" width={size().width} height={size().height} aria-hidden="true">
+            <svg class="zopb-chart-svg" width={size().width} height={size().height} aria-hidden="true">
               <defs>
                 <For each={graph().links} keyed={false}>
                   {(link) => (
@@ -342,13 +342,13 @@ export function SankeyChart(props: SankeyChartProps) {
                   )}
                 </For>
               </defs>
-              <g class={["openbot-chart-sankey-links", { "is-focused": isActive() }]}>
+              <g class={["zopb-chart-sankey-links", { "is-focused": isActive() }]}>
                 <For each={graph().links} keyed={false}>
                   {(link) => (
                     <path
                       class={[
-                        "openbot-chart-sankey-link",
-                        { "openbot-chart-sankey-link-intro": grows(), "is-highlighted": linkHighlighted(link()) },
+                        "zopb-chart-sankey-link",
+                        { "zopb-chart-sankey-link-intro": grows(), "is-highlighted": linkHighlighted(link()) },
                       ]}
                       d={link().d}
                       stroke={`url(#${id}-link-${link().order})`}
@@ -367,7 +367,7 @@ export function SankeyChart(props: SankeyChartProps) {
               <For each={graph().nodes} keyed={false}>
                 {(node) => (
                   <g
-                    class={["openbot-chart-sankey-node", { "is-faded": !nodeConnected(node().order) }]}
+                    class={["zopb-chart-sankey-node", { "is-faded": !nodeConnected(node().order) }]}
                     onPointerEnter={() => {
                       setHoveredLink(null);
                       hover.select(node().order, null);
@@ -375,7 +375,7 @@ export function SankeyChart(props: SankeyChartProps) {
                     onPointerLeave={() => hover.clear()}
                   >
                     <rect
-                      class={["openbot-chart-sankey-bar", { "openbot-chart-sankey-bar-intro": grows() }]}
+                      class={["zopb-chart-sankey-bar", { "zopb-chart-sankey-bar-intro": grows() }]}
                       x={node().x0}
                       y={node().y0}
                       width={Math.max(0, node().x1 - node().x0)}
@@ -389,7 +389,7 @@ export function SankeyChart(props: SankeyChartProps) {
                         transform={`translate(${node().leftSide ? node().x0 - LABEL_OFFSET : node().x1 + LABEL_OFFSET} ${(node().y0 + node().y1) / 2})`}
                       >
                         <text
-                          class={["openbot-chart-sankey-name", { "openbot-chart-sankey-label-intro": grows() }]}
+                          class={["zopb-chart-sankey-name", { "zopb-chart-sankey-label-intro": grows() }]}
                           text-anchor={node().leftSide ? "end" : "start"}
                           dy="0.35em"
                           style={node().labelStyle}
@@ -398,7 +398,7 @@ export function SankeyChart(props: SankeyChartProps) {
                         </text>
                         <Show when={showValues()}>
                           <text
-                            class={["openbot-chart-sankey-amount", { "openbot-chart-sankey-label-intro": grows() }]}
+                            class={["zopb-chart-sankey-amount", { "zopb-chart-sankey-label-intro": grows() }]}
                             text-anchor={node().leftSide ? "end" : "start"}
                             y={VALUE_GAP}
                             dy="0.35em"
@@ -427,7 +427,7 @@ function SankeyDataTable(props: SankeyChartProps) {
   const formatValue = (value: number) => (props.formatValue ?? defaultFormatValue)(value);
   const labels = createMemo(() => new Map(props.data.nodes.map((node) => [node.id, node.label])));
   return (
-    <div class="openbot-chart-sr-only">
+    <div class="zopb-chart-sr-only">
       <table>
         <caption>{props.title}</caption>
         <thead>

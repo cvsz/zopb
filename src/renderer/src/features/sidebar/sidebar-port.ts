@@ -1,16 +1,16 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface SidebarPort {
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    ZopbDesktopApi["agent"],
     "getSidebarLayout" | "mutateSidebarLayout" | "getSidebarPins" | "setSidebarPins" | "seedSidebarPins"
   >;
-  storage: Pick<OpenBotDesktopApi["storage"], "getDisk" | "getMachineMetrics">;
-  hostAdmin: Pick<OpenBotDesktopApi["hostAdmin"], "getMachineAlerts">;
+  storage: Pick<ZopbDesktopApi["storage"], "getDisk" | "getMachineMetrics">;
+  hostAdmin: Pick<ZopbDesktopApi["hostAdmin"], "getMachineAlerts">;
 }
 
 export type SidebarCardsPort = Pick<SidebarPort, "storage" | "hostAdmin">;
 
 export function sidebarPort(): SidebarPort {
-  return window.openbot;
+  return window.zopb;
 }

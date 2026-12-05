@@ -3,33 +3,33 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { createZopbLogger } from "@zopb/logging";
 
 const NAME = "hosted-keyring-guard-e2e";
 const ROOT = resolve(import.meta.dirname, "../..");
 const HOSTING = join(ROOT, "scripts", "hosting");
-const OUT = join(ROOT, ".openbot-build", NAME);
-const SERVICE_USER = "openbot";
-const SERVICE_HOME = "/var/lib/openbot";
-const APP_NAME = "openbot-keyring-e2e";
+const OUT = join(ROOT, ".zopb-build", NAME);
+const SERVICE_USER = "zopb";
+const SERVICE_HOME = "/var/lib/zopb";
+const APP_NAME = "zopb-keyring-e2e";
 const RUNS = `${SERVICE_HOME}/.config/${APP_NAME}/runs.jsonl`;
-const KEYRING = "/srv/openbot-hosted/keyrings/login.keyring";
-const PASSWORD = `${SERVICE_HOME}/.config/openbot-hosted/keyring-password`;
-const BACKUP = "/srv/openbot-keyring";
-const GUARD = "/opt/OpenBot/hosted/openbot-hosted-keyring";
+const KEYRING = "/srv/zopb-hosted/keyrings/login.keyring";
+const PASSWORD = `${SERVICE_HOME}/.config/zopb-hosted/keyring-password`;
+const BACKUP = "/srv/zopb-keyring";
+const GUARD = "/opt/Zopb/hosted/zopb-hosted-keyring";
 const RESTORED = "Restored the copy from";
 const DEADLINE_MS = 120_000;
 const POLL_MS = 250;
 const SAFE_STORAGE_SCHEMA = "chrome_libsecret_os_crypt_password_v2";
-const logger = createOpenBotLogger(NAME);
+const logger = createZopbLogger(NAME);
 
 const release = optionValue("--release") ?? "24.04";
 const keep = process.argv.includes("--keep");
 assert.match(release, /^\d{2}\.\d{2}$/u, "--release must be an Ubuntu release such as 24.04.");
 const electronVersion = electronVersionOf(JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")));
-const image = `openbot-${NAME}:ubuntu-${release}-electron-${electronVersion}`;
-const container = `openbot-${NAME}-${process.pid}`;
+const image = `zopb-${NAME}:ubuntu-${release}-electron-${electronVersion}`;
+const container = `zopb-${NAME}-${process.pid}`;
 
 const PACKAGES = [
   "systemd",
@@ -86,20 +86,20 @@ app.whenReady().then(() => {
 
 const SETUP = `set -euo pipefail
 useradd --system --create-home --home-dir ${SERVICE_HOME} --shell /bin/bash ${SERVICE_USER}
-install -d -m 0755 /opt/OpenBot/hosted /opt/OpenBot/app
-cp -a /opt/electron/. /opt/OpenBot/app/
-mv /opt/OpenBot/app/electron /opt/OpenBot/app/openbot
-chown root:root /opt/OpenBot/app/chrome-sandbox
-chmod 4755 /opt/OpenBot/app/chrome-sandbox
-install -d -m 0755 /opt/OpenBot/app/resources/app
-cp /e2e/stub/package.json /e2e/stub/main.js /opt/OpenBot/app/resources/app/
-cp -a /e2e/hosting /opt/OpenBot/app/resources/hosting
-printf '%s\\n' ${SERVICE_USER} >/opt/OpenBot/hosted/service-user
-printf '%s\\n' self >/opt/OpenBot/hosted/mode
-install -m 0755 /e2e/hosting/openbot-hosted-server /opt/OpenBot/hosted/openbot-hosted-server
-install -m 0755 /e2e/hosting/openbot-hosted-update /opt/OpenBot/hosted/openbot-hosted-update
-sed 's/@SERVICE_USER@/${SERVICE_USER}/g' /e2e/hosting/openbot.service >/etc/systemd/system/openbot.service
-install -d -o ${SERVICE_USER} -g ${SERVICE_USER} -m 0700 /srv/openbot-hosted
+install -d -m 0755 /opt/Zopb/hosted /opt/Zopb/app
+cp -a /opt/electron/. /opt/Zopb/app/
+mv /opt/Zopb/app/electron /opt/Zopb/app/zopb
+chown root:root /opt/Zopb/app/chrome-sandbox
+chmod 4755 /opt/Zopb/app/chrome-sandbox
+install -d -m 0755 /opt/Zopb/app/resources/app
+cp /e2e/stub/package.json /e2e/stub/main.js /opt/Zopb/app/resources/app/
+cp -a /e2e/hosting /opt/Zopb/app/resources/hosting
+printf '%s\\n' ${SERVICE_USER} >/opt/Zopb/hosted/service-user
+printf '%s\\n' self >/opt/Zopb/hosted/mode
+install -m 0755 /e2e/hosting/zopb-hosted-server /opt/Zopb/hosted/zopb-hosted-server
+install -m 0755 /e2e/hosting/zopb-hosted-update /opt/Zopb/hosted/zopb-hosted-update
+sed 's/@SERVICE_USER@/${SERVICE_USER}/g' /e2e/hosting/zopb.service >/etc/systemd/system/zopb.service
+install -d -o ${SERVICE_USER} -g ${SERVICE_USER} -m 0700 /srv/zopb-hosted
 systemctl daemon-reload
 `;
 
@@ -158,7 +158,7 @@ try {
 } catch (caught) {
   failure = caught instanceof Error ? (caught.stack ?? caught.message) : String(caught);
 } finally {
-  journal = tryInside("journalctl -u openbot.service -o short-iso --no-pager") ?? "";
+  journal = tryInside("journalctl -u zopb.service -o short-iso --no-pager") ?? "";
   writeFileSync(join(OUT, "journal.txt"), journal);
   writeFileSync(
     join(OUT, "report.json"),
@@ -174,7 +174,7 @@ if (passed) {
 process.exit(passed ? 0 : 1);
 
 async function runCases(): Promise<void> {
-  const first = await startAndRead(() => inside("systemctl start openbot.service"));
+  const first = await startAndRead(() => inside("systemctl start zopb.service"));
   assert.equal(first.run.action, "write", "first start: the app saves its session");
   assert.equal(first.run.backend, "gnome_libsecret", "first start: safeStorage uses the keyring");
   assert.equal(inside(`test -x ${GUARD} && echo installed`).trim(), "installed", "trigger installs the new guard");
@@ -182,7 +182,7 @@ async function runCases(): Promise<void> {
   await waitForKeyringWrite(first.run.at);
   record("first start", first, { guardInstalledByTrigger: true });
 
-  inside("touch /run/openbot-update.staged && /opt/OpenBot/hosted/openbot-hosted-update check");
+  inside("touch /run/zopb-update.staged && /opt/Zopb/hosted/zopb-hosted-update check");
   const saved = backupState();
   assert.equal(saved.modes, "root:root 700|root:root 600|root:root 600", "the copy is only for root");
   assert.equal(saved.items.length, 1, "the copy has the safeStorage key");
@@ -237,7 +237,7 @@ for item in $(grep -o '/org/freedesktop/secrets/collection/login/[A-Za-z0-9_]*' 
     --dest=org.freedesktop.secrets "$item" org.freedesktop.Secret.Item.Delete >/dev/null
 done`);
   await waitForKeyringWrite(deletedAt);
-  const hourly = inside(`touch /run/openbot-update.staged && /opt/OpenBot/hosted/openbot-hosted-update check 2>&1`);
+  const hourly = inside(`touch /run/zopb-update.staged && /opt/Zopb/hosted/zopb-hosted-update check 2>&1`);
   assert.match(hourly, /restored at the next start/u, "deleted item: the hourly check reports it");
   assert.equal(backupState().digest, beforeDelete.digest, "deleted item: the hourly check keeps the copy");
   record("deleted item over D-Bus", await expectRestored("deleted item"), { hourlyCheckKeptCopy: true });
@@ -246,9 +246,9 @@ done`);
   const addedAt = Date.now();
   inside(`${SERVICE_BUS}
 printf other-secret | runuser -u ${SERVICE_USER} -- env DBUS_SESSION_BUS_ADDRESS="$bus" \\
-  secret-tool store --label=Other service openbot-keyring-e2e`);
+  secret-tool store --label=Other service zopb-keyring-e2e`);
   await waitForKeyringWrite(addedAt);
-  inside("touch /run/openbot-update.staged && /opt/OpenBot/hosted/openbot-hosted-update check");
+  inside("touch /run/zopb-update.staged && /opt/Zopb/hosted/zopb-hosted-update check");
   const afterAdd = backupState();
   assert.notEqual(afterAdd.digest, beforeAdd.digest, "added item: the hourly check refreshes the copy");
   assert.equal(afterAdd.items.length, 1, "added item: the copy still has the safeStorage key");
@@ -256,7 +256,7 @@ printf other-secret | runuser -u ${SERVICE_USER} -- env DBUS_SESSION_BUS_ADDRESS
   assert.equal(added.run.opened, true, "added item: the session opens");
   assert.equal(added.restored, false, "added item: nothing is restored");
   const kept = inside(
-    `${SERVICE_BUS}\nrunuser -u ${SERVICE_USER} -- env DBUS_SESSION_BUS_ADDRESS="$bus" secret-tool lookup service openbot-keyring-e2e`,
+    `${SERVICE_BUS}\nrunuser -u ${SERVICE_USER} -- env DBUS_SESSION_BUS_ADDRESS="$bus" secret-tool lookup service zopb-keyring-e2e`,
   );
   assert.equal(kept, "other-secret", "added item: the other program keeps its secret");
   record("another program adds an item", added, { copyRefreshed: true });
@@ -265,8 +265,8 @@ printf other-secret | runuser -u ${SERVICE_USER} -- env DBUS_SESSION_BUS_ADDRESS
 function damageLikeTheIncident(): void {
   inside(
     AS_SERVICE_USER(`pkill -u ${SERVICE_USER} -x gnome-keyring-d || true
-rm -f /run/openbot/keyring/control
-XDG_DATA_HOME=/srv/openbot-hosted dbus-run-session -- bash -c 'printf agent-password | gnome-keyring-daemon --unlock --components=secrets >/dev/null; gnome-keyring-daemon --start --components=secrets >/dev/null'
+rm -f /run/zopb/keyring/control
+XDG_DATA_HOME=/srv/zopb-hosted dbus-run-session -- bash -c 'printf agent-password | gnome-keyring-daemon --unlock --components=secrets >/dev/null; gnome-keyring-daemon --start --components=secrets >/dev/null'
 rm -f ${KEYRING}`),
   );
 }
@@ -302,7 +302,7 @@ function record(
 }
 
 async function restartAndRead() {
-  return startAndRead(() => inside("systemctl reset-failed openbot.service && systemctl restart openbot.service"));
+  return startAndRead(() => inside("systemctl reset-failed zopb.service && systemctl restart zopb.service"));
 }
 
 async function startAndRead(start: () => void): Promise<{ run: Run; restored: boolean; guardLog: string[] }> {
@@ -321,7 +321,7 @@ async function startAndRead(start: () => void): Promise<{ run: Run; restored: bo
     }
     if (Date.now() > deadline) {
       throw new Error(
-        `OpenBot did not start in ${DEADLINE_MS} ms. Journal:\n${journalLines().slice(lines).join("\n")}`,
+        `Zopb did not start in ${DEADLINE_MS} ms. Journal:\n${journalLines().slice(lines).join("\n")}`,
       );
     }
     await delay(POLL_MS);
@@ -387,7 +387,7 @@ function toRun(value: unknown): Run {
 }
 
 function journalLines(): string[] {
-  return (tryInside("journalctl -u openbot.service -o cat --no-pager") ?? "").split("\n");
+  return (tryInside("journalctl -u zopb.service -o cat --no-pager") ?? "").split("\n");
 }
 
 function buildImage(): void {

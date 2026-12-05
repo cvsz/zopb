@@ -1,4 +1,4 @@
-import type { WorkflowStep } from "@openbot/contracts/ipc";
+import type { WorkflowStep } from "@zopb/contracts/ipc";
 import { Stack, useLocalSearchParams } from "expo-router";
 import type { NativeStackNavigationProp } from "expo-router/native-stack";
 import { type ParamListBase, useNavigation } from "expo-router/react-navigation";

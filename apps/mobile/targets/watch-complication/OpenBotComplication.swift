@@ -41,7 +41,7 @@ extension ComplicationData {
 
   static func agentURL(serverId: String, agentId: String) -> URL? {
     var components = URLComponents()
-    components.scheme = "openbot-watch"
+    components.scheme = "zopb-watch"
     components.host = "agent"
     components.queryItems = [URLQueryItem(name: "server", value: serverId), URLQueryItem(name: "agent", value: agentId)]
     return components.url
@@ -64,33 +64,33 @@ struct ComplicationEntry: TimelineEntry {
 }
 
 @main
-struct OpenBotComplicationBundle: WidgetBundle {
+struct ZopbComplicationBundle: WidgetBundle {
   var body: some Widget {
-    OpenBotComplication()
+    ZopbComplication()
   }
 }
 
-struct OpenBotComplication: Widget {
+struct ZopbComplication: Widget {
   var body: some WidgetConfiguration {
     if #available(watchOS 26.0, *) {
-      return configuration.pushHandler(OpenBotWidgetPushHandler.self)
+      return configuration.pushHandler(ZopbWidgetPushHandler.self)
     }
     return configuration
   }
 
   private var configuration: some WidgetConfiguration {
     AppIntentConfiguration(
-      kind: "OpenBotComplication", intent: ServerIntent.self, provider: ComplicationProvider()
+      kind: "ZopbComplication", intent: ServerIntent.self, provider: ComplicationProvider()
     ) { entry in
       ComplicationView(data: entry.data)
     }
-    .configurationDisplayName(Text(verbatim: "OpenBot"))
+    .configurationDisplayName(Text(verbatim: "Zopb"))
     .supportedFamilies([.accessoryCircular, .accessoryCorner, .accessoryRectangular])
   }
 }
 
 @available(watchOS 26.0, *)
-struct OpenBotWidgetPushHandler: WidgetPushHandler {
+struct ZopbWidgetPushHandler: WidgetPushHandler {
   func pushTokenDidChange(_ pushInfo: WidgetPushInfo, widgets: [WidgetInfo]) {
     WidgetPushRegistry.save(token: pushInfo.token)
   }

@@ -1,5 +1,5 @@
-import type { BillingCurrency } from "@openbot/contracts/billing";
-import type { AppFormat } from "@openbot/i18n";
+import type { BillingCurrency } from "@zopb/contracts/billing";
+import type { AppFormat } from "@zopb/i18n";
 
 export function formatMinorMoney(format: AppFormat, minor: number, currency: BillingCurrency): string {
   const whole = minor % 100 === 0;

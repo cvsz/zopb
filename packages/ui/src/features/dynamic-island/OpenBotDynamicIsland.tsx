@@ -1,5 +1,5 @@
-import { AppLogo } from "@openbot/brand";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { AppLogo } from "@zopb/brand";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type {
   AppVariant,
   DynamicIslandAction,
@@ -10,14 +10,14 @@ import type {
   DynamicIslandPromptItem,
   DynamicIslandQuestionItem,
   DynamicIslandTakeoverItem,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   DEFAULT_DYNAMIC_ISLAND_PREFERENCE,
   DYNAMIC_ISLAND_DEFAULT_COMPACT_HEIGHT,
   DYNAMIC_ISLAND_SIZE_LIMITS,
   dynamicIslandCompactHeight,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey, AppTranslate } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import type { AppTextKey, AppTranslate } from "@zopb/i18n";
 import {
   ArrowUp,
   Badge,
@@ -38,10 +38,10 @@ import {
   Monitor,
   OctagonX,
   Spinner,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
-import { prefersReducedMotion } from "@openbot/ui/utils";
-import type { UserErrorDetails } from "@openbot/user-errors";
+} from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
+import { prefersReducedMotion } from "@zopb/ui/utils";
+import type { UserErrorDetails } from "@zopb/user-errors";
 import { Dynamic, type JSX } from "@solidjs/web";
 import {
   createEffect,
@@ -74,9 +74,9 @@ import {
   primeCompactModeLayerPositions,
   restoreModeTransitionFocus,
   waitForAnimations,
-} from "./openbot-dynamic-island-motion";
+} from "./zopb-dynamic-island-motion";
 
-export interface OpenBotDynamicIslandProps {
+export interface ZopbDynamicIslandProps {
   presentation: DynamicIslandPresentation;
   state: DynamicIslandViewState;
   displayMode?: "notch" | "island";
@@ -116,7 +116,7 @@ const QUESTION_SWAP_EXIT_DURATION = 200;
 const QUESTION_SWAP_ENTER_DURATION = 320;
 const QUESTION_SWAP_BLUR = 6;
 const QUESTION_SWAP_MIDPOINT_OPACITY = 0.55;
-const OPENBOT_COMPACT_HOVER_MOTION = {
+const ZOPB_COMPACT_HOVER_MOTION = {
   leadingScale: 1.22,
   trailingScale: 1.08,
   outwardTranslateX: 10,
@@ -166,7 +166,7 @@ type StatusMode = Extract<
   "working" | "message" | "question" | "approval" | "takeover" | "failed"
 >;
 
-interface OpenBotIslandModeConfig {
+interface ZopbIslandModeConfig {
   label: AppTextKey;
   ariaLive?: "polite";
   badge?: {
@@ -192,7 +192,7 @@ const STATUS_SHARED_TRAILING: SharedLeadingMotion = {
   island: { x: 124, y: 51, scale: 1.08 },
 };
 
-const OPENBOT_ISLAND_MODE_CONFIG: Record<DynamicIslandPresentation["mode"], OpenBotIslandModeConfig> = {
+const ZOPB_ISLAND_MODE_CONFIG: Record<DynamicIslandPresentation["mode"], ZopbIslandModeConfig> = {
   idle: {
     label: "island.label.idle",
   },
@@ -290,7 +290,7 @@ function compactStatusGeometry(
     presentation.mode === "working" ? Math.min(COMPACT_INDICES.length, presentation.working.length) : 0;
   if (!agent && workingAvatarCount === 0) return undefined;
 
-  const badge = OPENBOT_ISLAND_MODE_CONFIG[mode].badge;
+  const badge = ZOPB_ISLAND_MODE_CONFIG[mode].badge;
   if (!badge) return undefined;
   const badgeWidth = Math.ceil(
     measureCompactText(t(badge.label), 600, STATUS_COMPACT_BADGE_FONT_SIZE) + STATUS_COMPACT_BADGE_CHROME_WIDTH,
@@ -344,7 +344,7 @@ function scaleCompactWidth(width: number, floor: number, percent: number, minimu
   return Math.max(Math.min(minimum, width), Math.ceil((floor + ((width - floor) * percent) / 100) / 2) * 2);
 }
 
-export function openBotIdleCompactWidth(
+export function zopbIdleCompactWidth(
   displayMode: "notch" | "island" | undefined,
   notchSize: DynamicIslandNotchSize | undefined,
   percent: number,
@@ -403,11 +403,11 @@ function measureCompactText(text: string, weight: number, fontSize: number): num
   return (estimatedWidth * fontSize) / STATUS_COMPACT_NAME_FONT_SIZE;
 }
 
-export function OpenBotDynamicIsland(props: OpenBotDynamicIslandProps): JSX.Element {
+export function ZopbDynamicIsland(props: ZopbDynamicIslandProps): JSX.Element {
   const { t } = useText();
   const initialPresentation = untrack(() => props.presentation);
   const [visiblePresentation, setVisiblePresentation] = createSignal(initialPresentation);
-  const config = () => OPENBOT_ISLAND_MODE_CONFIG[visiblePresentation().mode];
+  const config = () => ZOPB_ISLAND_MODE_CONFIG[visiblePresentation().mode];
   const [compactLayoutPresentation, setCompactLayoutPresentation] = createSignal(initialPresentation);
   const [outgoingPresentation, setOutgoingPresentation] = createSignal<DynamicIslandPresentation>();
   const [modeTransitioning, setModeTransitioning] = createSignal(false);
@@ -457,7 +457,7 @@ export function OpenBotDynamicIsland(props: OpenBotDynamicIslandProps): JSX.Elem
     const geometry = compactGeometry();
     if (geometry) return props.displayMode === "island" ? geometry.island.width : geometry.notch.width;
     if (idleFoldedIntoNotch()) return props.notchSize?.width;
-    return openBotIdleCompactWidth(props.displayMode, props.notchSize, widthPercent());
+    return zopbIdleCompactWidth(props.displayMode, props.notchSize, widthPercent());
   };
   const compactHeight = () => {
     const percent = heightPercent();
@@ -590,7 +590,7 @@ export function OpenBotDynamicIsland(props: OpenBotDynamicIslandProps): JSX.Elem
   return (
     <div
       ref={transitionRoot}
-      class="openbot-dynamic-island-transition-root"
+      class="zopb-dynamic-island-transition-root"
       data-mode-transitioning={modeTransitioning() ? "true" : undefined}
     >
       <AmbientMotion when={ambientMotion()}>
@@ -615,11 +615,11 @@ export function OpenBotDynamicIsland(props: OpenBotDynamicIslandProps): JSX.Elem
             trailing: sharedTrailing()?.[props.displayMode === "island" ? "island" : "notch"],
           }}
           hoverBehavior={config().badge ? "expand" : "grow"}
-          hoverContentMotion={OPENBOT_COMPACT_HOVER_MOTION}
+          hoverContentMotion={ZOPB_COMPACT_HOVER_MOTION}
           onHoverChange={setHovered}
           pointerToggle={config().badge ? false : undefined}
           class={[
-            "openbot-dynamic-island",
+            "zopb-dynamic-island",
             `dynamic-island-${visiblePresentation().mode === "message" ? "message-first" : visiblePresentation().mode}`,
             config().badge ? "dynamic-island-status" : undefined,
             idleFoldedIntoNotch() ? "dynamic-island-idle-in-notch" : undefined,
@@ -823,7 +823,7 @@ function CompactAgentName(props: { name: string; displayMode?: "notch" | "island
 
 function CompactStatusBadge(props: { mode: StatusMode }): JSX.Element {
   const { t } = useText();
-  const config = () => OPENBOT_ISLAND_MODE_CONFIG[props.mode].badge;
+  const config = () => ZOPB_ISLAND_MODE_CONFIG[props.mode].badge;
   return (
     <Show when={config()}>
       {(badge) => (
@@ -1237,7 +1237,7 @@ export function ApprovalContent(props: {
   onAction: (action: DynamicIslandAction) => Promise<boolean> | undefined;
 }): JSX.Element {
   const { t, sourceText } = useText();
-  const openInOpenBot = () =>
+  const openInZopb = () =>
     props.onAction({
       type: "review-attention",
       serverId: props.serverId,
@@ -1273,8 +1273,8 @@ export function ApprovalContent(props: {
       <div class="dynamic-island-surface-actions" data-island-motion-content>
         <IslandActionError message={props.actionError} />
         <Show when={props.allowDesktopReview !== false}>
-          <Button size="sm" variant="ghost" onClick={openInOpenBot}>
-            {t("island.action.reviewInOpenBot")}
+          <Button size="sm" variant="ghost" onClick={openInZopb}>
+            {t("island.action.reviewInZopb")}
           </Button>
         </Show>
         <Show when={props.allowDesktopReview === false && props.item.truncated}>
@@ -1359,7 +1359,7 @@ function QuestionContent(props: {
     const question = currentQuestion();
     return question ? pickedLabels(question).includes(label) : false;
   };
-  const openInOpenBot = () =>
+  const openInZopb = () =>
     props.onAction({
       type: "review-attention",
       serverId: props.serverId,
@@ -1536,8 +1536,8 @@ function QuestionContent(props: {
         <Button size="sm" variant="ghost" onClick={props.onClose}>
           {t("island.action.later")}
         </Button>
-        <Button size="sm" variant={choosingSeveral() ? "ghost" : "default"} onClick={openInOpenBot}>
-          {t("island.action.answerInOpenBot")}
+        <Button size="sm" variant={choosingSeveral() ? "ghost" : "default"} onClick={openInZopb}>
+          {t("island.action.answerInZopb")}
         </Button>
         <Show when={choosingSeveral()}>
           <Button size="sm" disabled={currentPickCount() === 0} onClick={submitPicks}>

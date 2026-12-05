@@ -1,4 +1,4 @@
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
 import { Effect, Schema } from "effect";
 import { accountActivityDay } from "./account-activity";
 import {

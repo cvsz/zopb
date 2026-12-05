@@ -7,7 +7,7 @@ import {
   type BillingStorageTier,
   serverStorageGb,
   storageTierGb,
-} from "@openbot/contracts/billing";
+} from "@zopb/contracts/billing";
 import {
   Alert,
   AlertContent,
@@ -24,7 +24,7 @@ import {
   OctagonX,
   Text,
   X,
-} from "@openbot/ui";
+} from "@zopb/ui";
 import { createStore, For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import {

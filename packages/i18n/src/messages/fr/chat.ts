@@ -193,7 +193,7 @@ export const messages = {
     "Les modèles de secours de cet agent ne fonctionnent pas avec Espace de travail seul sous Windows et Linux. Pour les utiliser, passez Accès à Accès complet dans les réglages de l’agent, ou ajoutez un modèle de secours de Claude ou ChatGPT.",
   "chat.marker.marketplaceSuggestion": "A suggéré une app de la Marketplace",
   "chat.marker.settingLink": "A montré un réglage",
-  "chat.settingLink.desktopOnly": "Ouvrez-le dans l'app OpenBot sur votre ordinateur.",
+  "chat.settingLink.desktopOnly": "Ouvrez-le dans l'app Zopb sur votre ordinateur.",
   "chat.settingLink.agentChatOnly": "Ouvrez-le dans votre discussion avec cet agent.",
   "chat.settingLink.adminOnly": "Seul le propriétaire du serveur ou un administrateur peut modifier ce réglage.",
   "chat.marker.skillSuggestion": "A suggéré une compétence",
@@ -290,7 +290,7 @@ export const messages = {
   "chat.visual.pageTooLarge":
     "La page dépasse {megabytes} Mo. La discussion n’affiche que les pages de {megabytes} Mo au maximum.",
   "chat.visual.pageServerFailed": "Le serveur n’a pas envoyé la page.",
-  "chat.visual.pageUnreadable": "OpenBot ne peut pas lire le fichier de la page.",
+  "chat.visual.pageUnreadable": "Zopb ne peut pas lire le fichier de la page.",
   "chat.visual.pageMakeAgain": "Demandez à l’agent de recréer la page.",
   "chat.visual.pageMakeSmaller": "Demandez à l’agent une page plus légère.",
   "chat.visual.pageCheckServer": "Vérifiez que le serveur est connecté, puis rouvrez la discussion.",
@@ -526,7 +526,7 @@ export const messages = {
   "chat.suggestion.detailsNamed": "Ouvrir {name} dans la Marketplace",
   "chat.suggestion.dismissed": "Suggestion {name} ignorée.",
   "chat.suggestion.undo": "Annuler",
-  "chat.suggestion.localOnly": "Connectez {name} dans OpenBot sur votre propre ordinateur.",
+  "chat.suggestion.localOnly": "Connectez {name} dans Zopb sur votre propre ordinateur.",
   "chat.suggestion.unavailable": "Ce serveur ne peut pas connecter {name}.",
   "chat.suggestion.notAllowed": "Seul le propriétaire du serveur ou un administrateur peut connecter {name}.",
   "chat.mcpSignIn.notNeeded": "{name} fonctionne maintenant sans connexion.",
@@ -547,7 +547,7 @@ export const messages = {
   "chat.reference.open.thread": "Ouvrir le fil {name}",
   "chat.feedbackSent.title": "Merci pour votre retour 🙏",
   "chat.feedbackSent.badge": "Envoyé",
-  "chat.feedbackSent.body": "L'équipe OpenBot va le lire et s'en occuper 💜",
+  "chat.feedbackSent.body": "L'équipe Zopb va le lire et s'en occuper 💜",
   "chat.feedbackSent.openNamed": "Ouvrir l'issue #{number} sur GitHub",
   "chat.feedbackSent.remove": "Supprimer",
   "chat.feedbackSent.removeConfirm":
@@ -563,16 +563,16 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "La demande est dans votre zone de message. Complétez-la, puis envoyez-la.",
   "chat.feedbackSent.keep": "Le garder",
   "chat.feedbackSent.removing": "Suppression…",
-  "chat.feedbackSent.removeFailed": "OpenBot n’a pas pu le supprimer. Vérifiez votre connexion, puis réessayez.",
-  "chat.feedbackSent.removeSignedOut": "Connectez-vous à OpenBot pour le supprimer.",
+  "chat.feedbackSent.removeFailed": "Zopb n’a pas pu le supprimer. Vérifiez votre connexion, puis réessayez.",
+  "chat.feedbackSent.removeSignedOut": "Connectez-vous à Zopb pour le supprimer.",
   "chat.feedbackSent.removeNotYours":
-    "OpenBot ne peut pas supprimer ce rapport. Il a été envoyé avant que la suppression soit possible, ou avec un autre compte.",
+    "Zopb ne peut pas supprimer ce rapport. Il a été envoyé avant que la suppression soit possible, ou avec un autre compte.",
   "chat.feedbackSent.removeUnavailable":
-    "OpenBot ne peut pas supprimer de rapports pour le moment. Réessayez plus tard.",
+    "Zopb ne peut pas supprimer de rapports pour le moment. Réessayez plus tard.",
   "chat.feedbackSent.removeLimited": "Trop de tentatives. Attendez une minute, puis réessayez.",
-  "chat.feedbackSent.removeNotFound": "OpenBot ne trouve pas ce rapport dans la conversation.",
+  "chat.feedbackSent.removeNotFound": "Zopb ne trouve pas ce rapport dans la conversation.",
   "chat.feedbackSent.removeMoved":
-    "OpenBot ne peut pas supprimer ce rapport. Il a été déplacé ailleurs sur GitHub. Demandez à l'équipe OpenBot de le supprimer.",
+    "Zopb ne peut pas supprimer ce rapport. Il a été déplacé ailleurs sur GitHub. Demandez à l'équipe Zopb de le supprimer.",
   "chat.feedbackWithdrawn.title": "Rapport supprimé",
   "chat.feedbackWithdrawn.badge": "Supprimé",
   "chat.feedbackWithdrawn.body":

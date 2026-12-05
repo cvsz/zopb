@@ -1,0 +1,17 @@
+[Unit]
+Description=Zopb CI runner slot %i
+Requires=zopb-ci-net.service
+After=zopb-ci-net.service
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/opt/zopb-ci/slot.sh %i
+Restart=always
+RestartSec=1
+Slice=zopb-ci.slice
+RestartPreventExitStatus=64
+OOMScoreAdjust=500
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

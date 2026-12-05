@@ -11,11 +11,11 @@ const hot = import.meta.hot;
 if (hot) {
   const apply = (next: DevWorktree) => {
     setWorktree(next);
-    document.documentElement.style.setProperty("--openbot-logo-dev", next.color);
+    document.documentElement.style.setProperty("--zopb-logo-dev", next.color);
   };
-  hot.on("openbot:dev-worktree", apply);
-  hot.send("openbot:dev-worktree-request");
-  hot.dispose(() => hot.off("openbot:dev-worktree", apply));
+  hot.on("zopb:dev-worktree", apply);
+  hot.send("zopb:dev-worktree-request");
+  hot.dispose(() => hot.off("zopb:dev-worktree", apply));
 }
 
 export const devWorktree = worktree;

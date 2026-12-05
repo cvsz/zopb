@@ -2,7 +2,7 @@ import {
   AUTH_EVENT_STORE_HEADER,
   AUTH_EVENT_STORE_VERSION,
   AUTH_EVENT_STORED_HEADER,
-} from "@openbot/contracts/signal-protocol/auth-events";
+} from "@zopb/contracts/signal-protocol/auth-events";
 import { Effect, Result, Schema } from "effect";
 import { hmacSha256 } from "./crypto";
 import type { WorkerBindings } from "./types";
@@ -145,8 +145,8 @@ export const sendAuthEvent = Effect.fn("AuthEventPush.send")(function* (
   );
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    "OpenBot-Timestamp": timestamp,
-    "OpenBot-Signature": signature,
+    "Zopb-Timestamp": timestamp,
+    "Zopb-Signature": signature,
   };
   if (store) headers[AUTH_EVENT_STORE_HEADER] = AUTH_EVENT_STORE_VERSION;
   const response = yield* Effect.tryPromise({

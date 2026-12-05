@@ -1,14 +1,14 @@
 import { randomUUID } from "node:crypto";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type {
   AgentContextCategoryUsage,
   AgentContextCompactionReason,
   AgentContextState,
   AgentSummary,
-} from "@openbot/contracts/ipc";
-import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@openbot/contracts/team-protocol/large-agent-lists-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@zopb/contracts/team-protocol/large-agent-lists-v1";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger } from "@zopb/logging";
 import { Effect, Schema } from "effect";
 import type { AgentClient } from "../agent-client";
 import type { AgentStore } from "../agent-store";
@@ -34,7 +34,7 @@ interface ThreadContextBudget {
   repeatedCompactions: number;
 }
 
-const logger = createOpenBotLogger("context-compaction");
+const logger = createZopbLogger("context-compaction");
 
 export const CONTEXT_COMPACTION_THRESHOLD = 0.8;
 const INEFFECTIVE_COMPACTION_SHARE = CONTEXT_COMPACTION_THRESHOLD - 0.1;

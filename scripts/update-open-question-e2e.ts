@@ -14,12 +14,12 @@ import type {
   TeamMemberSummary,
   UpdatePreference,
   UpdateStatus,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   HOST_UPDATE_CAPABILITY,
   HOST_UPDATE_CODECS,
   HOST_UPDATE_ROUTES,
-} from "@openbot/contracts/team-protocol/host-update-v1";
+} from "@zopb/contracts/team-protocol/host-update-v1";
 import { Effect } from "effect";
 import { AttentionRegistry } from "../src/backend/agent/attention-registry";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
@@ -33,7 +33,7 @@ import type { TeamApiRequestContext } from "../src/main/team-api/request-context
 import { routeHostUpdate } from "../src/main/team-api/route-host-update";
 import { checkRestartReadiness, withoutOpenQuestions } from "../src/main/update-readiness";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/update-open-question-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/update-open-question-e2e");
 const THREAD = "thread-1";
 const CLIENT_TOOL_LIMIT_MS = 1_000;
 const POLL_MS = 20;
@@ -185,7 +185,7 @@ agent = new BridgedAgentClient(requests);
 
 const namespace: DynamicToolNamespace = {
   type: "namespace",
-  name: "openbot",
+  name: "zopb",
   tools: [{ type: "function", name: "ask_user", inputSchema: { type: "object", properties: {} } }],
 };
 

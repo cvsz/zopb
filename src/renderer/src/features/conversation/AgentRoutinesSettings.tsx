@@ -3,8 +3,8 @@ import {
   eventFilterDraft,
   eventFilterDraftsValid,
   eventFiltersFromDrafts,
-} from "@openbot/contracts/event-filter-value";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+} from "@zopb/contracts/event-filter-value";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   ROUTINE_LIMIT_POLICIES,
   ROUTINE_MISSED_POLICIES,
@@ -16,9 +16,9 @@ import {
   type RoutineRunFields,
   type RoutineRunPlace,
   type RoutineSchedule,
-} from "@openbot/contracts/ipc";
-import type { RoutineWebhookTriggerInput, WebhookTestResult } from "@openbot/contracts/ipc-events";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import type { RoutineWebhookTriggerInput, WebhookTestResult } from "@zopb/contracts/ipc-events";
+import type { AppTextKey } from "@zopb/i18n";
 import {
   Button,
   CircleCheck,
@@ -39,25 +39,25 @@ import {
   Textarea,
   toast,
   Webhook,
-} from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { SettingsBackIcon, SettingsForwardIcon } from "@openbot/ui/components/SettingsPanel";
+} from "@zopb/ui";
+import { createScrollFades } from "@zopb/ui/components/createScrollFades";
+import { SettingsBackIcon, SettingsForwardIcon } from "@zopb/ui/components/SettingsPanel";
 import {
   type RoutineResultChoice,
   RoutineResultDestinationField,
-} from "@openbot/ui/features/conversation/RoutineResultDestinationField";
-import { RoutineRunHistory } from "@openbot/ui/features/conversation/RoutineRunHistory";
-import { RoutineSchedulePicker } from "@openbot/ui/features/conversation/RoutineSchedulePicker";
-import { RoutineTriggerMenu } from "@openbot/ui/features/conversation/RoutineTriggerMenu";
+} from "@zopb/ui/features/conversation/RoutineResultDestinationField";
+import { RoutineRunHistory } from "@zopb/ui/features/conversation/RoutineRunHistory";
+import { RoutineSchedulePicker } from "@zopb/ui/features/conversation/RoutineSchedulePicker";
+import { RoutineTriggerMenu } from "@zopb/ui/features/conversation/RoutineTriggerMenu";
 import {
   RoutineWebhookTrigger,
   type RoutineWebhookTriggerProps,
-} from "@openbot/ui/features/conversation/RoutineWebhookTrigger";
+} from "@zopb/ui/features/conversation/RoutineWebhookTrigger";
 import {
   ROUTINE_EVERY_DAY,
   type RoutineScheduleDraft,
   switchDraftKind,
-} from "@openbot/ui/features/conversation/routine-schedule-draft";
+} from "@zopb/ui/features/conversation/routine-schedule-draft";
 import {
   ROUTINE_LOCAL_DRAFT_KINDS,
   ROUTINE_SAVED_DRAFT_KINDS,
@@ -66,8 +66,8 @@ import {
   routineOncePassed,
   routineScheduleFromDraft,
   routineScheduleToDraft,
-} from "@openbot/ui/features/conversation/routine-schedule-saved";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui/features/conversation/routine-schedule-saved";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, onCleanup, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";

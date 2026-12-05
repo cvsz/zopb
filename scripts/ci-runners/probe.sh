@@ -1,6 +1,6 @@
 #!/bin/bash
 set -uo pipefail
-source /etc/openbot-ci/config
+source /etc/zopb-ci/config
 VMS="$STATE/vms"
 OVERLAY="$VMS/probe.qcow2"
 ENVFILE="$VMS/probe.env"
@@ -32,7 +32,7 @@ modprobe nbd max_part=8
 qemu-nbd -c /dev/nbd7 "$OVERLAY" || exit 1
 for _ in $(seq 1 20); do [ -b /dev/nbd7p1 ] && break; sleep 0.5; done
 mount /dev/nbd7p1 "$MNT" || exit 1
-cat > "$MNT/usr/local/sbin/openbot-ci-boot" <<EOF
+cat > "$MNT/usr/local/sbin/zopb-ci-boot" <<EOF
 #!/bin/bash
 trap "" HUP
 exec > /dev/ttyS1 2>&1
@@ -52,7 +52,7 @@ echo "PROBE tools \$(for t in git bun node xvfb-run xdotool sqlite3 ffmpeg pytho
 echo "PROBE runner \$(ls /home/runner/actions-runner/bin/Runner.Listener 2>/dev/null && cat /home/runner/actions-runner/.env | tr '\n' ' ')"
 echo PROBE_DONE
 EOF
-chmod 755 "$MNT/usr/local/sbin/openbot-ci-boot"
+chmod 755 "$MNT/usr/local/sbin/zopb-ci-boot"
 umount "$MNT"; qemu-nbd -d /dev/nbd7 >/dev/null; rmdir "$MNT"
 
 ( umask 077; printf 'IP=%s.10\nGATEWAY=%s\nDNS=1.1.1.1\nJIT=none\n' "${GATEWAY%.*}" "$GATEWAY" > "$ENVFILE" )

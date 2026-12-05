@@ -1,12 +1,12 @@
 // @vitest-environment node
 
-import { TERMINAL_OUTPUT_LIMIT, TERMINAL_SCROLLBACK_LIMIT } from "@openbot/contracts/ipc";
+import { TERMINAL_OUTPUT_LIMIT, TERMINAL_SCROLLBACK_LIMIT } from "@zopb/contracts/ipc";
 import { describe, expect, it } from "vitest";
 import { decodeTerminalExit, decodeTerminalOutput, decodeTerminalSnapshot } from "./terminal-decoding";
 
 describe("terminal decoding", () => {
   it("keeps only the known snapshot fields and rejects one out of bounds", () => {
-    const snapshot = { agentId: "agent-1", cwd: "~/OpenBot", data: "$ ", seq: 3, running: true };
+    const snapshot = { agentId: "agent-1", cwd: "~/Zopb", data: "$ ", seq: 3, running: true };
     expect(decodeTerminalSnapshot({ ...snapshot, extra: "x" })).toEqual(snapshot);
     for (const invalid of [
       { ...snapshot, data: "x".repeat(TERMINAL_SCROLLBACK_LIMIT + 1) },

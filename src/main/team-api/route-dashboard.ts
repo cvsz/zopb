@@ -4,9 +4,9 @@ import {
   parseDashboardAction,
   type TeamRole,
   withoutDashboardAgents,
-} from "@openbot/contracts/ipc";
-import { DASHBOARD_CAPABILITY, DASHBOARD_ROUTES } from "@openbot/contracts/team-protocol/dashboard-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { DASHBOARD_CAPABILITY, DASHBOARD_ROUTES } from "@zopb/contracts/team-protocol/dashboard-v1";
+import { sourceText } from "@zopb/i18n/source";
 import { DashboardChangeRefused } from "../../backend/dashboard-store";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { DashboardActionCards } from "../dashboard-service";

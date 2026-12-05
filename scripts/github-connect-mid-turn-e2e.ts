@@ -5,7 +5,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, type McpServerConfig } from "@openbot/contracts/ipc";
+import { AGENT_PROVIDERS, type McpServerConfig } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
@@ -14,14 +14,14 @@ import type { CustomProviderConfig } from "../src/backend/opencode-config";
 import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecoder } from "../src/backend/protocol";
 import { providerSync } from "../src/backend/provider-client-effects";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/github-connect-mid-turn-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/github-connect-mid-turn-e2e");
 const NL = String.fromCharCode(10);
 const PROVIDER = "pi";
 const MODEL = "probe/fake-coder";
 const MID_TURN = "MID-TURN-CONNECT";
 const NEXT_TURN = "NEXT-TURN-AFTER-CONNECT";
 const OTHER_REFRESH = "OTHER-REFRESH-MID-TURN";
-const root = await mkdtemp(join(tmpdir(), "openbot-github-mid-turn-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-github-mid-turn-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const piDirectory = join(root, "pi-agent");
@@ -33,14 +33,14 @@ writeFileSync(join(piDirectory, "settings.json"), "{}\n");
 writeFileSync(join(piDirectory, "auth.json"), "{}");
 process.env.HOME = home;
 process.env.PI_CODING_AGENT_DIR = piDirectory;
-if (process.env.PI_CLI) process.env.OPENBOT_PI_PATH = process.env.PI_CLI;
+if (process.env.PI_CLI) process.env.ZOPB_PI_PATH = process.env.PI_CLI;
 delete process.env.GH_CONFIG_DIR;
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 const { requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 type ChatMessage = { role?: string; content?: unknown; tool_calls?: Array<{ function?: { name?: string } }> };
@@ -182,9 +182,9 @@ const modelServer = createServer((request: IncomingMessage, response: ServerResp
     const turn: TurnRecord = { suggestion: null, toolSearch: null, ghConfigDirectory: null };
     for (const [index, called] of calls.entries()) recordToolResult(turn, called, results[index] ?? "");
     report.turns[turnName] = turn;
-    const openbotToolCall = names.find((name) => /^mcp__openbot_[0-9a-f]+__tool_call$/u.test(name));
-    const suggestGitHub: PlannedCall[] = openbotToolCall
-      ? [[openbotToolCall, { name: "openbot.suggest_marketplace_app", arguments: { app: "github" } }]]
+    const zopbToolCall = names.find((name) => /^mcp__zopb_[0-9a-f]+__tool_call$/u.test(name));
+    const suggestGitHub: PlannedCall[] = zopbToolCall
+      ? [[zopbToolCall, { name: "zopb.suggest_marketplace_app", arguments: { app: "github" } }]]
       : [];
     const searchGitHub: PlannedCall[] = names.includes("tool_search") ? [["tool_search", { query: "github" }]] : [];
     const readSignIn: PlannedCall = ["bash", { command: "echo GH_CONFIG_DIR=$(printenv GH_CONFIG_DIR || echo unset)" }];
@@ -246,8 +246,8 @@ const httpServer = (id: string, name: string, path: string): McpServerConfig => 
   url: `http://127.0.0.1:${mcpPort}${path}`,
   headers: [],
 });
-const githubServer = httpServer("openbot-github", "github", "/github");
-const otherServer = httpServer("openbot-computer-use", "computer_use", "/other");
+const githubServer = httpServer("zopb-github", "github", "/github");
+const otherServer = httpServer("zopb-computer-use", "computer_use", "/other");
 
 interface ClientEvents {
   notification: [notification: AppServerNotification];
@@ -354,7 +354,7 @@ async function waitFor<T>(label: string, read: () => T | null | undefined | fals
   }
 }
 
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

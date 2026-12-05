@@ -10,8 +10,8 @@ export const messages = {
   "error.voice.modelUnavailable": "Il modello vocale non è disponibile.",
   "error.voice.transcriptionTimedOut": "La trascrizione vocale è scaduta.",
   "error.voice.prepareRequired":
-    "La trascrizione vocale locale non è disponibile. Esegui `bun run voice:prepare` e riavvia OpenBot.",
-  "error.voice.transcriptionFailed": "OpenBot non è riuscito a trascrivere questa registrazione.",
+    "La trascrizione vocale locale non è disponibile. Esegui `bun run voice:prepare` e riavvia Zopb.",
+  "error.voice.transcriptionFailed": "Zopb non è riuscito a trascrivere questa registrazione.",
   "error.voice.videoModelMissing":
     "Nessun modello di riconoscimento vocale per le registrazioni è configurato in Impostazioni → Voce.",
   "error.voice.videoModelMissingServer":
@@ -28,9 +28,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "La sintesi vocale locale non è disponibile su questa piattaforma.",
   "error.voice.speech.modelRequired": "Scarica il modello di sintesi vocale in Impostazioni → Voce.",
   "error.voice.speech.timedOut": "La lettura ad alta voce della risposta è scaduta.",
-  "error.voice.speech.failed": "OpenBot non è riuscito a leggere la risposta ad alta voce.",
+  "error.voice.speech.failed": "Zopb non è riuscito a leggere la risposta ad alta voce.",
   "error.voice.speech.providerRefused": "{provider} ha rifiutato di creare l’audio: {reason}",
-  "error.voice.recordingNotKept": "OpenBot non è riuscito a conservare la registrazione vocale.",
+  "error.voice.recordingNotKept": "Zopb non è riuscito a conservare la registrazione vocale.",
   "error.voice.live.timedOut": "La voce dal vivo di Codex non si è avviata in tempo. Riprova.",
   "error.voice.live.failed": "La voce dal vivo si è interrotta: {reason}",
   "error.voice.live.disconnected": "La voce dal vivo si è disconnessa.",
@@ -39,7 +39,7 @@ export const messages = {
   "error.voice.live.startFailed":
     "Non è stato possibile avviare la voce dal vivo. Riprova più tardi, oppure disattiva la voce dal vivo in Impostazioni per parlare a voce. Motivo: {reason}",
   "error.voice.live.hostFailed":
-    "Il server non è riuscito ad avviare la voce dal vivo. Se usa una versione precedente di OpenBot, chiedi al proprietario di aggiornare OpenBot su quel computer, poi riprova. Oppure disattiva la voce dal vivo in Impostazioni per parlare a voce.",
+    "Il server non è riuscito ad avviare la voce dal vivo. Se usa una versione precedente di Zopb, chiedi al proprietario di aggiornare Zopb su quel computer, poi riprova. Oppure disattiva la voce dal vivo in Impostazioni per parlare a voce.",
   "error.voice.live.signIn": "Accedi a Codex con il tuo account ChatGPT per usare la voce dal vivo.",
   "error.voice.live.chooseAccount":
     "Questo account ChatGPT non può usare la voce dal vivo. In Impostazioni → Voce, scegli un account il cui piano include la voce.",

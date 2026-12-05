@@ -1,4 +1,4 @@
-import { EMAIL_LIMITS } from "@openbot/contracts/ipc";
+import { EMAIL_LIMITS } from "@zopb/contracts/ipc";
 
 const NAMED_ENTITIES: Readonly<Record<string, string>> = {
   amp: "&",

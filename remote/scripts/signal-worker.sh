@@ -20,7 +20,7 @@ case "$1" in
       case "$argument" in
         remote-api-worker-blue | remote-api-worker-green) named=1 ;;
         acme | coturn | capacity-report | remote-api | remote-api-blue | remote-api-green)
-          refuse "signal-worker.sh starts only remote-api-worker-blue or remote-api-worker-green. Use docker compose -p openbot-remote for $argument."
+          refuse "signal-worker.sh starts only remote-api-worker-blue or remote-api-worker-green. Use docker compose -p zopb-remote for $argument."
           ;;
       esac
     done

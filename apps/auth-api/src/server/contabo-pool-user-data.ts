@@ -1,10 +1,10 @@
-const STATE = "/etc/openbot-pool-prepare";
-const HOSTING = "/root/openbot-hosting";
-const SELF_PREPARE = "/usr/local/sbin/openbot-pool-self-prepare";
-const FIRST_OFFER = "/usr/local/sbin/openbot-pool-first-offer";
-const FIRST_OFFER_UNIT = "openbot-pool-first-offer.service";
-const LOG = "/var/log/openbot-pool-self-prepare.log";
-const RELEASES = "https://github.com/nightly-labs/openbot/releases";
+const STATE = "/etc/zopb-pool-prepare";
+const HOSTING = "/root/zopb-hosting";
+const SELF_PREPARE = "/usr/local/sbin/zopb-pool-self-prepare";
+const FIRST_OFFER = "/usr/local/sbin/zopb-pool-first-offer";
+const FIRST_OFFER_UNIT = "zopb-pool-first-offer.service";
+const LOG = "/var/log/zopb-pool-self-prepare.log";
+const RELEASES = "https://github.com/cvsz/zopb/releases";
 
 const selfPrepareScript = `#!/bin/bash
 set -euo pipefail
@@ -23,28 +23,28 @@ echo "Self-prepare started at $(date -u +%FT%TZ)."
 [[ $HOST =~ ^contabo:([0-9]{1,20})$ ]] || fail "${STATE}/prepare.env has no Contabo host ID."
 id=\${BASH_REMATCH[1]}
 [[ $AUTH_API =~ ^https://[A-Za-z0-9.-]+$ ]] || fail "${STATE}/prepare.env has no account service."
-work=$(mktemp -d /root/openbot-pool-prepare.XXXXXX)
+work=$(mktemp -d /root/zopb-pool-prepare.XXXXXX)
 trap 'rm -rf "$work"' EXIT
 manifest=$(fetch "${RELEASES}/latest/download/latest-linux.yml")
 version=$(sed -n 's/^version: *//p' <<<"$manifest" | head -n 1)
 path=$(sed -n 's/^path: *//p' <<<"$manifest" | head -n 1)
 sha512=$(sed -n 's/^sha512: *//p' <<<"$manifest" | head -n 1)
 [[ $version =~ ^[0-9]+\\.[0-9]+\\.[0-9]+$ ]] || fail "The release manifest has no valid version."
-[ "$path" = "OpenBot-$version-x86_64.AppImage" ] || fail "The release manifest names another file."
+[ "$path" = "Zopb-$version-x86_64.AppImage" ] || fail "The release manifest names another file."
 url="${RELEASES}/download/v$version/$path"
-fetch --output "$work/OpenBot.AppImage" "$url"
-[ "$(openssl dgst -sha512 -binary "$work/OpenBot.AppImage" | openssl base64 -A)" = "$sha512" ] ||
+fetch --output "$work/Zopb.AppImage" "$url"
+[ "$(openssl dgst -sha512 -binary "$work/Zopb.AppImage" | openssl base64 -A)" = "$sha512" ] ||
   fail "The AppImage does not match the release manifest."
-chmod 0700 "$work/OpenBot.AppImage"
-(cd "$work" && ./OpenBot.AppImage --appimage-extract >/dev/null)
+chmod 0700 "$work/Zopb.AppImage"
+(cd "$work" && ./Zopb.AppImage --appimage-extract >/dev/null)
 [ -f "$work/squashfs-root/resources/hosting/move-from-boat.sh" ] || fail "Release $version has no hosting files."
-grep -q 'contabo' "$work/squashfs-root/resources/hosting/openbot-pool-wait" ||
+grep -q 'contabo' "$work/squashfs-root/resources/hosting/zopb-pool-wait" ||
   fail "Release $version cannot run a Contabo pool machine."
 rm -rf ${HOSTING}
 install -d -m 0700 ${HOSTING}
 cp -R "$work/squashfs-root/resources/hosting/." ${HOSTING}/
-sha256=$(sha256sum "$work/OpenBot.AppImage" | cut -d' ' -f1)
-if [ ! -e /opt/OpenBot ] && [ "$(id -u ubuntu 2>/dev/null)" = 1000 ] && ! pgrep -u ubuntu >/dev/null; then
+sha256=$(sha256sum "$work/Zopb.AppImage" | cut -d' ' -f1)
+if [ ! -e /opt/Zopb ] && [ "$(id -u ubuntu 2>/dev/null)" = 1000 ] && ! pgrep -u ubuntu >/dev/null; then
   userdel -r ubuntu 2>/dev/null || userdel ubuntu
   if getent group ubuntu >/dev/null; then groupdel ubuntu; fi
   sed -i '/^ubuntu /d' /etc/sudoers.d/90-cloud-init-users 2>/dev/null || true
@@ -53,9 +53,9 @@ bash ${HOSTING}/move-from-boat.sh prepare "ctb-$id" 1000 1000 "$url" "$sha256" "
 bash ${HOSTING}/leaseweb-bootstrap.sh "$(cat ${STATE}/operator-keys)"
 cat >/etc/systemd/system/${FIRST_OFFER_UNIT} <<UNIT
 [Unit]
-Description=OpenBot first pool offer
+Description=Zopb first pool offer
 Wants=network-online.target
-After=network-online.target openbot-egress-firewall.service
+After=network-online.target zopb-egress-firewall.service
 
 [Service]
 Type=oneshot
@@ -66,7 +66,7 @@ WantedBy=multi-user.target
 UNIT
 systemctl daemon-reload
 systemctl enable --quiet ${FIRST_OFFER_UNIT}
-echo "Self-prepare installed OpenBot $version on $HOST. Restart."
+echo "Self-prepare installed Zopb $version on $HOST. Restart."
 systemctl reboot
 `;
 
@@ -106,7 +106,7 @@ export function contaboPoolUserData(machine: ContaboPoolMachine): string {
 write_files:
 ${entries.join("\n")}
 runcmd:
-  - [systemd-run, --unit=openbot-pool-self-prepare, --collect, ${SELF_PREPARE}]
+  - [systemd-run, --unit=zopb-pool-self-prepare, --collect, ${SELF_PREPARE}]
 `;
 }
 

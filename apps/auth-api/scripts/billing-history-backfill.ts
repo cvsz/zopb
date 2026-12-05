@@ -1,9 +1,9 @@
 import { spawn } from "node:child_process";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { BILLING_CURRENCIES, BILLING_INTERVALS, BILLING_PLAN_IDS } from "@openbot/contracts/billing";
-import { LICENSE_TIERS, licensePeriodAmount } from "@openbot/contracts/license";
-import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
+import { BILLING_CURRENCIES, BILLING_INTERVALS, BILLING_PLAN_IDS } from "@zopb/contracts/billing";
+import { LICENSE_TIERS, licensePeriodAmount } from "@zopb/contracts/license";
+import { type DynamicRecord, isDynamicRecord, isNumber, isOneOf, isString } from "@zopb/contracts/runtime-values";
 import { isAnalyticsLicenseUsers } from "../src/server/account-analytics";
 import {
   BILLING_HISTORY_EVENT,
@@ -21,8 +21,8 @@ import { salesAnalyticsTrackPayload, validateEvent } from "../src/server/sales-a
 const AUTH_API_ROOT = resolve(import.meta.dirname, "..");
 const REPOSITORY_ROOT = resolve(AUTH_API_ROOT, "..", "..");
 const WRANGLER = join(REPOSITORY_ROOT, "node_modules", ".bin", "wrangler");
-const STATE_DIRECTORY = join(REPOSITORY_ROOT, ".openbot-build", "billing-history-backfill");
-const OPENPANEL_API_URL = process.env.OPENPANEL_API_URL?.trim() || "https://analytics.openbot.run/api";
+const STATE_DIRECTORY = join(REPOSITORY_ROOT, ".zopb-build", "billing-history-backfill");
+const OPENPANEL_API_URL = process.env.OPENPANEL_API_URL?.trim() || "https://analytics.zopb.zeaz.dev/api";
 const PAGE_SIZE = 500;
 const MAX_RETRIES = 5;
 const INITIAL_RETRY_DELAY_MS = 500;
@@ -90,7 +90,7 @@ function readOptions(args: string[]): Options {
 }
 
 function wranglerArgs(options: Options): string[] {
-  const database = options.target === "test" ? "openbot-auth-test" : "openbot-auth";
+  const database = options.target === "test" ? "zopb-auth-test" : "zopb-auth";
   const mode = options.target === "local" ? ["--local"] : ["--remote"];
   const environment = options.target === "test" ? ["--env", "test"] : [];
   const persist = options.persistTo ? ["--persist-to", options.persistTo] : [];
@@ -342,7 +342,7 @@ async function send(body: string, clientId: string, clientSecret: string): Promi
           "content-type": "application/json",
           "openpanel-client-id": clientId,
           "openpanel-client-secret": clientSecret,
-          "openpanel-sdk-name": "openbot-backfill",
+          "openpanel-sdk-name": "zopb-backfill",
         },
         body,
         redirect: "error",

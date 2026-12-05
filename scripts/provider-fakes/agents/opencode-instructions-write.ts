@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import { type AcpPeer, type AcpRequest, logEntry, serveFakeAcpAgent } from "../acp-agent";
 
 const MODELS = {
@@ -37,7 +37,7 @@ function promptText(blocks: AcpRequest["params"]["prompt"]): string {
   return (blocks ?? [])
     .map((block) => block.text ?? "")
     .join("")
-    .replace(/^[\s\S]*<\/openbot-developer-instructions>/u, "")
+    .replace(/^[\s\S]*<\/zopb-developer-instructions>/u, "")
     .trim();
 }
 

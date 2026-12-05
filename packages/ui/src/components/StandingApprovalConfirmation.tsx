@@ -1,5 +1,5 @@
-import { ConfirmDialog } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { ConfirmDialog } from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 
 export function StandingApprovalConfirmation(props: {
   open: boolean;

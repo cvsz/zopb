@@ -11,7 +11,7 @@ import type {
   HostStatus,
   InviteSummary,
   JoinServerInput,
-  OpenBotDesktopApi,
+  ZopbDesktopApi,
   RemoteControlPolicy,
   RemoteDesktopSession,
   SendDirectMessageInput,
@@ -23,10 +23,10 @@ import type {
   TeamPresenceSnapshot,
   TeamSessionSummary,
   UpdateTeamMemberInput,
-} from "@openbot/contracts/ipc";
-import { DEFAULT_REMOTE_CONTROL_POLICY } from "@openbot/contracts/ipc";
-import type { OwnerTransfer } from "@openbot/contracts/owner-transfer";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { DEFAULT_REMOTE_CONTROL_POLICY } from "@zopb/contracts/ipc";
+import type { OwnerTransfer } from "@zopb/contracts/owner-transfer";
+import { sourceText } from "@zopb/i18n/source";
 import {
   STORY_DIRECT_SNAPSHOTS,
   STORY_DIRECT_THREADS,
@@ -139,7 +139,7 @@ export function createMockTeam(
     emit(serverListeners, servers);
   }
 
-  const serversApi: OpenBotDesktopApi["servers"] = {
+  const serversApi: ZopbDesktopApi["servers"] = {
     setMuted: async ({ serverId, muted, durationMs }) => {
       if (!servers.some((server) => server.id === serverId)) throw new Error("Remote server not found.");
       const notificationsMutedUntil = muted && durationMs !== undefined ? Date.now() + durationMs : null;
@@ -197,7 +197,7 @@ export function createMockTeam(
     previewInvite: async () => ({
       serverId: "00000000-0000-4000-8000-000000000000",
       serverName: "Joined workspace",
-      apiHostname: "story-host.openbot.run",
+      apiHostname: "story-host.zopb.zeaz.dev",
       role: "member",
       expiresAt: "2026-09-19T10:00:00.000Z",
       emailBound: false,
@@ -380,7 +380,7 @@ export function createMockTeam(
     },
   };
 
-  const host: OpenBotDesktopApi["host"] = {
+  const host: ZopbDesktopApi["host"] = {
     getStatus: async () => clone(hostStatus),
     configure: async (input: ConfigureHostInput) => {
       hostStatus = {
@@ -460,7 +460,7 @@ export function createMockTeam(
       role: input.role,
       expiresAt: "2026-09-19T10:00:00.000Z",
       usedAt: null,
-      inviteUrl: "https://openbot.run/join?invite=mock-invite",
+      inviteUrl: "https://zopb.zeaz.dev/join?invite=mock-invite",
       email: input.email ?? null,
       permanent: input.permanent ?? false,
       useCount: 0,
@@ -471,11 +471,11 @@ export function createMockTeam(
     },
   };
 
-  const remoteDesktop: OpenBotDesktopApi["remoteDesktop"] = {
+  const remoteDesktop: ZopbDesktopApi["remoteDesktop"] = {
     checkSetup: async () => ({
       platform: "darwin",
       hostName: "Mac mini",
-      username: "openbot",
+      username: "zopb",
       checkedAt: new Date().toISOString(),
       screenRecording: hostStatus.remoteDesktopScreenRecordingDenied ? "blocked" : "allowed",
       accessibility: "blocked",
@@ -516,7 +516,7 @@ export function createMockTeam(
     },
   };
 
-  const localServersApi: OpenBotDesktopApi["localServers"] = {
+  const localServersApi: ZopbDesktopApi["localServers"] = {
     create: async (name) => {
       const server: ServerSummary = {
         id: `local-server-${servers.length + 1}`,

@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import type { ClientBrowserCommand } from "@openbot/contracts/team-protocol/client-browser-v1";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import type { ClientBrowserCommand } from "@zopb/contracts/team-protocol/client-browser-v1";
 import { chromium, type Worker } from "playwright-core";
 
 const NAME = "browser-extension-frames-e2e";
-const OUT = resolve(import.meta.dirname, `../.openbot-build/${NAME}`);
+const OUT = resolve(import.meta.dirname, `../.zopb-build/${NAME}`);
 const EXTENSION = resolve(OUT, "extension");
 const EXECUTOR = resolve(import.meta.dirname, "../apps/browser-extension/src/client-browser-executor.ts");
 const run = crypto.randomUUID().slice(0, 6);
@@ -39,7 +39,7 @@ writeFileSync(
   resolve(EXTENSION, "manifest.json"),
   JSON.stringify({
     manifest_version: 3,
-    name: "OpenBot frames test",
+    name: "Zopb frames test",
     version: "1.0.0",
     permissions: ["debugger", "tabs", "tabGroups"],
     background: { service_worker: "background.js", type: "module" },

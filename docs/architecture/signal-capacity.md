@@ -119,11 +119,11 @@ running worker to the ports of another one.
 
 | Part | Main process | Worker `n` |
 | --- | --- | --- |
-| Compose project | `openbot-remote` | `openbot-remote-worker-<id>` |
+| Compose project | `zopb-remote` | `zopb-remote-worker-<id>` |
 | Services | `remote-api-blue`, `remote-api-green` (profile `slots`) | `remote-api-worker-blue`, `remote-api-worker-green` (profile `worker`) |
 | Signal port | `REMOTE_SIGNAL_PUBLIC_PORT` (8081, 8091 on `signal2`) | 8100 + n |
 | Health and peer ports | 9642, 9643 | 9650 + 2n, 9651 + 2n (`SIGNAL_WORKER_HEALTH_PORT_BASE`, default 9650) |
-| State volume | `openbot-remote_remote-api-state` | `openbot-remote-worker-<id>_remote-api-worker-state` |
+| State volume | `zopb-remote_remote-api-state` | `zopb-remote-worker-<id>_remote-api-worker-state` |
 | TLS | the `acme` certificate | none: nginx ends TLS and sends plain HTTP to 127.0.0.1 |
 | Start | `docker compose --profile slots up -d` | `remote/scripts/signal-worker.sh <id> up -d --no-build --no-deps remote-api-worker-blue` |
 | Handoff | `signal-handoff.sh` | `SIGNAL_HANDOFF_WORKER=<id> signal-handoff.sh` |
@@ -141,15 +141,15 @@ developer. Run the host commands with `remote/bin/dotenvx run --overload -f remo
 -fk remote/.env.keys --`, as the [signal-deploy skill](../../.agents/skills/signal-deploy/SKILL.md)
 does.
 
-1. Add a DNS A record for each new name (for example `signal-us2.openbot.run`) to the address of the
-   machine. Do not change `signal.openbot.run`.
+1. Add a DNS A record for each new name (for example `signal-us2.zopb.zeaz.dev`) to the address of the
+   machine. Do not change `signal.zopb.zeaz.dev`.
 2. Back up the host env and the nginx configuration. Add the names to `ACME_EXTRA_DOMAINS` and
    recreate `acme`. Check that the certificate has the names
    (`openssl x509 -noout -ext subjectAltName`). It is not confirmed that lego adds a name to a
    certificate that is not near its end.
 3. Add `SIGNAL_WORKERS` to the host env.
 4. Render the nginx server blocks with `remote/scripts/signal-workers-nginx.sh >
-   /etc/nginx/conf.d/openbot-remote.workers.conf`, test with `nginx -t`, and reload nginx. The blocks
+   /etc/nginx/conf.d/zopb-remote.workers.conf`, test with `nginx -t`, and reload nginx. The blocks
    need the stream on 443 that sends HTTPS to `127.0.0.1:8444` with `proxy_protocol`
    (`remote/README.md`, "TURN on port 443"). The main server on `127.0.0.1:8444` must be first or have
    `default_server`, so that an unknown name still goes to the main process. Check both with
@@ -158,8 +158,8 @@ does.
 5. Start each worker with `signal-worker.sh <id> up -d --no-build --no-deps remote-api-worker-blue`,
    and recreate `capacity-report`. Check `/health/ready` on each new name.
 6. Account service, in one deploy: add each worker to `REMOTE_SIGNAL_HOMES`
-   (`us2=wss://signal-us2.openbot.run/v1/signal`), its webhook URL to `REMOTE_AUTH_WEBHOOK_URLS`
-   (`https://signal-us2.openbot.run/internal/auth-events`), and the place of the machine to
+   (`us2=wss://signal-us2.zopb.zeaz.dev/v1/signal`), its webhook URL to `REMOTE_AUTH_WEBHOOK_URLS`
+   (`https://signal-us2.zopb.zeaz.dev/internal/auth-events`), and the place of the machine to
    `REMOTE_SIGNAL_HOME_LOCATIONS`. For a worker on `us`, also change the country rule to
    `CN=us+us2+...`. New hosts then spread over the main process and the workers of the place.
 7. To move the hosts that the main process already has, set `REMOTE_SIGNAL_SPREAD_HOMES` to the home

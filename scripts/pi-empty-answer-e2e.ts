@@ -3,9 +3,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, agentProviderDescriptor, TURN_FAILURE_NOTICE_ITEM_TYPE } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+import { AGENT_PROVIDERS, agentProviderDescriptor, TURN_FAILURE_NOTICE_ITEM_TYPE } from "@zopb/contracts/ipc";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
@@ -14,8 +14,8 @@ import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecode
 import { providerSync } from "../src/backend/provider-client-effects";
 import { installFakeAgent } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-empty-answer-e2e");
-const root = await mkdtemp(join(tmpdir(), "openbot-pi-empty-answer-"));
+const OUT = resolve(import.meta.dirname, "../.zopb-build/pi-empty-answer-e2e");
+const root = await mkdtemp(join(tmpdir(), "zopb-pi-empty-answer-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const piDirectory = join(root, "pi-agent");
@@ -28,7 +28,7 @@ const NO_ANSWER = sourceText("error.provider.acpNoAnswer", { provider: DISPLAY_N
 const NO_ANSWER_AFTER_STEPS = sourceText("error.provider.stepsWithoutAnswer", { provider: DISPLAY_NAME });
 
 process.env.HOME = home;
-process.env.OPENBOT_PI_PATH = executable;
+process.env.ZOPB_PI_PATH = executable;
 process.env.PI_CODING_AGENT_DIR = piDirectory;
 mkdirSync(home, { recursive: true });
 mkdirSync(piDirectory, { recursive: true });
@@ -39,7 +39,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { HistoryTools } = await import("../src/backend/agent/history-tools");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 const { requireProviderDriver } = await import("../src/backend/provider-drivers");
 
 interface ClientEvents {
@@ -165,7 +165,7 @@ const promptEntries = (): { text: string; sessionFile: string }[] =>
     : [];
 const prompts = (): string[] => promptEntries().map((entry) => entry.text);
 
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -287,7 +287,7 @@ try {
   );
   await runCauseEffect(agents.stop());
   database.close();
-  const reopened = new OpenBotDatabase(userData);
+  const reopened = new ZopbDatabase(userData);
   await runCauseEffect(reopened.initialize());
   report.failureNotices.afterRestart = failureNotices(
     reopened.readConversationPage(agent.id, threadId, { type: "latest" }, 200).messages,

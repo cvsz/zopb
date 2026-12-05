@@ -1,4 +1,4 @@
-import type { ChatWindowTarget, DashboardWindowTarget, EmailWindowTarget } from "@openbot/contracts/ipc";
+import type { ChatWindowTarget, DashboardWindowTarget, EmailWindowTarget } from "@zopb/contracts/ipc";
 
 export function readChatWindowTarget(search: string): ChatWindowTarget | null {
   const query = new URLSearchParams(search);

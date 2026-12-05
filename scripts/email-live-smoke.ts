@@ -15,13 +15,13 @@ import {
   type EmailSyncStatus,
   type EmailThreadSummary,
   emailDomainOf,
-} from "@openbot/contracts/ipc";
-import { redactText, registerSecretValue } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { redactText, registerSecretValue } from "@zopb/logging";
 import { Effect } from "effect";
 import { createEmailService } from "../src/main/email/email-service";
 import type { SecretStorageCipher } from "../src/main/secret-storage-cipher";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/email-live-smoke");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/email-live-smoke");
 const ARRIVAL_TIMEOUT_MS = 120_000;
 const ARRIVAL_POLL_MS = 3_000;
 const CACHED_LIST_MS = 100;
@@ -89,7 +89,7 @@ async function main(): Promise<void> {
   const password = required("EMAIL_SMOKE_PASSWORD");
   registerSecretValue(password, { allowShort: true });
   const username = process.env.EMAIL_SMOKE_USERNAME || address;
-  const directory = await mkdtemp(join(tmpdir(), "openbot-email-smoke-"));
+  const directory = await mkdtemp(join(tmpdir(), "zopb-email-smoke-"));
   const fileBytes = randomBytes(48 * 1024);
   const filePath = join(directory, "smoke-file.bin");
   await writeFile(filePath, fileBytes);
@@ -140,7 +140,7 @@ async function main(): Promise<void> {
     });
   let service = makeService();
   const steps: Step[] = [];
-  const marker = `OpenBot smoke ${randomBytes(4).toString("hex")}`;
+  const marker = `Zopb smoke ${randomBytes(4).toString("hex")}`;
   const state: {
     account: EmailAccount | null;
     folders: EmailFolder[];
@@ -216,7 +216,7 @@ async function main(): Promise<void> {
       smtp &&
       (await step("add-account", async () => {
         const result = await Effect.runPromise(
-          service.addAccount({ address, name: "OpenBot Smoke", username, password, imap, smtp }),
+          service.addAccount({ address, name: "Zopb Smoke", username, password, imap, smtp }),
         );
         if (!result.ok) throw new Error(`add failed: ${result.error}`);
         state.account = result.account;
@@ -258,7 +258,7 @@ async function main(): Promise<void> {
         const second = await Effect.runPromise(
           service.addAccount({
             address: `second-${marker}@example.invalid`,
-            name: "OpenBot Smoke",
+            name: "Zopb Smoke",
             username: `second-${marker}@example.invalid`,
             password: marker,
             imap,
@@ -308,7 +308,7 @@ async function main(): Promise<void> {
             to: [address],
             cc: [address],
             subject: marker,
-            text: `${marker}\n\nThis message tests the OpenBot email client.`,
+            text: `${marker}\n\nThis message tests the Zopb email client.`,
             replyTo: null,
             attachments: [draftId],
           }),
@@ -384,7 +384,7 @@ async function main(): Promise<void> {
             to: [address],
             cc: [],
             subject: `Re: ${marker}`,
-            text: "Reply from the OpenBot email smoke.",
+            text: "Reply from the Zopb email smoke.",
             replyTo: first,
             attachments: [],
           }),
@@ -576,13 +576,13 @@ async function main(): Promise<void> {
         await apply({
           kind: "rule-set",
           accountId: accountId(),
-          address: "nobody@openbot-smoke.invalid",
+          address: "nobody@zopb-smoke.invalid",
           folderPath: state.smokeFolder,
         });
         await apply({
           kind: "rule-set",
           accountId: accountId(),
-          address: "nobody@openbot-smoke.invalid",
+          address: "nobody@zopb-smoke.invalid",
           folderPath: null,
         });
         return "set and removed";

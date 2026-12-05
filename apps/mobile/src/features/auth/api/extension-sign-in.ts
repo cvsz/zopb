@@ -9,7 +9,7 @@ import {
   type ExtensionSignInRequests,
   type ExtensionSignInSnooze,
   extensionSignInRequestPath,
-} from "@openbot/contracts/extension-sign-in";
+} from "@zopb/contracts/extension-sign-in";
 import { MobileAccountRequestError, type MobileSession, requestMobileAccount } from "@/features/auth/api/mobile-auth";
 import { currentText } from "@/shared/lib/text";
 

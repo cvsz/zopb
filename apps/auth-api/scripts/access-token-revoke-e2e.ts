@@ -14,7 +14,7 @@ const PROBE_WORKER = join(APP, "scripts", "access-token-revoke-worker.ts");
 const FILE_ROUTE_SHIM = join(APP, "scripts", "file-route-shim.ts");
 const MIGRATIONS = join(APP, "migrations");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
-const OUT = join(ROOT, ".openbot-build", "access-token-revoke");
+const OUT = join(ROOT, ".zopb-build", "access-token-revoke");
 const FAR_FUTURE = 4_102_444_800_000;
 const LIFETIME_MINUTES = 30;
 const LIFETIME_MS = LIFETIME_MINUTES * 60_000;
@@ -124,7 +124,7 @@ async function startWorker(): Promise<Unstable_DevWorker> {
       d1_databases: [
         {
           binding: "DB",
-          database_name: "openbot-auth",
+          database_name: "zopb-auth",
           database_id: "access-token-revoke-e2e",
           migrations_dir: MIGRATIONS,
         },
@@ -155,10 +155,10 @@ async function startWorker(): Promise<Unstable_DevWorker> {
   );
   const env = { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" };
   const wrangler = (args: string[]) => run(WRANGLER, args, { cwd: work, env, maxBuffer: 64 * 1024 * 1024 });
-  await wrangler(["d1", "migrations", "apply", "openbot-auth", "--local", "--persist-to", state, "-c", config]);
+  await wrangler(["d1", "migrations", "apply", "zopb-auth", "--local", "--persist-to", state, "-c", config]);
   const seed = join(work, "seed.sql");
   await writeFile(seed, seedSql());
-  await wrangler(["d1", "execute", "openbot-auth", "--local", "--persist-to", state, "-c", config, "--file", seed]);
+  await wrangler(["d1", "execute", "zopb-auth", "--local", "--persist-to", state, "-c", config, "--file", seed]);
   return unstable_dev(PROBE_WORKER, {
     config,
     persistTo: state,

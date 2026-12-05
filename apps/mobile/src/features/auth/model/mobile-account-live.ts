@@ -1,13 +1,13 @@
-import { ACCOUNT_LIVE_PATH, type AccountLivePresence, type AccountLiveTopic } from "@openbot/contracts/account-live";
-import { runTeamEffect } from "@openbot/team-client";
-import { type AccountAccessRequest, accountAccessTokens } from "@openbot/team-client/account-access-token";
-import { adoptAccountBookmark } from "@openbot/team-client/account-bookmark";
+import { ACCOUNT_LIVE_PATH, type AccountLivePresence, type AccountLiveTopic } from "@zopb/contracts/account-live";
+import { runTeamEffect } from "@zopb/team-client";
+import { type AccountAccessRequest, accountAccessTokens } from "@zopb/team-client/account-access-token";
+import { adoptAccountBookmark } from "@zopb/team-client/account-bookmark";
 import {
   type AccountLiveClient,
   type AccountLiveSocket,
   accountLivePresenceUrl,
   startAccountLiveClient,
-} from "@openbot/team-client/account-live";
+} from "@zopb/team-client/account-live";
 import { fetch } from "../../support/model/logged-fetch";
 
 interface MobileAccountLiveCredential {

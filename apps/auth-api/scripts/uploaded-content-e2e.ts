@@ -2,14 +2,14 @@ import { execFile } from "node:child_process";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import { unstable_dev } from "wrangler";
 import type { UploadedContentCheck } from "./uploaded-content-worker";
 
 const run = promisify(execFile);
 const APP = resolve(import.meta.dirname, "..");
 const ROOT = resolve(APP, "../..");
-const OUT = join(ROOT, ".openbot-build", "uploaded-content");
+const OUT = join(ROOT, ".zopb-build", "uploaded-content");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const PROBE_WORKER = join(APP, "scripts", "uploaded-content-worker.ts");
 
@@ -32,7 +32,7 @@ await writeFile(
     d1_databases: [
       {
         binding: "DB",
-        database_name: "openbot-auth",
+        database_name: "zopb-auth",
         database_id: "uploaded-content-e2e",
         migrations_dir: join(APP, "migrations"),
       },
@@ -43,7 +43,7 @@ await writeFile(
     })),
   }),
 );
-await run(WRANGLER, ["d1", "migrations", "apply", "openbot-auth", "--local", "--persist-to", state, "-c", config], {
+await run(WRANGLER, ["d1", "migrations", "apply", "zopb-auth", "--local", "--persist-to", state, "-c", config], {
   cwd: work,
   env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" },
   maxBuffer: 64 * 1024 * 1024,

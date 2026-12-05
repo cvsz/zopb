@@ -7,8 +7,8 @@ import {
   MessageCircleQuestionMark,
   Plus,
   Puzzle,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { createSignal, Show } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { AgentNewChatDialog } from "./AgentNewChatDialog";

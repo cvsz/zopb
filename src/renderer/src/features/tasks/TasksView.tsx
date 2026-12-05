@@ -2,8 +2,8 @@ import {
   expandAttachmentReferences,
   removeAttachmentReferences,
   serializeAttachmentReference,
-} from "@openbot/contracts/attachment-references";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+} from "@zopb/contracts/attachment-references";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type {
   AgentApproval,
   AgentTask,
@@ -14,21 +14,21 @@ import type {
   ConversationSnapshot,
   DraftAttachment,
   ResponseStyle,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { plainTaskTitle, taskApproval } from "@openbot/team-client/agent-tasks";
-import { retryOperationIds } from "@openbot/team-client/retry-operation-id";
-import type { AgentMessage, AgentProfile } from "@openbot/ui/data";
-import type { AgentTaskWait } from "@openbot/ui/features/conversation/AgentTasks";
-import type { AttachmentDownloads, AttachmentMediaSource } from "@openbot/ui/features/conversation/AttachmentCards";
-import type { ComposerPasteResult, ComposerSelection } from "@openbot/ui/features/conversation/ComposerEditor";
-import type { MediaApprovalControls } from "@openbot/ui/features/conversation/MediaApprovalCard";
-import type { SendShortcut } from "@openbot/ui/features/conversation/send-shortcut";
-import { AgentThreadView, type AgentThreadVoice } from "@openbot/ui/features/conversation/threads/AgentThreadView";
-import { TaskAnswerCard, TaskPanel } from "@openbot/ui/features/tasks/TaskPanel";
-import { TASKS_SIDE_DEFAULT, TASKS_SIDE_MIN, TasksPage, type TasksVoice } from "@openbot/ui/features/tasks/TasksPage";
-import { currentText } from "@openbot/ui/text";
-import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
+} from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
+import { plainTaskTitle, taskApproval } from "@zopb/team-client/agent-tasks";
+import { retryOperationIds } from "@zopb/team-client/retry-operation-id";
+import type { AgentMessage, AgentProfile } from "@zopb/ui/data";
+import type { AgentTaskWait } from "@zopb/ui/features/conversation/AgentTasks";
+import type { AttachmentDownloads, AttachmentMediaSource } from "@zopb/ui/features/conversation/AttachmentCards";
+import type { ComposerPasteResult, ComposerSelection } from "@zopb/ui/features/conversation/ComposerEditor";
+import type { MediaApprovalControls } from "@zopb/ui/features/conversation/MediaApprovalCard";
+import type { SendShortcut } from "@zopb/ui/features/conversation/send-shortcut";
+import { AgentThreadView, type AgentThreadVoice } from "@zopb/ui/features/conversation/threads/AgentThreadView";
+import { TaskAnswerCard, TaskPanel } from "@zopb/ui/features/tasks/TaskPanel";
+import { TASKS_SIDE_DEFAULT, TASKS_SIDE_MIN, TasksPage, type TasksVoice } from "@zopb/ui/features/tasks/TasksPage";
+import { currentText } from "@zopb/ui/text";
+import { appendVoiceTranscript } from "@zopb/ui/voice-recording";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,
@@ -61,8 +61,8 @@ import { createPageHeaderFrame } from "../window/page-header-frame";
 import type { TaskEvent, TasksSource } from "./tasks-port";
 
 const UNDO_MS = 6_000;
-const TASK_AGENT_STORAGE_KEY = "openbot:task-agent:v1";
-const TASK_PANEL_WIDTH_STORAGE_KEY = "openbot:task-panel-width";
+const TASK_AGENT_STORAGE_KEY = "zopb:task-agent:v1";
+const TASK_PANEL_WIDTH_STORAGE_KEY = "zopb:task-panel-width";
 
 export interface TasksVoiceControls {
   serverId: () => string;

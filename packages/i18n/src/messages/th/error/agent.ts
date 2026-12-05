@@ -4,27 +4,27 @@ import type { messages as source } from "../../en/error/agent";
 export const messages = {
   "error.agent.historyUnavailable": "ประวัติใช้ไม่ได้สำหรับคำขอนี้ อ่านประวัติล่าสุดอีกครั้ง หรือใช้ channel_history สำหรับงานในช่อง",
   "error.agent.historyArgumentsInvalid":
-    "อาร์กิวเมนต์ของประวัติไม่ถูกต้อง: {detail} แก้ไขอาร์กิวเมนต์แล้วลองอีกครั้ง openbot.tool_describe จะให้สคีมา",
+    "อาร์กิวเมนต์ของประวัติไม่ถูกต้อง: {detail} แก้ไขอาร์กิวเมนต์แล้วลองอีกครั้ง zopb.tool_describe จะให้สคีมา",
   "error.agent.toolRequestInvalid": "อาร์กิวเมนต์สำหรับค้นหาเครื่องมือไม่ถูกต้อง ใช้สคีมาที่ประกาศไว้และชื่อเครื่องมือแบบเต็มดั้งเดิม",
   "error.agent.toolCallArgumentsNotObject":
     "เครื่องมือไม่ได้ทำงาน ใน tool_call ค่า arguments ต้องเป็นออบเจ็กต์ JSON ไม่ใช่ข้อความ ส่งการเรียกอีกครั้งโดยให้ arguments เป็นออบเจ็กต์",
   "error.agent.toolCallDiscoveryTool":
-    "เครื่องมือไม่ได้ทำงาน tool_call เรียกใช้ openbot.tool_search หรือ openbot.tool_describe ไม่ได้ ให้เรียกเครื่องมือเหล่านั้นโดยตรงด้วยอาร์กิวเมนต์เดิม",
+    "เครื่องมือไม่ได้ทำงาน tool_call เรียกใช้ zopb.tool_search หรือ zopb.tool_describe ไม่ได้ ให้เรียกเครื่องมือเหล่านั้นโดยตรงด้วยอาร์กิวเมนต์เดิม",
   "error.agent.toolCallEnvelopeKeys":
     "เครื่องมือไม่ได้ทำงาน tool_call รับเฉพาะ name และ arguments ใส่อาร์กิวเมนต์ของเครื่องมือใน arguments เป็นออบเจ็กต์ แล้วส่งการเรียกอีกครั้ง",
   "error.agent.toolCallMissingName":
-    "เครื่องมือไม่ได้ทำงาน tool_call ไม่มี name ใส่ชื่อแบบเต็มที่ tool_search ให้ไว้ใน name เช่น openbot.history_read แล้วส่งการเรียกอีกครั้ง",
+    "เครื่องมือไม่ได้ทำงาน tool_call ไม่มี name ใส่ชื่อแบบเต็มที่ tool_search ให้ไว้ใน name เช่น zopb.history_read แล้วส่งการเรียกอีกครั้ง",
   "error.agent.toolCallUnknownTool":
-    "เครื่องมือไม่ได้ทำงาน tool_call ไม่พบเครื่องมือชื่อนี้ ใช้ชื่อแบบเต็มที่ตรงกับที่ tool_search ให้ไว้ เช่น openbot_browser.snapshot",
+    "เครื่องมือไม่ได้ทำงาน tool_call ไม่พบเครื่องมือชื่อนี้ ใช้ชื่อแบบเต็มที่ตรงกับที่ tool_search ให้ไว้ เช่น zopb_browser.snapshot",
   "error.agent.toolCallUnknownToolSuggest":
     "เครื่องมือไม่ได้ทำงาน tool_call ไม่พบเครื่องมือชื่อนี้ ชื่อแบบเต็มอาจเป็น {name} หากใช่ ให้ส่งการเรียกอีกครั้งด้วยชื่อนั้น",
   "error.agent.toolCallNullValue":
     "เครื่องมือไม่ได้ทำงาน {name} ต้องการออบเจ็กต์หรือรายการที่ {paths} แต่แต่ละรายการเหล่านี้มาถึงเป็น null ส่งการเรียกอีกครั้งและให้แต่ละรายการเป็นสตริงที่มี JSON ของรายการนั้น",
   "error.agent.toolDescribeUnknownNames":
-    "tool_describe ไม่พบเครื่องมือ OpenBot ชื่อ {names} เครื่องมือนี้อธิบายเฉพาะเครื่องมือ OpenBot และเครื่องมือเบราว์เซอร์ที่ openbot.tool_search แสดงรายการไว้ ไม่ใช่เครื่องมือ MCP",
+    "tool_describe ไม่พบเครื่องมือ Zopb ชื่อ {names} เครื่องมือนี้อธิบายเฉพาะเครื่องมือ Zopb และเครื่องมือเบราว์เซอร์ที่ zopb.tool_search แสดงรายการไว้ ไม่ใช่เครื่องมือ MCP",
   "error.agent.toolDescribeDiscoveryNames": "เรียก {names} โดยตรง tool_describe ไม่อธิบายเครื่องมือสำหรับค้นหา",
   "error.agent.routineScheduleArgumentsInvalid":
-    "กำหนดการของงานประจำไม่ถูกต้อง: {detail} แก้ไขกำหนดการแล้วลองอีกครั้ง openbot.tool_describe จะให้สคีมา",
+    "กำหนดการของงานประจำไม่ถูกต้อง: {detail} แก้ไขกำหนดการแล้วลองอีกครั้ง zopb.tool_describe จะให้สคีมา",
   "error.agent.approvalWhileDeleting": "ไม่สามารถอนุมัติได้ขณะที่กำลังลบเอเจนต์",
   "error.agent.accessLocalOnly": "เปลี่ยนการเข้าถึงของเอเจนต์ได้เฉพาะบนคอมพิวเตอร์ที่เรียกใช้เอเจนต์เท่านั้น",
   "error.agent.duplicateCleanupFailed": "ทำสำเนาเอเจนต์ไม่สำเร็จ และนำสำเนาที่ไม่สมบูรณ์ออกไม่ได้",
@@ -41,7 +41,7 @@ export const messages = {
   "error.agent.promptAnswersTooLong": "คำตอบของพรอมต์ยาวเกินไป",
   "error.agent.gone": "เอเจนต์นี้ไม่มีอยู่แล้ว",
   "error.agent.instructionsTooLarge": "ไฟล์คำสั่งใหญ่เกินกว่าจะเปิดที่นี่ได้ ย่อให้สั้นลงในโปรแกรมแก้ไขข้อความ",
-  "error.agent.instructionsOutside": "ไฟล์คำสั่งลิงก์ไปยังตำแหน่งนอกเวิร์กสเปซของเอเจนต์ OpenBot จึงไม่เปิดไฟล์นี้",
+  "error.agent.instructionsOutside": "ไฟล์คำสั่งลิงก์ไปยังตำแหน่งนอกเวิร์กสเปซของเอเจนต์ Zopb จึงไม่เปิดไฟล์นี้",
   "error.agent.instructionsReadFailed": "อ่านไฟล์คำสั่งไม่สำเร็จ",
   "error.agent.instructionsSaveFailed": "บันทึกไฟล์คำสั่งไม่สำเร็จ",
   "error.agent.profileGenerationBusy": "การสร้างโปรไฟล์ไม่ว่างอยู่ ลองอีกครั้งในอีกสักครู่",
@@ -91,25 +91,25 @@ export const messages = {
   "error.agent.hostLimit": "โฮสต์หนึ่งมีเอเจนต์ได้สูงสุด {limit} ตัว",
   "error.agent.changedWhileDuplicating": "เอเจนต์เปลี่ยนแปลงระหว่างทำสำเนา ลองอีกครั้ง",
   "error.agent.duplicatedAgentGone": "เอเจนต์ที่ทำสำเนาไม่มีอยู่แล้ว",
-  "error.agent.stateCorrupt": "สถานะของเอเจนต์เสียหายหรือมาจาก OpenBot เวอร์ชันที่ใหม่กว่า จึงไม่เขียนทับ",
-  "error.agent.oldRoleField": "โปรไฟล์เอเจนต์ที่จัดเก็บไว้ใช้ฟิลด์ role แบบเก่า อัปเดตข้อมูลก่อนเริ่ม OpenBot",
+  "error.agent.stateCorrupt": "สถานะของเอเจนต์เสียหายหรือมาจาก Zopb เวอร์ชันที่ใหม่กว่า จึงไม่เขียนทับ",
+  "error.agent.oldRoleField": "โปรไฟล์เอเจนต์ที่จัดเก็บไว้ใช้ฟิลด์ role แบบเก่า อัปเดตข้อมูลก่อนเริ่ม Zopb",
   "error.agent.duplicateIds": "สถานะของเอเจนต์มี ID เอเจนต์ซ้ำกัน จึงไม่เขียนทับ",
-  "error.agent.copyNameFailed": "OpenBot สร้างชื่อที่ไม่ซ้ำสำหรับสำเนาเอเจนต์ไม่สำเร็จ",
+  "error.agent.copyNameFailed": "Zopb สร้างชื่อที่ไม่ซ้ำสำหรับสำเนาเอเจนต์ไม่สำเร็จ",
   "error.agent.endpointRemoved": "เอนด์พอยต์ที่เอเจนต์นี้ใช้ถูกนำออกแล้ว เลือกโมเดลอื่นให้เอเจนต์นี้",
-  "error.agent.turnStalled": "{provider} หยุดตอบสนอง OpenBot จึงจบรอบนี้ ส่งข้อความอีกครั้ง หรือเลือกโมเดลอื่น",
-  "error.agent.stepStalled": "ขั้นตอน “{detail}” ไม่มีความคืบหน้าเป็นเวลานาน OpenBot จึงจบรอบนี้ ส่งข้อความอีกครั้ง",
+  "error.agent.turnStalled": "{provider} หยุดตอบสนอง Zopb จึงจบรอบนี้ ส่งข้อความอีกครั้ง หรือเลือกโมเดลอื่น",
+  "error.agent.stepStalled": "ขั้นตอน “{detail}” ไม่มีความคืบหน้าเป็นเวลานาน Zopb จึงจบรอบนี้ ส่งข้อความอีกครั้ง",
   "error.agent.promptCancelled": "{provider} ยกเลิกข้อความนี้ก่อนที่จะเริ่ม ส่งข้อความอีกครั้ง",
-  "error.agent.toolLoopStopped": "{provider} ทำขั้นตอนที่ล้มเหลวซ้ำหลายครั้ง OpenBot จึงหยุดรอบนี้ ส่งข้อความอีกครั้ง หรือเลือกโมเดลอื่น",
-  "error.agent.repeatedStepStopped": "{provider} ทำขั้นตอนเดิมซ้ำหลายครั้ง OpenBot จึงหยุดรอบนี้ ส่งข้อความอีกครั้ง หรือเลือกโมเดลอื่น",
+  "error.agent.toolLoopStopped": "{provider} ทำขั้นตอนที่ล้มเหลวซ้ำหลายครั้ง Zopb จึงหยุดรอบนี้ ส่งข้อความอีกครั้ง หรือเลือกโมเดลอื่น",
+  "error.agent.repeatedStepStopped": "{provider} ทำขั้นตอนเดิมซ้ำหลายครั้ง Zopb จึงหยุดรอบนี้ ส่งข้อความอีกครั้ง หรือเลือกโมเดลอื่น",
   "error.agent.answerCutOff": "เอเจนต์หยุดก่อนตอบเสร็จ คำตอบจึงไม่สมบูรณ์ ส่งข้อความอีกครั้ง",
   "error.agent.compactionConnectionLost":
     "การเชื่อมต่อหยุดลงระหว่างที่เอเจนต์ย่อบริบท งานจึงหยุด ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณ แล้วส่งข้อความเพื่อดำเนินการต่อ",
   "error.agent.compactionConnectionLostAddress":
     "การเชื่อมต่อหยุดลงระหว่างที่เอเจนต์ย่อบริบท งานจึงหยุด ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณ และตรวจสอบด้วยว่า {variable} ในส่วนตัวแปรของการตั้งค่า {provider} เป็นที่อยู่ API ของบริการโมเดลของคุณ ซึ่งมักลงท้ายด้วย /v1 แล้วส่งข้อความ",
   "error.agent.compactionLoopStopped":
-    "{provider} ย่อบริบทซ้ำแล้วซ้ำอีก และทุกครั้งบริบทยังเต็มเกินกว่าจะทำงานต่อได้ OpenBot จึงหยุดรอบนี้ ปิดเซิร์ฟเวอร์ MCP หรือการควบคุมคอมพิวเตอร์ที่เอเจนต์นี้ไม่ต้องใช้ แล้วส่งข้อความ หากคุณหรือเอเจนต์ได้เปลี่ยนเวลาที่ {provider} ย่อบริบท ให้เลิกทำการเปลี่ยนแปลงนั้น",
+    "{provider} ย่อบริบทซ้ำแล้วซ้ำอีก และทุกครั้งบริบทยังเต็มเกินกว่าจะทำงานต่อได้ Zopb จึงหยุดรอบนี้ ปิดเซิร์ฟเวอร์ MCP หรือการควบคุมคอมพิวเตอร์ที่เอเจนต์นี้ไม่ต้องใช้ แล้วส่งข้อความ หากคุณหรือเอเจนต์ได้เปลี่ยนเวลาที่ {provider} ย่อบริบท ให้เลิกทำการเปลี่ยนแปลงนั้น",
   "error.agent.compactionRepeatStopped":
-    "{provider} ต้องย่อแชตนี้ซ้ำแล้วซ้ำอีกในรอบเดียว เพราะไฟล์หรือผลลัพธ์ของเครื่องมือไม่พอดีกับหน้าต่างบริบทของโมเดล OpenBot จึงหยุดรอบนี้ ขอให้เอเจนต์อ่านไฟล์ทีละส่วนที่เล็กลง หรือเลือกโมเดลที่มีหน้าต่างบริบทใหญ่กว่า",
+    "{provider} ต้องย่อแชตนี้ซ้ำแล้วซ้ำอีกในรอบเดียว เพราะไฟล์หรือผลลัพธ์ของเครื่องมือไม่พอดีกับหน้าต่างบริบทของโมเดล Zopb จึงหยุดรอบนี้ ขอให้เอเจนต์อ่านไฟล์ทีละส่วนที่เล็กลง หรือเลือกโมเดลที่มีหน้าต่างบริบทใหญ่กว่า",
   "error.agent.selectedGone": "เอเจนต์ที่เลือกไม่มีอยู่แล้ว",
   "error.agent.profileEndpointsChanged": "เอนด์พอยต์ที่กำหนดเองเปลี่ยนไประหว่างการสร้าง ลองอีกครั้ง",
   "error.agent.profileInvalid": "ผู้ให้บริการส่งโปรไฟล์ที่ไม่ถูกต้องกลับมา ลองปรับพรอมต์ของคุณ",
@@ -124,18 +124,18 @@ export const messages = {
   "error.agent.stopBeforeDelete": "หยุดเอเจนต์และยกเลิกข้อความในคิวก่อนลบเอเจนต์",
   "error.agent.deleteIncomplete": "นำข้อมูลเอเจนต์ออกได้ไม่ครบ ลองลบเอเจนต์อีกครั้ง",
   "error.agent.deleteFolderInUse":
-    "งานของเอเจนต์อื่นยังใช้โฟลเดอร์ของเอเจนต์นี้อยู่ ลบเอเจนต์นี้อีกครั้งเมื่องานนั้นเสร็จ หรือหลังจากเริ่ม OpenBot ใหม่",
+    "งานของเอเจนต์อื่นยังใช้โฟลเดอร์ของเอเจนต์นี้อยู่ ลบเอเจนต์นี้อีกครั้งเมื่องานนั้นเสร็จ หรือหลังจากเริ่ม Zopb ใหม่",
   "error.agent.deleteFolderLocked":
     "โปรแกรมอื่นยังใช้โฟลเดอร์ของเอเจนต์นี้อยู่ เช่น โปรแกรมที่เอเจนต์เปิดไว้ ปิดโปรแกรมนั้นหรือรีสตาร์ตคอมพิวเตอร์ที่เรียกใช้เอเจนต์นี้ แล้วลบเอเจนต์อีกครั้ง",
   "error.agent.deleteFolderNoPermission":
-    "OpenBot ไม่มีสิทธิ์ลบไฟล์บางไฟล์ในโฟลเดอร์ของเอเจนต์นี้ ขอให้ผู้ดูแลระบบของคอมพิวเตอร์ที่เรียกใช้เอเจนต์นี้ลบไฟล์เหล่านั้น แล้วลบเอเจนต์อีกครั้ง",
-  "error.agent.deleteWhenFolderFree": "งานของเอเจนต์อื่นยังใช้โฟลเดอร์ของเอเจนต์นี้อยู่ OpenBot จะลบเอเจนต์นี้เมื่องานนั้นเสร็จ",
+    "Zopb ไม่มีสิทธิ์ลบไฟล์บางไฟล์ในโฟลเดอร์ของเอเจนต์นี้ ขอให้ผู้ดูแลระบบของคอมพิวเตอร์ที่เรียกใช้เอเจนต์นี้ลบไฟล์เหล่านั้น แล้วลบเอเจนต์อีกครั้ง",
+  "error.agent.deleteWhenFolderFree": "งานของเอเจนต์อื่นยังใช้โฟลเดอร์ของเอเจนต์นี้อยู่ Zopb จะลบเอเจนต์นี้เมื่องานนั้นเสร็จ",
   "error.agent.duplicationBusy": "กำลังทำสำเนาเอเจนต์นี้อยู่แล้ว",
   "error.agent.waitBeforeDuplicate": "รอให้เอเจนต์ทำงานเสร็จและล้างคิวก่อนทำสำเนา",
   "error.agent.saveOtherAgent": "การบันทึกนี้เป็นของเอเจนต์อื่น",
   "error.agent.savedGone": "เอเจนต์ที่บันทึกไว้ไม่มีอยู่แล้ว",
-  "error.agent.storedProfileUnreadable": "โปรไฟล์เอเจนต์ที่จัดเก็บไว้มีค่า “{field}” ที่อ่านไม่ได้ อัปเดตข้อมูลก่อนเริ่ม OpenBot",
-  "error.agent.storedProfileUnreadableId": "โปรไฟล์เอเจนต์ที่จัดเก็บไว้ {id} มีค่า “{field}” ที่อ่านไม่ได้ อัปเดตข้อมูลก่อนเริ่ม OpenBot",
+  "error.agent.storedProfileUnreadable": "โปรไฟล์เอเจนต์ที่จัดเก็บไว้มีค่า “{field}” ที่อ่านไม่ได้ อัปเดตข้อมูลก่อนเริ่ม Zopb",
+  "error.agent.storedProfileUnreadableId": "โปรไฟล์เอเจนต์ที่จัดเก็บไว้ {id} มีค่า “{field}” ที่อ่านไม่ได้ อัปเดตข้อมูลก่อนเริ่ม Zopb",
   "error.agent.queueEditRejected": "การแก้ไขคิวถูกปฏิเสธ: {reason}",
   "error.agent.computerUseLocalOnly": "เปลี่ยนการควบคุมคอมพิวเตอร์ได้เฉพาะบนคอมพิวเตอร์ที่เรียกใช้เอเจนต์เท่านั้น",
   "error.agent.automationLocalOnly": "อนุญาตสคริปต์ในเครื่องได้เฉพาะบนคอมพิวเตอร์ที่เรียกใช้เอเจนต์เท่านั้น",
@@ -165,7 +165,7 @@ export const messages = {
     "เซิร์ฟเวอร์นี้มีหน่วยความจำเหลือน้อย ข้อความของคุณจะรอในคิวและเริ่มเมื่อมีหน่วยความจำว่าง แพ็กเกจที่ใหญ่กว่าจะให้หน่วยความจำแก่เซิร์ฟเวอร์มากขึ้น",
   "error.agent.lowMemoryServer": "เซิร์ฟเวอร์นี้มีหน่วยความจำเหลือน้อย ข้อความของคุณจะรอในคิวและเริ่มเมื่อมีหน่วยความจำว่าง",
   "error.agent.workspaceOnlyToolMissing":
-    "“เฉพาะเวิร์กสเปซ” ต้องใช้ {tool} ซึ่ง OpenBot ไม่พบ ติดตั้งเครื่องมือนี้ หรือเลือก “เข้าถึงเต็มรูปแบบ” ในการตั้งค่าเอเจนต์",
+    "“เฉพาะเวิร์กสเปซ” ต้องใช้ {tool} ซึ่ง Zopb ไม่พบ ติดตั้งเครื่องมือนี้ หรือเลือก “เข้าถึงเต็มรูปแบบ” ในการตั้งค่าเอเจนต์",
   "error.agent.codexSandboxUnavailable":
     "“เฉพาะเวิร์กสเปซ” ต้องใช้แซนด์บ็อกซ์ของ Codex ซึ่ง Codex เริ่มบนคอมพิวเตอร์เครื่องนี้ไม่ได้ คำสั่งของเอเจนต์จึงล้มเหลว เลือก “ถามก่อน” หรือ “เข้าถึงเต็มรูปแบบ” ในการตั้งค่าเอเจนต์",
   "error.agent.codexSandboxLinkRefused":
@@ -181,7 +181,7 @@ export const messages = {
   "error.agent.screenCaptureShared": "การจับภาพหน้าจอใช้ไม่ได้ในบทสนทนา Slack, Discord หรือ Telegram เพราะคนอื่นจะได้รับไฟล์ภาพ",
   "error.agent.screenCaptureDeclined": "ผู้ใช้ไม่อนุญาตการจับภาพหน้าจอนี้ ไม่มีการจับภาพใด ๆ",
   "error.agent.creditMediaDeclined": "ผู้ใช้ไม่อนุญาตการสร้างนี้ ไม่มีการใช้เครดิต",
-  "error.agent.creditMediaNotSaved": "สร้างไฟล์แล้ว แต่ OpenBot บันทึกไฟล์ในแชทไม่สำเร็จ",
+  "error.agent.creditMediaNotSaved": "สร้างไฟล์แล้ว แต่ Zopb บันทึกไฟล์ในแชทไม่สำเร็จ",
   "error.agent.mcpServerDeclined": "ผู้ใช้ไม่อนุญาตการเปลี่ยนเซิร์ฟเวอร์ MCP นี้ ไม่มีสิ่งใดเปลี่ยนแปลง",
   "error.agent.mcpToolDeclined": "ผู้ใช้ไม่อนุญาตการเรียกเครื่องมือ MCP นี้ เครื่องมือไม่ได้ทำงาน",
   "error.agent.mcpServerNotSaved": "เซิร์ฟเวอร์ MCP ไม่ตอบกลับ จึงไม่ได้บันทึก {error}",
@@ -190,9 +190,9 @@ export const messages = {
   "error.agent.mcpServerHeadersNeedHttp":
     "เซิร์ฟเวอร์ MCP {name} เรียกใช้คำสั่งในเครื่อง จึงไม่รับเฮดเดอร์ ขอให้ผู้ใช้ป้อนคีย์ใน มาร์เก็ตเพลส, แอป, {name}",
   "error.agent.mcpServerHeadersNeedPerson":
-    "เฉพาะผู้ใช้ของ OpenBot นี้ในแชทกับคุณเท่านั้นที่ให้คีย์ของเซิร์ฟเวอร์ MCP {name} ได้ ขอให้ผู้ใช้ป้อนคีย์ใน มาร์เก็ตเพลส, แอป, {name}",
+    "เฉพาะผู้ใช้ของ Zopb นี้ในแชทกับคุณเท่านั้นที่ให้คีย์ของเซิร์ฟเวอร์ MCP {name} ได้ ขอให้ผู้ใช้ป้อนคีย์ใน มาร์เก็ตเพลส, แอป, {name}",
   "error.agent.mcpServerBuiltIn":
-    "{name} เป็นส่วนหนึ่งของ OpenBot เครื่องมือ MCP จึงทดสอบ เปิดหรือปิด หรือนำออกไม่ได้ ผู้ใช้ควบคุมได้บนคอมพิวเตอร์ที่เรียกใช้ OpenBot: การเชื่อมต่อ GitHub ใน มาร์เก็ตเพลส, แอป, GitHub และการควบคุมคอมพิวเตอร์ใน การตั้งค่า, ควบคุมคอมพิวเตอร์",
+    "{name} เป็นส่วนหนึ่งของ Zopb เครื่องมือ MCP จึงทดสอบ เปิดหรือปิด หรือนำออกไม่ได้ ผู้ใช้ควบคุมได้บนคอมพิวเตอร์ที่เรียกใช้ Zopb: การเชื่อมต่อ GitHub ใน มาร์เก็ตเพลส, แอป, GitHub และการควบคุมคอมพิวเตอร์ใน การตั้งค่า, ควบคุมคอมพิวเตอร์",
   "error.agent.mcpServerUnknown": "ไม่มีเซิร์ฟเวอร์ MCP ชื่อ {name} เรียก list_mcp_servers เพื่อดูชื่อ",
   "error.agent.screenCaptureWindowMissing": "หน้าต่างนั้นไม่ได้เปิดอยู่ตอนนี้ เรียก list_capture_sources เพื่อรับ ID หน้าต่างปัจจุบัน",
   "error.agent.screenCaptureDisplayMissing":
@@ -200,9 +200,9 @@ export const messages = {
   "error.agent.screenCaptureRegionOutside":
     "พื้นที่ไม่ได้อยู่ภายในจอแสดงผลเดียว ใช้จุดบนเดสก์ท็อปภายในขอบเขตของจอแสดงผลเดียวจาก list_capture_sources",
   "error.agent.screenCapturePermissionMissing":
-    "OpenBot ไม่มีสิทธิ์บันทึกหน้าจอ ขอให้ผู้ใช้เปิด System Settings > Privacy & Security > Screen & System Audio Recording แล้วเปิด OpenBot จากนั้นออกและเปิด OpenBot อีกครั้ง",
+    "Zopb ไม่มีสิทธิ์บันทึกหน้าจอ ขอให้ผู้ใช้เปิด System Settings > Privacy & Security > Screen & System Audio Recording แล้วเปิด Zopb จากนั้นออกและเปิด Zopb อีกครั้ง",
   "error.agent.screenCaptureListPermission":
-    "OpenBot ยังไม่มีสิทธิ์บันทึกหน้าจอ จึงแสดงรายการหน้าต่างไม่ได้ หากต้องการจับภาพจอแสดงผล ให้เรียก capture_screen ด้วย target screen ผู้ใช้จะอนุมัติการจับภาพก่อน แล้ว macOS อาจขอสิทธิ์จากผู้ใช้",
+    "Zopb ยังไม่มีสิทธิ์บันทึกหน้าจอ จึงแสดงรายการหน้าต่างไม่ได้ หากต้องการจับภาพจอแสดงผล ให้เรียก capture_screen ด้วย target screen ผู้ใช้จะอนุมัติการจับภาพก่อน แล้ว macOS อาจขอสิทธิ์จากผู้ใช้",
   "error.agent.screenCaptureEmptyWindows":
     "Windows ให้ภาพว่างเปล่า ขอให้ผู้ใช้ปลดล็อกคอมพิวเตอร์และปิดเนื้อหาที่มีการป้องกัน นโยบายขององค์กรก็อาจหยุดการจับภาพหน้าจอได้เช่นกัน",
   "error.agent.screenCaptureFailed": "จับภาพหน้าจอไม่สำเร็จ ลองอีกครั้ง",

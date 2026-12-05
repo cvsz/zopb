@@ -1,6 +1,6 @@
 import { tintRamp } from "@norbert_bodziony/bloub/plush";
-import type { BloubAvatarProfile, SupportedAvatarSilhouetteId } from "@openbot/ui/bloub-avatar";
-import openBotMark from "../../assets/felt-card/openbot-mark.svg?url";
+import type { BloubAvatarProfile, SupportedAvatarSilhouetteId } from "@zopb/ui/bloub-avatar";
+import zopbMark from "../../assets/felt-card/zopb-mark.svg?url";
 
 const WORLDS = import.meta.glob<string>("../../assets/felt-card/world/*.webp", {
   eager: true,
@@ -58,7 +58,7 @@ export async function loadFeltCardArt(profile: BloubAvatarProfile): Promise<Felt
     loadUrl(worldUrl),
     loadUrl(bodyUrl),
     loadUrl(eyesUrl),
-    loadUrl(openBotMark),
+    loadUrl(zopbMark),
   ]);
   return {
     world,

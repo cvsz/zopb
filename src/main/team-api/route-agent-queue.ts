@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   isAgentModelChoice,
   type QueueDelivery,
@@ -7,15 +7,15 @@ import {
   type RetryTurnInput,
   type SteerQueuedMessageInput,
   type UpdateQueuedMessageInput,
-} from "@openbot/contracts/ipc";
-import { TEAM_QUEUE_WINDOW_CAPABILITY } from "@openbot/contracts/team-protocol/current";
+} from "@zopb/contracts/ipc";
+import { TEAM_QUEUE_WINDOW_CAPABILITY } from "@zopb/contracts/team-protocol/current";
 import {
   decodeQueueEditRequest,
   QueueEditRejectedError,
   TEAM_QUEUE_EDIT_CAPABILITY,
-} from "@openbot/contracts/team-protocol/queue-edit-v1";
-import { SYNC_LIMITS } from "@openbot/contracts/team-protocol/sync-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/team-protocol/queue-edit-v1";
+import { SYNC_LIMITS } from "@zopb/contracts/team-protocol/sync-v1";
+import { sourceText } from "@zopb/i18n/source";
 import { SteerUnsupportedError } from "../../backend/agent/queue-controls";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents } from "./dependencies";

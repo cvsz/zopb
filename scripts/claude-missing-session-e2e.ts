@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, type AgentSummary, defaultProviderModel } from "@openbot/contracts/ipc";
+import { AGENT_PROVIDERS, type AgentSummary, defaultProviderModel } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
@@ -18,8 +18,8 @@ import {
 import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-missing-session-e2e");
-const root = await mkdtemp(join(tmpdir(), "openbot-claude-missing-session-"));
+const OUT = resolve(import.meta.dirname, "../.zopb-build/claude-missing-session-e2e");
+const root = await mkdtemp(join(tmpdir(), "zopb-claude-missing-session-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const spawnLog = join(root, "claude-spawns.jsonl");
@@ -29,7 +29,7 @@ const CLAUDE_MODEL = defaultProviderModel("claude");
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.ZOPB_CLAUDE_PATH = claudeExecutable;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
@@ -37,7 +37,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -235,7 +235,7 @@ async function settle<T>(label: string, read: () => T | null | undefined | false
 }
 
 await writeFile(claudeExecutable, STAND_IN_CLAUDE, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const startService = () =>
@@ -306,7 +306,7 @@ async function checkRecovery(label: string, agentId: string, lost: string) {
   const replacement = activeSession(agentId);
   check(`${label}: the message after the lost session completes`, first.status === "completed", first);
   check(
-    `${label}: OpenBot tried to resume the lost session once`,
+    `${label}: Zopb tried to resume the lost session once`,
     firstSpawns.filter((spawn) => spawn.resume === lost).length === 1,
     { spawns: firstSpawns },
   );

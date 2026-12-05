@@ -17,10 +17,10 @@ import {
   type McpServerConfig,
   type ResponseStyle,
   workspaceAccessEnforced,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger } from "@zopb/logging";
 import { Deferred, Effect, Result, Schema, Semaphore } from "effect";
 import { type AgentClient, type AgentProvider, ProviderStoppedError } from "../agent-client";
 import type { AgentStore } from "../agent-store";
@@ -104,7 +104,7 @@ import {
   workspaceExcludedFolders,
 } from "./workspace-sandbox";
 
-const logger = createOpenBotLogger("thread-lifecycle");
+const logger = createZopbLogger("thread-lifecycle");
 
 const CODEX_MCP_ADAPTER_VERSION = 10;
 
@@ -115,7 +115,7 @@ const RUNTIME_RELOADED_ON_RESUME: ReadonlySet<AgentProvider> = new Set(["claude"
 export type RuntimeRefreshTiming = "now" | "after-background-work";
 
 type CodexToolApprovals = Array<[string, DynamicRecord]>;
-const SESSION_NAME_PREFIX = "OpenBot · ";
+const SESSION_NAME_PREFIX = "Zopb · ";
 
 interface InstructionsFileInPrompt {
   fileName: PromptInstructionsFile["fileName"];
@@ -160,7 +160,7 @@ function codexKeepsHostedWebSearch(client: AgentClient): Effect.Effect<boolean> 
   return readCodexKeepsHostedWebSearch(client, providerCheckTimeoutMs(CODEX_ROUTE_READ_TIMEOUT_MS)).pipe(
     Effect.catch((failure) =>
       Effect.sync(() => {
-        logger.warn("Codex did not give its model route. OpenBot keeps the Codex web search.", {
+        logger.warn("Codex did not give its model route. Zopb keeps the Codex web search.", {
           message: failure instanceof Error ? failure.message : String(failure),
         });
         return true;
@@ -763,7 +763,7 @@ export class ThreadLifecycle {
         sharedRoot,
         workspace.runtimeWorkspaceRoots.slice(2),
       ),
-      serviceName: "openbot",
+      serviceName: "zopb",
       dynamicTools: visibleDynamicTools(client.provider),
     };
     return { agent, mcpServers, toolRuntimes, own, environment, proxy, instructionsFile, params };
@@ -1197,8 +1197,8 @@ export class ThreadLifecycle {
     return client.provider === "codex" || agentComputerUseEnabled(agent) ? {} : { computerUse: false };
   }
 
-  #mcpAgentParam(agent: AgentSummary, client: AgentClient): { openbotAgentId?: string } {
-    return client.provider === "codex" ? {} : { openbotAgentId: agent.id };
+  #mcpAgentParam(agent: AgentSummary, client: AgentClient): { zopbAgentId?: string } {
+    return client.provider === "codex" ? {} : { zopbAgentId: agent.id };
   }
 
   #channelToolsParam(client: AgentClient, publicThreadId: string): { channelTools?: true } {
@@ -1346,7 +1346,7 @@ export class ThreadLifecycle {
           ? codexDeferredMcpServers(mcpServers).map((config) => config.name)
           : client.provider === "opencode"
             ? openCodeMcpServers(mcpServers).map((config) => config.name)
-            : // Antigravity 1.5 leaves the tools over its schema budget out (#7427). OpenBot runs the
+            : // Antigravity 1.5 leaves the tools over its schema budget out (#7427). Zopb runs the
               mcpToolsByToolCall
               ? mcpServers
                   .filter((config) => mcpFallbackRunsServer(config, agent))

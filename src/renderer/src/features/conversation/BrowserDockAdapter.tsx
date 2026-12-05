@@ -1,4 +1,4 @@
-import { agentSteersTurns } from "@openbot/contracts/agent-providers";
+import { agentSteersTurns } from "@zopb/contracts/agent-providers";
 import {
   BROWSER_DOCK_LIMITS,
   BROWSER_ELEMENT_NOTE_LIMITS,
@@ -13,12 +13,12 @@ import {
   isBrowserDockIsland,
   queueHoldWorker,
   routineRunsTurn,
-} from "@openbot/contracts/ipc";
-import { BROWSER_USER_CONTROL_CAPABILITY } from "@openbot/contracts/team-protocol/browser-user-control-v1";
-import type { ComposerAgent, ComposerMcpServer, ComposerSkill } from "@openbot/ui/data";
-import { BrowserDock, type BrowserIslandContent } from "@openbot/ui/features/browser/BrowserDock";
-import { browserActionLabel } from "@openbot/ui/features/browser/browser-action-labels";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/contracts/ipc";
+import { BROWSER_USER_CONTROL_CAPABILITY } from "@zopb/contracts/team-protocol/browser-user-control-v1";
+import type { ComposerAgent, ComposerMcpServer, ComposerSkill } from "@zopb/ui/data";
+import { BrowserDock, type BrowserIslandContent } from "@zopb/ui/features/browser/BrowserDock";
+import { browserActionLabel } from "@zopb/ui/features/browser/browser-action-labels";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createMemo, createSignal, Show, snapshot, untrack } from "solid-js";
 import { deviceSendShortcut } from "../../send-shortcut-preference";
 import { serverSupportsCapability } from "../servers/server-capabilities";

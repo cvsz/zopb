@@ -3,7 +3,7 @@ import {
   type BillingInterval,
   type BillingSubscriptionStatus,
   isOpenBillingStatus,
-} from "@openbot/contracts/billing";
+} from "@zopb/contracts/billing";
 import {
   LICENSE_INCLUDED_USERS,
   LICENSE_MAX_USERS,
@@ -24,8 +24,8 @@ import {
   licensePlanOf,
   licensePlanPrice,
   type PricingOrder,
-} from "@openbot/contracts/license";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@zopb/contracts/license";
+import type { AppTextKey } from "@zopb/i18n";
 import {
   Alert,
   AlertActions,
@@ -58,7 +58,7 @@ import {
   TriangleAlert,
   UsersRound,
   Zap,
-} from "@openbot/ui";
+} from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, Match, onSettled, Show, Switch, untrack } from "solid-js";
 import { useText } from "../../text";

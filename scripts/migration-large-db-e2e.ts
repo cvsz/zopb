@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { constants, copyFileSync, existsSync, mkdirSync, rmSync, statfsSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import type { DatabaseSync } from "node:sqlite";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
 import { Effect } from "effect";
 import {
   buildDatabaseAtVersion,
@@ -13,10 +13,10 @@ import {
   quote,
   seedEveryTable,
 } from "../src/backend/migration-harness";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
-import { migrateOpenBotDatabase } from "../src/backend/openbot-database-schema";
+import { ZopbDatabase } from "../src/backend/zopb-database";
+import { migrateZopbDatabase } from "../src/backend/zopb-database-schema";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/migration-large-db");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/migration-large-db");
 const BIG_TABLES = ["orchestration_events", "provider_history_staging", "projection_thread_messages"] as const;
 const GIB = 1024 ** 3;
 
@@ -79,7 +79,7 @@ if (childDatabase) {
   const db = openHarnessDatabase(childDatabase);
   const before = schemaObjects(db);
   const started = performance.now();
-  migrateOpenBotDatabase(db, { appliedAt: HARNESS_APPLIED_AT, throughVersion: through, closedCleanly: true });
+  migrateZopbDatabase(db, { appliedAt: HARNESS_APPLIED_AT, throughVersion: through, closedCleanly: true });
   const seconds = (performance.now() - started) / 1000;
   const changes = query(db, "SELECT total_changes() AS n")[0]?.n;
   const result: StartResult = {
@@ -98,7 +98,7 @@ if (childDatabase) {
 const backfillDatabase = flag("backfill-search");
 if (backfillDatabase) {
   const startRssBytes = process.memoryUsage().rss;
-  const db = new OpenBotDatabase(dirname(backfillDatabase));
+  const db = new ZopbDatabase(dirname(backfillDatabase));
   await Effect.runPromise(db.initialize());
   const started = performance.now();
   let rowsIndexed = 0;
@@ -455,7 +455,7 @@ const base = join(OUT, "base.db");
 const stepped = join(OUT, "stepped.db");
 const oneStartDir = join(OUT, "one-start");
 mkdirSync(oneStartDir, { recursive: true });
-const oneStart = join(oneStartDir, "openbot.db");
+const oneStart = join(oneStartDir, "zopb.db");
 const copy = (from: string, to: string) => copyFileSync(from, to, constants.COPYFILE_FICLONE);
 
 process.stderr.write(`Generating ${sizeGb} GB at schema ${fromVersion}...\n`);

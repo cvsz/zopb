@@ -4,8 +4,8 @@ import {
   agentProviderName,
   agentSteersTurns,
   foreignProvider,
-} from "@openbot/contracts/agent-providers";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+} from "@zopb/contracts/agent-providers";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   type AgentBackupModels,
   type AgentBrowserProfile,
@@ -42,8 +42,8 @@ import {
   type UpdateAgentInput,
   widensAgentPermission,
   workspaceAccessEnforced,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
 import {
   ArrowLeftRight,
   Bell,
@@ -68,8 +68,8 @@ import {
   Switch,
   Text,
   toast,
-} from "@openbot/ui";
-import { normalizeAvatarFile } from "@openbot/ui/avatar-image";
+} from "@zopb/ui";
+import { normalizeAvatarFile } from "@zopb/ui/avatar-image";
 import {
   AVATAR_COLOR_CHOICES,
   AVATAR_EXPRESSIONS,
@@ -84,10 +84,10 @@ import {
   isAvatarColorChoice,
   SUPPORTED_AVATAR_SILHOUETTES,
   type SupportedAvatarSilhouetteId,
-} from "@openbot/ui/bloub-avatar";
-import { ProviderModelPicker } from "@openbot/ui/components/ProviderModelPicker";
-import { findModelOption } from "@openbot/ui/components/provider-accounts";
-import { ResizableTextarea } from "@openbot/ui/components/ResizableTextarea";
+} from "@zopb/ui/bloub-avatar";
+import { ProviderModelPicker } from "@zopb/ui/components/ProviderModelPicker";
+import { findModelOption } from "@zopb/ui/components/provider-accounts";
+import { ResizableTextarea } from "@zopb/ui/components/ResizableTextarea";
 import {
   SettingsField,
   SettingsLinkGroup,
@@ -95,16 +95,16 @@ import {
   SettingsPanel,
   SettingsPanelContent,
   SettingsPanelHeader,
-} from "@openbot/ui/components/SettingsPanel";
-import type { AgentProfile } from "@openbot/ui/data";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { InstructionsLimit, instructionsTooLong } from "@openbot/ui/features/agents/InstructionsLimit";
+} from "@zopb/ui/components/SettingsPanel";
+import type { AgentProfile } from "@zopb/ui/data";
+import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
+import { InstructionsLimit, instructionsTooLong } from "@zopb/ui/features/agents/InstructionsLimit";
 import {
   type BrowserProfileChoice,
   BrowserProfileSelect,
   type BrowserProfileSelectProfile,
-} from "@openbot/ui/features/browser/BrowserProfileSelect";
-import { errorReference } from "@openbot/user-errors";
+} from "@zopb/ui/features/browser/BrowserProfileSelect";
+import { errorReference } from "@zopb/user-errors";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,

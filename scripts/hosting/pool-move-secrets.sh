@@ -4,24 +4,24 @@ umask 077
 
 USER_NAME=user
 USER_HOME=/home/$USER_NAME
-APP=$USER_HOME/.config/OpenBot
-KEYRING=/srv/openbot-hosted/keyrings/login.keyring
-PASSWORD=$USER_HOME/.config/openbot-hosted/keyring-password
-RECORD=$APP/openbot-watch-relay-key-v1.json
+APP=$USER_HOME/.config/Zopb
+KEYRING=/srv/zopb-hosted/keyrings/login.keyring
+PASSWORD=$USER_HOME/.config/zopb-hosted/keyring-password
+RECORD=$APP/zopb-watch-relay-key-v1.json
 SIGN_INS=(
   "$USER_HOME/.codex/auth.json"
   "$USER_HOME/.claude/.credentials.json"
   "$USER_HOME/.gemini/oauth_creds.json"
 )
 STORES=(
-  "$APP/openbot-vault-v1.json"
-  "$APP/openbot-watch-relay-key-v1.json"
-  "$APP/openbot-provider-credentials-v1.json"
-  "$APP/openbot-messaging-credentials-v1.json"
-  "$APP/openbot-custom-providers-v1.json"
-  "$APP/openbot-mcp-oauth-v1.json"
-  "$APP/openbot-mcp-oauth-proxy-v1.json"
-  "$APP/openbot-ingress-queue-key-v1.json"
+  "$APP/zopb-vault-v1.json"
+  "$APP/zopb-watch-relay-key-v1.json"
+  "$APP/zopb-provider-credentials-v1.json"
+  "$APP/zopb-messaging-credentials-v1.json"
+  "$APP/zopb-custom-providers-v1.json"
+  "$APP/zopb-mcp-oauth-v1.json"
+  "$APP/zopb-mcp-oauth-proxy-v1.json"
+  "$APP/zopb-ingress-queue-key-v1.json"
   "$APP/secret-storage.key"
 )
 

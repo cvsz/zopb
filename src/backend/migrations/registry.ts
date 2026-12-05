@@ -65,10 +65,10 @@ import { migration as migration0071 } from "./0071-sync-change-sequence";
 import { migration as migration0072 } from "./0072-mailbox-idempotency";
 import { migration as migration0073 } from "./0073-stability-indexes-and-search";
 import { migration as migration0074 } from "./0074-channel-work-indexes";
-import type { OpenBotMigration } from "./migration";
+import type { ZopbMigration } from "./migration";
 
 /** Every migration, in order. A new migration is a new file with the next version, added at the end. */
-export const MIGRATIONS: readonly OpenBotMigration[] = [
+export const MIGRATIONS: readonly ZopbMigration[] = [
   migration0008,
   migration0009,
   migration0010,

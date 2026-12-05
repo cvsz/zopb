@@ -7,8 +7,8 @@ import {
   type NotificationRuleLevel,
   type NotificationRules,
   type NotificationScope,
-} from "@openbot/contracts/ipc";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@zopb/contracts/ipc";
+import type { MobileTextKey } from "@zopb/i18n/mobile";
 import {
   effectiveNotificationKinds,
   findNotificationException,
@@ -16,7 +16,7 @@ import {
   notificationException,
   notificationMuteActive,
   removeNotificationException as withoutNotificationException,
-} from "@openbot/team-client/notification-rules";
+} from "@zopb/team-client/notification-rules";
 import { Stack } from "expo-router";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

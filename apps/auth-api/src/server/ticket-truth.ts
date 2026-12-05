@@ -1,5 +1,5 @@
-import { newerAccountBookmark } from "@openbot/contracts/account-bookmark";
-import type { RemoteMemberRole } from "@openbot/contracts/signal-protocol/ticket";
+import { newerAccountBookmark } from "@zopb/contracts/account-bookmark";
+import type { RemoteMemberRole } from "@zopb/contracts/signal-protocol/ticket";
 import { Duration, Effect, Fiber, Option, Schema } from "effect";
 import type { AccountLive } from "./account-live-object";
 import { sha256 } from "./crypto";
@@ -102,7 +102,7 @@ const REPAIR_GAP_MS = 60_000;
 const REPAIRS_KEPT = 10_000;
 const DIRECTORY_MEMO_LIMIT = 10_000;
 const DIRECTORY_CACHE = "remote-session-directory";
-const DIRECTORY_URL = "https://openbot.run/__openbot/remote-session-directory/v1/";
+const DIRECTORY_URL = "https://zopb.zeaz.dev/__zopb/remote-session-directory/v1/";
 const DIRECTORY_MAX_AGE_S = 7 * 24 * 60 * 60;
 const TRUTH_MODES = new Set(["shadow", "compare", "read"]);
 
@@ -182,7 +182,7 @@ function openDirectory(): Effect.Effect<Cache | null> {
 }
 
 function directoryRequest(sessionId: string) {
-  return sha256(`openbot-remote-session-directory:v1:${sessionId}`).pipe(
+  return sha256(`zopb-remote-session-directory:v1:${sessionId}`).pipe(
     Effect.map((digest) => new Request(`${DIRECTORY_URL}${digest}`)),
   );
 }

@@ -1,11 +1,11 @@
-import { serializeAttachmentReference } from "@openbot/contracts/attachment-references";
-import { serializeChatTagReference } from "@openbot/contracts/chat-tag-references";
+import { serializeAttachmentReference } from "@zopb/contracts/attachment-references";
+import { serializeChatTagReference } from "@zopb/contracts/chat-tag-references";
 import {
   type MarkdownListIndentDirection,
   type MarkdownListReplacement,
   markdownListIndent,
   markdownListLineBreak,
-} from "@openbot/contracts/markdown-lists";
+} from "@zopb/contracts/markdown-lists";
 
 const EDITOR_TOKEN = "\uFFFC";
 

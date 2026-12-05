@@ -3,14 +3,14 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { isChatChartLanguage, parseChatChart } from "@openbot/contracts/chat-chart";
-import { type AgentSummary, DEFAULT_AGENT_DEFAULTS } from "@openbot/contracts/ipc";
+import { isChatChartLanguage, parseChatChart } from "@zopb/contracts/chat-chart";
+import { type AgentSummary, DEFAULT_AGENT_DEFAULTS } from "@zopb/contracts/ipc";
 import { Schema } from "effect";
 import { developerInstructions } from "../src/backend/agent/developer-instructions";
 import { toolGuidance } from "../src/backend/agent/tool-guidance";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/chat-chart-agent-bench");
+const OUT = resolve(ROOT, ".zopb-build/chat-chart-agent-bench");
 
 const PROMPTS: readonly Readonly<{ id: string; expect: string; text: string }>[] = [
   {
@@ -128,7 +128,7 @@ function systemPrompt(): string {
     sectionTeammates: null,
     homeSkills: [],
   });
-  const text = [base, ...toolGuidance("openbot", "html_render")].join("\n\n");
+  const text = [base, ...toolGuidance("zopb", "html_render")].join("\n\n");
   if (!values.replace || !values.with) return text;
   const replacements = decodeTexts(readFileSync(values.with, "utf8"));
   const old = decodeTexts(readFileSync(values.replace, "utf8"));

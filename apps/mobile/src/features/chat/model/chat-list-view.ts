@@ -1,5 +1,5 @@
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import type { AppFormat, MobileTranslate } from "@openbot/i18n/mobile";
+import type { AttachmentSummary } from "@zopb/contracts/ipc";
+import type { AppFormat, MobileTranslate } from "@zopb/i18n/mobile";
 import { chatDayLabels } from "./chat-day-markers";
 import {
   type ChatMarkerGroup,

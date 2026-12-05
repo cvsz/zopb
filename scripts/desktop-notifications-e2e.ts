@@ -13,14 +13,14 @@ import {
   type NotificationRules,
   type ServerNotificationLevel,
   type ServerSummary,
-} from "@openbot/contracts/ipc";
-import { PUSH_NOTIFICATION_THREADS_CAPABILITY } from "@openbot/contracts/team-protocol/push-notification-threads-v1";
-import { createFormat, translateFor } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import { PUSH_NOTIFICATION_THREADS_CAPABILITY } from "@zopb/contracts/team-protocol/push-notification-threads-v1";
+import { createFormat, translateFor } from "@zopb/i18n";
 import {
   defaultNotificationDefaults,
   notificationException,
   putNotificationException,
-} from "@openbot/team-client/notification-rules";
+} from "@zopb/team-client/notification-rules";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -28,11 +28,11 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { NotificationRelayRequest } from "../src/main/push-notifications";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/desktop-notifications-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/desktop-notifications-e2e");
 const APP_VERSION = "0.0.0-e2e";
 const STEP_DEADLINE_MS = 30_000;
 const OWNER_ID = "owner";
@@ -93,7 +93,7 @@ plugin({
           readonly webContents = {
             isDestroyed: () => false,
             isLoadingMainFrame: () => false,
-            getURL: () => "app://openbot/index.html",
+            getURL: () => "app://zopb/index.html",
             mainFrame: { isDestroyed: () => false, detached: false },
             send: (channel: string, payload: unknown) => {
               if (channel === IPC_ENDPOINTS.notifications.opened.channel) opened.push(payload);
@@ -168,7 +168,7 @@ async function step<T>(name: string, run: () => Promise<T>): Promise<T> {
   }
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-desktop-notifications-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-desktop-notifications-"));
 const userData = join(root, "user-data");
 const unused = () => Effect.die(new Error("Not used by this check."));
 const agentBrowser: AgentBrowserHost = {
@@ -197,7 +197,7 @@ const cipher = {
 };
 const centralAccount = { createTeamAuthTicket: unused, getEmail: () => "e2e@example.invalid" };
 
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));

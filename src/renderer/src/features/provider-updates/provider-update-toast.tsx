@@ -1,13 +1,13 @@
-import { ProviderLogo } from "@openbot/brand";
-import type { AgentProviderId } from "@openbot/contracts/ipc";
-import { Button, Progress, TOAST_DURATION, toast } from "@openbot/ui";
-import { createDigitRoll } from "@openbot/ui/digit-roll";
+import { ProviderLogo } from "@zopb/brand";
+import type { AgentProviderId } from "@zopb/contracts/ipc";
+import { Button, Progress, TOAST_DURATION, toast } from "@zopb/ui";
+import { createDigitRoll } from "@zopb/ui/digit-roll";
 import {
   type ProviderUpdate,
   type ProviderUpdatePresentation,
   presentProviderUpdate,
-} from "@openbot/ui/features/provider-updates/provider-update";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/ui/features/provider-updates/provider-update";
+import { currentText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,

@@ -1,12 +1,12 @@
-import { isAgentTemplateId } from "@openbot/contracts/agent-template-links";
+import { isAgentTemplateId } from "@zopb/contracts/agent-template-links";
 import {
   type BillingPlanChangePreview,
   type BillingState,
   parseBillingPlanChangePreview,
   parseBillingState,
-} from "@openbot/contracts/billing";
-import { type BillingDetails, parseBillingDetails } from "@openbot/contracts/billing-details";
-import { type CreditMediaCatalog, parseCreditMediaCatalog } from "@openbot/contracts/credit-media";
+} from "@zopb/contracts/billing";
+import { type BillingDetails, parseBillingDetails } from "@zopb/contracts/billing-details";
+import { type CreditMediaCatalog, parseCreditMediaCatalog } from "@zopb/contracts/credit-media";
 import {
   type CreditActivity,
   type CreditRedeemResult,
@@ -14,11 +14,11 @@ import {
   parseCreditActivity,
   parseCreditRedeemResult,
   parseCreditsState,
-} from "@openbot/contracts/credits";
+} from "@zopb/contracts/credits";
 import {
   type CustomServerCheckoutResult,
   parseCustomServerCheckoutResult,
-} from "@openbot/contracts/custom-server-plans";
+} from "@zopb/contracts/custom-server-plans";
 import {
   type HostedServerCatalog,
   type HostedServerList,
@@ -28,8 +28,8 @@ import {
   parseHostedServerSummary,
   parseServerClaim,
   type ServerClaim,
-} from "@openbot/contracts/hosted-servers";
-import { parseHostedSiteList, parseHostedSiteSummary } from "@openbot/contracts/hosted-sites";
+} from "@zopb/contracts/hosted-servers";
+import { parseHostedSiteList, parseHostedSiteSummary } from "@zopb/contracts/hosted-sites";
 import {
   type AccountSession,
   AGENT_DEFAULT_KEYS,
@@ -157,7 +157,7 @@ import {
   type VoiceStreamTranscript,
   type VoiceTranscriptionResult,
   type WorkflowNotificationOpenedEvent,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   decodeList,
   decodeRecord,
@@ -169,16 +169,16 @@ import {
   requiredBoolean,
   requiredNumber,
   requiredString,
-} from "@openbot/contracts/ipc-decoding";
-import { type LicenseState, parseLicenseState } from "@openbot/contracts/license";
+} from "@zopb/contracts/ipc-decoding";
+import { type LicenseState, parseLicenseState } from "@zopb/contracts/license";
 import {
   isMarketplaceAgentId,
   isMarketplaceSkillSlug,
   type MarketplaceListingLink,
-} from "@openbot/contracts/marketplace-links";
-import { decodeOwnerTransfer, type OwnerTransfer } from "@openbot/contracts/owner-transfer";
-import { isPluginSlug } from "@openbot/contracts/plugin-links";
-import { parseReferralState, type ReferralState } from "@openbot/contracts/referral";
+} from "@zopb/contracts/marketplace-links";
+import { decodeOwnerTransfer, type OwnerTransfer } from "@zopb/contracts/owner-transfer";
+import { isPluginSlug } from "@zopb/contracts/plugin-links";
+import { parseReferralState, type ReferralState } from "@zopb/contracts/referral";
 import {
   type DynamicRecord,
   isBoolean,
@@ -186,7 +186,7 @@ import {
   isNumber,
   isOneOf,
   isString,
-} from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/runtime-values";
 
 export function decodeAppInfo(value: unknown): AppInfo {
   const info = decodeRecord(value, "app info");

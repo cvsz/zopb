@@ -102,11 +102,11 @@ const SESSION_USER_TABLES: ReadonlySet<string> = new Set(["auth_sessions", "watc
 export type SessionUsersPruned = (userIds: readonly string[]) => Effect.Effect<void>;
 
 class AuthRetentionDatabase extends Context.Service<AuthRetentionDatabase, D1Database>()(
-  "@openbot/auth-api/AuthRetentionDatabase",
+  "@zopb/auth-api/AuthRetentionDatabase",
 ) {}
 
 class AuthRetentionBillingDatabase extends Context.Service<AuthRetentionBillingDatabase, D1Database>()(
-  "@openbot/auth-api/AuthRetentionBillingDatabase",
+  "@zopb/auth-api/AuthRetentionBillingDatabase",
 ) {}
 
 class AuthRetentionError extends Schema.TaggedError<AuthRetentionError>()("AuthRetentionError", {

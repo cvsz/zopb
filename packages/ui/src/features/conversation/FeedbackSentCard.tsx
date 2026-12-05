@@ -1,6 +1,6 @@
-import type { WithdrawFeedbackStatus } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { Badge, Button, buttonVariants, Check, ExternalLink, Pencil, Trash2 } from "@openbot/ui";
+import type { WithdrawFeedbackStatus } from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
+import { Badge, Button, buttonVariants, Check, ExternalLink, Pencil, Trash2 } from "@zopb/ui";
 import { createSignal, createUniqueId, Show } from "solid-js";
 import { useText } from "../../text";
 

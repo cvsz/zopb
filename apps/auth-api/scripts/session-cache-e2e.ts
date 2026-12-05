@@ -9,7 +9,7 @@ import { build, type Plugin } from "esbuild";
 
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "session-cache-e2e");
+const OUT = join(ROOT, ".zopb-build", "session-cache-e2e");
 const APP = join(ROOT, "apps", "auth-api");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const BASELINE_REF = process.env.SESSION_CACHE_E2E_BASELINE ?? "origin/main";
@@ -198,7 +198,7 @@ function workerConfig(variant: Variant, name: string, peer: string | null, main:
     d1_databases: [
       {
         binding: "DB",
-        database_name: "openbot-auth",
+        database_name: "zopb-auth",
         database_id: "session-cache-e2e",
         migrations_dir: variant.migrations,
       },
@@ -241,7 +241,7 @@ async function startStack(variant: Variant, label: string): Promise<Stack> {
   );
   await writeFile(second, JSON.stringify(workerConfig(variant, secondName, null, main)));
   const env = { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false", NO_D1_WARNING: "true" };
-  await run(WRANGLER, ["d1", "migrations", "apply", "openbot-auth", "--local", "--persist-to", state, "-c", first], {
+  await run(WRANGLER, ["d1", "migrations", "apply", "zopb-auth", "--local", "--persist-to", state, "-c", first], {
     cwd: work,
     env,
     maxBuffer: 64 * 1024 * 1024,
@@ -324,7 +324,7 @@ class Client {
   ) {}
 
   async call(path: string, init: { method?: string; token?: string; body?: unknown } = {}) {
-    const headers = new Headers({ "X-OpenBot-Browser": "session-cache-e2e" });
+    const headers = new Headers({ "X-Zopb-Browser": "session-cache-e2e" });
     if (init.token) headers.set("Authorization", `Bearer ${init.token}`);
     if (init.body !== undefined) headers.set("Content-Type", "application/json");
     const response = await fetch(`${this.origin}${this.prefix}${path}`, {

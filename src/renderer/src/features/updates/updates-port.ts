@@ -1,8 +1,8 @@
-import type { IdleRestartTarget, OpenBotDesktopApi, UpdateStatus } from "@openbot/contracts/ipc";
+import type { IdleRestartTarget, ZopbDesktopApi, UpdateStatus } from "@zopb/contracts/ipc";
 
 export interface UpdatesPort {
   update: Pick<
-    OpenBotDesktopApi["update"],
+    ZopbDesktopApi["update"],
     | "check"
     | "download"
     | "getStatus"
@@ -16,7 +16,7 @@ export interface UpdatesPort {
 }
 
 export function updatesPort(): UpdatesPort {
-  return window.openbot;
+  return window.zopb;
 }
 
 export function idleRestartTarget(status: UpdateStatus): IdleRestartTarget {

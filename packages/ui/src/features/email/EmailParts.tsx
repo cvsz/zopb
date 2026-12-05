@@ -1,4 +1,4 @@
-import type { EmailPerson, EmailTag } from "@openbot/contracts/ipc";
+import type { EmailPerson, EmailTag } from "@zopb/contracts/ipc";
 import {
   buttonVariants,
   Check,
@@ -9,8 +9,8 @@ import {
   FolderOpen,
   LabelTooltip,
   LabelTooltipTrigger,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createContext, createSignal, For, Show, untrack, useContext } from "solid-js";
 import { hueOf, initials, senderName } from "./email-model";
@@ -184,7 +184,7 @@ function rowHandlers(view: EmailViewState, target: string | undefined, order: ()
       const item = order();
       if (!item || !view.canReorder()) return;
       if (event.dataTransfer) {
-        event.dataTransfer.setData("application/x-openbot-email-order", orderTarget(item));
+        event.dataTransfer.setData("application/x-zopb-email-order", orderTarget(item));
         event.dataTransfer.effectAllowed = "move";
       }
       view.startOrder(item);

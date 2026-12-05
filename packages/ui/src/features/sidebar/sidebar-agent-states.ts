@@ -1,4 +1,4 @@
-import { type AgentApproval, type ChannelSummary, type QueueSnapshot, queueHoldWorker } from "@openbot/contracts/ipc";
+import { type AgentApproval, type ChannelSummary, type QueueSnapshot, queueHoldWorker } from "@zopb/contracts/ipc";
 import type { SidebarAgentState, SidebarChannelWait, SidebarRoutinePhase } from "./sidebar-types";
 
 export type SidebarAttention =

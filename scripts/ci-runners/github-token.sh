@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
-source /etc/openbot-ci/config
-KEY=/etc/openbot-ci/github-app.pem
-PAT=/etc/openbot-ci/github-token
+source /etc/zopb-ci/config
+KEY=/etc/zopb-ci/github-app.pem
+PAT=/etc/zopb-ci/github-token
 CACHE="$STATE/github-app-token"
 MIN_LEFT_SECONDS=900
 

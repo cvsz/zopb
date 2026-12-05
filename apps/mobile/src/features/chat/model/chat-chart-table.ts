@@ -3,7 +3,7 @@ import {
   type ChatChartSpec,
   isChatChartLanguage,
   parseChatChart,
-} from "@openbot/contracts/chat-chart";
+} from "@zopb/contracts/chat-chart";
 import type { Token, Tokens } from "marked";
 
 type CellAlign = Tokens.TableCell["align"];

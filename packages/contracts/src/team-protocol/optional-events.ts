@@ -36,7 +36,7 @@ import { type MessagePinsEvent, messagePinsEvent } from "./message-pins-v1";
 import { type ModelSwitchErrorEvent, modelSwitchErrorEvent } from "./model-switch-error-v1";
 import { type NearWalletEvent, nearWalletEvent } from "./near-wallet-v1";
 import { type NotificationRulesEvent, notificationRulesEvent } from "./notification-rules-v1";
-import { type OpenBotCreditsEvent, openBotCreditsEvent } from "./openbot-credits-events-v1";
+import { type ZopbCreditsEvent, zopbCreditsEvent } from "./zopb-credits-events-v1";
 import { withAgentTaskEventPromptMultiSelect } from "./prompt-multi-select-v1";
 import { type ProviderAccountsEvent, providerAccountsEvent } from "./provider-accounts-events-v1";
 import { type QuietTurnCompletedEvent, quietTurnEvent } from "./quiet-turn-v1";
@@ -86,7 +86,7 @@ export type OptionalTeamEvent =
   | MachineAlertEvent
   | MessagePinsEvent
   | ModelSwitchErrorEvent
-  | OpenBotCreditsEvent
+  | ZopbCreditsEvent
   | ProviderAccountsEvent
   | SidebarPinsEvent
   | SidebarFoldersEvent
@@ -140,7 +140,7 @@ export function optionalTeamEvent(value: unknown, options?: OptionalTeamEventOpt
     machineAlertEvent(value) ??
     messagePinsEvent(value) ??
     modelSwitchErrorEvent(value) ??
-    openBotCreditsEvent(value) ??
+    zopbCreditsEvent(value) ??
     providerAccountsEvent(value) ??
     sidebarPinsEvent(value) ??
     sidebarFoldersEvent(value) ??

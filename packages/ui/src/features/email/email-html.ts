@@ -1,4 +1,4 @@
-export const EMAIL_CID_ATTRIBUTE = "data-openbot-cid";
+export const EMAIL_CID_ATTRIBUTE = "data-zopb-cid";
 
 export interface EmailHtmlContent {
   html: string;

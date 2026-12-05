@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { dirname, join } from "node:path";
-import type { BrowserElementNote, BrowserElementPickerLabels, BrowserTab } from "@openbot/contracts/ipc";
-import { redactText } from "@openbot/logging";
+import type { BrowserElementNote, BrowserElementPickerLabels, BrowserTab } from "@zopb/contracts/ipc";
+import { redactText } from "@zopb/logging";
 import { Schema } from "effect";
 import { app, BrowserWindow, type WebContents, webContents } from "electron";
 import { BrowserHost } from "../src/backend/browser-host";
@@ -145,7 +145,7 @@ async function main(): Promise<void> {
     const toolCall = (tool: string) =>
       runCauseEffect(
         host.handleDynamicTool({
-          namespace: "openbot_browser",
+          namespace: "zopb_browser",
           tool,
           arguments: {},
           ownerAgentId: "fixture-agent",
@@ -180,7 +180,7 @@ async function main(): Promise<void> {
     await settled(tab.id, (current) => current.elementNotes?.picking === false);
     assert.equal(notesOf(tab.id).length, 2);
     assert.equal(
-      await contents.executeJavaScript("document.documentElement.classList.contains('openbot-picking')"),
+      await contents.executeJavaScript("document.documentElement.classList.contains('zopb-picking')"),
       false,
     );
     recordCases("escape-stops-picking-and-keeps-notes");
@@ -236,7 +236,7 @@ async function main(): Promise<void> {
 
 async function waitForPicker(contents: WebContents): Promise<void> {
   await contents.executeJavaScript(
-    `new Promise((resolve) => { const seen = () => (document.documentElement.classList.contains("openbot-picking") ? resolve() : requestAnimationFrame(seen)); seen(); })`,
+    `new Promise((resolve) => { const seen = () => (document.documentElement.classList.contains("zopb-picking") ? resolve() : requestAnimationFrame(seen)); seen(); })`,
   );
 }
 

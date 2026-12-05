@@ -1,5 +1,5 @@
-import { isAvatarMimeType } from "@openbot/contracts/avatar-images";
-import { bytesToBase64 } from "@openbot/team-client/base64";
+import { isAvatarMimeType } from "@zopb/contracts/avatar-images";
+import { bytesToBase64 } from "@zopb/team-client/base64";
 import { fetchMobileAccount } from "@/features/auth/api/account-fetch";
 
 export const SERVER_AVATAR_CORNER_RATIO = 0.32;

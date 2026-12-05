@@ -1,6 +1,6 @@
-import type { AgentEvent, CrmCustomer, TeamRealtimeEvent } from "@openbot/contracts/ipc";
-import { CRM_ROUTES, crmEvent } from "@openbot/contracts/team-protocol/crm-v1";
-import { decodeTeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
+import type { AgentEvent, CrmCustomer, TeamRealtimeEvent } from "@zopb/contracts/ipc";
+import { CRM_ROUTES, crmEvent } from "@zopb/contracts/team-protocol/crm-v1";
+import { decodeTeamProtocolV2Json } from "@zopb/contracts/team-protocol/v2";
 import {
   decodeRemoteCrmActivityPage,
   decodeRemoteCrmApplyResult,
@@ -8,8 +8,8 @@ import {
   decodeRemoteCrmOverview,
   decodeRemoteCrmPaymentPage,
   decodeRemoteCrmSettings,
-} from "@openbot/team-client/crm-decoding";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
+} from "@zopb/team-client/crm-decoding";
+import type { TeamApiRequest } from "@zopb/team-client/team-api-requests";
 import type { CrmHost } from "../crm/crm-port";
 
 export interface WebCrmHostOptions {

@@ -1,6 +1,6 @@
-# OpenBot Auth API
+# Zopb Auth API
 
-This TanStack Start and Solid 2 package is the central OpenBot account API. It
+This TanStack Start and Solid 2 package is the central Zopb account API. It
 runs on Cloudflare Workers, stores account and authentication records in D1,
 and stores account avatars in R2. Users sign in with an eight-character
 one-time email code. D1 stores hashes instead of plaintext codes, session tokens,
@@ -9,11 +9,11 @@ and team authentication tickets.
 ## Local development
 
 `.env.dev` is the committed encrypted development file. Local identity keys and saved overrides
-stay in ignored `.openbot/dev-state.json`. A checkout without a development key starts with stable
+stay in ignored `.zopb/dev-state.json`. A checkout without a development key starts with stable
 generated local defaults. Existing state files remain valid.
 
 The update resets values that exist only in the old generated `.env.dev`; it does not import them.
-Local identity and custom settings already saved in `.openbot/dev-state.json` stay unchanged.
+Local identity and custom settings already saved in `.zopb/dev-state.json` stay unchanged.
 Set new manual overrides in the shell. The load order is shell values, saved local overrides,
 decrypted development settings, then generated defaults. An explicit empty value is an override.
 Shared settings do not replace the local ticket keys, auth webhook secret, report hash secret, or
@@ -33,8 +33,8 @@ commands continue to use that file.
 
 ### Stripe sandbox
 
-`bun run api:stripe:bootstrap` creates the six plan Prices (lookup keys `openbot_{plan}_{month|year}`),
-the twelve storage add-on Prices (`openbot_storage_{plan}_{1|2}_{month|year}`, one Product for each
+`bun run api:stripe:bootstrap` creates the six plan Prices (lookup keys `zopb_{plan}_{month|year}`),
+the twelve storage add-on Prices (`zopb_storage_{plan}_{1|2}_{month|year}`, one Product for each
 plan), the license Prices, the Polish VAT Tax Rate and the Customer Portal settings in the Stripe account of
 `STRIPE_SECRET_KEY`.
 It is safe to run again: a changed amount makes a new Price and moves the lookup key to it. The Portal
@@ -42,8 +42,8 @@ has no plan change (`subscription_update` is off); it cancels plans and updates 
 `POST /v1/me/billing/storage` (and `/api/browser/v1/me/billing/storage`) with
 `{subscriptionId, tier}` buys a storage tier for a server on a VPS of the operator. See
 [Hosted servers](../../docs/hosted-servers.md#storage-tiers).
-The bootstrap also creates the `openbot_credits` Product and one Price for each credit amount
-(`openbot_credits_<n>`). `GET /v1/me/credits` returns the balance of the account and of its servers,
+The bootstrap also creates the `zopb_credits` Product and one Price for each credit amount
+(`zopb_credits_<n>`). `GET /v1/me/credits` returns the balance of the account and of its servers,
 `POST /v1/me/credits/checkout` with `{credits, currency, serverId?}` opens a Checkout, and
 `POST /v1/me/credits/transfer` with `{serverId, direction, credits}` moves credits between the account
 and a server that it owns. `POST /v1/me/credits/redeem` with `{code, serverId?}` redeems a credit code
@@ -79,9 +79,9 @@ Without `--apply` the script makes no change. `--local` (the default) and `--tes
 
 Each account gets 10 welcome credits once, with no end date. They pay only for the models that the
 media gateway gives a welcome route. The Worker reaches the media generation processor only through
-the private Worker `openbot-media-gateway` (service binding `MEDIA_GATEWAY`, production only). D1 keeps
+the private Worker `zopb-media-gateway` (service binding `MEDIA_GATEWAY`, production only). D1 keeps
 the models, prices, holds and ledger; the gateway keeps the adapters, routes and keys. Its source is
-in the private repository [`nightly-labs/openbot-media-gateway`](https://github.com/nightly-labs/openbot-media-gateway):
+in the private repository [`cvsz/zopb-media-gateway`](https://github.com/cvsz/zopb-media-gateway):
 change processors, routes and welcome routes there, then deploy that Worker. Without the
 binding, as in local development, every credits model is unavailable. `bun run test:credit-media`
 checks the service against a fake gateway.
@@ -95,17 +95,17 @@ The optional Worker variable `VIES_REQUESTER_VAT_ID` is the seller's EU VAT ID (
 `PL1234567890`). With it, the EU VIES check of a buyer's VAT ID returns a consultation number, which the
 Stripe customer keeps as proof of the check. Without it, the check works and has no number.
 When VIES does not answer, the buyer gets reverse charge at once, the ID stays pending
-(`openbot_vat_pending`), and the operators get an alert. The Worker adds the ID to the Stripe customer
+(`zopb_vat_pending`), and the operators get an alert. The Worker adds the ID to the Stripe customer
 again, so that Stripe checks it again. Each Checkout checks a pending ID in VIES again for at most 5
 seconds, and the `customer.tax_id.updated` webhook applies Stripe's own VIES check when it finishes. When
 one of them confirms the ID, the pending mark goes. When one of them says the ID is not valid, the Worker
 removes the ID, the customer and its open subscriptions go back to Polish VAT, and the operators get an
 alert. An ID that VIES calls not valid at the save is refused.
 A buyer with a VAT ID also gives the company name and address in the billing form. The Worker saves them
-on the Stripe customer with `openbot_business_saved=true`. When the customer has this mark, a VAT ID of
+on the Stripe customer with `zopb_business_saved=true`. When the customer has this mark, a VAT ID of
 its country, a name and a full address, Checkout
 does not ask for the address (`billing_address_collection=auto`, no `customer_update`), so the buyer
-cannot change the country there. The page has `openbot_address_locked=true`, and the country check of a
+cannot change the country there. The page has `zopb_address_locked=true`, and the country check of a
 paid Checkout page skips it. An old app that sends no address gets the address fields in Checkout as before.
 `bun scripts/stripe-vat-migrate.ts` moves the subscriptions that used Stripe Tax to the Tax Rate; it is
 a dry run unless you give `--apply`.
@@ -160,9 +160,9 @@ first and then the sent credit. The scenario moves `ready_at` in D1, because the
 not the Stripe test clock.
 
 The `portal` scenario prints a Customer Portal cancel page and waits until you use it. Then it checks
-that the plan change flow of an old app opens the Portal home, and that the Portal has no plan change. The report goes to `.openbot-build/stripe-flows-e2e.json`.
+that the plan change flow of an old app opens the Portal home, and that the Portal has no plan change. The report goes to `.zopb-build/stripe-flows-e2e.json`.
 
-The `boat` scenario runs only when you name it. It pays for a server, waits until OpenBot in the VM
+The `boat` scenario runs only when you name it. It pays for a server, waits until Zopb in the VM
 signs in and publishes the host, restarts the service to check the stored session, and deletes the
 server. It needs the real `BOAT_API_KEY`, a template from `bun run hosting:template` whose
 `--auth-api-url` reaches your Worker (for example a `cloudflared tunnel --url` to its port), and
@@ -194,7 +194,7 @@ bun run env:validate:prod
 ```
 
 Commit the encrypted `.env.production` and `.env.dev` files. Never commit `.env.keys` or local
-state from `.openbot/`.
+state from `.zopb/`.
 
 ## Article artwork
 
@@ -217,11 +217,11 @@ is missing, out of date, or belongs to no article.
 The home page beam is a SolidJS port of
 [LaserFlow from React Bits](https://reactbits.dev/animations/laser-flow). Its license lets the
 website use it, but does not let this public repository contain it. The port is in the private
-`nightly-labs/openbot-laser-flow` repository. Git ignores its path here, and a checkout without it
+`cvsz/zopb-laser-flow` repository. Git ignores its path here, and a checkout without it
 builds a home page with no beam. To see the beam locally, clone it into that path:
 
 ```bash
-git clone git@github.com:nightly-labs/openbot-laser-flow.git apps/auth-api/src/vendor/laser-flow
+git clone git@github.com:cvsz/zopb-laser-flow.git apps/auth-api/src/vendor/laser-flow
 ```
 
 CI checks it out with the read-only deploy key in the `LASER_FLOW_DEPLOY_KEY` secret. Pull request
@@ -244,14 +244,14 @@ exercise real delivery locally, put a full set in the ignored `.dev.vars` file:
 ```dotenv
 EMAIL_SMTP_HOST=mail.privateemail.com
 EMAIL_SMTP_PORT=465
-EMAIL_SMTP_USERNAME=no_reply@openbot.run
+EMAIL_SMTP_USERNAME=no_reply@zopb.zeaz.dev
 EMAIL_SMTP_PASSWORD=<PRIVATE_EMAIL_APP_PASSWORD>
-EMAIL_FROM=no_reply@openbot.run
-EMAIL_REPLY_TO=hello@openbot.run
-EMAIL_LICENSE_REPLY_TO=licenses@openbot.run
+EMAIL_FROM=no_reply@zopb.zeaz.dev
+EMAIL_REPLY_TO=hello@zopb.zeaz.dev
+EMAIL_LICENSE_REPLY_TO=licenses@zopb.zeaz.dev
 ```
 
-Sign-in codes, invitations and welcome emails go from `EMAIL_FROM`, the `no_reply@openbot.run`
+Sign-in codes, invitations and welcome emails go from `EMAIL_FROM`, the `no_reply@zopb.zeaz.dev`
 mailbox, with `EMAIL_REPLY_TO` in `Reply-To`, so a reply goes to the team's inbox. An empty
 `EMAIL_REPLY_TO` uses `EMAIL_FROM` and adds no `Reply-To`. `EMAIL_SMTP_PASSWORD` is the password of
 the `EMAIL_SMTP_USERNAME` mailbox. The CI deploy reads it from the `EMAIL_SMTP_PASSWORD` secret of the
@@ -261,17 +261,17 @@ change both, at the time of the merge.
 License emails (the first payment, a failed renewal payment, and the end of a license) go from
 `EMAIL_LICENSE_FROM`. The SMTP account must be allowed to send as that address: on Private Email,
 make it an alias of the `EMAIL_SMTP_USERNAME` mailbox. An empty value uses `EMAIL_FROM`, as production
-does. A reply goes to `EMAIL_LICENSE_REPLY_TO` (`licenses@openbot.run` in production), or to the
+does. A reply goes to `EMAIL_LICENSE_REPLY_TO` (`licenses@zopb.zeaz.dev` in production), or to the
 license sender when it is empty.
 
-When the `no_reply@openbot.run` mailbox reaches its sender limit (500 messages an hour), the email goes
-again from the overflow mailbox `EMAIL_SMTP_OVERFLOW_2_USERNAME` (`signin@openbot.run` in production),
+When the `no_reply@zopb.zeaz.dev` mailbox reaches its sender limit (500 messages an hour), the email goes
+again from the overflow mailbox `EMAIL_SMTP_OVERFLOW_2_USERNAME` (`signin@zopb.zeaz.dev` in production),
 with that address as the sender. Its password is the `EMAIL_SMTP_OVERFLOW_2_PASSWORD` secret, in the
 same places as `EMAIL_SMTP_PASSWORD`; it is optional, and without it this mailbox is off.
 When that mailbox also reaches its limit, the email goes from the overflow mailbox
-`EMAIL_SMTP_OVERFLOW_3_USERNAME` (`sign@openbot.run` in production), with the
+`EMAIL_SMTP_OVERFLOW_3_USERNAME` (`sign@zopb.zeaz.dev` in production), with the
 `EMAIL_SMTP_OVERFLOW_3_PASSWORD` secret, set in the same way. After that, the email goes from the overflow mailbox
-`EMAIL_SMTP_OVERFLOW_USERNAME` (`hello@openbot.run` in production), with the
+`EMAIL_SMTP_OVERFLOW_USERNAME` (`hello@zopb.zeaz.dev` in production), with the
 `EMAIL_SMTP_OVERFLOW_PASSWORD` secret, set in the same way. When all mailboxes reach their limit, Cloudflare Email Service sends the email from
 `EMAIL_FROM` (`EMAIL_FALLBACK`). Cloudflare also has a daily quota: past it, the binding refuses with
 `E_DAILY_LIMIT_EXCEEDED`.
@@ -280,13 +280,13 @@ When that mailbox also reaches its limit, the email goes from the overflow mailb
 
 Production does not open the SMTP socket itself. From some Cloudflare locations, such as FSD, a
 socket to the mail host fails at once (#4578). The production Worker sends each email through the
-`openbot-email-relay` Worker (`wrangler.email-relay.jsonc`) over the `EMAIL_RELAY` service binding.
+`zopb-email-relay` Worker (`wrangler.email-relay.jsonc`) over the `EMAIL_RELAY` service binding.
 Cloudflare places that Worker near the mail host. The relay has no route and keeps no secret: the
 binding request carries the SMTP settings and the message. CI and `bun run api:deploy` deploy the
 relay before the production Worker. When you change `EMAIL_SMTP_HOST` or `EMAIL_SMTP_PORT`, also
 change `placement.host` in `wrangler.email-relay.jsonc`. The test Worker and local `vite dev` send
 from their own socket. Workers Logs are off. To see where the relay runs, read the `colo` of its events in
-`bunx wrangler tail openbot-email-relay`.
+`bunx wrangler tail zopb-email-relay`.
 
 For a deployed Worker, `bun run api:deploy` decrypts `.env.production`. It sends
 `EMAIL_SMTP_PASSWORD`, `SKILLS_ADMIN_TOKEN`, `REMOTE_TICKET_PRIVATE_JWK`,
@@ -300,11 +300,11 @@ write-only server client. Keep both in the encrypted `.env.production` for local
 the `cloudflare-production` GitHub Environment for CI. Both deployment paths check these values
 before remote changes. Test deployments do not send account analytics.
 
-`GITHUB_APP_PRIVATE_KEY` is the OpenBot GitHub App's private key as a PKCS #8 PEM. GitHub gives a
+`GITHUB_APP_PRIVATE_KEY` is the Zopb GitHub App's private key as a PKCS #8 PEM. GitHub gives a
 PKCS #1 key; convert it with `openssl pkcs8 -topk8 -nocrypt -in <key>.pem`. With the key, the
-Worker gives the desktop installation tokens, so GitHub shows `openbotgit[bot]` as the author of an
+Worker gives the desktop installation tokens, so GitHub shows `zopbgit[bot]` as the author of an
 agent's work. The key also lets `POST /v1/feedback` open an approved bug report or feature idea from the app as
-an issue in `nightly-labs/openbot`, for any signed-in account, three times a minute (`FEEDBACK_RATE_LIMITER`) and 10 times a UTC day (`feedback_daily_counts` in D1). The Worker does not store or log the text. With `sameAs`, the report is a comment on that open app issue. Before the card, `POST /v1/feedback/similar` finds open app issues with a similar title, three times a minute for each account (the same limiter, with its own key); the title is in the body, so request logs do not keep it. Each report ends with a hidden owner mark
+an issue in `cvsz/zopb`, for any signed-in account, three times a minute (`FEEDBACK_RATE_LIMITER`) and 10 times a UTC day (`feedback_daily_counts` in D1). The Worker does not store or log the text. With `sameAs`, the report is a comment on that open app issue. Before the card, `POST /v1/feedback/similar` finds open app issues with a similar title, three times a minute for each account (the same limiter, with its own key); the title is in the body, so request logs do not keep it. Each report ends with a hidden owner mark
 (`feedback-owner.ts`): a random value and an HMAC of it and the account ID, with a key that HKDF derives
 from the app key. `POST /v1/feedback/withdraw` takes `{ number }` and, for the account whose mark ends
 the text, deletes its comments on that issue or moves its issue to `FEEDBACK_WITHDRAWN_REPOSITORY`, a
@@ -313,7 +313,7 @@ edited text, so the route never edits. Without that variable, an issue answers 5
 `feedback_withdraw_unavailable`; a comment can still go. A new app key makes the earlier marks invalid.
 With no key, the route answers 503, the app gives the GitHub form link instead, and the desktop acts
 as the signed-in user. In GitHub Actions the secret is
-`OPENBOT_GITHUB_APP_PRIVATE_KEY`, because GitHub refuses secret names that start with `GITHUB_`.
+`ZOPB_GITHUB_APP_PRIVATE_KEY`, because GitHub refuses secret names that start with `GITHUB_`.
 Secrets are never passed as process arguments. The other values are Worker
 variables. The SMTP connection uses TLS from the start and accepts only port 465.
 
@@ -331,7 +331,7 @@ allows only the operator emails, after an email code and a Cloudflare MFA step (
 security key). Use the independent MFA setting of Access for that step. Do not write a policy rule
 that needs the `amr` claim: a sign-in with an email code has no such claim, so the rule refuses
 everyone. No policy accepts a service token. Before a script calls an admin route of
-`api.openbot.run`, sign in once with `cloudflared access login https://api.openbot.run/v2/admin/`.
+`api.zopb.zeaz.dev`, sign in once with `cloudflared access login https://api.zopb.zeaz.dev/v2/admin/`.
 The scripts then send the short-lived token of `cloudflared access token` in `cf-access-token`
 (`scripts/cloudflare-access-headers.ts`), or the value of `CF_ACCESS_TOKEN` when it is set.
 
@@ -345,16 +345,16 @@ Environment; a local deployment reads it from the encrypted `.env.production`.
 `B2_WORKER_APPLICATION_KEY_EU` are set together or not at all. They are for the archives of ended
 pool servers ([plan 012](../../plans/012-pool-server-archive.md)). The first encrypts the `age` key
 of each archive in `hosted_server_archives`; with another value, no archive can be restored. The B2
-key reads the `openbot-pool-archive-eu` bucket and nothing else. The encrypted `.env.production` has
+key reads the `zopb-pool-archive-eu` bucket and nothing else. The encrypted `.env.production` has
 all three, and GitHub Actions reads them from the `cloudflare-production` Environment. When you
 change one, change it in both places and deploy the Worker.
-`BROWSER_EXTENSION_IDS` lists the ids of the published OpenBot browser extensions, separated by
+`BROWSER_EXTENSION_IDS` lists the ids of the published Zopb browser extensions, separated by
 commas (a Chrome id is 32 letters from `a` to `p`). Only they get a sign-in from the web app: the
 extension opens `/app?extension=<id>&challenge=<c>&state=<s>` in its sign-in window, the person
 allows it, `/api/browser/extension/code` gives a one-time code, and the extension spends it with its
 verifier at `/v1/mobile-auth/company/exchange` (`platform: "unknown"`), as the phone does after a company sign-in. The extension first asks with no window (`&silent=1`,
 `launchWebAuthFlow` not interactive): the web app gives the code at once when this account allowed this
-extension in this browser before (`openbot.web.extension-allowed.v1` in local storage), and else answers
+extension in this browser before (`zopb.web.extension-allowed.v1` in local storage), and else answers
 `login_required` or `consent_required`, and the extension opens the window. Without the variable, production gives no extension a
 code; a development API (`AUTH_EXPOSE_DEVELOPMENT_CODE`) accepts any extension id, because an
 unpacked extension gets its id from its folder. It is not a secret: set it in `wrangler.jsonc` `vars`
@@ -380,10 +380,10 @@ who has the code can sign in to it. Change the code after a review. The encrypte
 has both values, and `scripts/deploy-auth-api.ts` puts them. The CI deploy keeps the values that the
 Worker has.
 
-Use `bun run api:deploy:test` for the isolated `openbot-auth-api-test` Worker
-and the `openbot-auth-test` D1 database.
+Use `bun run api:deploy:test` for the isolated `zopb-auth-api-test` Worker
+and the `zopb-auth-test` D1 database.
 
-As a fallback, set `EMAIL_DELIVERY_WEBHOOK_URL` to an HTTPS endpoint. OpenBot
+As a fallback, set `EMAIL_DELIVERY_WEBHOOK_URL` to an HTTPS endpoint. Zopb
 sends this JSON:
 
 ```json
@@ -411,7 +411,7 @@ recipient. The fallback uses only the time left in the 25-second delivery budget
 and it does not start with less than 2 seconds left, as after three SMTP timeouts. When
 Cloudflare also fails, the answer stays the SMTP failure, so a sender limit keeps its 429. Each
 fallback sends an `email_fallback_sent` analytics event. Before the first deploy with the binding,
-onboard `openbot.run` in the Cloudflare dashboard under Email Sending, and keep
+onboard `zopb.zeaz.dev` in the Cloudflare dashboard under Email Sending, and keep
 `allowed_sender_addresses` equal to `EMAIL_FROM` and `EMAIL_LICENSE_FROM`. The preview and test
 Workers have no fallback.
 
@@ -420,7 +420,7 @@ The contact form on `/contact` posts to `/v1/contact`. The Worker sends each mes
 The D1 counter of sign-in allows 3 messages for each IP address and 15 in total in each 15-minute
 window, so the form cannot spend the quota that sign-in codes need. A Cloudflare rate-limit binding
 counts in each location separately, so it cannot hold a total. Without SMTP the route answers 503
-`email_delivery_not_configured`, and the form tells the visitor to write to `hello@openbot.run`.
+`email_delivery_not_configured`, and the form tells the visitor to write to `hello@zopb.zeaz.dev`.
 
 ## Cloudflare deployment
 
@@ -437,14 +437,14 @@ The service applies limits per email, per IP, per challenge, and per resend.
 
 A deploy replaces every file under `/assets/`. Before a production deploy, CI and `bun run api:deploy`
 run `scripts/keep-previous-assets.ts`. It copies the files of the builds that were live in the last
-24 hours from `https://openbot.run` into the new build, so a tab that is open during a deploy can
+24 hours from `https://zopb.zeaz.dev` into the new build, so a tab that is open during a deploy can
 still load code. The site keeps the list of these files in `/asset-history.json`. When the list or a
 file cannot be read, the deploy continues with fewer files, and such a tab reloads when it next loads
 code.
 
 ## Hosted sites
 
-`/v1/sites` takes two optional headers: `OpenBot-Host-Id` and `OpenBot-Host-Token`, the machine token
+`/v1/sites` takes two optional headers: `Zopb-Host-Id` and `Zopb-Host-Token`, the machine token
 of a registered server. With them, a request sees only that server's sites, and a new site counts
 against the server's limit: a `server_site_limits` row, else its plan's limit, else the account's shared
 pool (3 sites for each license user, else 1), within an account cap of 300. A wrong token gets 401
@@ -486,7 +486,7 @@ Two optional variables spread hosts over more than one Signal machine. When both
 ticket names `REMOTE_SIGNAL_URL`, as before.
 
 - `REMOTE_SIGNAL_HOMES`: the Signal machines that a host can have as its home, as `id=url,id=url`,
-  for example `a=wss://signal-a.openbot.run/v1/signal,b=wss://signal-b.openbot.run/v1/signal`. An ID
+  for example `a=wss://signal-a.zopb.zeaz.dev/v1/signal,b=wss://signal-b.zopb.zeaz.dev/v1/signal`. An ID
   has 1 to 32 characters from `a-z`, `0-9` and `-`. A URL must use `wss:`, or `ws:` when
   `REMOTE_SIGNAL_URL` uses `ws:`. An invalid value makes each ticket request fail with
   `503 remote_not_configured`. A host ticket request with `signalHome: true` gets a home, which
@@ -537,7 +537,7 @@ To deploy your own copy of this Worker with your own Signal, see
 host to Apple Push Notification service. The host seals the content for the phone, so the Worker
 cannot read it. The Worker checks the host credential and `LIVE_ACTIVITY_RATE_LIMITER`, makes the
 APNs payload itself, and stores and logs nothing. An update that shows an event that notifies the
-member has an `alert` with the sound of the phone and "OpenBot" as its only text (iOS shows the text
+member has an `alert` with the sound of the phone and "Zopb" as its only text (iOS shows the text
 on Apple Watch only); a host cannot give the text.
 
 `POST /v2/remote/hosts/:hostId/android-live-update` forwards a sealed Android Live Update through
@@ -545,13 +545,13 @@ Firebase Cloud Messaging. It takes `{ machineToken, token, sessionId, event, sea
 staleAt, urgent }`, checks the host credential, its own key in `LIVE_ACTIVITY_RATE_LIMITER`
 (`live-update:host:<hostId>`) and the session, and sends a data message with no readable content:
 `liveUpdate`, `timestamp`, `staleAt` and `sealed`, with priority `HIGH` when `urgent`, a 15-minute
-TTL and the collapse key `openbot-live-update`. It needs `FCM_SERVICE_ACCOUNT` and stores and logs
+TTL and the collapse key `zopb-live-update`. It needs `FCM_SERVICE_ACCOUNT` and stores and logs
 nothing.
 
 `POST /v2/remote/hosts/:hostId/notification` forwards a sealed iPhone notification in the same way.
 It has its own key in `LIVE_ACTIVITY_RATE_LIMITER`, and it sends nothing for a device session that
 has ended (`RemoteControlPlane.sessionOpen`), because the host does not learn about the end. The
-alert has "OpenBot" as its only text and `mutable-content`; the app opens the sealed bytes.
+alert has "Zopb" as its only text and `mutable-content`; the app opens the sealed bytes.
 
 `POST /v2/remote/hosts/:hostId/widget-push` takes `{ machineToken, token, environment }` and sends an
 empty Apple Watch widget push: `{"aps":{"content-changed":true}}`, with `apns-push-type: widgets` and
@@ -561,8 +561,8 @@ in `LIVE_ACTIVITY_RATE_LIMITER` and stores and logs nothing. See
 [Widget push](../../docs/architecture/watch-relay.md#widget-push).
 
 `POST /v2/remote/hosts/:hostId/wear-push` takes `{ machineToken, token, urgent }` and sends a Wear OS
-watch an FCM data message with no agent data: `data: { openbot: "watch-refresh" }`, priority `HIGH`
-when `urgent` is true, else `NORMAL`, a 1-hour TTL and the collapse key `openbot-watch-refresh`. The
+watch an FCM data message with no agent data: `data: { zopb: "watch-refresh" }`, priority `HIGH`
+when `urgent` is true, else `NORMAL`, a 1-hour TTL and the collapse key `zopb-watch-refresh`. The
 watch then gets its data from the host over the direct link. It uses the Firebase sender of the
 Android notifications, has its own key in `LIVE_ACTIVITY_RATE_LIMITER` (`wear:host:<hostId>`), and
 stores and logs nothing. See [Wear OS push](../../docs/architecture/watch-relay.md#wear-os-push).
@@ -573,7 +573,7 @@ stores and logs nothing. See [Wear OS push](../../docs/architecture/watch-relay.
 after 30 days, or when its phone session ends. The same key again replaces the old session, and an
 account keeps at most 5. `DELETE /v2/remote/watch/sessions/:watchSessionId` revokes one.
 `POST /v2/remote/watch/ticket` takes the watch token and a signed `{ hostId, ts, proof }`, checks the
-membership on the host, and gives an ES256 ticket with `aud: "openbot-watch"` from the remote ticket
+membership on the host, and gives an ES256 ticket with `aud: "zopb-watch"` from the remote ticket
 key. `WATCH_TICKET_RATE_LIMITER` limits each watch session to 30 tickets a minute.
 
 The relay is off until `APNS_PRIVATE_KEY` (the `.p8` key text) and `APNS_KEY_ID` are set. Create

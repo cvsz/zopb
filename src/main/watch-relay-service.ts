@@ -1,4 +1,4 @@
-import type { TeamMemberSummary } from "@openbot/contracts/ipc";
+import type { TeamMemberSummary } from "@zopb/contracts/ipc";
 import {
   openWatchRequest,
   sealWatchReply,
@@ -10,10 +10,10 @@ import {
   watchClockAccepts,
   watchProofMessage,
   watchSealedDigest,
-} from "@openbot/contracts/signal-protocol/watch-relay";
-import type { WatchRelaySetup } from "@openbot/contracts/team-protocol/watch-relay-v1";
-import type { WatchCommand } from "@openbot/contracts/watch-protocol";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@zopb/contracts/signal-protocol/watch-relay";
+import type { WatchRelaySetup } from "@zopb/contracts/team-protocol/watch-relay-v1";
+import type { WatchCommand } from "@zopb/contracts/watch-protocol";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { Effect, Exit, Result } from "effect";
 import type { PreferenceStore } from "./preference-file";
 import type { WatchIngressAnswer, WatchIngressDelivery } from "./signal-ingress";
@@ -26,7 +26,7 @@ import type {
 import type { WatchRelayKey, WatchRelayWanted } from "./watch-relay-key";
 import { shrunkWatchSnapshots } from "./watch-relay-snapshot";
 
-const logger = createOpenBotLogger("watch-relay");
+const logger = createZopbLogger("watch-relay");
 
 const REPLAY_WINDOW_MS = 10 * 60_000;
 const REPLAY_LIMIT = 10_000;

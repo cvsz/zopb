@@ -1,0 +1,30 @@
+[Unit]
+Description=Zopb hosted server
+Wants=network-online.target zopb-update-apply.service
+After=network-online.target display-manager.service
+ConditionPathExists=!/run/zopb-pre-stop
+
+[Service]
+Type=simple
+User=@SERVICE_USER@
+RuntimeDirectory=zopb
+RuntimeDirectoryMode=0700
+Environment=XDG_RUNTIME_DIR=/run/zopb
+ExecStartPre=-+/opt/Zopb/hosted/zopb-hosted-update trigger
+ExecStartPre=-+/opt/Zopb/hosted/zopb-hosted-keyring start
+ExecStart=/opt/Zopb/hosted/zopb-hosted-server
+ExecStop=/opt/Zopb/hosted/zopb-hosted-server --stop
+Restart=always
+RestartSec=10
+RestartPreventExitStatus=78
+TimeoutStopSec=120
+MemoryMax=90%
+OOMScoreAdjust=-500
+OOMPolicy=continue
+Delegate=yes
+ManagedOOMSwap=kill
+ManagedOOMMemoryPressure=kill
+ManagedOOMMemoryPressureLimit=60%
+
+[Install]
+WantedBy=multi-user.target lightdm.service

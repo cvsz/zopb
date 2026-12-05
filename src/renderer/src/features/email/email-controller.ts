@@ -26,8 +26,8 @@ import {
   type EmailTemplateStyle,
   type EmailThreadSummary,
   emailDomainCovers,
-} from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
+} from "@zopb/contracts/ipc";
+import { toast } from "@zopb/ui";
 import {
   accountById,
   EMAIL_ERROR_KEYS,
@@ -42,8 +42,8 @@ import {
   roleFolder,
   ruleOf,
   senderName,
-} from "@openbot/ui/features/email/email-model";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui/features/email/email-model";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createStore, flush, onCleanup, reconcile, snapshot } from "solid-js";
 import { createDraftSlots } from "./email-draft-slots";
 import type { EmailChangeCause, EmailFeatures, EmailHost } from "./email-port";

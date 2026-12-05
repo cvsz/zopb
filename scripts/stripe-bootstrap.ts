@@ -14,8 +14,8 @@ import {
   storageTierListPrices,
   storageTierLookupKey,
   storageTierPriceMetadata,
-} from "@openbot/contracts/billing";
-import { VAT_TAX_RATE } from "@openbot/contracts/billing-details";
+} from "@zopb/contracts/billing";
+import { VAT_TAX_RATE } from "@zopb/contracts/billing-details";
 import {
   CREDIT_LOOKUP_KEYS,
   CREDIT_METADATA,
@@ -25,7 +25,7 @@ import {
   creditLookupKey,
   creditStopPrice,
   creditStops,
-} from "@openbot/contracts/credits";
+} from "@zopb/contracts/credits";
 import {
   LICENSE_LOOKUP_KEYS,
   LICENSE_METADATA,
@@ -37,11 +37,11 @@ import {
   licenseIncludedUsers,
   licenseLookupKey,
   licensePlanPrice,
-} from "@openbot/contracts/license";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@zopb/contracts/license";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { z } from "zod";
 
-const logger = createOpenBotLogger("stripe-bootstrap");
+const logger = createZopbLogger("stripe-bootstrap");
 const STRIPE_API_VERSION = "2025-03-31.basil";
 
 const PLAN_NAME: Record<BillingPlanId, string> = { starter: "Starter", standard: "Standard", pro: "Pro" };
@@ -202,20 +202,20 @@ async function ensureExclusiveTax(stripe: StripeAdmin, price: Price): Promise<vo
 }
 
 function productId(plan: BillingPlanId): string {
-  return `openbot_${plan}`;
+  return `zopb_${plan}`;
 }
 
 function storageProductId(plan: BillingPlanId): string {
-  return `openbot_storage_${plan}`;
+  return `zopb_storage_${plan}`;
 }
 
 async function ensureStorageProduct(stripe: StripeAdmin, plan: BillingPlanId): Promise<void> {
   const id = storageProductId(plan);
   const body = new URLSearchParams({
-    name: `OpenBot ${PLAN_NAME[plan]} storage`,
+    name: `Zopb ${PLAN_NAME[plan]} storage`,
     active: "true",
-    "metadata[openbot_kind]": "storage",
-    "metadata[openbot_plan]": plan,
+    "metadata[zopb_kind]": "storage",
+    "metadata[zopb_plan]": plan,
   });
   if (await stripe.findProduct(id)) {
     await stripe.request("POST", `/v1/products/${id}`, body, productSchema);
@@ -277,9 +277,9 @@ async function ensureStoragePrice(
 async function ensureProduct(stripe: StripeAdmin, plan: BillingPlanId): Promise<void> {
   const id = productId(plan);
   const body = new URLSearchParams({
-    name: `OpenBot ${PLAN_NAME[plan]}`,
+    name: `Zopb ${PLAN_NAME[plan]}`,
     active: "true",
-    "metadata[openbot_plan]": plan,
+    "metadata[zopb_plan]": plan,
   });
   const existing = await stripe.findProduct(id);
   if (existing) {
@@ -345,8 +345,8 @@ async function ensurePrice(
     transfer_lookup_key: "true",
     "currency_options[usd][unit_amount]": String(amounts.usd),
     "currency_options[pln][unit_amount]": String(amounts.pln),
-    "metadata[openbot_plan]": plan,
-    "metadata[openbot_interval]": interval,
+    "metadata[zopb_plan]": plan,
+    "metadata[zopb_interval]": interval,
   });
   for (const currency of currencies) body.set(`currency_options[${currency}][unit_amount]`, String(amounts[currency]));
   const created = await stripe.request("POST", "/v1/prices", withExclusiveTax(body), priceSchema);
@@ -356,7 +356,7 @@ async function ensurePrice(
 
 async function ensureCreditProduct(stripe: StripeAdmin): Promise<void> {
   const body = new URLSearchParams({
-    name: "OpenBot credits",
+    name: "Zopb credits",
     active: "true",
     [`metadata[${CREDIT_METADATA.kind}]`]: CREDIT_METADATA_KIND,
   });
@@ -421,7 +421,7 @@ function licensePriceSignature(prices: Readonly<Record<string, LicensePrice>>, i
 
 async function ensureLicenseProduct(stripe: StripeAdmin): Promise<void> {
   const body = new URLSearchParams({
-    name: "OpenBot commercial license",
+    name: "Zopb commercial license",
     active: "true",
     [`metadata[${LICENSE_METADATA.kind}]`]: LICENSE_METADATA_KIND,
   });
@@ -456,7 +456,7 @@ async function ensureLicensePrice(
     current.product === LICENSE_PRODUCT_ID &&
     current.currency === "eur" &&
     current.recurring?.interval === plan.interval &&
-    current.metadata?.openbot_license_prices === signature &&
+    current.metadata?.zopb_license_prices === signature &&
     current.metadata?.[LICENSE_METADATA.tier] === plan.tier &&
     current.metadata?.[LICENSE_METADATA.interval] === plan.interval &&
     current.metadata?.[LICENSE_METADATA.bundle] === bundle
@@ -475,7 +475,7 @@ async function ensureLicensePrice(
     [`metadata[${LICENSE_METADATA.tier}]`]: plan.tier,
     [`metadata[${LICENSE_METADATA.interval}]`]: plan.interval,
     [`metadata[${LICENSE_METADATA.bundle}]`]: bundle,
-    "metadata[openbot_license_prices]": signature,
+    "metadata[zopb_license_prices]": signature,
   });
   if (plan.tier === "team") {
     body.set("billing_scheme", "tiered");
@@ -547,14 +547,14 @@ async function defaultPortalConfiguration(stripe: StripeAdmin): Promise<string> 
   const customer = await stripe.request(
     "POST",
     "/v1/customers",
-    new URLSearchParams({ description: "OpenBot bootstrap: creates the default Customer Portal configuration" }),
+    new URLSearchParams({ description: "Zopb bootstrap: creates the default Customer Portal configuration" }),
     z.object({ id: z.string() }),
   );
   try {
     await stripe.request(
       "POST",
       "/v1/billing_portal/sessions",
-      new URLSearchParams({ customer: customer.id, return_url: "https://openbot.run" }),
+      new URLSearchParams({ customer: customer.id, return_url: "https://zopb.zeaz.dev" }),
       z.object({ id: z.string() }),
     );
   } finally {
@@ -589,7 +589,7 @@ async function ensureWebhookEndpoint(stripe: StripeAdmin, url: string, replace: 
   if (parsed.protocol !== "https:" || !parsed.pathname.endsWith("/v1/stripe/webhook")) {
     throw new Error("--webhook-url must be an https URL that ends with /v1/stripe/webhook.");
   }
-  const body = new URLSearchParams({ url: parsed.href, description: "OpenBot account server" });
+  const body = new URLSearchParams({ url: parsed.href, description: "Zopb account server" });
   for (const event of BILLING_WEBHOOK_EVENTS) body.append("enabled_events[]", event);
   let current: { id: string } | null = null;
   let startingAfter: string | null = null;

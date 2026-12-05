@@ -1,31 +1,31 @@
 {
   "expo": {
-    "name": "OpenBot",
-    "slug": "openbot",
+    "name": "Zopb",
+    "slug": "zopb",
     "platforms": ["ios", "android"],
     "version": "1.4.16",
     "orientation": "portrait",
     "icon": "./assets/icons/app-icon.png",
-    "scheme": "openbot",
+    "scheme": "zopb",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "run.openbot.mobile",
+      "bundleIdentifier": "run.zopb.mobile",
       "appleTeamId": "8A47NKRZSJ",
       "supportsTablet": true,
-      "associatedDomains": ["applinks:openbot.run"],
+      "associatedDomains": ["applinks:zopb.zeaz.dev"],
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "Allow OpenBot to connect to your desktop during local development.",
+        "NSLocalNetworkUsageDescription": "Allow Zopb to connect to your desktop during local development.",
         "NSAppTransportSecurity": {
           "NSAllowsLocalNetworking": true
         },
         "ITSAppUsesNonExemptEncryption": false,
         "UIBackgroundModes": ["fetch", "audio"],
-        "BGTaskSchedulerPermittedIdentifiers": ["run.openbot.mobile.refresh"]
+        "BGTaskSchedulerPermittedIdentifiers": ["run.zopb.mobile.refresh"]
       },
       "icon": "./assets/icons/app-icon.icon"
     },
     "android": {
-      "package": "run.openbot.mobile",
+      "package": "run.zopb.mobile",
       "icon": "./assets/icons/app-icon.png",
       "adaptiveIcon": {
         "foregroundImage": "./assets/icons/android-adaptive-eyes.png",
@@ -73,8 +73,8 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow OpenBot to use your camera to scan QR codes.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages.",
+          "cameraPermission": "Allow Zopb to use your camera to scan QR codes.",
+          "microphonePermission": "Allow Zopb to use the microphone to dictate messages.",
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }
@@ -82,16 +82,16 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow OpenBot to access the photos you choose to share.",
-          "cameraPermission": "Allow OpenBot to use your camera to add photos.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages."
+          "photosPermission": "Allow Zopb to access the photos you choose to share.",
+          "cameraPermission": "Allow Zopb to use your camera to add photos.",
+          "microphonePermission": "Allow Zopb to use the microphone to dictate messages."
         }
       ],
       [
         "expo-media-library",
         {
-          "photosPermission": "Allow OpenBot to access the photos you choose to share.",
-          "savePhotosPermission": "Allow OpenBot to save images and videos you download from a chat to your photo library.",
+          "photosPermission": "Allow Zopb to access the photos you choose to share.",
+          "savePhotosPermission": "Allow Zopb to save images and videos you download from a chat to your photo library.",
           "granularPermissions": ["photo"]
         }
       ],
@@ -106,11 +106,11 @@
         "./plugins/with-notification-sounds",
         {
           "sounds": [
-            "./assets/sounds/openbot-task.wav",
-            "./assets/sounds/openbot-warm.wav",
-            "./assets/sounds/openbot-mech.wav",
-            "./assets/sounds/openbot-bubble.wav",
-            "./assets/sounds/openbot-press.wav"
+            "./assets/sounds/zopb-task.wav",
+            "./assets/sounds/zopb-warm.wav",
+            "./assets/sounds/zopb-mech.wav",
+            "./assets/sounds/zopb-bubble.wav",
+            "./assets/sounds/zopb-press.wav"
           ]
         }
       ],
@@ -118,13 +118,13 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Allow OpenBot to use Face ID to unlock the app."
+          "faceIDPermission": "Allow Zopb to use Face ID to unlock the app."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Allow OpenBot to send your current location to an agent when you tap Share once, so it can answer questions about places near you.",
+          "locationWhenInUsePermission": "Allow Zopb to send your current location to an agent when you tap Share once, so it can answer questions about places near you.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "locationFullAccuracyPermission": false,
@@ -150,8 +150,8 @@
         {
           "ios": {
             "enabled": true,
-            "appGroupId": "group.run.openbot.mobile",
-            "extensionBundleIdentifier": "run.openbot.mobile.ShareExtension",
+            "appGroupId": "group.run.zopb.mobile",
+            "extensionBundleIdentifier": "run.zopb.mobile.ShareExtension",
             "activationRule": {
               "supportsText": true,
               "supportsWebUrlWithMaxCount": 1,
@@ -227,28 +227,28 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages.",
-          "speechRecognitionPermission": "Allow OpenBot to turn your speech into message text."
+          "microphonePermission": "Allow Zopb to use the microphone to dictate messages.",
+          "speechRecognitionPermission": "Allow Zopb to turn your speech into message text."
         }
       ],
       [
         "@config-plugins/react-native-webrtc",
         {
-          "cameraPermission": "Allow OpenBot to use your camera to scan QR codes.",
-          "microphonePermission": "Allow OpenBot to use the microphone to dictate messages."
+          "cameraPermission": "Allow Zopb to use your camera to scan QR codes.",
+          "microphonePermission": "Allow Zopb to use the microphone to dictate messages."
         }
       ],
       [
         "expo-widgets",
         {
-          "bundleIdentifier": "run.openbot.mobile.ExpoWidgetsTarget",
-          "groupIdentifier": "group.run.openbot.mobile",
+          "bundleIdentifier": "run.zopb.mobile.ExpoWidgetsTarget",
+          "groupIdentifier": "group.run.zopb.mobile",
           "enablePushNotifications": true,
           "frequentUpdates": true,
           "enableAndroid": true,
           "widgets": [
             {
-              "name": "OpenBotNeedsYou",
+              "name": "ZopbNeedsYou",
               "displayName": "Needs you",
               "description": "See the agents that wait for your approval or answer.",
               "ios": {
@@ -272,7 +272,7 @@
               }
             },
             {
-              "name": "OpenBotFavoriteAgents",
+              "name": "ZopbFavoriteAgents",
               "displayName": "Agents",
               "description": "Open the chat of a pinned agent and see its state.",
               "ios": {
@@ -302,7 +302,7 @@
               }
             },
             {
-              "name": "OpenBotRecentChats",
+              "name": "ZopbRecentChats",
               "displayName": "Recent chats",
               "description": "Read the newest replies of your agents.",
               "ios": {
@@ -319,7 +319,7 @@
               }
             },
             {
-              "name": "OpenBotRoutines",
+              "name": "ZopbRoutines",
               "displayName": "Routines",
               "description": "See the next routine runs and the last run that failed.",
               "ios": {
@@ -341,9 +341,9 @@
       [
         "./plugins/with-notification-service",
         {
-          "targetName": "OpenBotNotificationService",
-          "bundleIdentifier": "run.openbot.mobile.NotificationService",
-          "groupIdentifier": "group.run.openbot.mobile"
+          "targetName": "ZopbNotificationService",
+          "bundleIdentifier": "run.zopb.mobile.NotificationService",
+          "groupIdentifier": "group.run.zopb.mobile"
         }
       ],
       "./plugins/with-shortcuts",
@@ -361,12 +361,12 @@
         "projectId": "eeec730f-c8f4-42c0-a750-64df8af14940"
       }
     },
-    "owner": "openbot",
+    "owner": "zopb",
     "runtimeVersion": {
       "policy": "fingerprint"
     },
     "updates": {
-      "url": "https://updates.openbot.run/manifest",
+      "url": "https://updates.zopb.zeaz.dev/manifest",
       "codeSigningCertificate": "./certs/certificate.pem",
       "codeSigningMetadata": {
         "keyid": "main",

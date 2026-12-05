@@ -1,4 +1,4 @@
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
+import { markdownPreviewText } from "@zopb/contracts/markdown-preview-text";
 import { type Href, Link } from "expo-router";
 import { Typography } from "heroui-native";
 import { memo, useMemo, useState } from "react";

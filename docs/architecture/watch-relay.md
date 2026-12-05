@@ -46,7 +46,7 @@ Decided by the developer on 2026-11-25:
   `proof` is the watch signature over `watchTicketProofMessage(watchSessionId, hostId, ts)`.
   `ts` must be within `WATCH_RELAY_CLOCK_SKEW_MS`. The user must have an active membership on the
   host. Reply `{ ticket, expiresAt, signalUrl }`. The ticket is an ES256 JWT with
-  `aud: "openbot-watch"` and the claims of `WatchTicketClaims`, TTL `WATCH_TICKET_TTL_SECONDS`.
+  `aud: "zopb-watch"` and the claims of `WatchTicketClaims`, TTL `WATCH_TICKET_TTL_SECONDS`.
   `signalUrl` is always the Signal entry (`REMOTE_SIGNAL_URL`) and the ticket has no `signal` claim,
   because the host's ingress socket always connects to the entry. The host's WebRTC Signal home
   (`remote_hosts.signal_home`) can be another Signal, which has no ingress socket of that host.
@@ -80,7 +80,7 @@ JSON body `WatchRelayHttpRequest { v: 1, ts, sealed, proof }`, at most `WATCH_RE
   The host announces `watch-relay-v1`. A call to setup also makes the host keep its ingress socket
   open with `hello.watchRelay: true` for 30 days after the last setup or relay request.
 - On `watch-delivery` the host:
-  1. checks the ticket like a remote ticket, but with `aud: "openbot-watch"`, `hostId` of this host,
+  1. checks the ticket like a remote ticket, but with `aud: "zopb-watch"`, `hostId` of this host,
      the current auth epoch, and a member that is not disabled on this host (a member that the host does
      not know yet is accepted, as for a remote session);
   2. checks the proof with `clientPublicKey` and the clock;
@@ -175,8 +175,8 @@ data.
   `wear:host:<hostId>`, the same limits as the widget push), and sends this FCM message with the
   sender of the Android notifications (`FcmRelaySender.sendWearPush` in
   `apps/auth-api/src/server/android-notification-relay.ts`):
-  `{ message: { token, data: { openbot: "watch-refresh" }, android: { priority, ttl: "3600s",
-  collapse_key: "openbot-watch-refresh" } } }`, where `priority` is `HIGH` when `urgent` is true, else
+  `{ message: { token, data: { zopb: "watch-refresh" }, android: { priority, ttl: "3600s",
+  collapse_key: "zopb-watch-refresh" } } }`, where `priority` is `HIGH` when `urgent` is true, else
   `NORMAL`. It stores and logs nothing. Answers: `204` sent, `410` token gone (FCM `404`,
   `UNREGISTERED` or `SENDER_ID_MISMATCH`), `400` refused by Firebase or invalid, `429` rate limited,
   `503` not available.
@@ -204,7 +204,7 @@ data.
   unread badges (`ServerPalette`). When the picture has a
   clear main color, the watch uses that color instead. The agent list shows the same background as the
   home screen, moved by one page, so the logo continues across the two pages. The Settings page, left of the
-  home screen, has a switch for these colors (`openbot.watch.theme` in the watch's user defaults). When it
+  home screen, has a switch for these colors (`zopb.watch.theme` in the watch's user defaults). When it
   is off, the home screen and the list are black with no logo, and the Servers list does not change. When a host reply has no
   logo, the watch keeps the one from the phone; with neither, it uses `accent`.
 - Each `WatchAgent` in the phone's snapshot can carry `faces` (`waiting`, `working`): the names of the
@@ -235,20 +235,20 @@ Decided by the developer on 2026-11-30: the Wear OS app has the same functions a
 app, and it works when the phone app is closed.
 
 - Build: the Gradle module `:wear` (`apps/mobile/wear`). `plugins/with-wear-app.js` adds it to the
-  generated `android/settings.gradle`. The package name is `run.openbot.mobile`, the same as the phone
+  generated `android/settings.gradle`. The package name is `run.zopb.mobile`, the same as the phone
   app, and the release build uses the signing of the phone app, because the Data Layer connects only
   apps with the same package and signature. The version code is `100_000_000` plus the version code
   of the phone app ([versionCode ranges](../../apps/mobile/README.md#github-actions-google-play-release)). The EAS profile `wear-production` builds the AAB, and the Fastlane lane `wear`
   uploads it to `wear:qa` (internal) or `wear:alpha`. `com.google.android.wearable.standalone` is
   `false`, because the watch pairs only through the Android app.
-- Phone side: the Android part of the native module `OpenBotWatch`
+- Phone side: the Android part of the native module `ZopbWatch`
   (`apps/mobile/modules/watch/android`) has the same JavaScript API as the iOS part.
-  - Capabilities: the phone app declares `openbot_phone_app`, the watch app `openbot_wear_app`.
-  - Command: the watch calls `MessageClient.sendRequest(node, "/openbot/watch/command", command)`.
+  - Capabilities: the phone app declares `zopb_phone_app`, the watch app `zopb_wear_app`.
+  - Command: the watch calls `MessageClient.sendRequest(node, "/zopb/watch/command", command)`.
     The reply is the UTF-8 JSON of a `WatchResult`. The phone refuses a command of more than 8000
     bytes, answers `asleep` when JavaScript does not take the command in 6 seconds, and `timeout`
     after 24 seconds. Credentials travel only in the reply to `pair`.
-  - Snapshot: the phone writes the DataItem `/openbot/watch/snapshot` with the Asset `payload` (the
+  - Snapshot: the phone writes the DataItem `/zopb/watch/snapshot` with the Asset `payload` (the
     snapshot JSON) and the long `ts`, as an urgent item, only while a watch has the app.
   - The phone keeps the watch pictures in `Paths.document/watch` on Android. Sign-out deletes them.
   - On Android, the phone sends the text of `mobile.watch.android.*` under the key names that the
@@ -278,7 +278,7 @@ app, and it works when the phone app is closed.
 
 The watch (CryptoKit) and the host (WebCrypto) must give the same bytes.
 
-- Sealed request: `sealHostGrant` with kind `{ version: 1, info: "openbot-watch-request-v1" }`.
+- Sealed request: `sealHostGrant` with kind `{ version: 1, info: "zopb-watch-request-v1" }`.
   Ephemeral `P256.KeyAgreement` key; shared secret is the 32-byte x coordinate; HKDF-SHA256 with
   salt = raw 65-byte ephemeral public key, info = the kind info, 32 bytes; AES-256-GCM with a random
   12-byte IV and AAD = UTF-8 of `hostId + "\n" + jti`. Envelope: base64url of the JSON

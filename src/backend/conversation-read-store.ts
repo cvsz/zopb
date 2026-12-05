@@ -3,10 +3,10 @@ import {
   itemTypeCountsAsUnread,
   READ_EXCLUDED_ITEM_TYPE_PREFIXES,
   READ_EXCLUDED_ITEM_TYPES,
-} from "@openbot/contracts/conversation-read";
-import type { AgentSummary, ConversationReadState, ConversationSnapshot } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/conversation-read";
+import type { AgentSummary, ConversationReadState, ConversationSnapshot } from "@zopb/contracts/ipc";
+import { isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
 import {
   type ConversationMarkerExclusions,
   ORDER_KEY_COLUMNS,
@@ -15,7 +15,7 @@ import {
 } from "./database/conversation-queries";
 import { supersedeAggregateEvents } from "./database/database-core";
 import { cachedStatement } from "./database/statement-cache";
-import type { OpenBotDatabase } from "./openbot-database";
+import type { ZopbDatabase } from "./zopb-database";
 
 export type { ConversationMarkerExclusions } from "./database/conversation-queries";
 
@@ -36,7 +36,7 @@ interface ThreadUnreadMemo {
 export class ConversationReadStore {
   readonly #unreadMemo = new Map<string, ThreadUnreadMemo>();
 
-  constructor(readonly database: OpenBotDatabase) {}
+  constructor(readonly database: ZopbDatabase) {}
 
   listStates(
     memberId: string,

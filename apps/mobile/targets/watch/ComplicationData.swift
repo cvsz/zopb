@@ -1,7 +1,7 @@
 import Foundation
 import WidgetKit
 
-let watchAppGroup = "group.run.openbot.mobile"
+let watchAppGroup = "group.run.zopb.mobile"
 
 struct ComplicationAgent: Codable, Equatable {
   var serverId: String
@@ -69,7 +69,7 @@ struct ComplicationData: Codable, Equatable {
   var moreLabel: String?
   var server: String?
 
-  static let storageKey = "openbot.watch.complication"
+  static let storageKey = "zopb.watch.complication"
   static let none = ComplicationData(state: "none", count: 0, text: "", name: nil, color: nil)
   static let locked = ComplicationData(state: "locked", count: 0, text: "", name: nil, color: nil)
 
@@ -238,9 +238,9 @@ struct ComplicationChange {
 }
 
 enum WidgetSource {
-  static let snapshotKey = "openbot.watch.snapshot"
-  private static let chosenKey = "openbot.watch.widget.server"
-  private static let freshKey = "openbot.watch.widget.fresh"
+  static let snapshotKey = "zopb.watch.snapshot"
+  private static let chosenKey = "zopb.watch.widget.server"
+  private static let freshKey = "zopb.watch.widget.fresh"
 
   static func save(_ snapshot: WatchReadySnapshot, chosen: String) {
     guard let defaults = UserDefaults(suiteName: watchAppGroup) else { return }
@@ -289,7 +289,7 @@ struct ComplicationStore: Codable, Equatable {
   var servers: [ComplicationServer]
   var data: [String: ComplicationData]
 
-  static let storageKey = "openbot.watch.complication.servers"
+  static let storageKey = "zopb.watch.complication.servers"
 
   static func stored() -> ComplicationStore? {
     guard let stored = UserDefaults(suiteName: watchAppGroup)?.data(forKey: storageKey) else { return nil }

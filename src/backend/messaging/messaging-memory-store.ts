@@ -1,8 +1,8 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { MemoryEntry } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
+import type { MemoryEntry } from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 import { MemoryStore, type MemoryTables } from "../memory-store";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { ZopbDatabase } from "../zopb-database";
 
 const MESSAGING_MEMORY_TABLES: MemoryTables = {
   table: "projection_messaging_memories",
@@ -14,7 +14,7 @@ const MESSAGING_MEMORY_TABLES: MemoryTables = {
 };
 
 export class MessagingMemoryStore extends MemoryStore {
-  constructor(database: OpenBotDatabase) {
+  constructor(database: ZopbDatabase) {
     super(database, MESSAGING_MEMORY_TABLES);
   }
 

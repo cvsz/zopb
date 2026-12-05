@@ -5,13 +5,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { resolve } from "node:path";
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
-import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/ticket";
-import { createOpenBotLogger } from "@openbot/logging";
+import { decodeSignalServerMessage } from "@zopb/contracts/signal-protocol/decode";
+import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@zopb/contracts/signal-protocol/ticket";
+import { createZopbLogger } from "@zopb/logging";
 import { exportJWK, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/signal-load");
+const OUT = resolve(ROOT, ".zopb-build/signal-load");
 const DEFAULT_SIZES = [1_000, 10_000];
 const MAXIMUM_SIZE = 14_000;
 const WAVE_SOCKETS = 1_000;
@@ -21,7 +21,7 @@ const TICKET_CUTOFF_WAIT_MS = 7_000;
 const MAXIMUM_RSS_BYTES = 3 * 1024 ** 3;
 const FLAT_P99_RATIO = 3;
 
-const logger = createOpenBotLogger("signal-load-e2e");
+const logger = createZopbLogger("signal-load-e2e");
 
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");
@@ -72,9 +72,9 @@ function readBody(request: IncomingMessage): Promise<string> {
 function startControlPlane(port: number): Promise<Server> {
   const server = createServer(async (request, response) => {
     const body = await readBody(request);
-    const timestamp = String(request.headers["openbot-timestamp"] ?? "");
+    const timestamp = String(request.headers["zopb-timestamp"] ?? "");
     const signed =
-      String(request.headers["openbot-signature"] ?? "") === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`);
+      String(request.headers["zopb-signature"] ?? "") === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`);
     const answer = (status: number, value?: unknown) => {
       response.writeHead(status, { "Content-Type": "application/json" });
       response.end(value === undefined ? "" : JSON.stringify(value));

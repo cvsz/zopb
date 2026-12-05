@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
+import { translateFor } from "@zopb/i18n";
+import { createZopbLogger } from "@zopb/logging";
 import type { Locator, Page } from "playwright-core";
 import { argument } from "./channel-e2e-support";
 import { writeFakeCodex } from "./dev-automation/bench-fake-codex";
@@ -14,7 +14,7 @@ import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation
 
 const NAME = "requests-inbox";
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build", NAME);
+const OUT = resolve(ROOT, ".zopb-build", NAME);
 const FAKE_CODEX_DIRECTORY = join(OUT, "fake-codex");
 const FAKE_LOG = join(FAKE_CODEX_DIRECTORY, "codex.jsonl");
 const CODEX_MODEL = "gpt-5.5";
@@ -29,7 +29,7 @@ const POLL_MS = 100;
 const STRATEGIES = ["pointer", "keyboard"] as const;
 type Strategy = (typeof STRATEGIES)[number];
 const english = translateFor("en");
-const logger = createOpenBotLogger(NAME);
+const logger = createZopbLogger(NAME);
 
 const prepare = process.argv.includes("--prepare");
 const compare = process.argv.includes("--compare");
@@ -103,7 +103,7 @@ function commit(): string {
 }
 
 async function agentIdByName(page: Page, name: string): Promise<string | null> {
-  const agents = await page.evaluate("window.openbot.agent.listAgents()");
+  const agents = await page.evaluate("window.zopb.agent.listAgents()");
   if (!Array.isArray(agents)) return null;
   const found = agents.find((agent) => isDynamicRecord(agent) && agent.name === name);
   return isDynamicRecord(found) && isString(found.id) ? found.id : null;
@@ -111,7 +111,7 @@ async function agentIdByName(page: Page, name: string): Promise<string | null> {
 
 async function fakeCodexReady(page: Page): Promise<void> {
   await poll(`the host lists the ready ${CODEX_MODEL} Codex model`, async () => {
-    const models = await page.evaluate("window.openbot.agent.listModels()");
+    const models = await page.evaluate("window.zopb.agent.listModels()");
     if (!Array.isArray(models)) return null;
     const model = models.find(
       (entry) => isDynamicRecord(entry) && entry.provider === "codex" && entry.id === CODEX_MODEL,
@@ -134,21 +134,21 @@ async function ensureAgent(page: Page, name: string): Promise<string> {
     model: CODEX_MODEL,
     reasoningEffort: "low",
   };
-  await page.evaluate(`window.openbot.agent.createAgent(${json(input)}).then(() => null)`);
+  await page.evaluate(`window.zopb.agent.createAgent(${json(input)}).then(() => null)`);
   return poll(`the agent "${name}" exists`, () => agentIdByName(page, name));
 }
 
 async function askingAgent(page: Page, agentId: string): Promise<void> {
   await page.evaluate(
-    `window.openbot.agent.updateAgent(${json({ agentId, provider: "codex", model: CODEX_MODEL, reasoningEffort: "low" })}).then(() => null)`,
+    `window.zopb.agent.updateAgent(${json({ agentId, provider: "codex", model: CODEX_MODEL, reasoningEffort: "low" })}).then(() => null)`,
   );
   await page.evaluate(
-    `window.openbot.agent.updateAgentAdminSettings(${json({ agentId, access: "full", autoApprove: false })}).then(() => null)`,
+    `window.zopb.agent.updateAgentAdminSettings(${json({ agentId, access: "full", autoApprove: false })}).then(() => null)`,
   );
 }
 
 async function agentIdle(page: Page, agentId: string): Promise<boolean> {
-  const conversation = await page.evaluate(`window.openbot.agent.readConversationPage(${json({ agentId, limit: 1 })})`);
+  const conversation = await page.evaluate(`window.zopb.agent.readConversationPage(${json({ agentId, limit: 1 })})`);
   if (!isDynamicRecord(conversation) || !Array.isArray(conversation.messages)) return false;
   const last = conversation.messages[conversation.messages.length - 1];
   return !isDynamicRecord(last) || last.status !== "streaming";
@@ -270,10 +270,10 @@ async function oneRun(page: Page, ids: Record<keyof typeof AGENTS, string>, stra
   for (const agentId of [ids.first, ids.second])
     await poll("the bench agent is idle", () => agentIdle(page, agentId).then((idle) => (idle ? true : null)));
   await page.evaluate(
-    `window.openbot.agent.sendMessage(${json({ agentId: ids.first, text: "Deploy the build. [asks:question,approval]" })}).then(() => null)`,
+    `window.zopb.agent.sendMessage(${json({ agentId: ids.first, text: "Deploy the build. [asks:question,approval]" })}).then(() => null)`,
   );
   await page.evaluate(
-    `window.openbot.agent.sendMessage(${json({ agentId: ids.second, text: "Set up the API. [asks:step]" })}).then(() => null)`,
+    `window.zopb.agent.sendMessage(${json({ agentId: ids.second, text: "Set up the API. [asks:step]" })}).then(() => null)`,
   );
   await waitForAsks(sentBefore + 2);
   await delay(500);
@@ -330,7 +330,7 @@ async function typingCheck(page: Page, ids: Record<keyof typeof AGENTS, string>)
   await sidebarRow(page, AGENTS.viewer).click();
   await poll("the bench agent is idle", () => agentIdle(page, ids.first).then((idle) => (idle ? true : null)));
   await page.evaluate(
-    `window.openbot.agent.sendMessage(${json({ agentId: ids.first, text: "Deploy the build. [asks:question]" })}).then(() => null)`,
+    `window.zopb.agent.sendMessage(${json({ agentId: ids.first, text: "Deploy the build. [asks:question]" })}).then(() => null)`,
   );
   await waitForAsks(sentBefore + 1);
   await sidebarRow(page, AGENTS.first).click();

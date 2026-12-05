@@ -5,7 +5,7 @@ import {
   type EmailAccount,
   type EmailTemplate,
   emailDomainOf,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   AtSign,
   Button,
@@ -27,8 +27,8 @@ import {
   Textarea,
   Trash2,
   WandSparkles,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createStore, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { appendVoiceTranscript } from "../../voice-recording";

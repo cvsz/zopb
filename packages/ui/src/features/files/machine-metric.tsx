@@ -1,7 +1,7 @@
-import type { MachineMetric, MachineMetrics } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { Cpu, HardDrive, MemoryStick } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { MachineMetric, MachineMetrics } from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
+import { Cpu, HardDrive, MemoryStick } from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 
 export const MACHINE_METRIC_LABELS = {

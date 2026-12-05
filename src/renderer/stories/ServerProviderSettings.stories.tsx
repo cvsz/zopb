@@ -12,12 +12,12 @@ import {
   type ProviderRuntimeStatus,
   type ServerSummary,
   type UpdateCustomProviderInput,
-} from "@openbot/contracts/ipc";
-import { Toaster, toast } from "@openbot/ui";
-import type { ProviderAccountActions } from "@openbot/ui/components/provider-accounts";
-import type { ProviderDetection } from "@openbot/ui/features/custom-providers/detected-providers";
-import type { ProviderDetectionSettingsValue } from "@openbot/ui/features/custom-providers/ProviderDetectionSettings";
-import type { ProviderKeyApi } from "@openbot/ui/features/settings/OpenCodeKeyDialog";
+} from "@zopb/contracts/ipc";
+import { Toaster, toast } from "@zopb/ui";
+import type { ProviderAccountActions } from "@zopb/ui/components/provider-accounts";
+import type { ProviderDetection } from "@zopb/ui/features/custom-providers/detected-providers";
+import type { ProviderDetectionSettingsValue } from "@zopb/ui/features/custom-providers/ProviderDetectionSettings";
+import type { ProviderKeyApi } from "@zopb/ui/features/settings/OpenCodeKeyDialog";
 import { createSignal, onCleanup } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
@@ -28,7 +28,7 @@ import { LayoutProvider } from "../src/layout";
 import { PlatformProvider } from "../src/platform";
 import { STORY_HOST_STATUS, STORY_INVITES, STORY_PRESENCE, STORY_SERVERS } from "../src/preview/fixtures";
 import { createStoryDetection, STORY_DETECTED_PROVIDERS } from "./detected-providers-fixture";
-import { createMockOpenBot } from "./mock-openbot";
+import { createMockZopb } from "./mock-zopb";
 import { createFakeConnection } from "./provider-connection-fixture";
 import { SettingsPageStory } from "./settings-page-story";
 
@@ -311,8 +311,8 @@ function ServerProvidersStory(props: {
             },
           ],
         };
-  const previousApi = window.openbot;
-  const mock = createMockOpenBot({
+  const previousApi = window.zopb;
+  const mock = createMockZopb({
     ...(props.providerUpdate
       ? {
           providerRuntimeSnapshot: {
@@ -332,11 +332,11 @@ function ServerProvidersStory(props: {
     ...(props.devinModels ? { models: DEVIN_MODELS } : {}),
   });
   const runtimes = createProviderRuntimeStore(() => (props.providerUpdate ? mock.api.providerRuntimes : undefined));
-  window.openbot = mock.api;
+  window.zopb = mock.api;
   onCleanup(() => {
     mock.dispose();
     toast.dismiss();
-    window.openbot = previousApi;
+    window.zopb = previousApi;
   });
   const [preference, setPreference] = createSignal<AppSetupState>({
     completed: true,

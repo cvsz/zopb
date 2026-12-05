@@ -1,10 +1,10 @@
-import type { UpdatePreference, UpdatePreferenceChange } from "@openbot/contracts/ipc";
-import { isBoolean, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import type { UpdatePreference, UpdatePreferenceChange } from "@zopb/contracts/ipc";
+import { isBoolean, isDynamicRecord } from "@zopb/contracts/runtime-values";
 import { Effect, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/file-errors";
 import { readPreferenceFile, writePreferenceFile } from "./preference-file";
 
-export const UPDATE_PREFERENCE_FILE = "openbot-update-preference-v1.json";
+export const UPDATE_PREFERENCE_FILE = "zopb-update-preference-v1.json";
 
 const DEFAULT_PREFERENCE: UpdatePreference = {
   autoDownload: true,

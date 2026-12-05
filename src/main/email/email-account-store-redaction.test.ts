@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { redactText } from "@openbot/logging";
+import { redactText } from "@zopb/logging";
 import { Effect } from "effect";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { SecretStorageCipher } from "../secret-storage-cipher";
@@ -21,7 +21,7 @@ const password = (label: string) => `${label}${randomBytes(8).toString("hex")}`;
 let directory: string;
 
 beforeEach(async () => {
-  directory = await mkdtemp(join(tmpdir(), "openbot-email-redaction-"));
+  directory = await mkdtemp(join(tmpdir(), "zopb-email-redaction-"));
 });
 
 afterEach(async () => {

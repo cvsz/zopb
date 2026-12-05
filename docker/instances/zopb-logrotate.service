@@ -1,0 +1,6 @@
+[Unit]
+Description=Rotate the container logs of the Zopb instances
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/logrotate --state /var/lib/logrotate/zopb-docker.status /etc/zopb-docker/logrotate.conf

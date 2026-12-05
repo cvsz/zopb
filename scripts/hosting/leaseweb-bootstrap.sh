@@ -2,11 +2,11 @@
 set -euo pipefail
 export LC_ALL=C DEBIAN_FRONTEND=noninteractive
 
-INSTALL=/opt/OpenBot
-HELPER=/usr/local/sbin/openbot-egress-firewall
+INSTALL=/opt/Zopb
+HELPER=/usr/local/sbin/zopb-egress-firewall
 UNIT_DIRECTORY=/etc/systemd/system
-OPERATOR_KEYS=/etc/ssh/openbot-operator-keys
-FINISHED=/etc/openbot/bootstrapped
+OPERATOR_KEYS=/etc/ssh/zopb-operator-keys
+FINISHED=/etc/zopb/bootstrapped
 APT_DEADLINE_SECONDS=600
 
 fail() {
@@ -17,7 +17,7 @@ fail() {
 [ "$(id -u)" -eq 0 ] || fail "Run this as root."
 [ "$#" -le 1 ] || fail "usage: $0 [<operator keys in base64>]"
 [ -d /run/systemd/system ] || fail "This computer has no systemd."
-[ -r "$INSTALL/hosted/service-user" ] || fail "OpenBot is not installed. Run install-server.sh first."
+[ -r "$INSTALL/hosted/service-user" ] || fail "Zopb is not installed. Run install-server.sh first."
 command -v nft >/dev/null || fail "This computer has no nft command."
 
 apt_get() {
@@ -32,7 +32,7 @@ apt_get() {
 changed=0
 write_file() {
   local mode=$1 target=$2 temporary
-  temporary=$(mktemp "$(dirname "$target")/.openbot.XXXXXX")
+  temporary=$(mktemp "$(dirname "$target")/.zopb.XXXXXX")
   cat >"$temporary"
   chmod "$mode" "$temporary"
   if cmp -s "$temporary" "$target"; then
@@ -60,7 +60,7 @@ if [ "$#" -eq 1 ]; then
 fi
 
 rm -f "$FINISHED"
-write_file 0644 /etc/ssh/sshd_config.d/00-openbot-hardening.conf <<EOF
+write_file 0644 /etc/ssh/sshd_config.d/00-zopb-hardening.conf <<EOF
 AuthorizedKeysFile .ssh/authorized_keys .ssh/authorized_keys2 $OPERATOR_KEYS/%u
 PasswordAuthentication no
 KbdInteractiveAuthentication no
@@ -74,17 +74,17 @@ EOF
 sshd -t
 systemctl try-reload-or-restart ssh.service
 
-install -d -m 0755 /etc/openbot
+install -d -m 0755 /etc/zopb
 write_file 0755 "$HELPER" <<'EOF'
 #!/bin/bash
-# Loads the egress rules of an OpenBot server on a Leaseweb VPS. leaseweb-bootstrap.sh installs
+# Loads the egress rules of an Zopb server on a Leaseweb VPS. leaseweb-bootstrap.sh installs
 # this file and explains the rules.
 set -euo pipefail
 export LC_ALL=C
-STATE=/etc/openbot/egress-router
+STATE=/etc/zopb/egress-router
 PRIVATE4="0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.168.0.0/16, 198.18.0.0/15, 224.0.0.0/4, 240.0.0.0/4"
 
-user=$(</opt/OpenBot/hosted/service-user)
+user=$(</opt/Zopb/hosted/service-user)
 uid=$(id -u "$user")
 # The DHCP servers of the current leases of systemd-networkd. None before the network starts.
 routers=$(sed -n 's/^SERVER_ADDRESS=//p' /run/systemd/netif/leases/* 2>/dev/null | sort -u | paste -sd, - || true)
@@ -105,9 +105,9 @@ fi
 
 # One transaction: the new table replaces the old one with no moment without rules.
 nft -f - <<RULES
-table inet openbot_egress
-delete table inet openbot_egress
-table inet openbot_egress {
+table inet zopb_egress
+delete table inet zopb_egress
+table inet zopb_egress {
   set private4 {
     type ipv4_addr; flags interval
     elements = { $PRIVATE4, $routers }
@@ -124,36 +124,36 @@ RULES
 EOF
 
 changed=0
-write_file 0644 "$UNIT_DIRECTORY/openbot-egress-firewall.service" <<EOF
+write_file 0644 "$UNIT_DIRECTORY/zopb-egress-firewall.service" <<EOF
 [Unit]
-Description=OpenBot egress rules
+Description=Zopb egress rules
 DefaultDependencies=no
 Wants=network-pre.target
-Before=network-pre.target shutdown.target openbot.service
+Before=network-pre.target shutdown.target zopb.service
 Conflicts=shutdown.target
 
 [Service]
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=$HELPER
-ExecStop=/usr/sbin/nft delete table inet openbot_egress
+ExecStop=/usr/sbin/nft delete table inet zopb_egress
 
 [Install]
 WantedBy=multi-user.target
 EOF
-install -d -m 0755 "$UNIT_DIRECTORY/openbot.service.d"
-write_file 0644 "$UNIT_DIRECTORY/openbot.service.d/10-egress-firewall.conf" <<EOF
+install -d -m 0755 "$UNIT_DIRECTORY/zopb.service.d"
+write_file 0644 "$UNIT_DIRECTORY/zopb.service.d/10-egress-firewall.conf" <<EOF
 [Unit]
-Requires=openbot-egress-firewall.service
-After=openbot-egress-firewall.service
+Requires=zopb-egress-firewall.service
+After=zopb-egress-firewall.service
 
 [Service]
 ExecStartPre=+$HELPER
 EOF
 if [ "$changed" -eq 1 ]; then systemctl daemon-reload; fi
-systemctl enable --quiet openbot-egress-firewall.service
+systemctl enable --quiet zopb-egress-firewall.service
 "$HELPER"
-systemctl start openbot-egress-firewall.service
+systemctl start zopb-egress-firewall.service
 
 missing_packages=()
 for package in unattended-upgrades age; do
@@ -168,7 +168,7 @@ APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
 APT::Periodic::AutocleanInterval "7";
 EOF
-write_file 0644 /etc/apt/apt.conf.d/52openbot-unattended <<'EOF'
+write_file 0644 /etc/apt/apt.conf.d/52zopb-unattended <<'EOF'
 #clear Unattended-Upgrade::Allowed-Origins;
 Unattended-Upgrade::Allowed-Origins {
   "${distro_id}:${distro_codename}-security";
@@ -179,8 +179,8 @@ Unattended-Upgrade::Automatic-Reboot "false";
 Unattended-Upgrade::Remove-Unused-Dependencies "true";
 EOF
 install -d -m 0755 /etc/needrestart/conf.d
-write_file 0644 /etc/needrestart/conf.d/50-openbot.conf <<'EOF'
-$nrconf{override_rc}{qr(^openbot\.service$)} = 0;
+write_file 0644 /etc/needrestart/conf.d/50-zopb.conf <<'EOF'
+$nrconf{override_rc}{qr(^zopb\.service$)} = 0;
 EOF
 systemctl enable --quiet --now unattended-upgrades.service apt-daily.timer apt-daily-upgrade.timer
 
@@ -189,7 +189,7 @@ if ! command -v update-grub >/dev/null; then
   if [ ! -d /sys/firmware/efi ] && [ -d /boot/grub/i386-pc ] && [ -b "/dev/$boot_disk" ]; then
     arguments=$(tr ' ' '\n' </proc/cmdline | grep -v -E '^(BOOT_IMAGE=.*|root=.*|ro|quiet|splash)$' | paste -sd' ' - || true)
     install -d -m 0755 /etc/default/grub.d
-    write_file 0644 /etc/default/grub.d/50-openbot.cfg <<EOF
+    write_file 0644 /etc/default/grub.d/50-zopb.cfg <<EOF
 GRUB_CMDLINE_LINUX="$arguments"
 GRUB_TIMEOUT=5
 EOF
@@ -202,4 +202,4 @@ EOF
 fi
 
 touch "$FINISHED"
-echo "The server is hardened. Router: $(<"/etc/openbot/egress-router"). Operator keys: $(grep -c . "$OPERATOR_KEYS/root" 2>/dev/null || true)."
+echo "The server is hardened. Router: $(<"/etc/zopb/egress-router"). Operator keys: $(grep -c . "$OPERATOR_KEYS/root" 2>/dev/null || true)."

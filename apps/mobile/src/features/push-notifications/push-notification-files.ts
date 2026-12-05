@@ -1,4 +1,4 @@
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import { type NativeModule, requireOptionalNativeModule } from "expo";
 import { File } from "expo-file-system";
 import type { UnopenedNotification } from "./push-notifications-native.types";
@@ -8,7 +8,7 @@ declare class PushKeysModule extends NativeModule {
   setRefreshOnPush(enabled: boolean): void;
 }
 
-const native = requireOptionalNativeModule<PushKeysModule>("OpenBotPushKeys");
+const native = requireOptionalNativeModule<PushKeysModule>("ZopbPushKeys");
 
 export const KEYS_FILE = "push-notifications.json";
 export const UNOPENED_FILE = "push-notification-failures.json";

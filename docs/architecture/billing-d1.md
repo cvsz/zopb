@@ -1,12 +1,12 @@
 # Billing D1
 
 Status: `compare` in production (`BILLING_D1_MODE`, sample 4, backfill 2000 rows). `off` in
-`env.test` and `env.preview`. The main D1 (`openbot-auth`, binding `DB`) is the source of truth for
+`env.test` and `env.preview`. The main D1 (`zopb-auth`, binding `DB`) is the source of truth for
 the billing tables in every mode except `write`. In `write`, `BILLING_DB` is the truth after the
 cutover.
 
 The account service moves the credit tables from the main D1 to a second database,
-`openbot-billing` (binding `BILLING_DB`, migrations in `apps/auth-api/migrations-billing/`). The
+`zopb-billing` (binding `BILLING_DB`, migrations in `apps/auth-api/migrations-billing/`). The
 move goes in stages. Each stage can go back to the stage before it.
 
 ## Tables
@@ -80,7 +80,7 @@ most 3 minutes before the reads go back to the main D1). The write response itse
 
 `BILLING_D1_REPLICA_READS` (`off` in production, `env.test` and `env.preview`; `on` enables it)
 sends the display reads to a D1 session of `BILLING_DB` (`first-unconstrained`), so the read
-replicas of `openbot-billing` can answer them. A replica can be some seconds older than the
+replicas of `zopb-billing` can answer them. A replica can be some seconds older than the
 `BILLING_DB` primary, and the readiness state comes from the primary. When it is `off`, the display
 reads go to the `BILLING_DB` primary. The readiness rules above apply in both cases. When a session read fails, the
 main D1 answers and the cached state is cleared.
@@ -97,7 +97,7 @@ the top-level `vars` and deploy. Rollback: set it to `off` and deploy. No data m
 statement). For each table it compares, on both databases, the row count, the total length of the
 row JSON and the sums of the money columns. It also shows the truth, the fences, the main outbox, the
 reverse outbox, the capture gate, the epoch, `synced_at`, the hold, the backfill state and the
-queued compares. It writes `.openbot-build/billing-d1-check/report.json` and exits 1 on a difference.
+queued compares. It writes `.zopb-build/billing-d1-check/report.json` and exits 1 on a difference.
 
 - While the truth is the main D1, `settled` is true when the main outbox is empty.
 - While the truth is `BILLING_DB`, the main D1 stays frozen, so the check does not compare the two
@@ -405,7 +405,7 @@ out with the `*/1` cron, or after 300 s (60 s with the counter sink object).
 
 ### E2E results
 
-From `.openbot-build/billing-object/report.json` (17 checks, all pass):
+From `.zopb-build/billing-object/report.json` (17 checks, all pass):
 
 | Action | Wallet reads on D1 | Object rows written |
 | --- | --- | --- |

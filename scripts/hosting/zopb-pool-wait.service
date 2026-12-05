@@ -1,0 +1,16 @@
+[Unit]
+Description=Zopb pool machine waits for a server
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/etc/zopb-pool/token
+
+[Service]
+Type=simple
+ExecStart=/usr/local/lib/zopb-pool/zopb-pool-wait
+RuntimeDirectory=zopb-pool
+RuntimeDirectoryMode=0700
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -17,8 +17,8 @@ import {
   encodeAccountLiveHostsRequest,
   encodeAccountLiveTicketRequest,
   isAccountLiveSignInRequests,
-} from "@openbot/contracts/account-live";
-import { decodeRemoteSessionTicket, type RemoteSessionTicket } from "@openbot/contracts/remote-control-plane";
+} from "@zopb/contracts/account-live";
+import { decodeRemoteSessionTicket, type RemoteSessionTicket } from "@zopb/contracts/remote-control-plane";
 
 export const ACCOUNT_LIVE_PING_INTERVAL_MS = 45_000;
 export const ACCOUNT_LIVE_PONG_LIMIT_MS = 15_000;

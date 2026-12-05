@@ -1,5 +1,5 @@
 {
-  "name": "@openbot/team-client",
+  "name": "@zopb/team-client",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -64,9 +64,9 @@
   "dependencies": {
     "@noble/ed25519": "3.2.0",
     "@noble/hashes": "catalog:",
-    "@openbot/contracts": "workspace:*",
-    "@openbot/i18n": "workspace:*",
-    "@openbot/user-errors": "workspace:*",
+    "@zopb/contracts": "workspace:*",
+    "@zopb/i18n": "workspace:*",
+    "@zopb/user-errors": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

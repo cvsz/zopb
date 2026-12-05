@@ -5,16 +5,16 @@ import {
   type EmailEnhanceInput,
   type EmailEnhanceResult,
   isAgentProvider,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import type {
   EmailCleanupModel,
   EmailCleanupProvider,
   EmailDictationCleanup,
   EmailVoice,
   EmailVoiceTarget,
-} from "@openbot/ui/features/email/EmailDictation";
-import { useText } from "@openbot/ui/text";
-import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
+} from "@zopb/ui/features/email/EmailDictation";
+import { useText } from "@zopb/ui/text";
+import { appendVoiceTranscript } from "@zopb/ui/voice-recording";
 import { createMemo, createSignal, onCleanup } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { EMPTY_DRAFT } from "../conversation/composer-draft";
@@ -24,7 +24,7 @@ import type { ComposerDraft } from "../conversation/conversation-types";
 import { createVoiceStore, VOICE_LEVEL_COUNT, type VoiceStoreDeps } from "../conversation/stores/voice-store";
 
 const VOICE_TARGET_AGENT_ID = "email";
-const CLEANUP_STORAGE_KEY = "openbot:email-dictation-cleanup:v2";
+const CLEANUP_STORAGE_KEY = "zopb:email-dictation-cleanup:v2";
 
 interface CleanupPreference {
   enabled: boolean;

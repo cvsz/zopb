@@ -1,12 +1,12 @@
-import { isAvatarMimeType } from "@openbot/contracts/avatar-images";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { currentText } from "@openbot/ui/text";
+import { isAvatarMimeType } from "@zopb/contracts/avatar-images";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
+import { currentText } from "@zopb/ui/text";
 
-const HOST_PICTURE_SCHEME = "openbot-avatar:";
-const PICTURE_CACHE = "openbot-agent-pictures-v1";
-const PICTURE_PATH = "/openbot-agent-pictures/";
-const SOURCE_HEADER = "X-OpenBot-Picture-Source";
+const HOST_PICTURE_SCHEME = "zopb-avatar:";
+const PICTURE_CACHE = "zopb-agent-pictures-v1";
+const PICTURE_PATH = "/zopb-agent-pictures/";
+const SOURCE_HEADER = "X-Zopb-Picture-Source";
 
 let signOuts = 0;
 const serverDeletes = new Map<string, number>();

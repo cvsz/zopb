@@ -1,7 +1,7 @@
-import { EMAIL_LIMITS, type EmailRewrite, type EmailSuggestedReply } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { Button, IconButton, Input, Pencil, Skeleton, Spinner, Undo2, X } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { EMAIL_LIMITS, type EmailRewrite, type EmailSuggestedReply } from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
+import { Button, IconButton, Input, Pencil, Skeleton, Spinner, Undo2, X } from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createStore, For, onCleanup, Show, untrack } from "solid-js";
 import { REDUCED_MOTION_QUERY } from "../../utils";
 

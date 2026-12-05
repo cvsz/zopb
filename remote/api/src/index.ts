@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { type IngressRoute, ROUTE_HOST_STATES } from "@openbot/contracts/signal-protocol/ingress-queue";
+import { type IngressRoute, ROUTE_HOST_STATES } from "@zopb/contracts/signal-protocol/ingress-queue";
 import type { Server } from "bun";
 import { Context, Effect, Layer, ManagedRuntime, Option, Schema, Semaphore } from "effect";
 import { goAwayRoute } from "./admin-go-away";
@@ -102,23 +102,23 @@ class ControlPlane extends Context.Service<
     validateResume(claims: import("./protocol").RemoteTicketClaims): Effect.Effect<boolean, ControlPlaneError>;
     validateSlackRoute(
       hostId: string,
-      teams: import("@openbot/contracts/signal-protocol/slack-route").SlackRouteTeam[],
+      teams: import("@zopb/contracts/signal-protocol/slack-route").SlackRouteTeam[],
     ): Effect.Effect<string[], ControlPlaneError>;
     validateTelegramRoute(
       hostId: string,
-      chats: import("@openbot/contracts/signal-protocol/telegram-route").TelegramRouteChat[],
+      chats: import("@zopb/contracts/signal-protocol/telegram-route").TelegramRouteChat[],
     ): Effect.Effect<
-      import("@openbot/contracts/signal-protocol/telegram-route").TelegramRouteChat[],
+      import("@zopb/contracts/signal-protocol/telegram-route").TelegramRouteChat[],
       ControlPlaneError
     >;
     linkTelegramChat(botId: string, chatId: string, code: string): Effect.Effect<TelegramLinkAnswer, ControlPlaneError>;
     validateDiscordRoute(
       hostId: string,
-      guilds: import("@openbot/contracts/signal-protocol/discord-route").DiscordRouteGuild[],
+      guilds: import("@zopb/contracts/signal-protocol/discord-route").DiscordRouteGuild[],
     ): Effect.Effect<string[], ControlPlaneError>;
     validateWebhookRoute(
       hostId: string,
-      routes: import("@openbot/contracts/signal-protocol/webhook-route").WebhookRoute[],
+      routes: import("@zopb/contracts/signal-protocol/webhook-route").WebhookRoute[],
     ): Effect.Effect<string[], ControlPlaneError>;
     discordGuildRemoved(guildId: string): Effect.Effect<void, ControlPlaneError>;
     routeWake(route: IngressRoute, wake: boolean): Effect.Effect<RouteWake, ControlPlaneError>;
@@ -134,7 +134,7 @@ class ControlPlane extends Context.Service<
       timeoutMilliseconds: number,
     ): Effect.Effect<typeof AuthEventPage.Type, ControlPlaneError>;
   }
->()("@openbot/remote-api/ControlPlane") {
+>()("@zopb/remote-api/ControlPlane") {
   static layer = Layer.effect(
     ControlPlane,
     Effect.gen(function* () {
@@ -148,8 +148,8 @@ class ControlPlane extends Context.Service<
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
-                "OpenBot-Timestamp": timestamp,
-                "OpenBot-Signature": signServiceRequest(body, timestamp, config.authWebhookSecret),
+                "Zopb-Timestamp": timestamp,
+                "Zopb-Signature": signServiceRequest(body, timestamp, config.authWebhookSecret),
               },
               body,
               signal: AbortSignal.any([signal, AbortSignal.timeout(timeoutMilliseconds)]),
@@ -508,7 +508,7 @@ const tlsPaths =
 const signalRuntime = ManagedRuntime.make(signal.dependencies);
 const discordConfig = config.discord;
 if (!discordConfig) {
-  console.log("OpenBot Discord is off: DISCORD_BOT_TOKEN and DISCORD_APPLICATION_ID are not both set and valid.");
+  console.log("Zopb Discord is off: DISCORD_BOT_TOKEN and DISCORD_APPLICATION_ID are not both set and valid.");
 }
 let discordApi: DiscordApi | null = null;
 let discordGateway: DiscordGateway["Service"] | null = null;
@@ -572,7 +572,7 @@ const writeSnapshotNow = (directory: string) =>
   controlPlane.runPromise(
     Effect.tryPromise(() => sealSnapshotInTurns(statePayload(), config.sessionSecret)).pipe(
       Effect.flatMap((sealed) => writeSnapshotFile(directory, sealed)),
-      Effect.catch(() => Effect.sync(() => console.error("OpenBot Signal could not write its state snapshot."))),
+      Effect.catch(() => Effect.sync(() => console.error("Zopb Signal could not write its state snapshot."))),
     ),
   );
 let pendingSnapshotWrite: Promise<void> | null = null;
@@ -626,15 +626,15 @@ const healthServer = Bun.serve({
   routes: {
     "/health/live": () =>
       Response.json({
-        service: "openbot-remote-api",
+        service: "zopb-remote-api",
         status: "live",
         state: handoff.state,
         commit: config.sourceCommit,
       }),
     "/health/ready": () =>
       handoff.state === "ready"
-        ? Response.json({ service: "openbot-remote-api", status: "ready", state: handoff.state })
-        : Response.json({ service: "openbot-remote-api", status: "not_ready", state: handoff.state }, { status: 503 }),
+        ? Response.json({ service: "zopb-remote-api", status: "ready", state: handoff.state })
+        : Response.json({ service: "zopb-remote-api", status: "not_ready", state: handoff.state }, { status: 503 }),
     "/metrics": (request) => {
       const authorization = request.headers.get("Authorization") ?? "";
       if (!config.metricsToken || !sameSecret(authorization, `Bearer ${config.metricsToken}`))
@@ -690,7 +690,7 @@ const replayAuthEventJournal = async (since: number): Promise<boolean> => {
     if (event) applyAuthEvent(signal, event);
   }
   if (journal.bodies.length > 0) lastAuthEventAt = Date.now();
-  if (!journal.complete) console.error("OpenBot Signal could not read its auth event journal.");
+  if (!journal.complete) console.error("Zopb Signal could not read its auth event journal.");
   return journal.complete;
 };
 
@@ -706,13 +706,13 @@ const importTrustedInTurns = (parts: readonly SnapshotPart[]) =>
 const restoreState = async (): Promise<void> => {
   const joined = await handoff.join();
   if (joined.kind === "refused") {
-    console.error("OpenBot Signal could not join the running Signal process. It stops.");
+    console.error("Zopb Signal could not join the running Signal process. It stops.");
     process.exit(1);
   }
   if (joined.kind === "joined") {
     const opened = await openSnapshotInTurns(joined.snapshot, config.sessionSecret, config.signalId ?? "", Date.now());
     if (!opened.ok) {
-      console.error(`OpenBot Signal refused the state of the running process (${opened.reason}). It stops.`);
+      console.error(`Zopb Signal refused the state of the running process (${opened.reason}). It stops.`);
       process.exit(1);
     }
     discordTakeover = new Promise((resolve) => {
@@ -728,28 +728,28 @@ const restoreState = async (): Promise<void> => {
     const caughtUp = await catchUpAuthEvents(opened.head.writtenAt);
     if (caughtUp !== "complete")
       console.error(
-        `OpenBot Signal could not read the recent auth events: ${AUTH_EVENT_CATCH_UP_FAILURES[caughtUp]}. The running process gave its state.`,
+        `Zopb Signal could not read the recent auth events: ${AUTH_EVENT_CATCH_UP_FAILURES[caughtUp]}. The running process gave its state.`,
       );
-    console.log("OpenBot Signal joined the running process and took its state.");
+    console.log("Zopb Signal joined the running process and took its state.");
     return;
   }
   const sealed = stateDirectory ? await controlPlane.runPromise(readSnapshotFile(stateDirectory)) : null;
   if (!sealed) return;
   const opened = await openSnapshotInTurns(sealed, config.sessionSecret, config.signalId ?? "", Date.now());
   if (!opened.ok) {
-    console.error(`OpenBot Signal refused its state snapshot (${opened.reason}). Each session is checked again.`);
+    console.error(`Zopb Signal refused its state snapshot (${opened.reason}). Each session is checked again.`);
     return;
   }
   await importRefusalsInTurns(opened.parts);
   const replayed = await replayAuthEventJournal(opened.head.writtenAt);
   const caughtUp = await catchUpAuthEvents(opened.head.writtenAt);
   if (!replayed) {
-    console.error("OpenBot Signal did not restore its trusted sessions. Each session is checked again.");
+    console.error("Zopb Signal did not restore its trusted sessions. Each session is checked again.");
     return;
   }
   if (caughtUp !== "complete") {
     console.error(
-      `OpenBot Signal could not read the recent auth events: ${AUTH_EVENT_CATCH_UP_FAILURES[caughtUp]}. Each session is checked again.`,
+      `Zopb Signal could not read the recent auth events: ${AUTH_EVENT_CATCH_UP_FAILURES[caughtUp]}. Each session is checked again.`,
     );
     return;
   }
@@ -759,7 +759,7 @@ const restoreState = async (): Promise<void> => {
     route: Math.min(signal.cutoffs.route, opened.head.routeCutoff),
   });
   lastAuthEventAt = laterTime(lastAuthEventAt, opened.head.lastAuthEventAt);
-  console.log("OpenBot Signal restored its state snapshot.");
+  console.log("Zopb Signal restored its state snapshot.");
 };
 await restoreState();
 
@@ -806,10 +806,10 @@ handoff.ready();
 if (entry.isEntry && handoff.role === null) setTelegramWebhooks();
 const snapshotTimer = stateDirectory ? setInterval(writeSnapshotWhenIdle, config.snapshotSeconds * 1_000) : null;
 if (stateDirectory && handoff.role === null) void writeSnapshot();
-console.log(`OpenBot Signal health is at http://${config.healthHost}:${healthServer.port} (${startedAt}).`);
+console.log(`Zopb Signal health is at http://${config.healthHost}:${healthServer.port} (${startedAt}).`);
 
 const protocol = tlsPaths ? "https" : "http";
-console.log(`OpenBot Remote API is ready at ${protocol}://${config.host}:${config.port}`);
+console.log(`Zopb Remote API is ready at ${protocol}://${config.host}:${config.port}`);
 
 const readCertificateFile = (path: string) =>
   Effect.tryPromise({
@@ -851,9 +851,9 @@ const moveHostsHomedElsewhere = Effect.fn("Signal.moveHostsHomedElsewhere")(func
       settledBefore,
     );
   }
-  if (moved > 0) console.log(`OpenBot Signal closed ${moved} host sockets that have another Signal home.`);
+  if (moved > 0) console.log(`Zopb Signal closed ${moved} host sockets that have another Signal home.`);
   if (sentHome > 0)
-    console.log(`OpenBot Signal sent ${sentHome} waiting clients to the other Signal home of their host.`);
+    console.log(`Zopb Signal sent ${sentHome} waiting clients to the other Signal home of their host.`);
 });
 let pendingHostHomeCheck: Promise<void> | null = null;
 const checkHostHomes = () => {
@@ -862,7 +862,7 @@ const checkHostHomes = () => {
   pendingHostHomeCheck = controlPlane
     .runPromise(moveHostsHomedElsewhere(signalId))
     .catch(() => {
-      console.error("OpenBot Signal could not check the Signal homes of its hosts.");
+      console.error("Zopb Signal could not check the Signal homes of its hosts.");
     })
     .finally(() => {
       pendingHostHomeCheck = null;
@@ -875,7 +875,7 @@ function reloadTlsWhenChanged(): Promise<void> {
   pendingReload ??= controlPlane
     .runPromise(reloadTlsEffect())
     .catch(() => {
-      console.error("OpenBot Remote API could not reload its TLS certificate.");
+      console.error("Zopb Remote API could not reload its TLS certificate.");
     })
     .finally(() => {
       pendingReload = null;
@@ -897,7 +897,7 @@ const reloadTlsEffect = Effect.fn("Signal.reloadTls")(function* () {
     void previous.stop(false);
   }
   certificateHash = nextHash;
-  console.log("OpenBot Remote API reloaded its TLS certificate.");
+  console.log("Zopb Remote API reloaded its TLS certificate.");
 });
 
 function tlsCertificateHash(): Effect.Effect<string | null> {

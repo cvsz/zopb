@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import { isIP } from "node:net";
 import { basename, extname, join } from "node:path";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type {
   AgentBrowserProfile,
   BrowserBounds,
@@ -26,22 +26,22 @@ import type {
   BrowserTeachStep,
   BrowserViewTarget,
   BrowserVisibilityInput,
-} from "@openbot/contracts/ipc";
-import { isNumber, isString } from "@openbot/contracts/runtime-values";
-import type { BrowserSignInStorage } from "@openbot/contracts/team-protocol/browser-sign-in-storage-v1";
+} from "@zopb/contracts/ipc";
+import { isNumber, isString } from "@zopb/contracts/runtime-values";
+import type { BrowserSignInStorage } from "@zopb/contracts/team-protocol/browser-sign-in-storage-v1";
 import {
   type BrowserSignInCookie,
   browserSignInCookieFitsHost,
-} from "@openbot/contracts/team-protocol/browser-sign-in-v1";
+} from "@zopb/contracts/team-protocol/browser-sign-in-v1";
 import {
   BROWSER_VIEW_CONTEXT_MENU_URL_MAX_LENGTH,
   type BrowserViewContextMenu,
   type BrowserViewCursor,
   type BrowserViewDialog,
   type BrowserViewViewport,
-} from "@openbot/contracts/team-protocol/browser-view-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText, toLogValue } from "@openbot/logging";
+} from "@zopb/contracts/team-protocol/browser-view-v1";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, redactText, toLogValue } from "@zopb/logging";
 import { Deferred, Effect, Exit, Fiber, Option, Result, Scope, Semaphore } from "effect";
 import {
   type AuthenticationResponseDetails,
@@ -376,7 +376,7 @@ interface BrowserConsoleMessageDetails {
   sourceId: string;
 }
 
-const logger = createOpenBotLogger("browser-host");
+const logger = createZopbLogger("browser-host");
 const BROWSER_WEB_PREFERENCES = {
   sandbox: true,
   contextIsolation: true,
@@ -394,7 +394,7 @@ const USES_BACKGROUND_WINDOW =
   process.platform === "darwin" || process.platform === "win32" || process.platform === "linux";
 
 const SHOWS_VIEWS_IN_BACKGROUND = process.platform === "linux";
-const PAGE_ALERT_ACCEPTED = "The page showed an alert. OpenBot pressed OK so the app stays usable. Alert text: ";
+const PAGE_ALERT_ACCEPTED = "The page showed an alert. Zopb pressed OK so the app stays usable. Alert text: ";
 
 function createBackgroundWindow(): BaseWindow {
   const window = new BaseWindow({
@@ -719,7 +719,7 @@ export class BrowserHost {
     this.#downloadStallMs = options.downloadStallMs ?? DOWNLOAD_STALL_MS;
     this.#statePath = statePath;
     this.#stateWritePath = statePath;
-    this.#session = session.fromPartition("persist:openbot-browser", { cache: true });
+    this.#session = session.fromPartition("persist:zopb-browser", { cache: true });
     this.#recorder = new BrowserRecorder(
       downloadsRoot,
       (tabId, recording) => {
@@ -1096,7 +1096,7 @@ export class BrowserHost {
     this: BrowserHost,
     url: string,
   ): Effect.fn.Return<BrowserTab, BrowserOperationError> {
-    const privateSession = session.fromPartition(`openbot-private-${randomUUID()}`, { cache: false });
+    const privateSession = session.fromPartition(`zopb-private-${randomUUID()}`, { cache: false });
     this.#configureSession(privateSession, false);
     return yield* this.#open(url, null, null, false, true, null, privateSession);
   }).bind(this);
@@ -2024,7 +2024,7 @@ export class BrowserHost {
   #requireNoKeptPassword(tab: BrowserHostTab, action: string): void {
     if (tab.keptSecrets)
       throw new Error(
-        `${action} is unavailable while the page holds a password that OpenBot typed. Use snapshots until it navigates.`,
+        `${action} is unavailable while the page holds a password that Zopb typed. Use snapshots until it navigates.`,
       );
   }
 
@@ -2034,7 +2034,7 @@ export class BrowserHost {
     tab.diagnostics.add({
       kind: "load",
       level: "error",
-      message: "OpenBot stopped a navigation to an address that holds the typed password. Use takeover to continue.",
+      message: "Zopb stopped a navigation to an address that holds the typed password. Use takeover to continue.",
     });
     this.#emitChanged();
     return true;
@@ -2045,7 +2045,7 @@ export class BrowserHost {
       throw new Error(`${action} is unavailable while the page shows a filled card. Use snapshots until it navigates.`);
     if (tab.secretShown)
       throw new Error(
-        `${action} is unavailable while the page can show a password or code that OpenBot typed. Use snapshots until it navigates.`,
+        `${action} is unavailable while the page can show a password or code that Zopb typed. Use snapshots until it navigates.`,
       );
   }
 
@@ -5297,7 +5297,7 @@ const CRASH_RELOAD_TIMEOUT_MS = 30_000;
 const SILENT_PAGE_EXIT_WAIT_MS = 5_000;
 
 const STOPPED_PAGE_ERROR =
-  "Browser navigate timed out. The page did not answer, so OpenBot stopped the page. Open another page or close the tab.";
+  "Browser navigate timed out. The page did not answer, so Zopb stopped the page. Open another page or close the tab.";
 
 const VIEW_START_CHECK_MS = 3_000;
 
@@ -5367,7 +5367,7 @@ function boundedCaptureDataUrl(image: NativeImage): string {
   const size = image.getSize();
   if (size.width <= 0 || size.height <= 0)
     throw new Error(
-      "Browser screenshot is empty: the page drew no image. This can happen while the OpenBot window is minimized or hidden. If it is, ask the person to open the OpenBot window, then try again.",
+      "Browser screenshot is empty: the page drew no image. This can happen while the Zopb window is minimized or hidden. If it is, ask the person to open the Zopb window, then try again.",
     );
   const area = size.width * size.height;
   const scale = Math.sqrt(MAX_ENCODED_CAPTURE_PIXELS / area);

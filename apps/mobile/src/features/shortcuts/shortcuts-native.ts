@@ -1,4 +1,4 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
 import { type NativeModule, requireOptionalNativeModule } from "expo";
 import { type SupportLogLevel, supportLog } from "@/features/support/model/support-log";
 import { pendingNavigation } from "@/shared/lib/pending-navigation";
@@ -45,7 +45,7 @@ declare class ShortcutsModule extends NativeModule<{
   protectedDataAvailable?(): Promise<boolean>;
 }
 
-const native = requireOptionalNativeModule<ShortcutsModule>("OpenBotShortcuts");
+const native = requireOptionalNativeModule<ShortcutsModule>("ZopbShortcuts");
 
 export const shortcutsSupported = native?.supported === true;
 

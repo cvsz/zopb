@@ -6,8 +6,8 @@ import {
   type WorkflowFileSourceAsset,
   workflowFileHostExport,
   workflowFileNeeds,
-} from "@openbot/contracts/ipc";
-import { redactSecrets } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { redactSecrets } from "@zopb/logging";
 import { Effect } from "effect";
 
 interface WorkflowFileAttachment {

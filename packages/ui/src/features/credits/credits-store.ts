@@ -7,8 +7,8 @@ import {
   type CreditsState,
   type CreditTransferRequest,
   creditsMovable,
-} from "@openbot/contracts/credits";
-import { classifyFailure } from "@openbot/telemetry";
+} from "@zopb/contracts/credits";
+import { classifyFailure } from "@zopb/telemetry";
 import { createEffect, createSignal, createStore } from "solid-js";
 import { currentText } from "../../text";
 import { toast } from "../../toast";

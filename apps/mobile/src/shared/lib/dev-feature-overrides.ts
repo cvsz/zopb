@@ -1,5 +1,5 @@
-import type { BillingPlanId } from "@openbot/contracts/billing";
-import type { MobileFeature } from "@openbot/contracts/mobile-features";
+import type { BillingPlanId } from "@zopb/contracts/billing";
+import type { MobileFeature } from "@zopb/contracts/mobile-features";
 
 const DEV_FEATURE_OVERRIDES: Readonly<Record<MobileFeature, boolean | null>> = {
   cloudServers: null,

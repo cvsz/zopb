@@ -15,7 +15,7 @@ try {
     client.request(
       "initialize",
       {
-        clientInfo: { name: "openbot_doctor", title: "OpenBot Doctor", version: "0.1.0" },
+        clientInfo: { name: "zopb_doctor", title: "Zopb Doctor", version: "0.1.0" },
         capabilities: { experimentalApi: true },
       },
       decodeRecordResponse,

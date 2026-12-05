@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { type AgentProviderId, poolsProviderAccounts } from "@openbot/contracts/agent-providers";
+import { type AgentProviderId, poolsProviderAccounts } from "@zopb/contracts/agent-providers";
 import {
   type AccountUsage,
   type AccountUsageLimit,
@@ -18,12 +18,12 @@ import {
   type ProviderUsageResetOutcome,
   type ProviderUsageResets,
   usageQuotaForModel,
-} from "@openbot/contracts/ipc";
-import { CLAUDE_API_KEY_ACCOUNT_ID } from "@openbot/contracts/team-protocol/claude-api-key-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { CLAUDE_API_KEY_ACCOUNT_ID } from "@zopb/contracts/team-protocol/claude-api-key-v1";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger } from "@zopb/logging";
 import { Cause, Deferred, Effect, Exit, Fiber, Schema, type Scope, Semaphore } from "effect";
-import { googleSignInByOpenBot, startAcpAuthentication } from "./../acp-sign-in";
+import { googleSignInByZopb, startAcpAuthentication } from "./../acp-sign-in";
 import type { AgentClient } from "./../agent-client";
 import { type AgentCliInfo, cliPathEnvironment, cliSpawnTarget } from "./../cli";
 import type { ProcessLaunch } from "../process-launch";
@@ -39,14 +39,14 @@ import type { ProviderTempOptions } from "./../provider-temp";
 import { shortenDiagnostic } from "./../stderr-diagnostics";
 import { stopProcessTree } from "../windows-process-tree";
 import { usageWindowResetSince } from "./account-usage";
-import { captureBrowser, signInPageByOpenBot } from "./browser-capture";
+import { captureBrowser, signInPageByZopb } from "./browser-capture";
 import { type CliCodeLogin, type CliCodePrompt, pasteCodeLoginSupported, startCliCodeLogin } from "./cli-code-login";
 import type { ProviderAccountStore, StoredProviderAccount, StoredProviderAccountPool } from "./provider-account-store";
 import { ProviderProcessFailed, waitForSignInProcess, waitForSuccessfulProcess } from "./provider-status";
 import { providerLabel } from "./thread-items";
 import { UsageReadGate } from "./usage-read-gate";
 
-const logger = createOpenBotLogger("provider-accounts");
+const logger = createZopbLogger("provider-accounts");
 
 const ACCOUNT_CHECK_TTL_MS = 5 * 60_000;
 const ACCOUNT_CLI_CONCURRENCY = 4;
@@ -331,11 +331,11 @@ export class ProviderAccounts {
             ...(added ? {} : { logout: true }),
             privateTemp: this.#host.signInTemp(provider),
             launchProcess: this.#host.launchProcess,
-            ...(googleSignInByOpenBot(onHost) ? { openSignInPage: { site: "google", open: openExternal } } : {}),
+            ...(googleSignInByZopb(onHost) ? { openSignInPage: { site: "google", open: openExternal } } : {}),
           });
           return yield* login.done;
         }
-        const browser = signInPageByOpenBot(onHost, command) ? yield* captureBrowser(openExternal) : {};
+        const browser = signInPageByZopb(onHost, command) ? yield* captureBrowser(openExternal) : {};
         const target = cliSpawnTarget(cli.executable, command.argv);
         const child = yield* Effect.acquireRelease(
           Effect.sync(() =>

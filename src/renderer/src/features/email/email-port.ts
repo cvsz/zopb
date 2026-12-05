@@ -40,7 +40,7 @@ import type {
   EmailTemplateResult,
   EmailThread,
   EmailThreadInput,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import { appPort } from "../../app-port";
 
 export type EmailChangeCause = "change" | "templates" | "resync";
@@ -88,7 +88,7 @@ export interface EmailHost {
 }
 
 export function desktopEmailHost(serverId: string): EmailHost {
-  const api = () => window.openbot.email;
+  const api = () => window.zopb.email;
   return {
     settings: () => api().settings(serverId),
     setSettings: (input) => api().setSettings(input, serverId),
@@ -118,19 +118,19 @@ export function desktopEmailHost(serverId: string): EmailHost {
     saveAttachment: (input) => api().saveAttachment(input, serverId),
     inlinePicture: (input) => api().inlinePicture(input, serverId),
     addFiles: async (files) =>
-      window.openbot.agent.importAttachmentData(await Promise.all(files.map(fileData)), serverId),
+      window.zopb.agent.importAttachmentData(await Promise.all(files.map(fileData)), serverId),
     discardFiles(ids) {
-      for (const id of ids) void window.openbot.agent.discardDraftAttachment(id, serverId).catch(() => undefined);
+      for (const id of ids) void window.zopb.agent.discardDraftAttachment(id, serverId).catch(() => undefined);
     },
     openUrl: (url) => void appPort().openUrl(url),
     onChanged(listener) {
-      const events = window.openbot.agent.onScopedEvent((scoped) => {
+      const events = window.zopb.agent.onScopedEvent((scoped) => {
         if (scoped.serverId !== serverId) return;
         if (scoped.event.type === "email-changed") listener("change");
         else if (scoped.event.type === "email-templates-changed") listener("templates");
       });
       let online: boolean | undefined;
-      const reconnect = window.openbot.servers.onEvent((servers) => {
+      const reconnect = window.zopb.servers.onEvent((servers) => {
         const now = servers.some((server) => server.id === serverId && server.state === "online");
         if (now && online === false) listener("resync");
         online = now;
@@ -141,7 +141,7 @@ export function desktopEmailHost(serverId: string): EmailHost {
       };
     },
     onSync: (listener) =>
-      window.openbot.agent.onScopedEvent((scoped) => {
+      window.zopb.agent.onScopedEvent((scoped) => {
         if (scoped.serverId === serverId && scoped.event.type === "email-sync-changed") listener(scoped.event.accounts);
       }),
   };

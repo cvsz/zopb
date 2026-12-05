@@ -1,8 +1,8 @@
-import type { AppTextKey } from "@openbot/i18n";
-import { classifyFailure } from "@openbot/telemetry";
-import type { ConnectorDetail } from "@openbot/ui/features/connectors/ConnectorDetailPanel";
-import type { ConnectorId } from "@openbot/ui/features/connectors/connectors";
-import { currentText } from "@openbot/ui/text";
+import type { AppTextKey } from "@zopb/i18n";
+import { classifyFailure } from "@zopb/telemetry";
+import type { ConnectorDetail } from "@zopb/ui/features/connectors/ConnectorDetailPanel";
+import type { ConnectorId } from "@zopb/ui/features/connectors/connectors";
+import { currentText } from "@zopb/ui/text";
 import { createSignal, onCleanup } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";

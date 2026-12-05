@@ -10,14 +10,14 @@ export function RadialCenter(props: {
 }) {
   return (
     <div
-      class={["openbot-chart-radial-center", { "openbot-chart-gauge-center": props.gauge === true }]}
+      class={["zopb-chart-radial-center", { "zopb-chart-gauge-center": props.gauge === true }]}
       style={{
         width: `${props.width}px`,
         transform: `translate(${props.x - props.width / 2}px, calc(${props.y}px - 50%))`,
       }}
     >
-      <span class="openbot-chart-radial-center-value">{props.value}</span>
-      <span class="openbot-chart-radial-center-label">{props.label}</span>
+      <span class="zopb-chart-radial-center-value">{props.value}</span>
+      <span class="zopb-chart-radial-center-label">{props.label}</span>
     </div>
   );
 }

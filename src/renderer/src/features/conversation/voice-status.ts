@@ -1,5 +1,5 @@
-import type { AppTextKey } from "@openbot/i18n";
-import { currentText } from "@openbot/ui/text";
+import type { AppTextKey } from "@zopb/i18n";
+import { currentText } from "@zopb/ui/text";
 
 export type VoiceStopNotice = "limit" | "microphone";
 

@@ -4,21 +4,21 @@ import {
   WEBHOOK_DELIVERY_ID_HEADER,
   WEBHOOK_SIGNATURE_HEADER,
   WEBHOOK_TIMESTAMP_HEADER,
-} from "@openbot/contracts/signal-protocol/webhook-route";
+} from "@zopb/contracts/signal-protocol/webhook-route";
 import { Effect, Option } from "effect";
 import type { IngressHome } from "./ingress-queue";
 import { sameSecret } from "./same-secret";
 
-const INGRESS_FORWARD_TIME_HEADER = "OpenBot-Signal-Forward-Time";
-const INGRESS_FORWARD_ADDRESS_HEADER = "OpenBot-Signal-Forward-Address";
-const INGRESS_FORWARD_SIGNATURE_HEADER = "OpenBot-Signal-Forward-Signature";
-const INGRESS_FORWARD_HOME_HEADER = "OpenBot-Signal-Forward-Home";
+const INGRESS_FORWARD_TIME_HEADER = "Zopb-Signal-Forward-Time";
+const INGRESS_FORWARD_ADDRESS_HEADER = "Zopb-Signal-Forward-Address";
+const INGRESS_FORWARD_SIGNATURE_HEADER = "Zopb-Signal-Forward-Signature";
+const INGRESS_FORWARD_HOME_HEADER = "Zopb-Signal-Forward-Home";
 const ENTRY_HOME = "@entry";
-const INGRESS_FORWARD_REFUSED_HEADER = "OpenBot-Signal-Forward";
+const INGRESS_FORWARD_REFUSED_HEADER = "Zopb-Signal-Forward";
 const INGRESS_FORWARD_REFUSED = "refused";
 
-const KEY_DOMAIN = "openbot-signal-ingress-forward-key-v1";
-const SIGNATURE_DOMAIN = "openbot-signal-ingress-forward-v1";
+const KEY_DOMAIN = "zopb-signal-ingress-forward-key-v1";
+const SIGNATURE_DOMAIN = "zopb-signal-ingress-forward-v1";
 const MAXIMUM_SKEW_SECONDS = 60;
 const FORWARD_DEADLINE_MILLISECONDS = 10_000;
 const RELAYED_BODY_BYTES_LIMIT = 64 * 1024;

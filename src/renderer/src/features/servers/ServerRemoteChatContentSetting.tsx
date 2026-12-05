@@ -7,8 +7,8 @@ import {
   ItemTitle,
   SettingsSection,
   Switch,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createSignal, Show } from "solid-js";
 import { useRemoteChatContent } from "./remote-chat-content";
 

@@ -40,8 +40,8 @@ import {
   isEmailTemplateInput,
   isEmailTemplateRef,
   isEmailThreadInput,
-} from "@openbot/contracts/ipc";
-import { registerSecretValue } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { registerSecretValue } from "@zopb/logging";
 
 export function parseEmailSettings(value: unknown): EmailSettings {
   if (!isEmailSettings(value)) throw new Error("Invalid email settings.");

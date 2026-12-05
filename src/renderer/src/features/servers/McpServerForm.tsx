@@ -1,4 +1,4 @@
-import { sameSignInAddress, withOwnMcpAccount } from "@openbot/contracts/mcp-accounts";
+import { sameSignInAddress, withOwnMcpAccount } from "@zopb/contracts/mcp-accounts";
 import {
   Button,
   Field,
@@ -11,9 +11,9 @@ import {
   SlidingTabs,
   Text,
   Trash2,
-} from "@openbot/ui";
-import { McpSignInLinkCopy } from "@openbot/ui/features/settings/McpSignInDialog";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { McpSignInLinkCopy } from "@zopb/ui/features/settings/McpSignInDialog";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createStore, For, onCleanup, Show, untrack } from "solid-js";
 import { McpRelaySignIn } from "./McpRelaySignIn";

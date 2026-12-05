@@ -1,6 +1,6 @@
-import { WORKFLOWS_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-v1";
-import { Spinner } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { WORKFLOWS_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-v1";
+import { Spinner } from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { Show } from "solid-js";
 import { useTurns } from "../../turns";
 import { useAuth } from "../account/account-context";

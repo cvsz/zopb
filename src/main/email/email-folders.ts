@@ -1,5 +1,5 @@
-import type { EmailFolder, EmailFolderRole } from "@openbot/contracts/ipc";
-import { EMAIL_LIMITS } from "@openbot/contracts/ipc";
+import type { EmailFolder, EmailFolderRole } from "@zopb/contracts/ipc";
+import { EMAIL_LIMITS } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import type { ListResponse } from "imapflow";
 import type { ImapSession } from "./email-imap";

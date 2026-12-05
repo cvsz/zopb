@@ -2,7 +2,7 @@
 
 The Email page is a generic IMAP and SMTP client. It works with each standard mail server: Private
 Email, Gmail, iCloud, Yahoo and Fastmail with an app password, Zoho, GMX, Proton Mail Bridge and the
-mail server of a company domain. The mail stays on the mail server. OpenBot keeps only the account
+mail server of a company domain. The mail stays on the mail server. Zopb keeps only the account
 settings, the tags and the sender rules.
 
 ## Parts
@@ -17,7 +17,7 @@ settings, the tags and the sender rules.
 | Renderer | [`src/renderer/src/features/email/`](../../src/renderer/src/features/email/), web client [`web-email.ts`](../../src/renderer/src/features/web-client/web-email.ts) |
 
 `EmailHost` in `email-port.ts` is the one interface of the page. The desktop calls
-`window.openbot.email.*` with the server ID. The web client posts to `EMAIL_ROUTES`.
+`window.zopb.email.*` with the server ID. The web client posts to `EMAIL_ROUTES`.
 
 ## Experimental switch
 
@@ -45,10 +45,10 @@ A server has at most one mailbox (`EMAIL_LIMITS.accounts`). An add while a mailb
   `updateAccount`, so a joined server uses the same Team API route.
 - Each account has `aliases`: up to 50 more addresses that it can send from, as Private Email,
   Fastmail and other providers allow. An entry without `aliases` reads as no aliases. The list does
-  not contain the primary address, and each address is there once (case is ignored). OpenBot does
+  not contain the primary address, and each address is there once (case is ignored). Zopb does
   not verify an alias with the provider: the SMTP server can refuse a From address that it does not
   allow, and the send then fails with the server error.
-- `aliasesFound` records that OpenBot looked for the aliases of the account; an entry without it
+- `aliasesFound` records that Zopb looked for the aliases of the account; an entry without it
   reads as false. It stays in the store and is not in the `EmailAccount` contract. While it is false
   and Email is on, `email-aliases.ts` runs once in the background, after the account is added or
   when the service starts. It reads the newest 200 messages of the Sent folder (the From address)
@@ -266,7 +266,7 @@ before the host answers.
 
 ## Drafts
 
-Drafts stay in the IMAP Drafts folder of the account. OpenBot keeps no copy in SQLite.
+Drafts stay in the IMAP Drafts folder of the account. Zopb keeps no copy in SQLite.
 
 - The Drafts folder is the folder with the `\Drafts` role. Else it is a top-level or `INBOX` child
   folder named `Drafts` or `Draft` (`emailDraftsFolder` in `packages/contracts`). When there is none,
@@ -392,7 +392,7 @@ On desktop it uses the local voice port. The web client shows the button only wi
 the host capability `voice-transcription-v1`.
 
 The gear at the top right of the composer turns on "Clean up dictation" and sets its model. The
-setting is per viewer, in `localStorage` (`openbot:email-dictation-cleanup:v2`), and is off by
+setting is per viewer, in `localStorage` (`zopb:email-dictation-cleanup:v2`), and is off by
 default. When it is on, the voice
 store puts the raw transcript in the composer first, then sends only the dictated part to
 `email:enhance` (`/v1/email/enhance`, every member). The host runs one toolless model call through
@@ -502,7 +502,7 @@ signature per mailbox) is not read; the store drops it.
 A signature can also be a card (`EmailSignatureCard`): a logo, a full name, a job title, up to 6
 detail lines, up to 4 links (label and URL) and an accent color. The signature dialog has a Text/Card
 switch. The card form shows a preview, made with `renderSignatureCardEmail`
-(`@openbot/brand/email-designs`), the same call that the host uses. A link URL must be `https`,
+(`@zopb/brand/email-designs`), the same call that the host uses. A link URL must be `https`,
 `http`, `mailto` or `tel`; the form adds `https://`, `mailto:` or `tel:` when the user types none.
 The host keeps the cards next to the signatures (`cards` in the library file, in the same byte
 budget), and a card logo stays as a kept picture. The signature `text` is the plain-text version of
@@ -513,7 +513,7 @@ same signature (`save-signature`) removes its card, and a delete removes it too.
 The composer shows the card preview under the text while the text ends with the card text. The send
 input then has the optional `signature` ID. The host finds the card of that signature and adds an
 HTML part: a template design puts the card in place of its sign-off, and a plain email gets a simple
-HTML body with the text and the card. The logo goes as an inline part (`cid:<id>@openbot`). When the
+HTML body with the text and the card. The logo goes as an inline part (`cid:<id>@zopb`). When the
 text has no `-- ` sign-off, the host sends no card.
 
 A host advertises `email-signature-cards-v1` with email. The routes `signature-cards` and
@@ -522,14 +522,14 @@ A host advertises `email-signature-cards-v1` with email. The routes `signature-c
 and send the ID only with the capability. Mobile has no email feature.
 
 In the template HTML, `http`/`https` URLs and email addresses in the text become links. The HTML has
-`<meta name="openbot-email-design" content="<design>">`. When the host reads a message with this
+`<meta name="zopb-email-design" content="<design>">`. When the host reads a message with this
 marker (`readEmailDesignMarker`) in an outgoing message, `EmailMessage.template` has the design, and
 the thread shows the message in its design with the same preview as the composer. An incoming
 message keeps the plain text view: its picture IDs are those of the sender's host. The preview is not clickable; the
 recipient's mail app opens the links. An `email-v1` client ignores the optional field.
 
 While a template is chosen, a preview of the HTML shows under the composer. The renderer makes it
-with the same `renderEmailDesign` call (`@openbot/brand/email-designs`) as the host, in a sandboxed
+with the same `renderEmailDesign` call (`@zopb/brand/email-designs`) as the host, in a sandboxed
 `srcdoc` frame without scripts, and updates it 250 ms after the text stops changing. The preview
 reads the pictures from the host as data URLs.
 
@@ -537,7 +537,7 @@ reads the pictures from the host as data URLs.
 request. The host renders the HTML from the composer text and adds it next to the plain text part
 (`composeMessage`). The first block of one short line that ends with "," or "!" becomes the
 greeting, and the other blocks become paragraphs. Each sent email carries its logo and picture as
-inline parts (`cid:<id>@openbot`), so they show in every mail app, also with remote pictures
+inline parts (`cid:<id>@zopb`), so they show in every mail app, also with remote pictures
 blocked.
 
 A host advertises `email-templates-v1` when it has email. The template routes
@@ -545,7 +545,7 @@ A host advertises `email-templates-v1` when it has email. The template routes
 the desktop with a joined server and the web client show the menu only with the capability, and the
 IPC handler refuses a template for a host without it.
 
-`apps/auth-api/scripts/kamil-emails.ts` keeps the OpenBot marketing emails as static HTML files. They
+`apps/auth-api/scripts/kamil-emails.ts` keeps the Zopb marketing emails as static HTML files. They
 are not composer templates.
 
 ## Not in v1
@@ -558,22 +558,22 @@ are not composer templates.
 
 - `scripts/email-live-smoke.ts` drives the service against a real mailbox
   (`EMAIL_SMOKE_ADDRESS`, `EMAIL_SMOKE_PASSWORD`) and writes
-  `.openbot-build/email-live-smoke/report.json`. Its step `first-sync-progress` records the
+  `.zopb-build/email-live-smoke/report.json`. Its step `first-sync-progress` records the
   progress events of the first sync, and its step `domain-rule` checks that a domain rule moves new
   mail out of the inbox.
 - `scripts/email-sync-smoke.ts` changes a smoke message and a smoke folder from a second IMAP client
   and measures when the running dev app (`CDP_PORT`) shows each change. It writes
-  `.openbot-build/email-sync-smoke/report.json`.
+  `.zopb-build/email-sync-smoke/report.json`.
 - `scripts/email-optimistic-smoke.ts` drives the running dev app (`CDP_PORT`): send, undo send,
   the unread count, archive and undo archive. It measures each reaction against a 400 ms limit and
-  writes `.openbot-build/email-optimistic-smoke/report.json`.
+  writes `.zopb-build/email-optimistic-smoke/report.json`.
 - `scripts/email-suggest-smoke.ts` sends a smoke mail to the smoke mailbox, opens it in the running
   dev app (`CDP_PORT`) and drives the wand chips: 3 replies, the preview, Escape, the saved replies,
   a pick, a rewrite, Undo, the instruction field, Cancel and an instruction. It uses a real model turn of the gear menu model and writes
-  `.openbot-build/email-suggest-smoke/report.json`.
+  `.zopb-build/email-suggest-smoke/report.json`.
 - `scripts/email-drafts-smoke.ts` drives the running dev app (`CDP_PORT`): new email and reply
   autosave, the Drafts place, an open draft that keeps the cursor after a save, discard, undo send,
-  send, and a reload with a pending change or during the undo window. It reads each stored draft over IMAP and writes `.openbot-build/email-drafts-smoke/report.json`.
+  send, and a reload with a pending change or during the undo window. It reads each stored draft over IMAP and writes `.zopb-build/email-drafts-smoke/report.json`.
 - `scripts/team-api-routes-e2e.ts` tests the host routes, also the suggest and draft routes, the
   overview `sync` field, and that `email-sync-changed` goes only to a client with `email-sync-v1`.
 - `src/main/email/email-account-store-redaction.test.ts` tests password redaction.

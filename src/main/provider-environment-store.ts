@@ -7,15 +7,15 @@ import {
   type ProviderEnvironmentProvider,
   type ProviderEnvironmentUpdate,
   providerEnvironmentProblem,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect, Schema, Semaphore } from "effect";
 import { PreferenceStore } from "./preference-file";
 import {
   CredentialFileTooLarge,
   type CredentialStoreFailure,
-  type OpenBotSecretName,
+  type ZopbSecretName,
   type ProviderCredentialStore,
 } from "./provider-credential-store";
 
@@ -29,8 +29,8 @@ interface StoredEnvironment {
   providers: Partial<Record<ProviderEnvironmentProvider, StoredVariable[]>>;
 }
 
-export function providerEnvironmentSecret(provider: ProviderEnvironmentProvider, name: string): OpenBotSecretName {
-  return `openbot:provider-env:${provider}:${name}`;
+export function providerEnvironmentSecret(provider: ProviderEnvironmentProvider, name: string): ZopbSecretName {
+  return `zopb:provider-env:${provider}:${name}`;
 }
 
 function decodeVariable(value: unknown): StoredVariable | null {

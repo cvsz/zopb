@@ -1,8 +1,8 @@
-import type { CentralAuthUser } from "@openbot/contracts/ipc";
-import type { RemoteTeamHost } from "@openbot/team-client/remote-directory";
-import { LogOut, PlushLoader, RefreshCw, UserAvatar } from "@openbot/ui";
-import { ServerPlushLogo } from "@openbot/ui/server-plush-logo";
-import { useText } from "@openbot/ui/text";
+import type { CentralAuthUser } from "@zopb/contracts/ipc";
+import type { RemoteTeamHost } from "@zopb/team-client/remote-directory";
+import { LogOut, PlushLoader, RefreshCw, UserAvatar } from "@zopb/ui";
+import { ServerPlushLogo } from "@zopb/ui/server-plush-logo";
+import { useText } from "@zopb/ui/text";
 import { For, Show } from "solid-js";
 
 interface ConnectingScreenProps {

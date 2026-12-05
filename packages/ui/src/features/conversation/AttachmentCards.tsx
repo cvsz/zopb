@@ -1,5 +1,5 @@
-import { attachmentMimeTypeForName, playableMediaKind } from "@openbot/contracts/attachment-files";
-import { type AttachmentSummary, canPreviewAttachment } from "@openbot/contracts/ipc";
+import { attachmentMimeTypeForName, playableMediaKind } from "@zopb/contracts/attachment-files";
+import { type AttachmentSummary, canPreviewAttachment } from "@zopb/contracts/ipc";
 import {
   AudioLines,
   Button,
@@ -12,7 +12,7 @@ import {
   RadialProgress,
   RefreshCw,
   Square,
-} from "@openbot/ui";
+} from "@zopb/ui";
 import { createSignal, For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { attachmentReferenceTone } from "./AttachmentReference";
@@ -40,7 +40,7 @@ export interface AttachmentDownloads {
   retry(attachment: AttachmentSummary): void;
 }
 
-export const REMOTE_PREVIEW_URL = /^openbot-remote-attachment:/;
+export const REMOTE_PREVIEW_URL = /^zopb-remote-attachment:/;
 
 export function AttachmentCards(props: {
   attachments: AttachmentSummary[];

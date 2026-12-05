@@ -6,7 +6,7 @@ import { LATEST_PROTOCOL_VERSION } from "@modelcontextprotocol/sdk/types.js";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { startStdioMcpRelay } from "../src/backend/mcp-stdio-relay";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mcp-stdio-relay-slow-start-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/mcp-stdio-relay-slow-start-e2e");
 
 const SERVER = `
 const { existsSync, writeFileSync } = require("node:fs");
@@ -55,7 +55,7 @@ const report: { passed: boolean; scenarios: Partial<Record<string, ScenarioResul
   failures: [],
 };
 
-const root = await mkdtemp(join(tmpdir(), "openbot-mcp-stdio-relay-slow-start-e2e-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-mcp-stdio-relay-slow-start-e2e-"));
 const program = join(root, "slow-server.cjs");
 await writeFile(program, SERVER);
 

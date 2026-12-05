@@ -1,30 +1,30 @@
-import { INSTALL_SERVER_SCRIPT_URL } from "@openbot/contracts/hosted-servers";
+import { INSTALL_SERVER_SCRIPT_URL } from "@zopb/contracts/hosted-servers";
 import {
   type CentralAuthUser,
   LOCAL_SERVER_ID,
   LOCAL_SERVER_LIMIT,
   type RoutineFields,
   type ServerSummary,
-} from "@openbot/contracts/ipc";
-import { BROWSER_PROFILES_CAPABILITY } from "@openbot/contracts/team-protocol/browser-profiles-v1";
-import { NEAR_WALLET_CAPABILITY } from "@openbot/contracts/team-protocol/near-wallet-v1";
-import { OWNER_TRANSFER_CAPABILITY } from "@openbot/contracts/team-protocol/owner-transfer-v1";
-import { PROVIDER_DETECTION_CAPABILITY } from "@openbot/contracts/team-protocol/provider-detection-v1";
-import { VAULT_IMPORT_CAPABILITY } from "@openbot/contracts/team-protocol/vault-import-v1";
-import { VAULT_CAPABILITY } from "@openbot/contracts/team-protocol/vault-v1";
-import { VAULT_V2_CAPABILITY } from "@openbot/contracts/team-protocol/vault-v2";
-import { VAULT_V3_CAPABILITY } from "@openbot/contracts/team-protocol/vault-v3";
-import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@openbot/team-client/remote-directory";
-import { classifyFailure } from "@openbot/telemetry";
-import { isAgentAccount } from "@openbot/ui/components/provider-accounts";
-import type { AcpRegistrySettingsApi } from "@openbot/ui/features/custom-providers/AcpRegistrySettings";
-import type { CustomAgentSettingsApi } from "@openbot/ui/features/custom-providers/CustomAgentSettings";
-import { providerDiagnosticsText } from "@openbot/ui/features/provider-diagnostics/provider-diagnostics";
-import { LeaveServerDialog } from "@openbot/ui/features/servers/LeaveServerDialog";
-import { RestartServerDialog } from "@openbot/ui/features/servers/RestartServerDialog";
-import type { HostedSiteDeleteResult } from "@openbot/ui/features/settings/stores/hosted-sites-store";
-import { sidebarAgentOrder } from "@openbot/ui/features/sidebar/sidebar-agent-order";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/contracts/ipc";
+import { BROWSER_PROFILES_CAPABILITY } from "@zopb/contracts/team-protocol/browser-profiles-v1";
+import { NEAR_WALLET_CAPABILITY } from "@zopb/contracts/team-protocol/near-wallet-v1";
+import { OWNER_TRANSFER_CAPABILITY } from "@zopb/contracts/team-protocol/owner-transfer-v1";
+import { PROVIDER_DETECTION_CAPABILITY } from "@zopb/contracts/team-protocol/provider-detection-v1";
+import { VAULT_IMPORT_CAPABILITY } from "@zopb/contracts/team-protocol/vault-import-v1";
+import { VAULT_CAPABILITY } from "@zopb/contracts/team-protocol/vault-v1";
+import { VAULT_V2_CAPABILITY } from "@zopb/contracts/team-protocol/vault-v2";
+import { VAULT_V3_CAPABILITY } from "@zopb/contracts/team-protocol/vault-v3";
+import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@zopb/team-client/remote-directory";
+import { classifyFailure } from "@zopb/telemetry";
+import { isAgentAccount } from "@zopb/ui/components/provider-accounts";
+import type { AcpRegistrySettingsApi } from "@zopb/ui/features/custom-providers/AcpRegistrySettings";
+import type { CustomAgentSettingsApi } from "@zopb/ui/features/custom-providers/CustomAgentSettings";
+import { providerDiagnosticsText } from "@zopb/ui/features/provider-diagnostics/provider-diagnostics";
+import { LeaveServerDialog } from "@zopb/ui/features/servers/LeaveServerDialog";
+import { RestartServerDialog } from "@zopb/ui/features/servers/RestartServerDialog";
+import type { HostedSiteDeleteResult } from "@zopb/ui/features/settings/stores/hosted-sites-store";
+import { sidebarAgentOrder } from "@zopb/ui/features/sidebar/sidebar-agent-order";
+import { currentText } from "@zopb/ui/text";
 import { createEffect, createMemo, createSignal, Loading, onCleanup, Show, untrack } from "solid-js";
 import { actionToast } from "./action-toast";
 import { desktopAnalytics } from "./analytics";

@@ -4,20 +4,20 @@
 
 .sidebar-wait-tooltip,
 .sidebar-name-tooltip {
-  z-index: var(--openbot-layer-tooltip);
+  z-index: var(--zopb-layer-tooltip);
   display: grid;
   max-width: min(260px, calc(100vw - 16px));
   gap: 2px;
   border: 1px solid var(--ui-menu-edge);
-  border-radius: var(--openbot-radius-sm);
+  border-radius: var(--zopb-radius-sm);
   background: var(--ui-popover-frost-bg);
   -webkit-backdrop-filter: var(--ui-popover-frost-filter);
   backdrop-filter: var(--ui-popover-frost-filter);
-  box-shadow: var(--openbot-shadow-raised);
-  padding: var(--openbot-space-2) var(--openbot-space-3);
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-md);
-  line-height: var(--openbot-leading-md);
+  box-shadow: var(--zopb-shadow-raised);
+  padding: var(--zopb-space-2) var(--zopb-space-3);
+  color: var(--zopb-text-primary);
+  font-size: var(--zopb-text-md);
+  line-height: var(--zopb-leading-md);
   pointer-events: none !important;
 }
 
@@ -28,9 +28,9 @@
 .sidebar-wait-tooltip-title {
   display: inline-flex;
   align-items: center;
-  gap: var(--openbot-space-1);
-  color: var(--openbot-warning-text);
-  font-weight: var(--openbot-weight-semibold);
+  gap: var(--zopb-space-1);
+  color: var(--zopb-warning-text);
+  font-weight: var(--zopb-weight-semibold);
 }
 
 .sidebar-wait-tooltip-title svg {
@@ -47,8 +47,8 @@
 }
 
 .sidebar-wait-tooltip-hint {
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--zopb-text-muted);
+  font-size: var(--zopb-text-sm);
 }
 
 .sidebar-name-tooltip {
@@ -60,7 +60,7 @@
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: var(--openbot-space-2);
+  gap: var(--zopb-space-2);
 }
 
 .sidebar-name-tooltip-heading:has(.agent-role-badge) {
@@ -68,12 +68,12 @@
 
   display: grid;
   grid-template-columns:
-    fit-content(calc(100% - var(--agent-role-badge-collapsed-width) - var(--openbot-space-2)))
+    fit-content(calc(100% - var(--agent-role-badge-collapsed-width) - var(--zopb-space-2)))
     minmax(var(--agent-role-badge-collapsed-width), 1fr);
 }
 
 .sidebar-name-tooltip-name {
-  font-weight: var(--openbot-weight-semibold);
+  font-weight: var(--zopb-weight-semibold);
 }
 
 .sidebar-name-tooltip-preview {
@@ -81,11 +81,11 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  color: var(--openbot-text-secondary);
-  font-size: var(--openbot-text-sm);
+  color: var(--zopb-text-secondary);
+  font-size: var(--zopb-text-sm);
 }
 
 .sidebar-name-tooltip-detail {
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--zopb-text-muted);
+  font-size: var(--zopb-text-sm);
 }

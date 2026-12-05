@@ -82,7 +82,7 @@ export const makeSocket = (config: SocketConfig) => {
 		transactionOpts,
 		qrTimeout,
 		makeSignalRepository,
-		// OPENBOT PATCH: read for the presence type on a push name change (see creds.update below).
+		// ZOPB PATCH: read for the presence type on a push name change (see creds.update below).
 		markOnlineOnConnect
 	} = config
 
@@ -392,9 +392,9 @@ export const makeSocket = (config: SocketConfig) => {
 	let epoch = 1
 	let keepAliveReq: NodeJS.Timeout
 	let qrTimer: NodeJS.Timeout
-	// OPENBOT PATCH: draws the pairing code that is on screen again (see companion_reg_refresh).
+	// ZOPB PATCH: draws the pairing code that is on screen again (see companion_reg_refresh).
 	let renderPairQR: (() => void) | undefined
-	// OPENBOT PATCH: see offline_preview.
+	// ZOPB PATCH: see offline_preview.
 	let offlineTimer: NodeJS.Timeout | undefined
 	let closed = false
 
@@ -641,7 +641,7 @@ export const makeSocket = (config: SocketConfig) => {
 
 		clearInterval(keepAliveReq)
 		clearTimeout(qrTimer)
-		// OPENBOT PATCH: see offline_preview.
+		// ZOPB PATCH: see offline_preview.
 		clearInterval(offlineTimer)
 
 		ws.removeAllListeners('close')
@@ -906,7 +906,7 @@ export const makeSocket = (config: SocketConfig) => {
 			}
 
 			const ref = (refNode.content as Buffer).toString('utf-8')
-			// OPENBOT PATCH: the adv secret is read for each code, because companion_reg_refresh replaces it,
+			// ZOPB PATCH: the adv secret is read for each code, because companion_reg_refresh replaces it,
 			// and the code on screen can be drawn again with the same ref (upstream #2737, #2765).
 			renderPairQR = () => {
 				const qr = buildPairingQRData(ref, noiseKeyB64, identityKeyB64, creds.advSecretKey, browser)
@@ -920,7 +920,7 @@ export const makeSocket = (config: SocketConfig) => {
 
 		genPairQR()
 	})
-	// OPENBOT PATCH: since July 2026 WhatsApp sends companion_reg_refresh after the phone scans the code.
+	// ZOPB PATCH: since July 2026 WhatsApp sends companion_reg_refresh after the phone scans the code.
 	// It retires the adv secret that the code carries: a new secret and the same code drawn again let the
 	// phone finish the link. A linked device keeps its secret, which its pairing was verified with
 	// (upstream #2737, #2765). The notification is acknowledged by the notification handler.
@@ -1035,7 +1035,7 @@ export const makeSocket = (config: SocketConfig) => {
 		void end(new Boom('Multi-device beta not joined', { statusCode: DisconnectReason.multideviceMismatch }))
 	})
 
-	// OPENBOT PATCH: WhatsApp sends the offline catch-up in batches of 100 stanzas, one batch for each
+	// ZOPB PATCH: WhatsApp sends the offline catch-up in batches of 100 stanzas, one batch for each
 	// 'offline_batch' request, and holds everything after it, new messages too, until the next request.
 	// Upstream asks once, so with more than 100 waiting stanzas no message arrives until the link is made
 	// again. Ask again after each 100 offline stanzas, and every 10 s, until the 'offline' node ends the
@@ -1113,7 +1113,7 @@ export const makeSocket = (config: SocketConfig) => {
 
 	// called when all offline notifs are handled
 	ws.on('CB:ib,,offline', (node: BinaryNode) => {
-		// OPENBOT PATCH: see offline_preview.
+		// ZOPB PATCH: see offline_preview.
 		offlineDone = true
 		clearInterval(offlineTimer)
 
@@ -1132,7 +1132,7 @@ export const makeSocket = (config: SocketConfig) => {
 	// update credentials when required
 	ev.on('creds.update', update => {
 		const name = update.me?.name
-		// OPENBOT PATCH: only an update that carries a new push name announces it, with an explicit type. Most
+		// ZOPB PATCH: only an update that carries a new push name announces it, with an explicit type. Most
 		// updates carry no `me`, and upstream then sent a typeless presence, which means available: it marked the
 		// linked device online and the phone stopped showing notifications (upstream PR #2789, closed unmerged).
 		if (name && creds.me?.name !== name) {

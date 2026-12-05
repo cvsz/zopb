@@ -12,32 +12,32 @@
   left: var(--confetti-origin-x);
   width: 7px;
   height: 12px;
-  border-radius: var(--openbot-radius-xs);
-  background: var(--openbot-accent);
+  border-radius: var(--zopb-radius-xs);
+  background: var(--zopb-accent);
   opacity: 0;
-  animation: ui-confetti var(--confetti-duration) var(--openbot-ease-out) var(--confetti-delay) both;
+  animation: ui-confetti var(--confetti-duration) var(--zopb-ease-out) var(--confetti-delay) both;
 }
 
 .ui-confetti i:nth-child(5n + 1) {
-  background: var(--openbot-success);
+  background: var(--zopb-success);
 }
 
 .ui-confetti i:nth-child(5n + 2) {
-  background: var(--openbot-warning);
+  background: var(--zopb-warning);
 }
 
 .ui-confetti i:nth-child(5n + 3) {
-  background: var(--openbot-danger);
+  background: var(--zopb-danger);
 }
 
 .ui-confetti i:nth-child(5n + 4) {
-  background: var(--openbot-accent-text);
+  background: var(--zopb-accent-text);
 }
 
 .ui-confetti i:nth-child(3n) {
   width: 8px;
   height: 8px;
-  border-radius: var(--openbot-radius-pill);
+  border-radius: var(--zopb-radius-pill);
 }
 
 @keyframes ui-confetti {

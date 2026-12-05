@@ -1,6 +1,6 @@
 import type { BinaryNode } from '../WABinary'
 
-// OPENBOT PATCH: 'status' for the top-level <status> stanza (upstream #2858, PR #2883).
+// ZOPB PATCH: 'status' for the top-level <status> stanza (upstream #2858, PR #2883).
 export type MessageType = 'message' | 'call' | 'receipt' | 'notification' | 'status'
 
 type OfflineNode = {

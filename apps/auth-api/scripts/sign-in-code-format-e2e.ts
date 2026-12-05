@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { ONE_TIME_CODE_ALPHABET } from "@openbot/contracts/validation";
+import { ONE_TIME_CODE_ALPHABET } from "@zopb/contracts/validation";
 import { Effect } from "effect";
 import { getPlatformProxy } from "wrangler";
 import { AuthService } from "../src/server/auth-service";
@@ -12,7 +12,7 @@ import { D1AuthRepository } from "../src/server/d1-auth-repository";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const SOURCE = join(ROOT, "apps", "auth-api");
-const OUT_DIR = join(ROOT, ".openbot-build", "sign-in-code-format");
+const OUT_DIR = join(ROOT, ".zopb-build", "sign-in-code-format");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const CODES = 300;
 const ALPHABET = `[${ONE_TIME_CODE_ALPHABET}]`;
@@ -35,7 +35,7 @@ await writeFile(
     d1_databases: [
       {
         binding: "DB",
-        database_name: "openbot-auth-codes",
+        database_name: "zopb-auth-codes",
         database_id: "codes-e2e",
         migrations_dir: join(SOURCE, "migrations"),
       },
@@ -44,7 +44,7 @@ await writeFile(
 );
 await run(
   WRANGLER,
-  ["d1", "migrations", "apply", "openbot-auth-codes", "--local", "--persist-to", state, "-c", config],
+  ["d1", "migrations", "apply", "zopb-auth-codes", "--local", "--persist-to", state, "-c", config],
   {
     cwd: work,
     env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" },

@@ -1,12 +1,12 @@
-import type { DiscoverModelsInput, ProviderDetectionSettings } from "@openbot/contracts/ipc";
+import type { DiscoverModelsInput, ProviderDetectionSettings } from "@zopb/contracts/ipc";
 import {
   customProviderEndpointKey,
   isCustomProviderId,
   isDetectionFolder,
   PROVIDER_DETECTION_LIMITS,
-} from "@openbot/contracts/ipc";
-import { isBoolean, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { isBoolean, isString } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
 import { parseApiKey, parseBaseUrl, parseHeaders } from "./custom-provider-inputs";
 import { isObject } from "./validation";
 

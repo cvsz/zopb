@@ -3,11 +3,11 @@ import {
   type LibraryFolder,
   type LibraryFolderAction,
   type LibraryFoldersSnapshot,
-} from "@openbot/contracts/ipc";
-import { Toaster } from "@openbot/ui";
-import type { AgentProfile } from "@openbot/ui/data";
-import type { StoredFileRow } from "@openbot/ui/features/files/files-view";
-import { type BatchFileAction, type LibraryLocation, LibraryPage } from "@openbot/ui/features/files/LibraryPage";
+} from "@zopb/contracts/ipc";
+import { Toaster } from "@zopb/ui";
+import type { AgentProfile } from "@zopb/ui/data";
+import type { StoredFileRow } from "@zopb/ui/features/files/files-view";
+import { type BatchFileAction, type LibraryLocation, LibraryPage } from "@zopb/ui/features/files/LibraryPage";
 import type { ComponentProps } from "@solidjs/web";
 import { createSignal, untrack } from "solid-js";
 import { fn } from "storybook/test";

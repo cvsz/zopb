@@ -1,5 +1,5 @@
-import { classifyFailure } from "@openbot/telemetry";
-import { currentText } from "@openbot/ui/text";
+import { classifyFailure } from "@zopb/telemetry";
+import { currentText } from "@zopb/ui/text";
 import { actionToast } from "../../action-toast";
 import { conversationPort } from "./conversation-port";
 

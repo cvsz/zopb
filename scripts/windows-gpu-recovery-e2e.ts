@@ -8,9 +8,9 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { withoutElectronRuntimeFlags } from "./electron-spawn-env";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "windows-gpu-recovery-e2e");
+const OUT = join(ROOT, ".zopb-build", "windows-gpu-recovery-e2e");
 const STATE_TIMEOUT_MS = 30_000;
-const SOFTWARE_SESSION_ARGUMENT = "--openbot-software-rendering-session";
+const SOFTWARE_SESSION_ARGUMENT = "--zopb-software-rendering-session";
 const electronPath = join(
   ROOT,
   "node_modules",
@@ -52,7 +52,7 @@ interface Step {
 }
 
 await mkdir(OUT, { recursive: true });
-const root = await mkdtemp(join(tmpdir(), "openbot-windows-gpu-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-windows-gpu-"));
 const bundle = join(root, "windows-gpu-recovery-electron.mjs");
 const steps: Step[] = [];
 const children: ChildProcess[] = [];
@@ -167,7 +167,7 @@ async function start(extraArguments: string[] = [], savedUseGpu?: boolean): Prom
   if (savedUseGpu !== undefined) {
     await mkdir(userData, { recursive: true });
     await writeFile(
-      join(userData, "openbot-app-behavior-preference-v1.json"),
+      join(userData, "zopb-app-behavior-preference-v1.json"),
       JSON.stringify({ version: 1, useGpu: savedUseGpu }),
     );
   }

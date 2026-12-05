@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { CUSTOM_AGENT_DEFAULT_MODEL, isAgentModel } from "@openbot/contracts/ipc";
+import { CUSTOM_AGENT_DEFAULT_MODEL, isAgentModel } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import { checkAcpAgent } from "../src/backend/acp-agent-check";
 import { mcpToolCallFallback } from "../src/backend/agent/mcp-tools";
@@ -14,7 +14,7 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { CustomAgentStore } from "../src/main/custom-agent-store";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/custom-acp-agent-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/custom-acp-agent-e2e");
 const SECRET = "sk-e2e-agent-secret";
 const ROUTED_THREAD = (agent: string) => new RegExp(`^${agent}:[0-9a-f]{12}:s-\\d+$`);
 
@@ -43,7 +43,7 @@ interface Report {
   hiddenMcpTools?: { agy: boolean; other: boolean };
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-custom-agent-e2e-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-custom-agent-e2e-"));
 const report: Report = { passed: false };
 const clients: AgentClient[] = [];
 
@@ -314,7 +314,7 @@ try {
   );
   const agy = mcpToolCallFallback(client, "gamma/default");
   const other = mcpToolCallFallback(client, "alpha/deep");
-  assert.equal(agy, true, "A custom agent that runs agy runs hidden MCP tools through openbot.tool_call.");
+  assert.equal(agy, true, "A custom agent that runs agy runs hidden MCP tools through zopb.tool_call.");
   assert.equal(other, false, "Another custom agent keeps its MCP tool guidance.");
   report.hiddenMcpTools = { agy, other };
 

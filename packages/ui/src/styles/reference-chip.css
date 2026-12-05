@@ -4,21 +4,21 @@
   box-sizing: border-box;
   min-width: 0;
   max-width: 100%;
-  height: var(--openbot-space-6);
+  height: var(--zopb-space-6);
   align-items: center;
   justify-content: flex-start;
-  gap: var(--openbot-space-1);
+  gap: var(--zopb-space-1);
   margin: 0;
   overflow: hidden;
   border: 0;
-  border-radius: var(--openbot-radius-sm);
-  background: var(--openbot-border);
-  padding-block: var(--openbot-space-1);
-  padding-inline: var(--openbot-space-1) var(--openbot-space-1-5);
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-sm);
+  border-radius: var(--zopb-radius-sm);
+  background: var(--zopb-border);
+  padding-block: var(--zopb-space-1);
+  padding-inline: var(--zopb-space-1) var(--zopb-space-1-5);
+  color: var(--zopb-text-primary);
+  font-size: var(--zopb-text-sm);
   font-weight: 500;
-  line-height: var(--openbot-space-4);
+  line-height: var(--zopb-space-4);
   vertical-align: middle;
   white-space: nowrap;
   text-decoration: none;
@@ -27,8 +27,8 @@
 .reference-chip[data-kind="mcp"],
 .reference-chip[data-kind="plugin"],
 .reference-chip[data-kind="skill"] {
-  background: var(--openbot-accent-soft);
-  color: var(--openbot-accent-text);
+  background: var(--zopb-accent-soft);
+  color: var(--zopb-accent-text);
 }
 
 .reference-chip:is([data-kind="tab"], [data-kind="thread"]) {
@@ -42,18 +42,18 @@
 
 .reference-chip[data-kind="agent"]:hover,
 button.reference-chip:is([data-kind="quote"], [data-kind="tab"], [data-kind="thread"]):hover {
-  background: var(--openbot-border-strong);
-  color: var(--openbot-text-primary);
+  background: var(--zopb-border-strong);
+  color: var(--zopb-text-primary);
 }
 
 .reference-chip .reference-chip-icon {
   display: inline-grid;
-  width: var(--openbot-space-4);
-  height: var(--openbot-space-4);
-  flex: 0 0 var(--openbot-space-4);
+  width: var(--zopb-space-4);
+  height: var(--zopb-space-4);
+  flex: 0 0 var(--zopb-space-4);
   place-items: center;
   overflow: hidden;
-  border-radius: var(--openbot-radius-xs);
+  border-radius: var(--zopb-radius-xs);
   color: inherit;
 }
 
@@ -65,8 +65,8 @@ button.reference-chip:is([data-kind="quote"], [data-kind="tab"], [data-kind="thr
 }
 
 :is(.message-reference-chip, .composer-mention-token) .reference-chip-icon > svg.lucide {
-  width: var(--openbot-icon-xs);
-  height: var(--openbot-icon-xs);
+  width: var(--zopb-icon-xs);
+  height: var(--zopb-icon-xs);
 }
 
 .reference-chip-name {

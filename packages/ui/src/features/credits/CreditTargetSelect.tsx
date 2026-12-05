@@ -1,7 +1,7 @@
-import type { CreditServerRole, CreditsState } from "@openbot/contracts/credits";
-import type { AppTextKey } from "@openbot/i18n";
-import { ChevronsUpDown, ServerPlushLogo, UserRound } from "@openbot/ui";
-import { SearchPicker } from "@openbot/ui/components/SearchPicker";
+import type { CreditServerRole, CreditsState } from "@zopb/contracts/credits";
+import type { AppTextKey } from "@zopb/i18n";
+import { ChevronsUpDown, ServerPlushLogo, UserRound } from "@zopb/ui";
+import { SearchPicker } from "@zopb/ui/components/SearchPicker";
 import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 import { useText } from "../../text";

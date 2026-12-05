@@ -1,44 +1,44 @@
 .settings-panel,
 .browser-panel,
 .remote-desktop-workspace {
-  background: var(--openbot-bg-canvas);
+  background: var(--zopb-bg-canvas);
 }
 
 .composer-reply-preview {
-  border-color: var(--openbot-border);
-  background: var(--openbot-bg-surface);
-  color: var(--openbot-text-primary);
+  border-color: var(--zopb-border);
+  background: var(--zopb-bg-surface);
+  color: var(--zopb-text-primary);
 }
 
 .message-reaction-pill {
-  border-color: var(--openbot-border);
+  border-color: var(--zopb-border);
   background: transparent;
-  color: var(--openbot-text-primary);
+  color: var(--zopb-text-primary);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .message-reaction-pill:not(.message-reaction-pill-readonly):hover {
-    background: var(--openbot-hover);
+    background: var(--zopb-hover);
   }
 }
 
 .composer,
 .direct-composer {
-  background: var(--openbot-bg-surface);
+  background: var(--zopb-bg-surface);
 }
 
 .direct-composer > button:hover:not(:disabled) {
-  background: var(--openbot-accent-hover);
+  background: var(--zopb-accent-hover);
 }
 
 .remote-desktop-stage,
 .remote-desktop-viewer {
-  background: var(--openbot-bg-canvas);
-  color: var(--openbot-text-secondary);
+  background: var(--zopb-bg-canvas);
+  color: var(--zopb-text-secondary);
 }
 
 .remote-desktop-header {
-  background: var(--openbot-bg-sidebar);
+  background: var(--zopb-bg-sidebar);
 }
 
 .voice-button:active,
@@ -47,14 +47,14 @@
 }
 
 .provider-model-search {
-  height: var(--openbot-control-md);
+  height: var(--zopb-control-md);
   flex-shrink: 0;
   margin-bottom: var(--ui-menu-padding);
   border-color: transparent;
   border-radius: var(--ui-menu-item-radius);
   background: var(--ui-menu-item-hover);
   padding-inline: var(--ui-menu-inset);
-  font-size: var(--openbot-text-md);
+  font-size: var(--zopb-text-md);
 }
 
 .provider-model-search:focus-visible {
@@ -69,8 +69,8 @@
 }
 
 .provider-model-group {
-  padding: var(--openbot-space-2) var(--ui-menu-inset) var(--openbot-space-1);
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  padding: var(--zopb-space-2) var(--ui-menu-inset) var(--zopb-space-1);
+  color: var(--zopb-text-muted);
+  font-size: var(--zopb-text-sm);
   font-weight: 500;
 }

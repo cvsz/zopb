@@ -1,8 +1,8 @@
-import type { ConversationSnapshot } from "@openbot/contracts/ipc";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { SIDEBAR_FOLDERS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-folders-v1";
-import { type SourceMessages, sourceText } from "@openbot/i18n/source";
-import { errorReference } from "@openbot/user-errors/reference";
+import type { ConversationSnapshot } from "@zopb/contracts/ipc";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
+import { SIDEBAR_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-folders-v1";
+import { type SourceMessages, sourceText } from "@zopb/i18n/source";
+import { errorReference } from "@zopb/user-errors/reference";
 import { Effect, Result, Schema } from "effect";
 import { HOST_PRESENCE_OFFLINE_RETRY_MS } from "./account-live-presence";
 import { runTeamEffect } from "./effect-boundary";

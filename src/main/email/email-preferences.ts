@@ -1,4 +1,4 @@
-import type { EmailDomainRule, EmailFolderIcon, EmailOrder, EmailRule, EmailTag } from "@openbot/contracts/ipc";
+import type { EmailDomainRule, EmailFolderIcon, EmailOrder, EmailRule, EmailTag } from "@zopb/contracts/ipc";
 import {
   EMAIL_LIMITS,
   isEmailDomainRule,
@@ -6,8 +6,8 @@ import {
   isEmailFolderPlace,
   isEmailRule,
   isEmailTag,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import { Effect } from "effect";
 import { PreferenceStore } from "../preference-file";
 import { saveFailedError } from "./email-errors";

@@ -1,4 +1,4 @@
-import { base64ToBytes } from "@openbot/team-client/base64";
+import { base64ToBytes } from "@zopb/team-client/base64";
 import { Stack } from "expo-router";
 import { Typography } from "heroui-native";
 import Download from "lucide-react-native/icons/download";

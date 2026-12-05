@@ -10,14 +10,14 @@ import {
   type DashboardSnapshot,
   decodeDashboardSnapshot,
   EMPTY_DASHBOARD,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect, Semaphore } from "effect";
 import { writeFileAtomically } from "./atomic-json-file";
 import { StoredStateFailure, storedIO, storedSync } from "./stored-state-effects";
 import { readVersionedJsonFile, type VersionedJsonFormat } from "./versioned-json-store";
 
-export const DASHBOARD_FILE = "openbot-dashboard-v1.json";
+export const DASHBOARD_FILE = "zopb-dashboard-v1.json";
 
 const STORED_VERSION = 1;
 

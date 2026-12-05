@@ -1,4 +1,4 @@
-import type { BillingCurrency } from "@openbot/contracts/billing";
+import type { BillingCurrency } from "@zopb/contracts/billing";
 import {
   CREDIT_CLIP_SECONDS,
   type CreditEstimate,
@@ -6,7 +6,7 @@ import {
   creditRegularPrice,
   creditStopPrice,
   creditTenths,
-} from "@openbot/contracts/credits";
+} from "@zopb/contracts/credits";
 import {
   BlurMask,
   Canvas,

@@ -1,31 +1,31 @@
-import { isAvatarMimeType } from "@openbot/contracts/avatar-images";
+import { isAvatarMimeType } from "@zopb/contracts/avatar-images";
 import {
   parseBillingPlanChangeRequest,
   parseBillingPlanMoveRequest,
   parseBillingPortalRequest,
   parseBillingStorageRequest,
-} from "@openbot/contracts/billing";
-import { parseBillingDetailsRequest } from "@openbot/contracts/billing-details";
-import { WEB_APP_COMPANY_SIGN_IN_ERROR_PARAM } from "@openbot/contracts/company-sign-in";
+} from "@zopb/contracts/billing";
+import { parseBillingDetailsRequest } from "@zopb/contracts/billing-details";
+import { WEB_APP_COMPANY_SIGN_IN_ERROR_PARAM } from "@zopb/contracts/company-sign-in";
 import {
   CREDITS_UNAVAILABLE_STATE,
   EMPTY_CREDIT_ACTIVITY,
   parseCreditCheckoutRequest,
   parseCreditRedeemRequest,
   parseCreditTransferRequest,
-} from "@openbot/contracts/credits";
-import { parseHostedServerLifecycleInput } from "@openbot/contracts/hosted-servers";
+} from "@zopb/contracts/credits";
+import { parseHostedServerLifecycleInput } from "@zopb/contracts/hosted-servers";
 import {
   LICENSE_UNAVAILABLE_STATE,
   parseLicenseCheckoutRequest,
   parseLicensePlanRequest,
   parseLicenseRenewalRequest,
   parseLicenseUsersRequest,
-} from "@openbot/contracts/license";
-import { parsePromotionCode } from "@openbot/contracts/promotion-code";
-import { isReferralCode } from "@openbot/contracts/referral";
-import { type DynamicRecord, isBoolean, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/license";
+import { parsePromotionCode } from "@zopb/contracts/promotion-code";
+import { isReferralCode } from "@zopb/contracts/referral";
+import { type DynamicRecord, isBoolean, isNumber, isString } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
 import { Cause, Effect } from "effect";
 import { type AccountAttribution, requestFirstTouch } from "./account-attribution";
 import {
@@ -57,10 +57,10 @@ import { startSessionWithTicket } from "./session-start-ticket";
 import { sendTeamInviteEmail } from "./team-invite-email";
 import type { AuthUser, OwnerTransferEmailDelivery, SessionReads, TeamInviteEmailDelivery } from "./types";
 
-const COOKIE = "__Host-openbot-web";
+const COOKIE = "__Host-zopb-web";
 const PREFIX = "/api/browser/";
 const COOKIE_ATTRIBUTES = "Path=/; Secure; HttpOnly; SameSite=Lax";
-const COMPANY_COOKIE = "__Host-openbot-company";
+const COMPANY_COOKIE = "__Host-zopb-company";
 const COMPANY_FLOW_SECONDS = 600;
 
 export interface BrowserApiServices {
@@ -209,7 +209,7 @@ export function handleBrowserApi(request: Request, services: BrowserApiServices)
   if (
     request.method !== "GET" &&
     (request.headers.get("Origin") !== new URL(request.url).origin ||
-      request.headers.get("X-OpenBot-Browser") !== "1" ||
+      request.headers.get("X-Zopb-Browser") !== "1" ||
       !browserWriteContentTypeAllowed(request, path))
   )
     return Promise.resolve(failure(403, "browser_request_refused", "The browser request was refused."));

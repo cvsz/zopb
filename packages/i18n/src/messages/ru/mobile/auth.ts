@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/auth";
 
 export const messages = {
-  "mobile.auth.logo.animate": "Анимировать логотип OpenBot",
+  "mobile.auth.logo.animate": "Анимировать логотип Zopb",
   "mobile.auth.logo.animateHint": "Логотип подмигнёт",
   "mobile.auth.scanQrCode": "Сканировать QR-код",
   "mobile.auth.closeScanner": "Закрыть сканер",
@@ -16,24 +16,24 @@ export const messages = {
   "mobile.auth.scanner.verifying": "Проверяем одноразовый код.",
   "mobile.auth.scanner.checkingServer": "Проверяем подлинность сервера.",
   "mobile.auth.scanner.keepCentered": "Держите QR-код в центре рамки.",
-  "mobile.auth.scanner.connectFallback": "OpenBot не удалось подключить этот телефон.",
+  "mobile.auth.scanner.connectFallback": "Zopb не удалось подключить этот телефон.",
   "mobile.auth.scanner.cameraFailed": "Не удалось включить камеру. Повторите попытку.",
   "mobile.auth.camera.title": "Нужен доступ к камере",
   "mobile.auth.camera.pairingReason":
-    "OpenBot использует камеру только для сканирования одноразового QR-кода из настольного приложения.",
-  "mobile.auth.camera.invitationReason": "OpenBot использует камеру только для сканирования QR-кода приглашения.",
+    "Zopb использует камеру только для сканирования одноразового QR-кода из настольного приложения.",
+  "mobile.auth.camera.invitationReason": "Zopb использует камеру только для сканирования QR-кода приглашения.",
   "mobile.auth.camera.blocked":
-    "Доступ к камере заблокирован. Разрешите его для OpenBot в настройках устройства и вернитесь сюда, чтобы отсканировать код.",
+    "Доступ к камере заблокирован. Разрешите его для Zopb в настройках устройства и вернитесь сюда, чтобы отсканировать код.",
   "mobile.auth.camera.allow": "Разрешить доступ к камере",
   "mobile.auth.camera.openSettings": "Открыть настройки",
   "mobile.auth.signIn.title": "Ваши агенты — везде.",
-  "mobile.auth.signIn.subtitle": "Подключитесь к OpenBot на компьютере.",
+  "mobile.auth.signIn.subtitle": "Подключитесь к Zopb на компьютере.",
   "mobile.auth.signIn.helpTitle": "Где QR-код?",
-  "mobile.auth.signIn.helpStep1": "1. Откройте OpenBot на компьютере.",
+  "mobile.auth.signIn.helpStep1": "1. Откройте Zopb на компьютере.",
   "mobile.auth.signIn.helpStep2": "2. Перейдите в «Настройки» → «Mobile Connect».",
   "mobile.auth.signIn.helpStep3": "3. Нажмите «Добавить телефон» → «Да, войти» и отсканируйте код здесь.",
   "mobile.auth.signIn.helpEmail":
-    "Если вы используете OpenBot в браузере или на сервере, нажмите «Продолжить с эл. почтой». Укажите почту своего аккаунта OpenBot.",
+    "Если вы используете Zopb в браузере или на сервере, нажмите «Продолжить с эл. почтой». Укажите почту своего аккаунта Zopb.",
   "mobile.auth.signIn.emailButton": "Продолжить с эл. почтой",
   "mobile.auth.done.title": "Подключено",
   "mobile.auth.done.body": "Вы вошли в аккаунт.",
@@ -65,25 +65,25 @@ export const messages = {
   "mobile.auth.email.error.invalidEmail": "Введите действительный адрес эл. почты.",
   "mobile.auth.email.error.wait": "Подождите, прежде чем запросить новый код.",
   "mobile.auth.email.error.deliveryUnconfirmed":
-    "OpenBot не удалось подтвердить отправку кода. Проверьте доставку, прежде чем отправлять новый код.",
-  "mobile.auth.email.error.sendFailed": "OpenBot не удалось отправить код. Повторите попытку.",
+    "Zopb не удалось подтвердить отправку кода. Проверьте доставку, прежде чем отправлять новый код.",
+  "mobile.auth.email.error.sendFailed": "Zopb не удалось отправить код. Повторите попытку.",
   "mobile.auth.email.error.codeIncorrect": "Неверный код. Повторите попытку.",
   "mobile.auth.email.error.codeExpired": "Срок действия кода истёк. Отправьте новый код.",
   "mobile.auth.email.error.tooManyAttempts": "Слишком много неверных кодов. Отправьте новый код.",
-  "mobile.auth.email.error.verifyFailed": "OpenBot не удалось проверить код. Повторите попытку.",
+  "mobile.auth.email.error.verifyFailed": "Zopb не удалось проверить код. Повторите попытку.",
   "mobile.auth.error.sessionEnded": "Сеанс завершён. Войдите снова.",
   "mobile.auth.error.connectionInProgress": "Уже идёт другое подключение. Дождитесь его завершения.",
-  "mobile.auth.error.invalidCode": "Это не код Mobile Connect для OpenBot.",
+  "mobile.auth.error.invalidCode": "Это не код Mobile Connect для Zopb.",
   "mobile.auth.error.codeOutdated": "Создайте новый код Mobile Connect в обновлённом настольном приложении.",
   "mobile.auth.error.alreadySignedIn": "Вы уже вошли. Выйдите, прежде чем подключать другой аккаунт.",
   "mobile.auth.error.desktopUnreachable":
-    "OpenBot не удалось связаться с компьютером. Подключите оба устройства к одной сети Wi-Fi и разрешите доступ к локальной сети.",
+    "Zopb не удалось связаться с компьютером. Подключите оба устройства к одной сети Wi-Fi и разрешите доступ к локальной сети.",
   "mobile.auth.error.accountServiceUnreachable":
-    "OpenBot не удалось связаться со службой аккаунтов. Проверьте подключение и повторите попытку.",
+    "Zopb не удалось связаться со службой аккаунтов. Проверьте подключение и повторите попытку.",
   "mobile.auth.error.codeExpired": "Этот код Mobile Connect недействителен или истёк.",
   "mobile.auth.error.revokePreviousFailed":
     "Не удалось завершить предыдущий мобильный сеанс. Проверьте подключение и отсканируйте снова.",
-  "mobile.auth.error.verifyFailed": "OpenBot не удалось проверить этот мобильный сеанс.",
+  "mobile.auth.error.verifyFailed": "Zopb не удалось проверить этот мобильный сеанс.",
   "mobile.auth.error.sessionsLoadFailed": "Не удалось загрузить сеансы аккаунта. Повторите попытку.",
   "mobile.auth.error.useSignOut": "Чтобы отключить это устройство, нажмите «Выйти».",
   "mobile.auth.error.desktopSession": "Сеансы на компьютере нельзя отключить с телефона.",
@@ -111,9 +111,9 @@ export const messages = {
   "mobile.auth.extensionSignIn.snoozeOff": "Пока я не включу снова",
   "mobile.auth.extensionSignIn.snoozedTitle": "Запросы на вход отложены",
   "mobile.auth.extensionSignIn.snoozedBody":
-    "OpenBot отклонил этот запрос. Новые запросы на вход от расширения скрыты до {time}.",
+    "Zopb отклонил этот запрос. Новые запросы на вход от расширения скрыты до {time}.",
   "mobile.auth.extensionSignIn.snoozedBodyOff":
-    "OpenBot отклонил этот запрос. Новые запросы на вход от расширения скрыты, пока вы не включите их снова в разделе Настройки > Профиль.",
+    "Zopb отклонил этот запрос. Новые запросы на вход от расширения скрыты, пока вы не включите их снова в разделе Настройки > Профиль.",
   "mobile.auth.extensionSignIn.undo": "Отменить",
   "mobile.auth.extensionSignIn.approvedTitle": "Вход в расширение выполнен",
   "mobile.auth.extensionSignIn.approvedBody": "Теперь расширение использует {email}.",
@@ -121,7 +121,7 @@ export const messages = {
   "mobile.auth.extensionSignIn.blockedBody":
     "Число не совпало, поэтому никто не вошёл. Если вы этого не запрашивали, просто проигнорируйте.",
   "mobile.auth.extensionSignIn.failedTitle": "Не удалось ответить",
-  "mobile.auth.extensionSignIn.failedBody": "OpenBot не смог связаться с сервисом аккаунтов. Расширение всё ещё ждёт.",
+  "mobile.auth.extensionSignIn.failedBody": "Zopb не смог связаться с сервисом аккаунтов. Расширение всё ещё ждёт.",
   "mobile.auth.extensionSignIn.expiredTitle": "Срок запроса истёк",
   "mobile.auth.extensionSignIn.expiredBody": "Расширение перестало ждать. Начните заново в расширении.",
 } as const satisfies PartialTranslation<typeof source>;

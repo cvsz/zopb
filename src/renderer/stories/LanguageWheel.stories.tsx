@@ -1,7 +1,7 @@
-import type { TranslatedLocale } from "@openbot/i18n";
-import { resolveLocale } from "@openbot/i18n";
-import { LanguageWheel } from "@openbot/ui/features/account/LanguageWheel";
-import { TextProvider } from "@openbot/ui/text";
+import type { TranslatedLocale } from "@zopb/i18n";
+import { resolveLocale } from "@zopb/i18n";
+import { LanguageWheel } from "@zopb/ui/features/account/LanguageWheel";
+import { TextProvider } from "@zopb/ui/text";
 import { createSignal, untrack } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

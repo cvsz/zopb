@@ -19,7 +19,7 @@ export function withAgentTurnRetry(
 }
 
 export function isAgentTurnRetryRoute(path: string): boolean {
-  return /^\/v1\/agents\/[^/]+\/retry-turn(?:\/model)?$/u.test(new URL(path, "http://openbot.invalid").pathname);
+  return /^\/v1\/agents\/[^/]+\/retry-turn(?:\/model)?$/u.test(new URL(path, "http://zopb.invalid").pathname);
 }
 
 const model: AdminDecoder = (value) => {

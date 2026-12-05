@@ -1,5 +1,5 @@
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { openPushNotification, type PushNotificationKeys } from "@openbot/team-client/push-notification-seal";
+import { isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
+import { openPushNotification, type PushNotificationKeys } from "@zopb/team-client/push-notification-seal";
 
 const PUSH_INBOX_MAX_AGE_MS = 24 * 60 * 60 * 1_000;
 

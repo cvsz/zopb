@@ -9,8 +9,8 @@ export const messages = {
   "error.voice.runtimeUnavailable": "תמלול קול מקומי אינו זמין בפלטפורמה הזו.",
   "error.voice.modelUnavailable": "מודל הקול אינו זמין.",
   "error.voice.transcriptionTimedOut": "תמלול הקול חרג מהזמן המותר.",
-  "error.voice.prepareRequired": "תמלול קול מקומי אינו זמין. יש להריץ `bun run voice:prepare` ולהפעיל מחדש את OpenBot.",
-  "error.voice.transcriptionFailed": "OpenBot לא הצליח לתמלל את ההקלטה הזו.",
+  "error.voice.prepareRequired": "תמלול קול מקומי אינו זמין. יש להריץ `bun run voice:prepare` ולהפעיל מחדש את Zopb.",
+  "error.voice.transcriptionFailed": "Zopb לא הצליח לתמלל את ההקלטה הזו.",
   "error.voice.videoModelMissing": "לא הוגדר מודל זיהוי דיבור להקלטות בהגדרות ← קול.",
   "error.voice.videoModelMissingServer":
     "לא הוגדר מודל זיהוי דיבור בשרת הזה. בעלים או מנהל יכולים להגדיר מודל בהגדרות השרת, בזיהוי דיבור.",
@@ -25,9 +25,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "דיבור מקומי אינו זמין בפלטפורמה הזו.",
   "error.voice.speech.modelRequired": "יש להוריד את מודל הדיבור בהגדרות ← קול.",
   "error.voice.speech.timedOut": "הקראת התשובה חרגה מהזמן המותר.",
-  "error.voice.speech.failed": "OpenBot לא הצליח להקריא את התשובה.",
+  "error.voice.speech.failed": "Zopb לא הצליח להקריא את התשובה.",
   "error.voice.speech.providerRefused": "{provider} סירבה ליצור את השמע: {reason}",
-  "error.voice.recordingNotKept": "OpenBot לא הצליח לשמור את הקלטת הקול.",
+  "error.voice.recordingNotKept": "Zopb לא הצליח לשמור את הקלטת הקול.",
   "error.voice.live.timedOut": "הקול החי של Codex לא התחיל בזמן. יש לנסות שוב.",
   "error.voice.live.failed": "הקול החי נעצר: {reason}",
   "error.voice.live.disconnected": "הקול החי התנתק.",
@@ -35,7 +35,7 @@ export const messages = {
   "error.voice.live.startFailed":
     "לא ניתן היה להפעיל את הקול החי. יש לנסות שוב מאוחר יותר, או לכבות את הקול החי בהגדרות כדי לדבר בקול. סיבה: {reason}",
   "error.voice.live.hostFailed":
-    "השרת לא הצליח להפעיל את הקול החי. אם הוא מריץ גרסה ישנה של OpenBot, בקשו מהבעלים לעדכן את OpenBot במחשב הזה ואז נסו שוב. או כבו את הקול החי בהגדרות כדי לדבר בקול.",
+    "השרת לא הצליח להפעיל את הקול החי. אם הוא מריץ גרסה ישנה של Zopb, בקשו מהבעלים לעדכן את Zopb במחשב הזה ואז נסו שוב. או כבו את הקול החי בהגדרות כדי לדבר בקול.",
   "error.voice.live.signIn": "יש להתחבר ל-Codex עם חשבון ChatGPT כדי להשתמש בקול חי.",
   "error.voice.live.chooseAccount":
     "חשבון ChatGPT זה לא יכול להשתמש בקול חי. בהגדרות ← קול יש לבחור חשבון שהמינוי שלו כולל קול.",
@@ -46,7 +46,7 @@ export const messages = {
   "error.voice.server.routeOff": "שרת הקול לא הוגדר לכך. יש לבדוק את הגדרות ← קול.",
   "error.voice.server.keyRefused": "{host} דחה את מפתח ה-API.",
   "error.voice.server.invalidAnswer": "{host} לא שלח תשובה תואמת OpenAI.",
-  "error.voice.server.invalidAudio": "{host} שלח אודיו ש-OpenBot לא יכול להשמיע. יש להשתמש בשרת ששולח WAV.",
+  "error.voice.server.invalidAudio": "{host} שלח אודיו ש-Zopb לא יכול להשמיע. יש להשתמש בשרת ששולח WAV.",
   "error.voice.server.tooLarge": "התשובה מ-{host} גדולה מדי.",
   "error.voice.server.modelUnsupported":
     "{host} לא יכול לתמלל עם {model}. יש לבחור מודל הכתבה אחר לשרת הקול בהגדרות ← קול.",

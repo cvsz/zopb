@@ -18,9 +18,9 @@ import {
   isEmailTemplateLibrary,
   isEmailTemplateResult,
   isEmailThread,
-} from "@openbot/contracts/ipc";
-import { guardedDecoder } from "@openbot/contracts/ipc-decoding";
-import { isBoolean } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { guardedDecoder } from "@zopb/contracts/ipc-decoding";
+import { isBoolean } from "@zopb/contracts/runtime-values";
 
 export const decodeEmailSettings = guardedDecoder(isEmailSettings, "email feature settings response");
 export const decodeEmailOverview = guardedDecoder(isEmailOverview, "email overview response");

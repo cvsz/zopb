@@ -1,6 +1,6 @@
-import { feedbackSentIssue } from "@openbot/contracts/feedback";
-import { serverInstallEvent } from "@openbot/contracts/hosted-servers";
-import type { ConversationMessage, ConversationSearchPage, QueueDeliveryStatus } from "@openbot/contracts/ipc";
+import { feedbackSentIssue } from "@zopb/contracts/feedback";
+import { serverInstallEvent } from "@zopb/contracts/hosted-servers";
+import type { ConversationMessage, ConversationSearchPage, QueueDeliveryStatus } from "@zopb/contracts/ipc";
 import {
   AGENT_INSTRUCTIONS_CHANGE_ITEM_TYPE,
   AGENT_WELCOME_ITEM_TYPE,
@@ -27,11 +27,11 @@ import {
   signInFailureProvider,
   skillConversationEvent,
   skillSuggestionEvent,
-} from "@openbot/contracts/ipc";
-import { sourceText as englishSourceText } from "@openbot/i18n/source";
-import { cleanAgentMessageText } from "@openbot/team-client/agent-message-text";
+} from "@zopb/contracts/ipc";
+import { sourceText as englishSourceText } from "@zopb/i18n/source";
+import { cleanAgentMessageText } from "@zopb/team-client/agent-message-text";
 
-export { toAgentProfile } from "@openbot/ui/features/agents/agent-profile";
+export { toAgentProfile } from "@zopb/ui/features/agents/agent-profile";
 
 import type {
   AgentDeliveryMarkerStatus,
@@ -40,10 +40,10 @@ import type {
   AgentProfile,
   ChatActionMarkerModel,
   ComposerThreadMessageMatch,
-} from "@openbot/ui/data";
-import { formatChatTimestamp } from "@openbot/ui/features/conversation/chat-timestamp";
-import type { TaskListItem } from "@openbot/ui/features/conversation/TaskList";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/ui/data";
+import { formatChatTimestamp } from "@zopb/ui/features/conversation/chat-timestamp";
+import type { TaskListItem } from "@zopb/ui/features/conversation/TaskList";
+import { currentText } from "@zopb/ui/text";
 import { isRoutineEventItem } from "./features/conversation/conversation-read-state";
 
 function feedbackSentTitle(text: string): string {

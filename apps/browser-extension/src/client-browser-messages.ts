@@ -1,24 +1,24 @@
-import { isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isNumber, isOneOf, isString } from "@zopb/contracts/runtime-values";
 import {
   CLIENT_BROWSER_LIMITS,
   type ClientBrowserCommand,
   type ClientBrowserCommandEvent,
   clientBrowserCommandEvent,
-} from "@openbot/contracts/team-protocol/client-browser-v1";
+} from "@zopb/contracts/team-protocol/client-browser-v1";
 
-export const BROWSER_RUN_MESSAGE = "openbot-browser-run";
-export const BROWSER_PRESENCE_MESSAGE = "openbot-browser-presence";
-export const BROWSER_CHANGED_MESSAGE = "openbot-browser-changed";
-export const BROWSER_ANSWER_MESSAGE = "openbot-browser-answer";
-export const BROWSER_HOLD_MESSAGE = "openbot-browser-hold";
+export const BROWSER_RUN_MESSAGE = "zopb-browser-run";
+export const BROWSER_PRESENCE_MESSAGE = "zopb-browser-presence";
+export const BROWSER_CHANGED_MESSAGE = "zopb-browser-changed";
+export const BROWSER_ANSWER_MESSAGE = "zopb-browser-answer";
+export const BROWSER_HOLD_MESSAGE = "zopb-browser-hold";
 
-export const SHARING_KEY = "openbot.client-browser.sharing.v1";
-export const SHARING_ENABLED_KEY = "openbot.client-browser.sharing-enabled.v1";
-export const SITES_KEY = "openbot.client-browser.sites.v1";
-export const ASKS_KEY = "openbot.client-browser.asks.v1";
-export const PRESENCE_KEY = "openbot.client-browser.presence.v1";
+export const SHARING_KEY = "zopb.client-browser.sharing.v1";
+export const SHARING_ENABLED_KEY = "zopb.client-browser.sharing-enabled.v1";
+export const SITES_KEY = "zopb.client-browser.sites.v1";
+export const ASKS_KEY = "zopb.client-browser.asks.v1";
+export const PRESENCE_KEY = "zopb.client-browser.presence.v1";
 
-export const OPENBOT_GROUP_TITLE = "OpenBot";
+export const ZOPB_GROUP_TITLE = "Zopb";
 
 export const ASK_KINDS = ["site", "password", "payment", "download", "sign-in"] as const;
 export type AskKind = (typeof ASK_KINDS)[number];

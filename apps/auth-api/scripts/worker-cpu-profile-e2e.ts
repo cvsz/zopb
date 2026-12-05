@@ -7,7 +7,7 @@ import { Option, Schema } from "effect";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "worker-cpu");
+const OUT = join(ROOT, ".zopb-build", "worker-cpu");
 const STATE = join(OUT, "state");
 const BUILT_CONFIG = join(APP, "dist", "server", "wrangler.json");
 const KEY_ID = "worker-cpu-profile-1";
@@ -336,9 +336,9 @@ async function api(worker: Worker, path: string, init: RequestInit & { token?: s
   if (init.body) headers.set("Content-Type", "application/json");
   if (init.browser) {
     headers.set("Origin", worker.origin);
-    headers.set("X-OpenBot-Browser", "1");
+    headers.set("X-Zopb-Browser", "1");
     headers.set("Sec-Fetch-Site", "same-origin");
-    if (init.token) headers.set("Cookie", `__Host-openbot-web=${init.token}`);
+    if (init.token) headers.set("Cookie", `__Host-zopb-web=${init.token}`);
   } else if (init.token) {
     headers.set("Authorization", `Bearer ${init.token}`);
   }
@@ -721,7 +721,7 @@ async function main() {
       "d1",
       "migrations",
       "apply",
-      "openbot-auth",
+      "zopb-auth",
       "--local",
       "--persist-to",
       STATE,

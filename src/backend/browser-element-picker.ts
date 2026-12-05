@@ -2,13 +2,13 @@ import {
   BROWSER_ELEMENT_NOTE_LIMITS,
   type BrowserElementNote,
   type BrowserElementPickerLabels,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
 
 export const PICKER_WORLD = 1_020;
 export const PICKER_POLL_TIMEOUT_MS = 25_000;
 const PICKER_WAIT_MS = 20_000;
-const PICKER_GLOBAL = "__openbotPicker";
+const PICKER_GLOBAL = "__zopbPicker";
 
 export type BrowserElementPin = { id: string; number: number; text: string; selector: string };
 
@@ -88,7 +88,7 @@ export function pickerScript(labels: BrowserElementPickerLabels, pins: readonly 
   const STYLE = ${JSON.stringify(PICKER_STYLE)};
   const ICONS = ${JSON.stringify(PICKER_ICONS)};
 
-  const host = document.createElement("openbot-element-picker");
+  const host = document.createElement("zopb-element-picker");
   const root = host.attachShadow({ mode: "closed" });
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(STYLE);
@@ -538,7 +538,7 @@ export function pickerScript(labels: BrowserElementPickerLabels, pins: readonly 
   ];
   for (const [type, listener] of listeners) addEventListener(type, listener, true);
   document.addEventListener("pointerleave", onLeave, true);
-  document.documentElement.classList.add("openbot-picking");
+  document.documentElement.classList.add("zopb-picking");
 
   globalThis.${PICKER_GLOBAL} = {
     next: () => {
@@ -564,7 +564,7 @@ export function pickerScript(labels: BrowserElementPickerLabels, pins: readonly 
       picking = false;
       for (const [type, listener] of listeners) removeEventListener(type, listener, true);
       document.removeEventListener("pointerleave", onLeave, true);
-      document.documentElement.classList.remove("openbot-picking");
+      document.documentElement.classList.remove("zopb-picking");
       if (frame) cancelAnimationFrame(frame);
       host.remove();
       release([]);

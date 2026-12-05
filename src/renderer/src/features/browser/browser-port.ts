@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface BrowserPort {
   browser: Pick<
-    OpenBotDesktopApi["browser"],
+    ZopbDesktopApi["browser"],
     | "activate"
     | "answerPermission"
     | "answerHttpSignIn"
@@ -31,5 +31,5 @@ export interface BrowserPort {
 }
 
 export function browserPort(): BrowserPort {
-  return window.openbot;
+  return window.zopb;
 }

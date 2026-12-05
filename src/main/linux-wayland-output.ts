@@ -4,18 +4,18 @@ import { rm, writeFile } from "node:fs/promises";
 import { createConnection } from "node:net";
 import { endianness } from "node:os";
 import { isAbsolute, join } from "node:path";
-import type { AboveAppsSupport } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import type { AboveAppsSupport } from "@zopb/contracts/ipc";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { Effect, Option, Schema } from "effect";
 import { app } from "electron";
 import { relaunchApp } from "./linux-appimage-relaunch";
 import { onNiriDesktop } from "./linux-tiling-desktop";
 import { x11CompositorRunning } from "./linux-x11-activation";
 
-const logger = createOpenBotLogger("main");
+const logger = createZopbLogger("main");
 
-const RESTART_MARKER = "OPENBOT_XWAYLAND_RESTART";
-const LAUNCHER_PLATFORM_MARKER = "OPENBOT_XWAYLAND_LAUNCHER_PLATFORM";
+const RESTART_MARKER = "ZOPB_XWAYLAND_RESTART";
+const LAUNCHER_PLATFORM_MARKER = "ZOPB_XWAYLAND_LAUNCHER_PLATFORM";
 const ABOVE_APPS_OVER_LAUNCHER_FILE = "above-apps-xwayland-over-launcher";
 export type XWaylandRestartReason = "monitor" | "above-apps" | "software-rendering";
 export type AboveAppsFeature = "agent-dock" | "dynamic-island";
@@ -239,7 +239,7 @@ export const setAboveAppsXWayland = Effect.fn("setAboveAppsXWayland")(function* 
     },
     catch: (cause) => new AboveAppsXWaylandFailure({ cause }),
   });
-  logger.info(`The ${feature} shows above other apps, so OpenBot starts again on XWayland.`);
+  logger.info(`The ${feature} shows above other apps, so Zopb starts again on XWayland.`);
   relaunchApp(app, process.argv.slice(1));
   app.quit();
 });
@@ -257,7 +257,7 @@ export const restartOnXWaylandForAboveApps = Effect.fn("restartOnXWaylandForAbov
     Effect.as(true),
     Effect.catch((error) =>
       Effect.sync(() => {
-        logger.warn("Could not start OpenBot on XWayland for the windows above other apps:", toLogValue(error.cause));
+        logger.warn("Could not start Zopb on XWayland for the windows above other apps:", toLogValue(error.cause));
         return false;
       }),
     ),
@@ -274,7 +274,7 @@ export const restartOnXWaylandForSoftwareRendering = Effect.fn("restartOnXWaylan
     Effect.as(true),
     Effect.catch((error) =>
       Effect.sync(() => {
-        logger.warn("Could not start OpenBot on XWayland for software rendering:", toLogValue(error.cause));
+        logger.warn("Could not start Zopb on XWayland for software rendering:", toLogValue(error.cause));
         return false;
       }),
     ),
@@ -311,14 +311,14 @@ export const restartOnXWaylandWithoutMonitor = Effect.fn("restartOnXWaylandWitho
   const globals = yield* readWaylandGlobals(socketPath, "Could not read the Wayland displays:");
   if (Option.isNone(globals) || globals.value.has("wl_output")) return false;
   if (!environment.DISPLAY) {
-    logger.warn("The Wayland session has no monitor and no XWayland. OpenBot starts when a monitor is on.");
+    logger.warn("The Wayland session has no monitor and no XWayland. Zopb starts when a monitor is on.");
     return false;
   }
   return yield* startOnX11(environment, "monitor").pipe(
     Effect.as(true),
     Effect.catch((error) =>
       Effect.sync(() => {
-        logger.warn("Could not start OpenBot on XWayland:", toLogValue(error.cause));
+        logger.warn("Could not start Zopb on XWayland:", toLogValue(error.cause));
         return false;
       }),
     ),

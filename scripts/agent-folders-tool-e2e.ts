@@ -3,16 +3,16 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_FOLDER_LIMIT, AGENT_PROVIDERS } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { AGENT_FOLDER_LIMIT, AGENT_PROVIDERS } from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import type { z } from "zod";
 import type { AgentFolderGrants, addAgentFoldersToolSchema } from "../src/backend/agent/agent-folders-tool";
 import type { createAgentToolSchema } from "../src/backend/agent/profile-tools";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-folders-tool-e2e");
-const root = await mkdtemp(join(tmpdir(), "openbot-folders-tool-"));
+const OUT = resolve(import.meta.dirname, "../.zopb-build/agent-folders-tool-e2e");
+const root = await mkdtemp(join(tmpdir(), "zopb-folders-tool-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeCodex = join(root, "codex");
@@ -20,14 +20,14 @@ const fakeLog = join(root, "codex.jsonl");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.ZOPB_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 const { SidebarLayoutStore } = await import("../src/backend/sidebar-layout-store");
 const { LibraryFoldersStore } = await import("../src/backend/library-folders-store");
 const { createAgentFolders } = await import("../src/main/agent-folders");
@@ -94,9 +94,9 @@ const answer = (message) => {
           threadId: params.threadId,
           turnId,
           callId: "call-" + turnId,
-          namespace: "openbot",
+          namespace: "zopb",
           tool: "tool_call",
-          arguments: { name: "openbot." + __tool, arguments: args },
+          arguments: { name: "zopb." + __tool, arguments: args },
         },
       });
     }
@@ -194,7 +194,7 @@ const report: {
 } = { calls: [], checks: [], passed: false };
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
@@ -343,8 +343,8 @@ try {
     folders: [root],
   });
   pass(
-    "A folder that holds OpenBot data is refused",
-    !withProtected.success && withProtected.text.includes("OpenBot data"),
+    "A folder that holds Zopb data is refused",
+    !withProtected.success && withProtected.text.includes("Zopb data"),
     withProtected.text,
   );
   const covered = await callFromChat("add a shared folder", chief.id, {

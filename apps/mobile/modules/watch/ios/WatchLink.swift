@@ -87,7 +87,7 @@ public final class WatchLink: NSObject, WCSessionDelegate, @unchecked Sendable {
       keepGeneration += 1
       let generation = keepGeneration
       let previous = keepTask
-      keepTask = UIApplication.shared.beginBackgroundTask(withName: "OpenBot watch link") { [weak self] in
+      keepTask = UIApplication.shared.beginBackgroundTask(withName: "Zopb watch link") { [weak self] in
         self?.endKeepAwake(generation: generation)
       }
       if previous != .invalid { UIApplication.shared.endBackgroundTask(previous) }
@@ -119,13 +119,13 @@ public final class WatchLink: NSObject, WCSessionDelegate, @unchecked Sendable {
     lock.unlock()
     guard let payload else { return }
     do {
-      try session.updateApplicationContext(["openbot": 1, "payload": payload])
+      try session.updateApplicationContext(["zopb": 1, "payload": payload])
       lock.lock()
       if queuedPayload == payload { queuedPayload = nil }
       lock.unlock()
       pushComplication(payload: payload, session: session)
     } catch {
-      NSLog("[OpenBotWatch] The snapshot did not go to the watch: %@", error.localizedDescription)
+      NSLog("[ZopbWatch] The snapshot did not go to the watch: %@", error.localizedDescription)
     }
   }
 
@@ -138,7 +138,7 @@ public final class WatchLink: NSObject, WCSessionDelegate, @unchecked Sendable {
     guard session.isComplicationEnabled,
       next.needsPush(after: previous, remaining: session.remainingComplicationUserInfoTransfers)
     else { return }
-    session.transferCurrentComplicationUserInfo(["openbot": 1, "payload": payload])
+    session.transferCurrentComplicationUserInfo(["zopb": 1, "payload": payload])
   }
 
   private func notifyState() {
@@ -149,7 +149,7 @@ public final class WatchLink: NSObject, WCSessionDelegate, @unchecked Sendable {
   }
 
   public func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
-    if let error { NSLog("[OpenBotWatch] The session did not start: %@", error.localizedDescription) }
+    if let error { NSLog("[ZopbWatch] The session did not start: %@", error.localizedDescription) }
     flushPayload()
     notifyState()
   }
@@ -177,13 +177,13 @@ public final class WatchLink: NSObject, WCSessionDelegate, @unchecked Sendable {
     didReceiveMessage message: [String: Any],
     replyHandler: @escaping ([String: Any]) -> Void
   ) {
-    guard message["openbot"] as? Int == 1, let command = message["command"] as? String, command.count <= 8_000 else {
+    guard message["zopb"] as? Int == 1, let command = message["command"] as? String, command.count <= 8_000 else {
       replyHandler(["result": #"{"ok":false,"error":"failed","message":""}"#])
       return
     }
     let id = UUID().uuidString
     DispatchQueue.main.async { [self] in
-      let task = UIApplication.shared.beginBackgroundTask(withName: "OpenBot watch command") { [weak self] in
+      let task = UIApplication.shared.beginBackgroundTask(withName: "Zopb watch command") { [weak self] in
         self?.finish(id: id, reply: ["result": #"{"ok":false,"error":"timeout","message":""}"#])
       }
       lock.lock()

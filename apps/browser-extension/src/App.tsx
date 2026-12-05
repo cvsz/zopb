@@ -1,11 +1,11 @@
-import type { CentralAuthState } from "@openbot/contracts/ipc";
+import type { CentralAuthState } from "@zopb/contracts/ipc";
 import {
   CLIENT_BROWSER_CAPABILITY,
   type ClientBrowserPresence,
-} from "@openbot/contracts/team-protocol/client-browser-v1";
-import { sourceText } from "@openbot/i18n";
-import type { RemoteTeamHost } from "@openbot/team-client/remote-directory";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/contracts/team-protocol/client-browser-v1";
+import { sourceText } from "@zopb/i18n";
+import type { RemoteTeamHost } from "@zopb/team-client/remote-directory";
+import { useText } from "@zopb/ui/text";
 import { createSignal, createStore, Match, onSettled, Show, Switch } from "solid-js";
 import { AgentSettingsScreen } from "./AgentSettingsScreen";
 import {

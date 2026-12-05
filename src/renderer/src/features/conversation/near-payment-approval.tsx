@@ -1,5 +1,5 @@
-import type { AgentApproval, NearWalletDesktopApi, ServerSummary } from "@openbot/contracts/ipc";
-import { NEAR_WALLET_CAPABILITY } from "@openbot/contracts/team-protocol/near-wallet-v1";
+import type { AgentApproval, NearWalletDesktopApi, ServerSummary } from "@zopb/contracts/ipc";
+import { NEAR_WALLET_CAPABILITY } from "@zopb/contracts/team-protocol/near-wallet-v1";
 import { createEffect, createMemo } from "solid-js";
 import { serverCanAdminister } from "../servers/server-capabilities";
 import { serverNearWalletApi } from "../vault/near-wallet-port";

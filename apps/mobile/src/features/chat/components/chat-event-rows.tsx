@@ -1,4 +1,4 @@
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { MobileTextKey } from "@zopb/i18n/mobile";
 import { Typography } from "heroui-native";
 import type { LucideIcon } from "lucide-react-native";
 import ArrowLeftRight from "lucide-react-native/icons/arrow-left-right";

@@ -7,7 +7,7 @@ import { articleGradient, articleGradientUniforms } from "./src/lib/article-grad
 
 declare global {
   interface Window {
-    openBotContentImage?: { render: (job: ContentImageRenderJob) => Promise<string> };
+    zopbContentImage?: { render: (job: ContentImageRenderJob) => Promise<string> };
   }
 }
 
@@ -15,7 +15,7 @@ const SCRIM_COLOR = "26, 26, 26";
 const TITLE_MAX_LINES = 3;
 const TITLE_MAX_LINES_WITH_LOCKUP = 2;
 
-window.openBotContentImage = { render: renderContentImage };
+window.zopbContentImage = { render: renderContentImage };
 
 const WEBP_QUALITY = 0.9;
 
@@ -68,7 +68,7 @@ async function drawGradient(context: CanvasRenderingContext2D, job: ContentImage
 }
 
 function drawCentredMarks(context: CanvasRenderingContext2D, job: ContentImageJob): void {
-  if (job.lockup) drawFeltLockup(context, job, job.lockup.left?.mark ?? "openbot", job.lockup.rivalMark);
+  if (job.lockup) drawFeltLockup(context, job, job.lockup.left?.mark ?? "zopb", job.lockup.rivalMark);
   else if (job.markRow) drawFeltMarkRow(context, job, job.markRow);
 }
 
@@ -143,14 +143,14 @@ function drawLockup(context: CanvasRenderingContext2D, job: ContentImageJob, loc
   const logoTop = y + padY;
   const left = x + padX + (column - logoSize) / 2;
   const right = x + padX + column + vsMargin * 2 + vsWidth + (column - logoSize) / 2;
-  drawMark(context, lockup.left?.mark ?? "openbot", left, logoTop, logoSize);
+  drawMark(context, lockup.left?.mark ?? "zopb", left, logoTop, logoSize);
   drawMark(context, lockup.rivalMark, right, logoTop, logoSize);
 
   context.font = `500 ${nameSize}px ${FONT_FAMILY}`;
   context.fillStyle = "rgba(255, 255, 255, 0.86)";
   context.textAlign = "center";
   const nameBaseline = logoTop + logoSize + nameGap + nameSize * 0.9;
-  context.fillText(lockup.left?.name ?? "OpenBot", left + logoSize / 2, nameBaseline);
+  context.fillText(lockup.left?.name ?? "Zopb", left + logoSize / 2, nameBaseline);
   context.fillText(lockup.rivalName, right + logoSize / 2, nameBaseline);
 
   const center = x + padX + column + vsMargin + vsWidth / 2;

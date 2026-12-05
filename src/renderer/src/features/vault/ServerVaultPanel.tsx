@@ -1,7 +1,7 @@
-import type { SettingsCrumb } from "@openbot/ui/features/settings/SettingsDialogShell";
-import type { NearWalletAgent } from "@openbot/ui/features/vault/VaultNearWallet";
-import { type VaultAgentChoice, VaultPanel } from "@openbot/ui/features/vault/VaultPanel";
-import { useText } from "@openbot/ui/text";
+import type { SettingsCrumb } from "@zopb/ui/features/settings/SettingsDialogShell";
+import type { NearWalletAgent } from "@zopb/ui/features/vault/VaultNearWallet";
+import { type VaultAgentChoice, VaultPanel } from "@zopb/ui/features/vault/VaultPanel";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createSignal, onSettled, Show } from "solid-js";
 import { actionToast } from "../../action-toast";
 import type { LinkAccountStore } from "./stores/link-account-store";

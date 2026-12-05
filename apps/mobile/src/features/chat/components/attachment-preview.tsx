@@ -1,8 +1,8 @@
-import { attachmentFileExtension } from "@openbot/contracts/attachment-files";
-import { IMAGE_SIZE_HEADER_BYTES, imageSizeFromBytes, knownImageSize } from "@openbot/contracts/image-size";
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
-import { MOBILE_ATTACHMENT_BYTES, type RemoteFileUpload } from "@openbot/team-client/remote-peer";
+import { attachmentFileExtension } from "@zopb/contracts/attachment-files";
+import { IMAGE_SIZE_HEADER_BYTES, imageSizeFromBytes, knownImageSize } from "@zopb/contracts/image-size";
+import type { AttachmentSummary } from "@zopb/contracts/ipc";
+import type { MobileTranslate } from "@zopb/i18n/mobile";
+import { MOBILE_ATTACHMENT_BYTES, type RemoteFileUpload } from "@zopb/team-client/remote-peer";
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Clipboard from "expo-clipboard";
 import { randomUUID } from "expo-crypto";

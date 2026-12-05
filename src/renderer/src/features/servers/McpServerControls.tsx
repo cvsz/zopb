@@ -13,9 +13,9 @@ import {
   SettingsSection,
   Switch,
   Text,
-} from "@openbot/ui";
-import { McpSignInLinkCopy } from "@openbot/ui/features/settings/McpSignInDialog";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { McpSignInLinkCopy } from "@zopb/ui/features/settings/McpSignInDialog";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createMemo, createStore, Show } from "solid-js";
 import { McpRelaySignIn } from "./McpRelaySignIn";
 import { McpSignInAppSection, type SaveMcpSignInAppDraft } from "./McpSignInAppSection";

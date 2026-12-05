@@ -31,7 +31,7 @@ function beforeMigration(): DatabaseSync {
        NULL, NULL, NULL, 1, 'key-4', 4, 4);
     INSERT INTO hosted_server_archives(object_key, server_id, region, bucket, version_id, size_bytes, sha256,
       wrapped_key, plan_ended_at, delete_after, created_at)
-    VALUES ('eu/ended/4.tar.age', 'ended', 'eu', 'openbot-pool-archive-eu', 'v1', 10, '${"a".repeat(64)}',
+    VALUES ('eu/ended/4.tar.age', 'ended', 'eu', 'zopb-pool-archive-eu', 'v1', 10, '${"a".repeat(64)}',
       'v1.iv.sealed', 4, 100, 5);
   `);
   return database;

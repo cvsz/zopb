@@ -20,10 +20,10 @@ import {
 } from "@modelcontextprotocol/sdk/server/auth/errors.js";
 import type { FetchLike, Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { type CallToolRequest, ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { GITHUB_CONNECTOR_MCP_SERVER_ID, type McpServerConfig } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
+import { GITHUB_CONNECTOR_MCP_SERVER_ID, type McpServerConfig } from "@zopb/contracts/ipc";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect, Result, Schema } from "effect";
 import { z } from "zod";
 import { causeHelpers } from "./effect-boundary";
@@ -151,7 +151,7 @@ export const callMcpServerTool = Effect.fnUntraced(function* (
     Effect.acquireUseRelease(
       Effect.try({
         try: () => ({
-          client: new Client({ name: "openbot", version: "1" }, { capabilities: {} }),
+          client: new Client({ name: "zopb", version: "1" }, { capabilities: {} }),
           transport: createTransport(server, null, (challenge) => {
             seen.challenge = challenge;
           }),
@@ -349,7 +349,7 @@ function probeSecrets(server: UsableMcpServer, signIn: McpSignIn | null): string
   return [...values, ...(signIn?.secrets() ?? [])];
 }
 
-const PROBE_CLIENT_INFO = { name: "openbot-probe", version: "1" };
+const PROBE_CLIENT_INFO = { name: "zopb-probe", version: "1" };
 
 const connectAndCountEffect = Effect.fnUntraced(function* (
   server: ResolvedMcpServer,
@@ -769,7 +769,7 @@ export function networkFailureCode(error: unknown): string | null {
 export const GITHUB_TOOL_SERVER_NETWORK_FAILURE = "github_network_unreachable";
 
 export const GITHUB_TOOL_SERVER_UNREACHABLE =
-  "The computer that runs OpenBot cannot reach the GitHub tool server (api.githubcopilot.com), so the GitHub " +
+  "The computer that runs Zopb cannot reach the GitHub tool server (api.githubcopilot.com), so the GitHub " +
   "tools cannot run now. This is a different address from github.com and api.github.com, so those can still " +
   "work. Tell the user to check the internet connection of that computer, and to make sure that a VPN, a proxy, " +
   "a firewall or a DNS filter there does not block api.githubcopilot.com. Then try again. Do not try another " +

@@ -1,13 +1,13 @@
-import { canPreviewAttachment, LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { classifyFailure } from "@openbot/telemetry";
-import { Input } from "@openbot/ui";
-import type { AgentMessage } from "@openbot/ui/data";
-import { ChatSearch } from "@openbot/ui/features/conversation/ChatSearch";
-import { contextUsageView } from "@openbot/ui/features/conversation/ContextUsage";
-import { AgentThreadView } from "@openbot/ui/features/conversation/threads/AgentThreadView";
-import type { AgentThreadBranchSource } from "@openbot/ui/features/conversation/threads/BranchDivider";
-import { useText } from "@openbot/ui/text";
+import { canPreviewAttachment, LOCAL_SERVER_ID } from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
+import { classifyFailure } from "@zopb/telemetry";
+import { Input } from "@zopb/ui";
+import type { AgentMessage } from "@zopb/ui/data";
+import { ChatSearch } from "@zopb/ui/features/conversation/ChatSearch";
+import { contextUsageView } from "@zopb/ui/features/conversation/ContextUsage";
+import { AgentThreadView } from "@zopb/ui/features/conversation/threads/AgentThreadView";
+import type { AgentThreadBranchSource } from "@zopb/ui/features/conversation/threads/BranchDivider";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createMemo, createProjection, createSignal, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { useShowAgentSteps } from "../../agent-steps-preference";
@@ -259,7 +259,7 @@ export function ConversationThread() {
               multiple
               hidden
               tabindex={-1}
-              data-openbot-attachment-picker={props.runtime ? undefined : "true"}
+              data-zopb-attachment-picker={props.runtime ? undefined : "true"}
               onChange={(event) => {
                 if (props.runtime) attachPickedFiles(Array.from(event.currentTarget.files ?? []));
               }}

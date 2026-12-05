@@ -1,5 +1,5 @@
-import type { ChatVisualKey } from "@openbot/contracts/chat-visual";
-import { SHORTCUT_COMMANDS } from "@openbot/ui/features/settings/keyboard-shortcuts";
+import type { ChatVisualKey } from "@zopb/contracts/chat-visual";
+import { SHORTCUT_COMMANDS } from "@zopb/ui/features/settings/keyboard-shortcuts";
 import { matchesShortcut } from "../../keyboard-shortcut-preference";
 import { isOpenSettingsShortcut } from "../settings/settings-shortcut";
 

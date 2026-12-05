@@ -1,7 +1,7 @@
-import type { AgentApproval, AgentPromptQuestion } from "@openbot/contracts/ipc";
-import { QuestionPromptBubble } from "@openbot/ui/components/QuestionPromptBubble";
-import { ApprovalCard } from "@openbot/ui/features/conversation/ConversationPrompts";
-import { RequestsInbox } from "@openbot/ui/features/conversation/requests/RequestsInbox";
+import type { AgentApproval, AgentPromptQuestion } from "@zopb/contracts/ipc";
+import { QuestionPromptBubble } from "@zopb/ui/components/QuestionPromptBubble";
+import { ApprovalCard } from "@zopb/ui/features/conversation/ConversationPrompts";
+import { RequestsInbox } from "@zopb/ui/features/conversation/requests/RequestsInbox";
 import type { JSX } from "@solidjs/web";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
@@ -27,7 +27,7 @@ const approval: AgentApproval = {
   turnId: "turn-story",
   kind: "command",
   command: "rm -r drafts/pricing-old",
-  cwd: "~/OpenBot/Agents/agent-story/project",
+  cwd: "~/Zopb/Agents/agent-story/project",
   reason: "Remove the old pricing drafts.",
   grantRoot: null,
   permissions: null,

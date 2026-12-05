@@ -1,6 +1,6 @@
-import { Button, RefreshCw, TriangleAlert } from "@openbot/ui";
-import { SettingsPanel, SettingsPanelHeader } from "@openbot/ui/components/SettingsPanel";
-import { useText } from "@openbot/ui/text";
+import { Button, RefreshCw, TriangleAlert } from "@zopb/ui";
+import { SettingsPanel, SettingsPanelHeader } from "@zopb/ui/components/SettingsPanel";
+import { useText } from "@zopb/ui/text";
 
 export interface AgentSettingsUnavailableProps {
   width: number;

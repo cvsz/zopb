@@ -1,16 +1,16 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
+import type { ServerSummary } from "@zopb/contracts/ipc";
 import {
   type CatalogPlugin,
   type PluginCatalog,
   pluginsForHost,
   withBundledPlugins,
-} from "@openbot/contracts/plugin-catalog";
+} from "@zopb/contracts/plugin-catalog";
 import {
   createPluginShareUrl,
-  OPENBOT_PLUGIN_ORIGIN,
-  OPENBOT_PLUGIN_PATH_PREFIX,
-} from "@openbot/contracts/plugin-links";
-import type { MarketplacePluginDetail } from "@openbot/ui/features/settings/marketplace-plugins";
+  ZOPB_PLUGIN_ORIGIN,
+  ZOPB_PLUGIN_PATH_PREFIX,
+} from "@zopb/contracts/plugin-links";
+import type { MarketplacePluginDetail } from "@zopb/ui/features/settings/marketplace-plugins";
 import { createSignal } from "solid-js";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { MARKETPLACE_PLUGINS } from "./marketplace-plugin-catalog";
@@ -77,7 +77,7 @@ function marketplacePluginDetail(plugin: CatalogPlugin): MarketplacePluginDetail
 
 function accountServiceIconUrl(slug: string, iconUrl: string | null, appId?: string): string | null {
   if (!iconUrl) return null;
-  const url = new URL(`${OPENBOT_PLUGIN_PATH_PREFIX}icon/${encodeURIComponent(slug)}`, OPENBOT_PLUGIN_ORIGIN);
+  const url = new URL(`${ZOPB_PLUGIN_PATH_PREFIX}icon/${encodeURIComponent(slug)}`, ZOPB_PLUGIN_ORIGIN);
   if (appId) url.searchParams.set("app", appId);
   return url.toString();
 }

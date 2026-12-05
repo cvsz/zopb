@@ -35,12 +35,12 @@ rm /tmp/runner.tgz
 /home/runner/actions-runner/bin/installdependencies.sh
 TOOLS=/opt/hostedtoolcache
 ARCHIVES=/opt/actionarchivecache
-printf 'ImageOS=ubuntu24\nLANG=C.UTF-8\nACTIONS_RUNNER_HOOK_JOB_STARTED=/usr/local/sbin/openbot-ci-job-guard.sh\nAGENT_TOOLSDIRECTORY=%s\nRUNNER_TOOL_CACHE=%s\nACTIONS_RUNNER_ACTION_ARCHIVE_CACHE=%s\n' \
+printf 'ImageOS=ubuntu24\nLANG=C.UTF-8\nACTIONS_RUNNER_HOOK_JOB_STARTED=/usr/local/sbin/zopb-ci-job-guard.sh\nAGENT_TOOLSDIRECTORY=%s\nRUNNER_TOOL_CACHE=%s\nACTIONS_RUNNER_ACTION_ARCHIVE_CACHE=%s\n' \
   "$TOOLS" "$TOOLS" "$ARCHIVES" > /home/runner/actions-runner/.env
 
-WARM=/home/runner/work/openbot/openbot
+WARM=/home/runner/work/zopb/zopb
 mkdir -p "$(dirname "$WARM")"
-git clone --depth 1 https://github.com/nightly-labs/openbot "$WARM"
+git clone --depth 1 https://github.com/cvsz/zopb "$WARM"
 NODE_MAJOR=$(tr -dc '0-9' < "$WARM/.nvmrc")
 BUN_VERSION=$(sed -n 's/^ *bun-version: *//p' "$WARM/.github/actions/setup-bun/action.yml")
 
@@ -85,17 +85,17 @@ systemctl disable apt-daily.timer apt-daily-upgrade.timer man-db.timer motd-news
 systemctl mask systemd-networkd-wait-online.service
 rm -f /etc/netplan/*.yaml /etc/resolv.conf
 touch /etc/resolv.conf
-systemctl enable openbot-ci-runner.service
+systemctl enable zopb-ci-runner.service
 touch /etc/cloud/cloud-init.disabled
 
 test -x /home/runner/actions-runner/bin/Runner.Listener
-test -x /usr/local/sbin/openbot-ci-boot
-test -x /usr/local/sbin/openbot-ci-job-guard.sh
+test -x /usr/local/sbin/zopb-ci-boot
+test -x /usr/local/sbin/zopb-ci-job-guard.sh
 test -x /opt/google/chrome/chrome
 docker compose version
 test -x /home/runner/.bun/bin/bun
 test -d /home/runner/.bun/install/cache
-test "$(runuser -u runner -- git -C /home/runner/work/openbot/openbot config --get remote.origin.url)" = https://github.com/nightly-labs/openbot
+test "$(runuser -u runner -- git -C /home/runner/work/zopb/zopb config --get remote.origin.url)" = https://github.com/cvsz/zopb
 ls /opt/hostedtoolcache/node/*/x64.complete
 ls /opt/actionarchivecache/actions_checkout/*.tar.gz
 for tool in git jq xvfb-run xdotool sqlite3 ffmpeg python3 zip; do command -v "$tool"; done

@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct OpenBotWatchApp: App {
+struct ZopbWatchApp: App {
   @StateObject private var session: WatchSession
 
   init() {

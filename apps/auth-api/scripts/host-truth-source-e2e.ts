@@ -10,7 +10,7 @@ import type { D1Session, ProbeObjectState, ProbeOptions, ProbeRequest } from "./
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "host-truth-source");
+const OUT = join(ROOT, ".zopb-build", "host-truth-source");
 const MIGRATIONS = join(APP, "migrations");
 const ENTRY = join(APP, "scripts", "host-truth-source-worker.ts");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
@@ -114,7 +114,7 @@ async function startProbe(vars: Record<string, string>) {
       compatibility_flags: ["nodejs_compat"],
       define: { "import.meta.env.PROD": "false", "import.meta.env.DEV": "true", "import.meta.env.SSR": "true" },
       d1_databases: [
-        { binding: "DB", database_name: "openbot-auth", database_id: "host-truth-source", migrations_dir: MIGRATIONS },
+        { binding: "DB", database_name: "zopb-auth", database_id: "host-truth-source", migrations_dir: MIGRATIONS },
       ],
       durable_objects: {
         bindings: [
@@ -131,10 +131,10 @@ async function startProbe(vars: Record<string, string>) {
   );
   const env = { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" };
   const wrangler = (args: string[]) => run(WRANGLER, args, { cwd: work, env, maxBuffer: 64 * 1024 * 1024 });
-  await wrangler(["d1", "migrations", "apply", "openbot-auth", "--local", "--persist-to", state, "-c", config]);
+  await wrangler(["d1", "migrations", "apply", "zopb-auth", "--local", "--persist-to", state, "-c", config]);
   const seed = join(work, "seed.sql");
   await writeFile(seed, seedSql(Date.now()));
-  await wrangler(["d1", "execute", "openbot-auth", "--local", "--persist-to", state, "-c", config, "--file", seed]);
+  await wrangler(["d1", "execute", "zopb-auth", "--local", "--persist-to", state, "-c", config, "--file", seed]);
   return unstable_dev(ENTRY, {
     config,
     persistTo: state,

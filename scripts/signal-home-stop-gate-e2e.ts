@@ -11,14 +11,14 @@ import {
   WEBHOOK_EVENTS_PATH,
   WEBHOOK_SIGNATURE_HEADER,
   WEBHOOK_TIMESTAMP_HEADER,
-} from "@openbot/contracts/signal-protocol/webhook-route";
+} from "@zopb/contracts/signal-protocol/webhook-route";
 import { Effect, Schema } from "effect";
 import { CentralAuthManager } from "../src/main/central-auth-manager";
 import { RemoteWorkflowError, toRemoteWorkflowError } from "../src/main/remote-service-effects";
 import { SignalIngress } from "../src/main/signal-ingress";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "signal-home-stop-gate");
+const OUT = join(ROOT, ".zopb-build", "signal-home-stop-gate");
 const ENTRY_HOST = "signal.entry.test";
 const ENTRY_IPV4 = "192.0.2.1";
 const OTHER_IPV4 = "192.0.2.2";
@@ -242,9 +242,9 @@ function metric(text: string, name: string): number {
 async function forwardCounters(home: Home) {
   const text = await metrics(home).catch(() => "");
   return {
-    forwarded: metric(text, 'openbot_remote_ingress_forwards_total{result="forwarded"}'),
-    failed: metric(text, 'openbot_remote_ingress_forwards_total{result="failed"}'),
-    received: metric(text, 'openbot_remote_ingress_forwards_received_total{result="accepted"}'),
+    forwarded: metric(text, 'zopb_remote_ingress_forwards_total{result="forwarded"}'),
+    failed: metric(text, 'zopb_remote_ingress_forwards_total{result="failed"}'),
+    received: metric(text, 'zopb_remote_ingress_forwards_received_total{result="accepted"}'),
   };
 }
 
@@ -255,7 +255,7 @@ async function waitForEntryState(home: Home, isEntry: boolean) {
       throw new Error(`Signal ${home.id} exited with code ${home.child.exitCode}: ${homeOutput.slice(-800)}`);
     }
     const text = await metrics(home).catch(() => "");
-    return metric(text, `openbot_remote_signal_entry{signal="${home.id}"}`) === (isEntry ? 1 : 0);
+    return metric(text, `zopb_remote_signal_entry{signal="${home.id}"}`) === (isEntry ? 1 : 0);
   }, `Signal ${home.id} entry state ${isEntry}`);
 }
 

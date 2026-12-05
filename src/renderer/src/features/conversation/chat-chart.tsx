@@ -1,8 +1,8 @@
-import { type ChatChartViewProps, ChatChartViewProvider } from "@openbot/ui/features/conversation/chat-chart-view";
+import { type ChatChartViewProps, ChatChartViewProvider } from "@zopb/ui/features/conversation/chat-chart-view";
 import type { JSX } from "@solidjs/web";
 import { Loading, lazy, type ParentProps } from "solid-js";
 
-const ChatChart = lazy(() => import("@openbot/charts/chat-chart").then((module) => ({ default: module.ChatChart })));
+const ChatChart = lazy(() => import("@zopb/charts/chat-chart").then((module) => ({ default: module.ChatChart })));
 
 function LazyChatChart(props: ChatChartViewProps): JSX.Element {
   return (

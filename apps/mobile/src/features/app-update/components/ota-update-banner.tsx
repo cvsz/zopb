@@ -1,4 +1,4 @@
-import type { MobileReleaseNotes } from "@openbot/contracts/mobile-features";
+import type { MobileReleaseNotes } from "@zopb/contracts/mobile-features";
 import { StatusBar } from "expo-status-bar";
 import { Button, Spinner, Typography } from "heroui-native";
 import ChevronDown from "lucide-react-native/icons/chevron-down";
@@ -450,7 +450,7 @@ export function OtaUpdateBlock({
               <Typography.Paragraph
                 type="body-xs"
                 accessibilityRole="header"
-                className="font-semibold uppercase tracking-openbot-wide"
+                className="font-semibold uppercase tracking-zopb-wide"
                 style={{ color: colors.eye, opacity: 0.55 }}
               >
                 {groupTitle(t, group)}

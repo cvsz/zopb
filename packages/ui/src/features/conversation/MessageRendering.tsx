@@ -1,10 +1,10 @@
-import { fileReferenceName } from "@openbot/brand/file-reference";
-import { attachmentMimeTypeForName, playableMediaKind } from "@openbot/contracts/attachment-files";
-import { removeAttachmentReferences } from "@openbot/contracts/attachment-references";
-import type { AttachmentSummary, InstalledSkill, MessageReaction } from "@openbot/contracts/ipc";
-import { canPreviewAttachment, MESSAGE_REACTIONS, MORE_MESSAGE_REACTIONS } from "@openbot/contracts/ipc";
-import { markdownImageName } from "@openbot/contracts/markdown-preview-text";
-import { parseSelectionInstruction } from "@openbot/contracts/selection-instruction";
+import { fileReferenceName } from "@zopb/brand/file-reference";
+import { attachmentMimeTypeForName, playableMediaKind } from "@zopb/contracts/attachment-files";
+import { removeAttachmentReferences } from "@zopb/contracts/attachment-references";
+import type { AttachmentSummary, InstalledSkill, MessageReaction } from "@zopb/contracts/ipc";
+import { canPreviewAttachment, MESSAGE_REACTIONS, MORE_MESSAGE_REACTIONS } from "@zopb/contracts/ipc";
+import { markdownImageName } from "@zopb/contracts/markdown-preview-text";
+import { parseSelectionInstruction } from "@zopb/contracts/selection-instruction";
 import {
   AudioLines,
   type BubbleVariant,
@@ -21,8 +21,8 @@ import {
   PinOff,
   Trash2,
   Wallpaper,
-} from "@openbot/ui";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+} from "@zopb/ui";
+import { prefersReducedMotion } from "@zopb/ui/utils";
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,

@@ -3,7 +3,7 @@ import {
   type ChatChartRow,
   type ChatChartSpec,
   normalizeChatChartDate,
-} from "@openbot/contracts/chat-chart";
+} from "@zopb/contracts/chat-chart";
 import { createMemo, Match, Switch } from "solid-js";
 import { AreaChart } from "./AreaChart";
 import { BarChart } from "./BarChart";

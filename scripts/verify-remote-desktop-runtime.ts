@@ -1,12 +1,12 @@
 import { createHash } from "node:crypto";
 import { access, readdir, readFile } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 import { bundledLibraryLicense, isPortableLoadPath, readMachOLoadPaths } from "./mac-runtime-dylibs";
 import { createRemoteDesktopInputDigest, loadNativeRuntimeLock } from "./native-runtime-lock";
 import { runtimeTarget } from "./remote-desktop-runtime-release";
 
-const logger = createOpenBotLogger("verify-remote-desktop-runtime");
+const logger = createZopbLogger("verify-remote-desktop-runtime");
 
 const platform = process.argv.includes("--windows") ? "win32" : process.argv.includes("--linux") ? "linux" : "darwin";
 const architecture = platform === "win32" ? "x64" : process.arch;
@@ -23,10 +23,10 @@ if (manifest.moonlightWeb?.commit !== lock.remoteDesktop.moonlightWeb.commit) {
   throw new Error("The Moonlight Web commit is not approved.");
 }
 if (manifest.sunshine?.patch?.sha256 !== lock.remoteDesktop.sunshine.patch.sha256) {
-  throw new Error("The Sunshine OpenBot patch is not approved.");
+  throw new Error("The Sunshine Zopb patch is not approved.");
 }
 if (manifest.moonlightWeb?.patch?.sha256 !== lock.remoteDesktop.moonlightWeb.patch.sha256) {
-  throw new Error("The Moonlight Web OpenBot patch is not approved.");
+  throw new Error("The Moonlight Web Zopb patch is not approved.");
 }
 
 const target = runtimeTarget(platform, architecture);
@@ -34,7 +34,7 @@ const names = lock.remoteDesktop.targets[target];
 const sunshinePatch = basename(lock.remoteDesktop.sunshine.patch.path);
 const moonlightPatch = basename(lock.remoteDesktop.moonlightWeb.patch.path);
 const vendoredSources = (lock.remoteDesktop.moonlightWeb.vendoredSources ?? []).flatMap((vendored) => [
-  `sources/${vendored.name}-${vendored.commit}-openbot-source.tar.gz`,
+  `sources/${vendored.name}-${vendored.commit}-zopb-source.tar.gz`,
   `sources/${basename(vendored.patch.path)}`,
 ]);
 await Promise.all([
@@ -49,7 +49,7 @@ await Promise.all([
   access(resolve("build/remote-desktop-runtime/sources", sunshinePatch)),
   access(
     resolve(
-      `build/remote-desktop-runtime/sources/moonlight-web-stream-${lock.remoteDesktop.moonlightWeb.version}-openbot-source.tar.gz`,
+      `build/remote-desktop-runtime/sources/moonlight-web-stream-${lock.remoteDesktop.moonlightWeb.version}-zopb-source.tar.gz`,
     ),
   ),
   access(resolve("build/remote-desktop-runtime/sources", moonlightPatch)),

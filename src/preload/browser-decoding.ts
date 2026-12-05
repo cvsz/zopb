@@ -27,7 +27,7 @@ import {
   type BrowserWindowTabDetails,
   isAvatarColor,
   isBrowserElementNote,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   decodeList,
   decodeRecord,
@@ -35,8 +35,8 @@ import {
   requiredBoolean,
   requiredNumber,
   requiredString,
-} from "@openbot/contracts/ipc-decoding";
-import { type DynamicRecord, isBoolean, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc-decoding";
+import { type DynamicRecord, isBoolean, isNumber, isOneOf, isString } from "@zopb/contracts/runtime-values";
 
 const CONTROL_PHASES = ["acting", "waiting"] as const;
 const DIALOG_TYPES = ["alert", "confirm"] as const;

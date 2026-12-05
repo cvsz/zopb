@@ -4,9 +4,9 @@ import { mkdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { Readable, Writable } from "node:stream";
-import { type AgentSummary, isAgentSummary, LOCAL_SERVER_LIMIT, type ServerSummary } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { registerSecretValue } from "@openbot/logging";
+import { type AgentSummary, isAgentSummary, LOCAL_SERVER_LIMIT, type ServerSummary } from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
+import { registerSecretValue } from "@zopb/logging";
 import { Deferred, Duration, Effect, Exit, Schema, Scope, Semaphore } from "effect";
 import { CLAUDE_USER_CONFIG_DIR_VARIABLE, claudeUserConfigDirectory } from "../../backend/claude-user-config";
 import { causeHelpers } from "../../backend/effect-boundary";
@@ -82,7 +82,7 @@ function childEnvironment(
 ): NodeJS.ProcessEnv {
   const environment: NodeJS.ProcessEnv = {};
   for (const [name, value] of Object.entries(process.env)) {
-    if (name === "ELECTRON_RUN_AS_NODE" || name.startsWith("OPENBOT_DEV_")) continue;
+    if (name === "ELECTRON_RUN_AS_NODE" || name.startsWith("ZOPB_DEV_")) continue;
     environment[name] = value;
   }
   if (providerHomes.CLAUDE_CONFIG_DIR)

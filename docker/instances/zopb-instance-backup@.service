@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up Zopb instance %i
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/zopb-docker/instances/zopb-instance backup %i --verify
+TimeoutStartSec=6h

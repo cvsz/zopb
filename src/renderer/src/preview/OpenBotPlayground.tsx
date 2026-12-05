@@ -1,41 +1,41 @@
 import {
   LANDING_PREVIEW_READY_MESSAGE,
   LANDING_PREVIEW_START_MESSAGE,
-} from "@openbot/contracts/landing-preview-messages";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+} from "@zopb/contracts/landing-preview-messages";
+import { prefersReducedMotion } from "@zopb/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { onCleanup, onSettled } from "solid-js";
 import { App } from "../App";
 import { syncColorScheme } from "../color-scheme";
 import { syncLogoColor } from "../logo-color";
 import { createLandingPreviewOptions } from "./landing-fixtures";
-import { createMockOpenBot, type MockOpenBotControls, type MockOpenBotOptions } from "./mock-openbot";
+import { createMockZopb, type MockZopbControls, type MockZopbOptions } from "./mock-zopb";
 
 const LANDING_PREVIEW_READY_RETRY_MS = 250;
 
-export interface OpenBotPlaygroundDependencies {
-  createMock: (options?: MockOpenBotOptions) => MockOpenBotControls;
+export interface ZopbPlaygroundDependencies {
+  createMock: (options?: MockZopbOptions) => MockZopbControls;
   loadLandingController?: () => Promise<typeof import("./landing-demo")>;
   renderApp: () => JSX.Element;
 }
 
-export interface OpenBotPlaygroundProps {
-  dependencies?: OpenBotPlaygroundDependencies;
-  options?: MockOpenBotOptions | undefined;
+export interface ZopbPlaygroundProps {
+  dependencies?: ZopbPlaygroundDependencies;
+  options?: MockZopbOptions | undefined;
   variant?: "default" | "landing";
   theme?: "dark" | "light";
 }
 
-export function OpenBotPlayground(props: OpenBotPlaygroundProps) {
+export function ZopbPlayground(props: ZopbPlaygroundProps) {
   const landingPreview = props.variant === "landing";
   const dependencies = props.dependencies ?? {
-    createMock: createMockOpenBot,
+    createMock: createMockZopb,
     renderApp: () => <App landingPreview={landingPreview} />,
   };
-  const previousApi = window.openbot;
+  const previousApi = window.zopb;
   const landingOptions = landingPreview ? createLandingPreviewOptions(new Date()) : undefined;
   const mock = dependencies.createMock(landingOptions ?? props.options);
-  window.openbot = mock.api;
+  window.zopb = mock.api;
   let landingController: { activate: () => void; dispose: () => void } | null = null;
   let controllerLoading: Promise<void> | null = null;
   let disposed = false;
@@ -100,7 +100,7 @@ export function OpenBotPlayground(props: OpenBotPlaygroundProps) {
     disposed = true;
     landingController?.dispose();
     mock.dispose();
-    if (window.openbot === mock.api) window.openbot = previousApi;
+    if (window.zopb === mock.api) window.zopb = previousApi;
   });
 
   return dependencies.renderApp();

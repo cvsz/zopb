@@ -1,7 +1,7 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import { Button, ChevronRight, Spinner } from "@openbot/ui";
-import { ServerMark } from "@openbot/ui/features/servers/ServerRail";
-import { useText } from "@openbot/ui/text";
+import type { ServerSummary } from "@zopb/contracts/ipc";
+import { Button, ChevronRight, Spinner } from "@zopb/ui";
+import { ServerMark } from "@zopb/ui/features/servers/ServerRail";
+import { useText } from "@zopb/ui/text";
 import { For, Show } from "solid-js";
 import { ConsentNotice } from "./AnalyticsConsent";
 

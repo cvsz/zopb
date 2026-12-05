@@ -11,14 +11,14 @@ with 1013. This page describes how a home now restarts with no gap, and what it 
 | --- | --- | --- |
 | single (default) | `remote-api` with a Docker port map | Cold. All sockets close. The snapshot keeps the refusals and the trust. |
 | slots | `remote-api-blue` and `remote-api-green`, profile `slots`, `network_mode: host` | Handoff with `remote/scripts/signal-handoff.sh`. No socket closes before the new process listens. |
-| worker | `remote-api-worker-blue` and `remote-api-worker-green`, profile `worker`, in the compose project `openbot-remote-worker-<id>` | Handoff with `SIGNAL_HANDOFF_WORKER=<id>`. A separate home on the same machine, never the entry. See [Signal capacity](signal-capacity.md#workers). |
+| worker | `remote-api-worker-blue` and `remote-api-worker-green`, profile `worker`, in the compose project `zopb-remote-worker-<id>` | Handoff with `SIGNAL_HANDOFF_WORKER=<id>`. A separate home on the same machine, never the entry. See [Signal capacity](signal-capacity.md#workers). |
 
 The slots layout needs the Nginx proxy (`REMOTE_SIGNAL_BIND_ADDRESS=127.0.0.1`, port 8081). The slots
 run as the image user `bun` and cannot bind port 443. Each slot listens on the same Signal port with
 `reusePort`. Linux spreads new connections between the two processes (`SO_REUSEPORT`, same user ID).
 Each slot has its own health port on 127.0.0.1: blue 9642, green 9643. The health port of the other
 slot is the handoff peer port. `/metrics`, `/health/*` and `/handoff/*` are on the health port only.
-The slots share the volume `remote-api-state` at `/var/lib/openbot-signal` (mode 700, user `bun`).
+The slots share the volume `remote-api-state` at `/var/lib/zopb-signal` (mode 700, user `bun`).
 The containers stay `read_only`, with `tmpfs` and `no-new-privileges`. `stop_grace_period` is 1080 s.
 
 coturn and acme do not change: coturn already uses host networking, and acme writes the same volume.
@@ -122,7 +122,7 @@ the new process is still one synchronous step. A new process of an older release
 5 s for the answer, so a rollback to such an image can still fail the handoff and need a cold
 restart.
 
-It is sealed with HMAC-SHA256 over `openbot-signal-state-v1.` and the payload, with the key
+It is sealed with HMAC-SHA256 over `zopb-signal-state-v1.` and the payload, with the key
 `REMOTE_SESSION_SECRET`. A process refuses a snapshot when the signature is wrong, when the
 `signalId` is not its own, when it is older than 10 minutes, or when it is more than 30 s in the
 future.
@@ -141,8 +141,8 @@ An account service with no route answers 404. Signal then takes the safe path be
 
 With `AUTH_EVENT_PUSH` `on`, the account service sends a session end directly and writes no D1 row
 for a Signal home that stored it. A Signal with a state directory appends each event that asks to be
-stored (`OpenBot-Auth-Event-Store: 1`) to `<REMOTE_STATE_DIR>/auth-events/` before it applies it,
-and answers `OpenBot-Auth-Event-Stored: 1`. At a restore, it reads the journal from the snapshot
+stored (`Zopb-Auth-Event-Store: 1`) to `<REMOTE_STATE_DIR>/auth-events/` before it applies it,
+and answers `Zopb-Auth-Event-Stored: 1`. At a restore, it reads the journal from the snapshot
 time minus 120 s before the catch-up. A crash restart that cannot read the journal takes the safe
 path. See [Auth event push](auth-event-push.md).
 
@@ -235,14 +235,14 @@ on the entry: one event can name many hosts.
    and one for all addresses. The local path uses the same cached answer, so it asks again only to
    wake a sleeping host.
 3. When the home is another home, Signal sends the request body unchanged over HTTPS to it, with
-   only the provider signature headers and four forward headers: `OpenBot-Signal-Forward-Time`,
+   only the provider signature headers and four forward headers: `Zopb-Signal-Forward-Time`,
    `-Address` (the sender address, for the rate limits), `-Home` (the `SIGNAL_ID` of the target, or
    `@entry`) and `-Signature`. The signature is an HMAC-SHA256 over the time, the method, the path,
    the address, the target home and the SHA-256 of the body, with a
-   key derived from `REMOTE_SESSION_SECRET` (`openbot-signal-ingress-forward-key-v1`). The deadline is
+   key derived from `REMOTE_SESSION_SECRET` (`zopb-signal-ingress-forward-key-v1`). The deadline is
    10 s. Signal relays the status, `Content-Type` and the body (at most 64 KiB) of the answer.
 4. The target refuses a bad signature, or a time more than 60 s from its clock, with 401 and
-   `OpenBot-Signal-Forward: refused`. It accepts a correct forward as if the request came from the
+   `Zopb-Signal-Forward: refused`. It accepts a correct forward as if the request came from the
    sender address, and never forwards it again. When no socket on the target holds the route and the
    target is not the home that the forward names (for example, the entry moved and the DNS cache of
    the sender is old), the target also refuses it, so the provider gets 503 and tries again.
@@ -254,12 +254,12 @@ Forwarded requests that the target accepted reach the local path of the target, 
 a Slack or Telegram event for a sleeping host as the entry does. A new Signal with an old account
 service gets no `home` and acts as before. An old Signal ignores `home`.
 
-`hooks.openbot.run` has one A record for each home (`remote/nginx/hooks.openbot.run.conf`), so a
-provider reaches any home that answers. `signal.openbot.run` keeps its one A record and keeps
+`hooks.zopb.zeaz.dev` has one A record for each home (`remote/nginx/hooks.zopb.zeaz.dev.conf`), so a
+provider reaches any home that answers. `signal.zopb.zeaz.dev` keeps its one A record and keeps
 working. See [the deploy steps](../remote-session-deployment.md#hooks-name).
 
-Metrics on the health port: `openbot_remote_ingress_forwards_total{result="forwarded"|"failed"}` and
-`openbot_remote_ingress_forwards_received_total{result="accepted"|"refused"}`.
+Metrics on the health port: `zopb_remote_ingress_forwards_total{result="forwarded"|"failed"}` and
+`zopb_remote_ingress_forwards_received_total{result="accepted"|"refused"}`.
 
 `bun run test:signal-ingress-any-home` starts two homes with a fake account service and checks the
 forward, the byte-for-byte body, the refused forwards, the single hop and the fallbacks.
@@ -317,7 +317,7 @@ Limits:
 service that runs the real `RemoteControlPlane` on a migrated SQLite database. It checks the switch
 absent, `off`, `on` and `drain`, a socket with no claim on `b`, webhooks to both homes, a Telegram
 link, a resume on `b` and an `entry` request. It writes
-`.openbot-build/signal-host-home-ingress/report.json`.
+`.zopb-build/signal-host-home-ingress/report.json`.
 
 ## Ingress resume
 
@@ -332,7 +332,7 @@ All hosts do this at the same time, so a restart sent a burst to the Worker and 
 - **Token.** After `ready`, after each accepted `ingress-routes`, after a Telegram chat link, and
   at half of the TTL, Signal sends
   `{type: "ingress-resume", version: 1, token, expiresAt}` to an ingress socket that opted in. The
-  token is HS256, signed with `REMOTE_SESSION_SECRET`, with the audience `openbot-ingress-resume`.
+  token is HS256, signed with `REMOTE_SESSION_SECRET`, with the audience `zopb-ingress-resume`.
   It holds the session claims and the verified routes of the socket, in the same route limits. The
   TTL is 10 minutes (`INGRESS_RESUME_TTL_SECONDS`) and never more than the session expiry. An old
   desktop ignores the unknown message.
@@ -346,7 +346,7 @@ All hosts do this at the same time, so a restart sent a burst to the Worker and 
   the start is refused.
 - **Fallback.** The desktop drops its token on a 1003, 1008 or 1009 close and connects again at
   once with new route tickets, as before this change. The refusal counts in
-  `openbot_remote_auth_failures_total`. It also drops its token on a 1013 close, and when a resumed
+  `zopb_remote_auth_failures_total`. It also drops its token on a 1013 close, and when a resumed
   socket closes before it is online. Then it gets new route tickets after the backoff, so a home that
   is down or a host that moved to another home does not keep it on the old home.
 - **Checks that stay.** The route floors, auth epochs, revoked memberships, revoked sessions and
@@ -354,14 +354,14 @@ All hosts do this at the same time, so a restart sent a burst to the Worker and 
   move is not delivered.
 
 `scripts/signal-ingress-resume-e2e.ts` tests this with the real `SignalIngress` and two handoffs and a
-cold start. It writes `.openbot-build/signal-ingress-resume/report.json`.
+cold start. It writes `.zopb-build/signal-ingress-resume/report.json`.
 
 ## Metrics
 
 Watch these on the health port of each slot. The counters start at 0 in a new process.
 
-- `openbot_remote_auth_unavailable_total`: the 1013 closes when the control plane does not answer.
-- `openbot_remote_auth_unavailable_reasons_total{reason}`: the same closes by cause. `ticket`: the
+- `zopb_remote_auth_unavailable_total`: the 1013 closes when the control plane does not answer.
+- `zopb_remote_auth_unavailable_reasons_total{reason}`: the same closes by cause. `ticket`: the
   account service did not confirm a ticket issued before the cutoff. `resume`: it did not confirm a
   resume token that is not trusted. `sibling`: the other process did not answer the ticket claim in
   2 s.

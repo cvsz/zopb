@@ -1,9 +1,9 @@
 import { existsSync } from "node:fs";
 import type { DatabaseSync } from "node:sqlite";
 import { Worker } from "node:worker_threads";
-import type { ConversationSearchPage } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import type { ConversationSearchPage } from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { Clock, Context, Effect, Exit, Layer, ManagedRuntime, Result, Schema, Semaphore } from "effect";
 import { emptySearchPage, type MessageSearchPlan, runMessageSearch } from "./database/conversation-message-search";
 import {
@@ -13,7 +13,7 @@ import {
   type SearchWorkerRequest,
 } from "./database/conversation-search-protocol";
 
-const logger = createOpenBotLogger("conversation-search");
+const logger = createZopbLogger("conversation-search");
 
 const SEARCH_DEADLINE_MS = 15_000;
 const SEARCH_QUEUE_LIMIT_MS = 15_000;
@@ -238,7 +238,7 @@ function spend(budget: ConversationSearchBudget | undefined, startedAt: number) 
 }
 
 class ConversationSearch extends Context.Service<ConversationSearch, ConversationSearchShape>()(
-  "openbot/backend/ConversationSearch",
+  "zopb/backend/ConversationSearch",
 ) {
   static layer(options: ConversationSearchOptions) {
     return Layer.effect(

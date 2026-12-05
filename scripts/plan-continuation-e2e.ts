@@ -9,25 +9,25 @@ import {
   type AgentEvent,
   NO_ANSWER_NOTICE_ITEM_TYPE,
   PLAN_CONTINUATION_ITEM_TYPE,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n";
-import { userErrorMessage } from "@openbot/user-errors";
+} from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n";
+import { userErrorMessage } from "@zopb/user-errors";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/plan-continuation-e2e");
-const root = await mkdtemp(join(tmpdir(), "openbot-plan-continuation-"));
+const OUT = resolve(import.meta.dirname, "../.zopb-build/plan-continuation-e2e");
+const root = await mkdtemp(join(tmpdir(), "zopb-plan-continuation-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeCodex = join(root, "codex");
 const fakeLog = join(root, "codex.jsonl");
-const NOTE_MARKER = "OpenBot note, not a message from the user";
-const CHECK_MARKER = "OpenBot finish check";
+const NOTE_MARKER = "Zopb note, not a message from the user";
+const CHECK_MARKER = "Zopb finish check";
 const CUT_OFF = "Incomplete response returned, reason: max_messages";
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.ZOPB_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentApiKeys } = await import("../src/backend/agent-api-keys");
@@ -35,7 +35,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 
 type StepStatus = "pending" | "inProgress" | "completed";
 
@@ -103,7 +103,7 @@ const finish = (turn) => {
     write({ method: "error", params: { threadId: turn.threadId, turnId: turn.turnId, willRetry: false, error: { message: turn.script.cutOff, codexErrorInfo: "other" } } });
     return write({ method: "turn/completed", params: { threadId: turn.threadId, turn: { id: turn.turnId, status: "failed", error: { message: turn.script.cutOff } } } });
   }
-  if (turn.script.background) write({ method: "openbot/background-work", params: { threadId: turn.threadId, running: true } });
+  if (turn.script.background) write({ method: "zopb/background-work", params: { threadId: turn.threadId, running: true } });
   if (turn.script.subagent) write({ method: "turn/subagents/updated", params: { threadId: turn.threadId, turnId: turn.turnId, subagents: [{ id: "subagent-" + turn.turnId, title: turn.script.subagent, agentType: null, prompt: null, status: "running", startedAt: new Date().toISOString(), endedAt: null, steps: [], error: null, background: true }] } });
   if (!turn.script.noAnswer) write({ method: "item/completed", params: { threadId: turn.threadId, turnId: turn.turnId, item } });
   write({ method: "turn/completed", params: { threadId: turn.threadId, turn: { id: turn.turnId, status: "completed" } } });
@@ -115,7 +115,7 @@ const finishBackground = (threadId, script) => {
   write({ method: "turn/started", params: { threadId, turn: { id: turnId }, unprompted: true } });
   write({ method: "item/completed", params: { threadId, turnId, item: { type: "agentMessage", id: "message-" + turnId, text: script.later || "Done.", phase: "final_answer" } } });
   write({ method: "turn/completed", params: { threadId, turn: { id: turnId, status: "completed" } } });
-  write({ method: "openbot/background-work", params: { threadId, running: false } });
+  write({ method: "zopb/background-work", params: { threadId, running: false } });
 };
 const callNext = (turn) => {
   const call = turn.calls.shift();
@@ -127,7 +127,7 @@ const callNext = (turn) => {
   }
   const id = "tool-" + turn.turnId + "-" + turn.calls.length;
   waiting.set(id, turn);
-  write({ id, method: "item/tool/call", params: { threadId: turn.threadId, turnId: turn.turnId, callId: "call-" + id, namespace: "openbot", tool: call.tool, arguments: call.arguments } });
+  write({ id, method: "item/tool/call", params: { threadId: turn.threadId, turnId: turn.turnId, callId: "call-" + id, namespace: "zopb", tool: call.tool, arguments: call.arguments } });
 };
 const answer = (message) => {
   const params = message.params || {};
@@ -294,7 +294,7 @@ async function check(name: string, run: () => Promise<unknown>) {
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
 
 function openService() {
-  const database = new OpenBotDatabase(userData);
+  const database = new ZopbDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const service = new AgentService({
@@ -1064,7 +1064,7 @@ try {
         current.service
           .listQueue(lead.id)
           .deliveries.some((delivery) =>
-            delivery.text.includes("This answers your openbot.send_to_channel request."),
+            delivery.text.includes("This answers your zopb.send_to_channel request."),
           ) &&
         [lead.id, worker.id].every(
           (agentId) =>

@@ -3,9 +3,9 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { createInterface } from "node:readline";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, registerSecretValue } from "@openbot/logging";
+import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, registerSecretValue } from "@zopb/logging";
 import { Effect, Fiber } from "effect";
 import { cliSpawnTarget } from "./cli";
 import { type ProcessLaunch, type StreamedProcess, stopUnspawned } from "./process-launch";
@@ -19,7 +19,7 @@ import { endProcessGroupOnExit, PROVIDER_PROCESS_GROUP } from "./provider-proces
 import { type ProviderTempOptions, spawnWithProviderTemp } from "./provider-temp";
 import { stopProcessTree } from "./windows-process-tree";
 
-const logger = createOpenBotLogger("acp-sign-in");
+const logger = createZopbLogger("acp-sign-in");
 
 type AcpMessage =
   | { id: number; method: "initialize" | "logout" | "authenticate" | AcpExtensionMethod; params: DynamicRecord }
@@ -45,7 +45,7 @@ function acpArgv(argv: AcpArgv, env: Readonly<Record<string, string | undefined>
   return typeof argv === "function" ? argv(env) : argv;
 }
 
-export function googleSignInByOpenBot(onHost: boolean): boolean {
+export function googleSignInByZopb(onHost: boolean): boolean {
   return onHost || process.platform !== "win32";
 }
 
@@ -258,7 +258,7 @@ export const startAcpAuthentication = Effect.fnUntraced(function* (options: {
             terminal: false,
             ...(options.onSignInUrl ? { _meta: { [options.methodId]: true } } : {}),
           },
-          clientInfo: { name: "openbot", title: "OpenBot", version: "0.1.0" },
+          clientInfo: { name: "zopb", title: "Zopb", version: "0.1.0" },
         },
       });
       return Effect.sync(() => {
@@ -319,7 +319,7 @@ const SIGN_IN_PAGE_LINKS: Record<SignInPageSite, (url: URL) => string> = {
 };
 
 async function makeOpenerFolder(): Promise<string> {
-  const folder = await mkdtemp(join(tmpdir(), "openbot-sign-in-"));
+  const folder = await mkdtemp(join(tmpdir(), "zopb-sign-in-"));
   const page = join(folder, OPENER_PAGE).replaceAll("'", `'\\''`);
   const script = `#!/bin/sh\nprintf '%s\\n' "$1" >> '${page}'\n`;
   for (const name of ["open", "xdg-open"]) await writeFile(join(folder, name), script, { mode: 0o700 });

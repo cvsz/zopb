@@ -27,13 +27,13 @@ slot_size() {
   LABELS=$(printf '%s\n' "$LABEL" ${EXTRA_LABELS:-} | jq -R . | jq -sc .)
   if [ "$SLOT" -le "${BIG_SLOTS:-0}" ]; then
     VM_MEMORY_MB=$BIG_MEMORY_MB
-    LABELS='["openbot-ci-big"]'
+    LABELS='["zopb-ci-big"]'
   fi
 }
 
 register_runner() {
   local name=$1 request response code
-  TOKEN=$(/opt/openbot-ci/github-token.sh) || return 1
+  TOKEN=$(/opt/zopb-ci/github-token.sh) || return 1
   request=$(jq -nc --arg name "$name" --argjson labels "$LABELS" --argjson group "$RUNNER_GROUP_ID" \
     '{name: $name, runner_group_id: $group, labels: $labels, work_folder: "../work"}') || return 1
   response=$(api_raw -w '\n%{http_code}' -X POST "https://api.github.com/orgs/$ORG/actions/runners/generate-jitconfig" -d "$request") || return 1
@@ -50,7 +50,7 @@ register_runner() {
 delete_runner() {
   [ -n "$RUNNER_ID" ] || return 0
   local code
-  TOKEN=$(/opt/openbot-ci/github-token.sh 2>/dev/null || echo "$TOKEN")
+  TOKEN=$(/opt/zopb-ci/github-token.sh 2>/dev/null || echo "$TOKEN")
   code=$(api -o /dev/null -w '%{http_code}' -X DELETE "https://api.github.com/orgs/$ORG/actions/runners/$RUNNER_ID" 2>/dev/null || true)
   echo "runner delete: ran=$1 http=${code:-none}"
   RUNNER_ID=""
@@ -76,8 +76,8 @@ watch_vm() {
 
 vm_ran() {
   case "$1" in
-    *OPENBOT_CI_JOB_RAN*) echo 1 ;;
-    *OPENBOT_CI_NO_JOB*) echo 0 ;;
+    *ZOPB_CI_JOB_RAN*) echo 1 ;;
+    *ZOPB_CI_NO_JOB*) echo 0 ;;
     *) [ "$2" -ge "$MIN_VM_SECONDS" ] && echo 1 || echo 0 ;;
   esac
 }
@@ -85,7 +85,7 @@ vm_ran() {
 log_vm() {
   local name=$1 result=$2 t_start=$3 t_jit=$4 t_qemu=$5 t_end=$6 lifetime=$7 gap=${8:-}
   local guest
-  guest=$(sed -n 's/^OPENBOT_CI_STAGES //p' <<< "$result" | tail -1)
+  guest=$(sed -n 's/^ZOPB_CI_STAGES //p' <<< "$result" | tail -1)
   awk -v guest="start=$t_qemu $guest" -v host="$t_start $t_jit $t_qemu $t_end" -v name="$name" -v gap="$gap" '
     function d(a, b) { return (a in g && b in g) ? sprintf("%.1fs", g[b] - g[a]) : "-" }
     BEGIN {
@@ -98,6 +98,6 @@ log_vm() {
         d("start_host", "start"), ("booted" in g ? g["booted"] "s" : "-"),
         d("start", "net"), d("runner", "listen"), d("runner", "job"), d("job", "end"), d("end", "vm_end")
     }'
-  sed -n 's/^OPENBOT_CI_RUNNER_OUT /runner output: /p' <<< "$result"
+  sed -n 's/^ZOPB_CI_RUNNER_OUT /runner output: /p' <<< "$result"
   echo "vm stats: runner=$name lifetime=${lifetime}s cpu=$((CPU_TICKS / $(getconf CLK_TCK)))s peak_rss=$((PEAK_KB / 1024))MB"
 }

@@ -1,5 +1,5 @@
-import { ProviderLogo } from "@openbot/brand";
-import { agentProviderName, isKnownAgentProvider } from "@openbot/contracts/agent-providers";
+import { ProviderLogo } from "@zopb/brand";
+import { agentProviderName, isKnownAgentProvider } from "@zopb/contracts/agent-providers";
 import {
   AGENT_BACKUP_MODEL_LIMIT,
   type AgentBackupModelChoice,
@@ -15,7 +15,7 @@ import {
   DEFAULT_PROVIDER_ACCOUNT_ID,
   type ProviderRuntimeStatus,
   sameAgentModelChoice,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   ArrowLeftRight,
   Button,
@@ -34,9 +34,9 @@ import {
   Switch,
   Text,
   Trash2,
-} from "@openbot/ui";
-import { SettingsLinkGroup } from "@openbot/ui/components/SettingsPanel";
-import { errorReference } from "@openbot/user-errors";
+} from "@zopb/ui";
+import { SettingsLinkGroup } from "@zopb/ui/components/SettingsPanel";
+import { errorReference } from "@zopb/user-errors";
 import { createSignal, createUniqueId, For, Show } from "solid-js";
 import { ProviderModelPicker } from "../../components/ProviderModelPicker";
 import { findModelOption, providerAccountName } from "../../components/provider-accounts";

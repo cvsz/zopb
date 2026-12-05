@@ -1,7 +1,7 @@
-import { CREDIT_MEDIA_KINDS } from "@openbot/contracts/credit-media";
-import { creditsFromTenths, creditTenths } from "@openbot/contracts/credits";
-import { isOneOf } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+import { CREDIT_MEDIA_KINDS } from "@zopb/contracts/credit-media";
+import { creditsFromTenths, creditTenths } from "@zopb/contracts/credits";
+import { isOneOf } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect, Exit } from "effect";
 import { type AccountAnalytics, type CreditActionEvent, NO_ACCOUNT_ANALYTICS } from "./account-analytics";
 import { billingWalletChanged } from "./billing-copy-notice";

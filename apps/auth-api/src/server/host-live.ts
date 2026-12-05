@@ -4,8 +4,8 @@ import type { AccountLive } from "./account-live-object";
 import type { HostState } from "./host-state-object";
 import { replicaD1 } from "./observed-d1";
 
-export const HOST_LIVE_HOST_HEADER = "x-openbot-live-host";
-export const HOST_LIVE_CREDENTIAL_HEADER = "x-openbot-live-credential";
+export const HOST_LIVE_HOST_HEADER = "x-zopb-live-host";
+export const HOST_LIVE_CREDENTIAL_HEADER = "x-zopb-live-credential";
 export const HOST_LIVE_OFFLINE_DELAY_MS = 3_000;
 export const HOST_LIVE_SOCKETS_PER_HOST = 4;
 

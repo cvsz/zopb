@@ -6,9 +6,9 @@ import {
   type ConversationSnapshot,
   type RespondToApprovalInput,
   type RespondToPromptInput,
-} from "@openbot/contracts/ipc";
-import { withWholePromptText } from "@openbot/team-client/runtime-attention";
-import type { AgentMessage } from "@openbot/ui/data";
+} from "@zopb/contracts/ipc";
+import { withWholePromptText } from "@zopb/team-client/runtime-attention";
+import type { AgentMessage } from "@zopb/ui/data";
 import { createEffect, createMemo, createProjection, createSignal, mapArray } from "solid-js";
 import { toAgentMessage, toAgentMessages } from "../../app-message-projection";
 import type { createRemoteAgentAdmin } from "../agents/remote-agent-admin";

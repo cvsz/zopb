@@ -1,13 +1,13 @@
-import { type AgentProviderId, agentProviderName } from "@openbot/contracts/agent-providers";
+import { type AgentProviderId, agentProviderName } from "@zopb/contracts/agent-providers";
 import type {
   AgentEvent,
   AgentRuntimeSnapshot,
   ClientAgentSummary,
   ServerNotificationLevel,
   TeamRealtimeEvent,
-} from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
-import type { AppFormat, AppTranslate } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import { markdownPreviewText } from "@zopb/contracts/markdown-preview-text";
+import type { AppFormat, AppTranslate } from "@zopb/i18n";
 import { hideRedactionMarks, messageSummary } from "./message-summary";
 
 export interface AgentNotificationContent {

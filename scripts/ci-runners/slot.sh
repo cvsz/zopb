@@ -1,8 +1,8 @@
 #!/bin/bash
 set -euo pipefail
-source /etc/openbot-ci/config
-[ "${PREBOOT:-0}" = 1 ] && exec /opt/openbot-ci/preboot-slot.sh "$@"
-source /opt/openbot-ci/slot-lib.sh
+source /etc/zopb-ci/config
+[ "${PREBOOT:-0}" = 1 ] && exec /opt/zopb-ci/preboot-slot.sh "$@"
+source /opt/zopb-ci/slot-lib.sh
 SLOT=$1
 if [ "$SLOT" -gt "$SLOTS" ]; then
   echo "Slot $SLOT is above SLOTS=$SLOTS" >&2

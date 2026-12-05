@@ -1,18 +1,18 @@
-import { CHANNEL_CHATS_CAPABILITY, type CrmCustomer, canAdministerServer, type TeamRole } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { AGENT_HIDDEN_CAPABILITY, AGENT_HIDDEN_ROUTES } from "@openbot/contracts/team-protocol/agent-hidden-v1";
+import { CHANNEL_CHATS_CAPABILITY, type CrmCustomer, canAdministerServer, type TeamRole } from "@zopb/contracts/ipc";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
+import { AGENT_HIDDEN_CAPABILITY, AGENT_HIDDEN_ROUTES } from "@zopb/contracts/team-protocol/agent-hidden-v1";
 import {
   AGENT_NOTIFICATION_LEVELS_CAPABILITY,
   AGENT_NOTIFICATION_LEVELS_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { CRM_CAPABILITY, CRM_ROUTES } from "@openbot/contracts/team-protocol/crm-v1";
+} from "@zopb/contracts/team-protocol/agent-notification-levels-v1";
+import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
+import { CRM_CAPABILITY, CRM_ROUTES } from "@zopb/contracts/team-protocol/crm-v1";
 import {
   SIDEBAR_FOLDERS_CAPABILITY,
   SIDEBAR_FOLDERS_ROUTES,
-} from "@openbot/contracts/team-protocol/sidebar-folders-v1";
-import { SIDEBAR_PINS_CAPABILITY, SIDEBAR_PINS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
+} from "@zopb/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_PINS_CAPABILITY, SIDEBAR_PINS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-pins-v1";
 import {
   AGENTS_SYNC_COLLECTION,
   CHANNELS_SYNC_COLLECTION,
@@ -26,9 +26,9 @@ import {
   SIDEBAR_PINS_SYNC_COLLECTION,
   type SyncCollectionSpec,
   WORKFLOWS_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-collections";
-import { SYNC_LIMITS } from "@openbot/contracts/team-protocol/sync-v1";
-import { WORKFLOWS_CAPABILITY, WORKFLOWS_ROUTES } from "@openbot/contracts/team-protocol/workflows-v1";
+} from "@zopb/contracts/team-protocol/sync-collections";
+import { SYNC_LIMITS } from "@zopb/contracts/team-protocol/sync-v1";
+import { WORKFLOWS_CAPABILITY, WORKFLOWS_ROUTES } from "@zopb/contracts/team-protocol/workflows-v1";
 import type { ChannelService } from "../../backend/channel-service";
 import type {
   TeamApiAgentNotificationLevels,

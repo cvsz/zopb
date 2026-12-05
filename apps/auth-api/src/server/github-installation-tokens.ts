@@ -2,7 +2,7 @@ import {
   GITHUB_ROUTE_EVENTS,
   GITHUB_ROUTE_REPOSITORIES_LIMIT,
   type GitHubRouteRepository,
-} from "@openbot/contracts/signal-protocol/github-route";
+} from "@zopb/contracts/signal-protocol/github-route";
 import { Effect, Result, Schema } from "effect";
 import { importPKCS8, SignJWT } from "jose";
 
@@ -127,7 +127,7 @@ const MAX_COMMENT_PAGES = 10;
 
 const SIMILAR_ISSUES = 5;
 const SIMILAR_SUMMARY_LENGTH = 300;
-const FEEDBACK_APP = "openbotgit";
+const FEEDBACK_APP = "zopbgit";
 
 export interface GitHubIssue {
   number: number;
@@ -568,7 +568,7 @@ export class GitHubInstallationTokens {
         new GitHubInstallationTokensError(
           503,
           "github_app_unavailable",
-          "The OpenBot GitHub App key is not a PKCS #8 key.",
+          "The Zopb GitHub App key is not a PKCS #8 key.",
         ),
     });
     const key = this.#key;
@@ -589,7 +589,7 @@ export class GitHubInstallationTokens {
         new GitHubInstallationTokensError(
           503,
           "github_app_unavailable",
-          "The OpenBot GitHub App could not sign a request.",
+          "The Zopb GitHub App could not sign a request.",
         ),
     });
     this.#appToken = { jwt, expiresAt: expiresAtSeconds * 1000 };
@@ -651,7 +651,7 @@ export class GitHubInstallationTokens {
             ...init.headers,
             Accept: "application/vnd.github+json",
             Authorization: authorization,
-            "User-Agent": "OpenBot",
+            "User-Agent": "Zopb",
             "X-GitHub-Api-Version": "2022-11-28",
           },
           signal: AbortSignal.any([signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]),
@@ -665,7 +665,7 @@ export class GitHubInstallationTokens {
         : new GitHubInstallationTokensError(
             503,
             "github_app_unavailable",
-            "GitHub refused the OpenBot GitHub App key.",
+            "GitHub refused the Zopb GitHub App key.",
           );
     }
     if (nullStatuses.includes(response.status)) {

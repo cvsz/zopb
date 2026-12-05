@@ -1,7 +1,7 @@
 import { mock } from "bun:test";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 import type { NetworkChange } from "../apps/mobile/src/shared/lib/network-change";
 import {
   createRemoteConnectionRecovery,
@@ -13,7 +13,7 @@ import {
 } from "../packages/team-client/src/remote-recovery";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-reconnect-e2e");
+const OUT = join(ROOT, ".zopb-build", "mobile-reconnect-e2e");
 const JITTER = 0.2;
 const TIMER_SLACK_MS = 250;
 const FAST_RECOVERY_GOAL_MS = 12_500;
@@ -437,7 +437,7 @@ async function run() {
   };
   const reportPath = join(OUT, "report.json");
   await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
-  const logger = createOpenBotLogger("mobile-reconnect-e2e");
+  const logger = createZopbLogger("mobile-reconnect-e2e");
   for (const item of checks) {
     if (item.passed) logger.info(`ok ${item.name}`);
     else logger.error(`FAIL ${item.name}`);

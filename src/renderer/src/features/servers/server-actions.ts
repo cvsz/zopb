@@ -1,8 +1,8 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import type { ServerActionCallbacks } from "@openbot/ui/features/servers/ServerActionItems";
-import type { HiddenServer } from "@openbot/ui/features/servers/ServerRail";
-import { useText } from "@openbot/ui/text";
+import type { ServerSummary } from "@zopb/contracts/ipc";
+import { classifyFailure } from "@zopb/telemetry";
+import type { ServerActionCallbacks } from "@zopb/ui/features/servers/ServerActionItems";
+import type { HiddenServer } from "@zopb/ui/features/servers/ServerRail";
+import { useText } from "@zopb/ui/text";
 import { actionToast } from "../../action-toast";
 import { usePlatform } from "../../platform";
 import { useSettings } from "../settings/settings-context";

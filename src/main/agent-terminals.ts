@@ -12,13 +12,13 @@ import {
   type TerminalOutput,
   type TerminalSize,
   type TerminalSnapshot,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { Effect, Option, Schema } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
 
-const logger = createOpenBotLogger("agent-terminals");
+const logger = createZopbLogger("agent-terminals");
 
 class TerminalStartFailure extends Schema.TaggedError<TerminalStartFailure>()("TerminalStartFailure", {
   cause: Schema.Defect(),
@@ -75,7 +75,7 @@ const BLOCKED_VARIABLES = new Set([
   "COLUMNS",
   "LINES",
 ]);
-const BLOCKED_PREFIXES = ["ELECTRON_", "OPENBOT_DEV_"];
+const BLOCKED_PREFIXES = ["ELECTRON_", "ZOPB_DEV_"];
 
 function shellEnvironment(source: NodeJS.ProcessEnv): Record<string, string> {
   const environment: Record<string, string> = {};
@@ -86,7 +86,7 @@ function shellEnvironment(source: NodeJS.ProcessEnv): Record<string, string> {
   }
   environment.TERM = "xterm-256color";
   environment.COLORTERM = "truecolor";
-  environment.TERM_PROGRAM = "OpenBot";
+  environment.TERM_PROGRAM = "Zopb";
   return environment;
 }
 

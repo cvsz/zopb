@@ -1,4 +1,4 @@
-import type { NotificationRules } from "@openbot/contracts/ipc";
+import type { NotificationRules } from "@zopb/contracts/ipc";
 import { create } from "zustand";
 
 export const useNotificationRules = create<{

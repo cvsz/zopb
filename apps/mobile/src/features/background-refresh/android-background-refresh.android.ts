@@ -8,7 +8,7 @@ import {
   type BackgroundRefreshRun,
 } from "./background-refresh-native.types";
 
-const TASK_NAME = "openbot-background-refresh";
+const TASK_NAME = "zopb-background-refresh";
 
 let current: BackgroundRefreshRun | null = null;
 let registrations: Promise<void> = Promise.resolve();

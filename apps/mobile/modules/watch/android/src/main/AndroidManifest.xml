@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <application>
     <service
-      android:name="run.openbot.watch.WatchListenerService"
+      android:name="run.zopb.watch.WatchListenerService"
       android:exported="true">
       <intent-filter>
         <action android:name="com.google.android.gms.wearable.REQUEST_RECEIVED" />
@@ -9,14 +9,14 @@
         <data
           android:scheme="wear"
           android:host="*"
-          android:pathPrefix="/openbot/watch" />
+          android:pathPrefix="/zopb/watch" />
       </intent-filter>
       <intent-filter>
         <action android:name="com.google.android.gms.wearable.CAPABILITY_CHANGED" />
         <data
           android:scheme="wear"
           android:host="*"
-          android:path="/openbot_wear_app" />
+          android:path="/zopb_wear_app" />
       </intent-filter>
     </service>
   </application>

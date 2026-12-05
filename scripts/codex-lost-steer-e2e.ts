@@ -3,13 +3,13 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS } from "@openbot/contracts/ipc";
+import { AGENT_PROVIDERS } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { getRecord, getString, isRecord } from "../src/backend/protocol";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-lost-steer-e2e");
-const root = await mkdtemp(join(tmpdir(), "openbot-lost-steer-"));
+const OUT = resolve(import.meta.dirname, "../.zopb-build/codex-lost-steer-e2e");
+const root = await mkdtemp(join(tmpdir(), "zopb-lost-steer-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const logPath = join(root, "protocol.jsonl");
@@ -18,16 +18,16 @@ const fakeCodex = join(root, "codex");
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
-process.env.OPENBOT_FAKE_CODEX_LOG = logPath;
-process.env.OPENBOT_FAKE_CODEX_CONTROL = controlPath;
+process.env.ZOPB_CODEX_PATH = fakeCodex;
+process.env.ZOPB_FAKE_CODEX_LOG = logPath;
+process.env.ZOPB_FAKE_CODEX_CONTROL = controlPath;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 
 const FAKE_CODEX = `#!/usr/bin/env node
 const fs = require("node:fs");
@@ -35,8 +35,8 @@ if (process.argv.includes("--version")) {
   process.stdout.write("codex-cli 0.172.0\\n");
   process.exit(0);
 }
-const log = (entry) => fs.appendFileSync(process.env.OPENBOT_FAKE_CODEX_LOG, JSON.stringify(entry) + "\\n");
-const control = () => JSON.parse(fs.readFileSync(process.env.OPENBOT_FAKE_CODEX_CONTROL, "utf8"));
+const log = (entry) => fs.appendFileSync(process.env.ZOPB_FAKE_CODEX_LOG, JSON.stringify(entry) + "\\n");
+const control = () => JSON.parse(fs.readFileSync(process.env.ZOPB_FAKE_CODEX_CONTROL, "utf8"));
 const config = { config: { mcp_servers: {} }, layers: [{ name: { type: "user", file: "/fake/.codex/config.toml", profile: null }, version: "1", config: { mcp_servers: {} } }] };
 let buffer = "";
 let threads = 0;
@@ -64,7 +64,7 @@ const finishTurn = (threadId, turnId, text) => {
 const askTeammate = (threadId, turnId) => {
   const id = "tool-" + turnId;
   toolCalls.set(id, { threadId, turnId });
-  write({ id, method: "item/tool/call", params: { threadId, turnId, callId: "call-" + turnId, namespace: "openbot", tool: "tool_call", arguments: { name: "openbot.send_message", arguments: { recipientAgentIds: [control().recipient], text: "TEAMMATE-REQUEST please check the report.", expectsReply: true } } } });
+  write({ id, method: "item/tool/call", params: { threadId, turnId, callId: "call-" + turnId, namespace: "zopb", tool: "tool_call", arguments: { name: "zopb.send_message", arguments: { recipientAgentIds: [control().recipient], text: "TEAMMATE-REQUEST please check the report.", expectsReply: true } } } });
 };
 const finishOnRelease = (threadId, turnId) => {
   const timer = setInterval(() => {
@@ -241,7 +241,7 @@ async function waitFor<T>(
 }
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -300,11 +300,11 @@ try {
       passed: false,
     };
     report.cases.push(result);
-    assert.equal(result.steerRequests, 1, `${mode}: OpenBot did not steer the message one time`);
+    assert.equal(result.steerRequests, 1, `${mode}: Zopb did not steer the message one time`);
     assert.equal(result.steeredUserMessages, 1, `${mode}: the message shows ${result.steeredUserMessages} times`);
     assert.equal(result.activeTurnId, null, `${mode}: a turn stays active`);
     if (mode === "taken") {
-      assert.equal(result.turnStarts.length, 1, `${mode}: OpenBot sent the read message again`);
+      assert.equal(result.turnStarts.length, 1, `${mode}: Zopb sent the read message again`);
       assert.ok(result.assistantTexts.includes("Both answered."), `${mode}: no answer`);
     } else {
       assert.equal(result.turnStarts.length, 2, `${mode}: no follow-up turn for the unread message`);
@@ -382,7 +382,7 @@ try {
     passed: false,
   };
   report.cases.push(teammateCase);
-  assert.equal(teammateCase.steerRequests, 0, "teammate: OpenBot steered the message into the teammate request");
+  assert.equal(teammateCase.steerRequests, 0, "teammate: Zopb steered the message into the teammate request");
   assert.equal(teammateCase.turnStarts.length, 3, "teammate: the message did not get its own turn");
   assert.ok(teammateCase.turnStarts[2]?.includes(userText), "teammate: the own turn has another message");
   assert.ok(teammateCase.assistantTexts.includes(`Answered: ${userText}`), "teammate: the message got no answer");

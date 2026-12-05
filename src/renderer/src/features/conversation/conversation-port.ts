@@ -1,9 +1,9 @@
-import type { DeleteSharedTableInput, OpenBotDesktopApi, SharedTable } from "@openbot/contracts/ipc";
+import type { DeleteSharedTableInput, ZopbDesktopApi, SharedTable } from "@zopb/contracts/ipc";
 
 export interface ConversationPort {
-  dynamicIsland: Pick<OpenBotDesktopApi["dynamicIsland"], "openBrowserTakeover">;
+  dynamicIsland: Pick<ZopbDesktopApi["dynamicIsland"], "openBrowserTakeover">;
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    ZopbDesktopApi["agent"],
     | "addPreviewPage"
     | "readAgentSessionSettings"
     | "listAgentNotificationLevels"
@@ -29,7 +29,7 @@ export interface ConversationPort {
     | "withdrawFeedback"
   >;
   browser: Pick<
-    OpenBotDesktopApi["browser"],
+    ZopbDesktopApi["browser"],
     | "capturePreview"
     | "closeWindow"
     | "finishLocalSignIn"
@@ -41,7 +41,7 @@ export interface ConversationPort {
     | "stopLiveView"
   >;
   servers: Pick<
-    OpenBotDesktopApi["servers"],
+    ZopbDesktopApi["servers"],
     | "listDirectThreads"
     | "markDirectRead"
     | "onDirectMessage"
@@ -50,13 +50,13 @@ export interface ConversationPort {
     | "sendDirectMessage"
     | "setDirectTyping"
   >;
-  storage: Pick<OpenBotDesktopApi["storage"], "openLocation">;
-  hostAdmin: Pick<OpenBotDesktopApi["hostAdmin"], "getAgentAccess">;
-  browserDock: Pick<OpenBotDesktopApi["browserDock"], "publishPresentation" | "onAction" | "onShown">;
+  storage: Pick<ZopbDesktopApi["storage"], "openLocation">;
+  hostAdmin: Pick<ZopbDesktopApi["hostAdmin"], "getAgentAccess">;
+  browserDock: Pick<ZopbDesktopApi["browserDock"], "publishPresentation" | "onAction" | "onShown">;
 }
 
 export function conversationPort(): ConversationPort {
-  return window.openbot;
+  return window.zopb;
 }
 
 export function releaseFilePreviewPage(pageUrl: string | undefined): void {

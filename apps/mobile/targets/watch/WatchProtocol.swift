@@ -2,7 +2,7 @@ import Foundation
 
 let watchProtocolVersion = 1
 
-let watchProtocolKey = "openbot"
+let watchProtocolKey = "zopb"
 
 enum WatchAgentState: String, Codable, Hashable {
   case waiting

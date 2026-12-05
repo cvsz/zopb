@@ -26,7 +26,7 @@ export const messages = {
   "marketplace.description.agents": "Готовые агенты со своими инструкциями и навыками.",
   "marketplace.description.skills": "Инструкции, которые учат агента задаче или инструменту.",
 
-  "marketplace.plugins.missing": "Этого плагина нет в каталоге OpenBot.",
+  "marketplace.plugins.missing": "Этого плагина нет в каталоге Zopb.",
 
   "marketplace.agents.loadingDetail": "Загрузка сведений об агенте…",
   "marketplace.agents.skills": "Навыки",
@@ -42,16 +42,16 @@ export const messages = {
   "marketplace.agents.yours": "Ваши агенты",
   "marketplace.agents.all": "Все агенты",
   "marketplace.agents.missing": "Этого агента нет в каталоге.",
-  "marketplace.agents.trust.reviewed": "Создан другим пользователем OpenBot. OpenBot проверил его перед публикацией.",
+  "marketplace.agents.trust.reviewed": "Создан другим пользователем Zopb. Zopb проверил его перед публикацией.",
   "marketplace.agents.trust.reviewedBeforeAdd":
-    "Создан другим пользователем OpenBot. OpenBot проверил его перед публикацией. После добавления он может действовать от вашего имени.",
-  "marketplace.agents.trust.pending": "Автор поделился им до проверки OpenBot.",
+    "Создан другим пользователем Zopb. Zopb проверил его перед публикацией. После добавления он может действовать от вашего имени.",
+  "marketplace.agents.trust.pending": "Автор поделился им до проверки Zopb.",
   "marketplace.agents.trust.pendingBeforeAdd":
-    "Автор поделился им до проверки OpenBot. После добавления он может действовать от вашего имени.",
+    "Автор поделился им до проверки Zopb. После добавления он может действовать от вашего имени.",
   "marketplace.agents.source.pending": "Ещё не проверен",
 
   "marketplace.skill.loading": "Загрузка навыка",
-  "marketplace.try.readFailed": "OpenBot не удалось прочитать навыки этого агента. Повторите попытку.",
+  "marketplace.try.readFailed": "Zopb не удалось прочитать навыки этого агента. Повторите попытку.",
   "marketplace.try.enable": "Чтобы попробовать этот навык, включите его в настройках агента.",
   "marketplace.try.repair": "Чтобы попробовать этот навык, восстановите его в настройках агента.",
   "marketplace.try.update": "Чтобы попробовать эту версию, обновите навык.",
@@ -128,48 +128,48 @@ export const messages = {
   "marketplace.app.bitwardenTagline": "Вход на сайты с учётными данными из общей папки",
   "marketplace.app.protonPassTagline": "Вход на сайты с учётными данными из общего хранилища",
   "marketplace.xApp.title": "X",
-  "marketplace.xApp.tagline": "Ответьте на пост в X с @openbot_, и агент сделает всю работу",
+  "marketplace.xApp.tagline": "Ответьте на пост в X с @zopb_, и агент сделает всю работу",
   "marketplace.xApp.description":
-    "X добавляет на этот сервер одного агента, который тоже называется X. В X ответьте на любой пост и упомяните @openbot_ с тем, что нужно: кратко пересказать, перевести, набросать ответ, сохранить заметку или поставить напоминание. Расширение OpenBot для Chrome читает пост и отправляет его агенту X, а X публикует ваш ответ как обычно. Ответ ждёт в чате X в OpenBot. Агент X никогда не публикует посты, не ставит лайки, не подписывается и не отправляет сообщения в X.",
-  "marketplace.xApp.developer": "OpenBot",
+    "X добавляет на этот сервер одного агента, который тоже называется X. В X ответьте на любой пост и упомяните @zopb_ с тем, что нужно: кратко пересказать, перевести, набросать ответ, сохранить заметку или поставить напоминание. Расширение Zopb для Chrome читает пост и отправляет его агенту X, а X публикует ваш ответ как обычно. Ответ ждёт в чате X в Zopb. Агент X никогда не публикует посты, не ставит лайки, не подписывается и не отправляет сообщения в X.",
+  "marketplace.xApp.developer": "Zopb",
   "marketplace.xApp.notSetUp": "Не настроено",
   "marketplace.xApp.setUp": "Настроить",
   "marketplace.xApp.howTitle": "Как это работает",
   "marketplace.xApp.howReplyTitle": "Ответьте в X.",
   "marketplace.xApp.howReply":
-    "Ответьте на любой пост и упомяните @openbot_ с тем, что нужно, например «@openbot_ перескажи кратко».",
+    "Ответьте на любой пост и упомяните @zopb_ с тем, что нужно, например «@zopb_ перескажи кратко».",
   "marketplace.xApp.howSendTitle": "Расширение отправляет его.",
   "marketplace.xApp.howSend":
-    "OpenBot для Chrome читает пост и посты над ним и отправляет их агенту X. X публикует ваш ответ как обычно.",
+    "Zopb для Chrome читает пост и посты над ним и отправляет их агенту X. X публикует ваш ответ как обычно.",
   "marketplace.xApp.howWorkTitle": "X делает работу.",
-  "marketplace.xApp.howWork": "Ответ ждёт в чате X в OpenBot. В X ничего от OpenBot не появляется.",
+  "marketplace.xApp.howWork": "Ответ ждёт в чате X в Zopb. В X ничего от Zopb не появляется.",
   "marketplace.xApp.agentTitle": "Агент",
   "marketplace.xApp.agentDescription": "X отвечает на каждый пост, отправленный из X, в своём чате.",
   "marketplace.xApp.extensionTitle": "В Chrome",
-  "marketplace.xApp.extensionDescription": "X работает только через расширение OpenBot для Chrome.",
-  "marketplace.xApp.extensionName": "OpenBot для Chrome",
+  "marketplace.xApp.extensionDescription": "X работает только через расширение Zopb для Chrome.",
+  "marketplace.xApp.extensionName": "Zopb для Chrome",
   "marketplace.xApp.extensionNote":
-    "Откройте его боковую панель и войдите на этот сервер. Оно читает пост, только когда вы отвечаете с @openbot_.",
+    "Откройте его боковую панель и войдите на этот сервер. Оно читает пост, только когда вы отвечаете с @zopb_.",
   "marketplace.xApp.getExtension": "Получить расширение",
   "marketplace.xApp.stepExtension": "Расширение",
   "marketplace.xApp.stepAgent": "Агент",
   "marketplace.xApp.next": "Далее",
-  "marketplace.xApp.extensionStepTitle": "Добавьте OpenBot в Chrome",
+  "marketplace.xApp.extensionStepTitle": "Добавьте Zopb в Chrome",
   "marketplace.xApp.extensionStepDescription":
-    "Расширение читает пост в X, когда вы отвечаете с @openbot_, и отправляет его на этот сервер.",
-  "marketplace.xApp.extensionStepStore": "Откройте страницу OpenBot в Chrome Web Store",
+    "Расширение читает пост в X, когда вы отвечаете с @zopb_, и отправляет его на этот сервер.",
+  "marketplace.xApp.extensionStepStore": "Откройте страницу Zopb в Chrome Web Store",
   "marketplace.xApp.extensionStepAdd": "Нажмите «Установить»",
-  "marketplace.xApp.extensionStepSignIn": "Откройте боковую панель OpenBot и войдите на этот сервер",
+  "marketplace.xApp.extensionStepSignIn": "Откройте боковую панель Zopb и войдите на этот сервер",
   "marketplace.xApp.agentStepTitle": "Добавьте агента X",
   "marketplace.xApp.agentStepDescription":
-    "X получает посты, которые вы отправляете из X. OpenBot добавит его на этот сервер.",
-  "marketplace.xApp.agentDoesReceive": "Получает каждый пост, на который вы отвечаете в X с @openbot_",
+    "X получает посты, которые вы отправляете из X. Zopb добавит его на этот сервер.",
+  "marketplace.xApp.agentDoesReceive": "Получает каждый пост, на который вы отвечаете в X с @zopb_",
   "marketplace.xApp.agentDoesWork":
     "Пересказывает, переводит, пишет черновики ответов, сохраняет заметки и ставит напоминания",
   "marketplace.xApp.agentDoesNoPost": "Никогда не публикует в X: ответ ждёт в его чате",
   "marketplace.xApp.addAgent": "Добавить агента",
   "marketplace.xApp.doneTitle": "X готов",
-  "marketplace.xApp.doneDescription": "Ответьте на пост в X и упомяните @openbot_. Ответ ждёт в чате X.",
+  "marketplace.xApp.doneDescription": "Ответьте на пост в X и упомяните @zopb_. Ответ ждёт в чате X.",
   "marketplace.app.onePasswordCategory": "Управление логинами и учётными данными",
   "marketplace.app.yourApps": "Ваши приложения",
   "marketplace.app.off": "Выключено",
@@ -200,25 +200,25 @@ export const messages = {
   "marketplace.app.setup.account": "Войдите в аккаунт {name} в браузере.",
   "marketplace.app.setup.key": "Нужен ключ API из аккаунта {name}.",
   "marketplace.app.setup.keySaved": "{field} хранится на {host}.",
-  "marketplace.app.account.removeDescription": "OpenBot удалит данные входа этого аккаунта на {host}.",
+  "marketplace.app.account.removeDescription": "Zopb удалит данные входа этого аккаунта на {host}.",
   "marketplace.app.setup.desktop": "Работает в настольном приложении {name} по адресу {address}.",
   "marketplace.app.setup.desktopConnected": "Подключено к {address}.",
   "marketplace.app.setup.open": "Вход и ключ не нужны.",
   "marketplace.app.blocked.update":
-    "На {host} работает старая версия OpenBot, которая не может подключать приложения. Обновите OpenBot на {host} или попросите владельца обновить его.",
+    "На {host} работает старая версия Zopb, которая не может подключать приложения. Обновите Zopb на {host} или попросите владельца обновить его.",
   "marketplace.app.blocked.member":
-    "Подключать приложения на {host} может только владелец или администратор. Попросите одного из них подключить {name} или обновить OpenBot на {host}, чтобы участники могли подключать приложения.",
-  "marketplace.app.blocked.mac": "{name} работает только на Mac, где запущен OpenBot.",
+    "Подключать приложения на {host} может только владелец или администратор. Попросите одного из них подключить {name} или обновить Zopb на {host}, чтобы участники могли подключать приложения.",
+  "marketplace.app.blocked.mac": "{name} работает только на Mac, где запущен Zopb.",
   "marketplace.app.connectAgain": "Подключить снова",
   "marketplace.app.automation.askOnInstall": "Запросить доступ у macOS при установке",
   "marketplace.app.automation.title": "Доступ к приложениям Apple",
   "marketplace.app.automation.description":
     "macOS показывает один запрос для каждого приложения. Закрытое приложение ненадолго откроется, а затем закроется.",
   "marketplace.app.automation.request": "Запросить доступ",
-  "marketplace.app.automation.allowed": "Теперь OpenBot может управлять всеми приложениями Apple.",
+  "marketplace.app.automation.allowed": "Теперь Zopb может управлять всеми приложениями Apple.",
   "marketplace.app.automation.refused":
-    "macOS не дала доступ к приложениям: {apps}. Разрешите OpenBot в Системных настройках › Конфиденциальность и безопасность › Автоматизация.",
-  "marketplace.app.automation.failed": "OpenBot не смог запросить macOS о приложениях: {apps}. Попробуйте ещё раз.",
+    "macOS не дала доступ к приложениям: {apps}. Разрешите Zopb в Системных настройках › Конфиденциальность и безопасность › Автоматизация.",
+  "marketplace.app.automation.failed": "Zopb не смог запросить macOS о приложениях: {apps}. Попробуйте ещё раз.",
   "marketplace.app.automation.app.calendar": "Календарь",
   "marketplace.app.automation.app.contacts": "Контакты",
   "marketplace.app.automation.app.mail": "Почта",
@@ -280,7 +280,7 @@ export const messages = {
     "Сохраните в Cobrain заметку о том, что мы сделали сегодня и что осталось.",
   "marketplace.plugin.honcho.tagline": "Ваша память во всех ИИ-инструментах",
   "marketplace.plugin.honcho.description":
-    "Honcho от Plastic Labs даёт агентам долговременную память о вас, которую могут разделять другие подключённые ИИ-инструменты. Агенты сохраняют то, что узнали, а Honcho делает из этого выводы и строит модель ваших предпочтений, целей и способов работы. Агенты задают ему вопросы перед началом работы. У агентов OpenBot есть и своя память; Honcho — это память, которая следует за вами в другие инструменты. Сообщения, которые сохраняют агенты, попадают в ваш аккаунт Honcho.",
+    "Honcho от Plastic Labs даёт агентам долговременную память о вас, которую могут разделять другие подключённые ИИ-инструменты. Агенты сохраняют то, что узнали, а Honcho делает из этого выводы и строит модель ваших предпочтений, целей и способов работы. Агенты задают ему вопросы перед началом работы. У агентов Zopb есть и своя память; Honcho — это память, которая следует за вами в другие инструменты. Сообщения, которые сохраняют агенты, попадают в ваш аккаунт Honcho.",
   "marketplace.plugin.honcho.app":
     "Сохранение и запросы к долговременной памяти в ваших рабочих пространствах Honcho через один MCP-сервер.",
   "marketplace.plugin.honcho.prompt.recall":
@@ -290,7 +290,7 @@ export const messages = {
   "marketplace.plugin.honcho.hint.apiKey": "Создайте ключ на app.honcho.dev.",
   "marketplace.plugin.hindsight.tagline": "Память, которая учится со временем",
   "marketplace.plugin.hindsight.description":
-    "Hindsight от Vectorize даёт агентам долговременную память в Hindsight Cloud. Агенты запоминают факты и события, находят их по смыслу, времени и сущности и размышляют над ними, чтобы строить ментальные модели. Воспоминания хранятся в банках, и агенты могут создать банк для каждого проекта или человека. У агентов OpenBot есть и своя память; Hindsight — это память, которую могут разделять другие подключённые ИИ-инструменты. То, что запоминают агенты, попадает в ваш аккаунт Hindsight Cloud.",
+    "Hindsight от Vectorize даёт агентам долговременную память в Hindsight Cloud. Агенты запоминают факты и события, находят их по смыслу, времени и сущности и размышляют над ними, чтобы строить ментальные модели. Воспоминания хранятся в банках, и агенты могут создать банк для каждого проекта или человека. У агентов Zopb есть и своя память; Hindsight — это память, которую могут разделять другие подключённые ИИ-инструменты. То, что запоминают агенты, попадает в ваш аккаунт Hindsight Cloud.",
   "marketplace.plugin.hindsight.app":
     "Запоминание, поиск и осмысление воспоминаний в ваших банках Hindsight Cloud через один MCP-сервер.",
   "marketplace.plugin.hindsight.prompt.recall":
@@ -310,7 +310,7 @@ export const messages = {
   "marketplace.plugin.figma.prompt.assets": "Экспортируйте маркетинговые иконки в 2x для сборки приложения.",
   "marketplace.plugin.paper.tagline": "Холст для дизайна на HTML и CSS",
   "marketplace.plugin.paper.description":
-    "Paper позволяет агентам читать и изменять файл дизайна, открытый в Paper Desktop: изучать артборды, выделение, вычисленные стили, JSX и токены, а также создавать и менять фреймы, текст и стили. Установите Paper Desktop, запустите его хотя бы раз и откройте файл перед началом работы. OpenBot запускает Paper CLI, который устанавливает Paper Desktop. Ключ для Paper не нужен. Инструменты записи меняют открытый файл, поэтому проверяйте каждое изменение перед тем, как его одобрить.",
+    "Paper позволяет агентам читать и изменять файл дизайна, открытый в Paper Desktop: изучать артборды, выделение, вычисленные стили, JSX и токены, а также создавать и менять фреймы, текст и стили. Установите Paper Desktop, запустите его хотя бы раз и откройте файл перед началом работы. Zopb запускает Paper CLI, который устанавливает Paper Desktop. Ключ для Paper не нужен. Инструменты записи меняют открытый файл, поэтому проверяйте каждое изменение перед тем, как его одобрить.",
   "marketplace.plugin.paper.app":
     "Читает и изменяет открытый файл Paper Desktop через локальный сервер MCP, к которому подключается Paper CLI. Нужен Paper Desktop с открытым файлом.",
   "marketplace.plugin.paper.prompt.implement":
@@ -349,7 +349,7 @@ export const messages = {
     "Кратко опишите последние десять разговоров моего голосового агента поддержки.",
   "marketplace.plugin.appleApps.tagline": "Почта, Календарь и другое на вашем Mac",
   "marketplace.plugin.appleApps.description":
-    "Apple apps позволяет агентам работать с приложениями Почта, Календарь, Контакты, Напоминания, Заметки, Сообщения и Safari на этом Mac. Работает только в macOS. OpenBot запускает mcp-icloud — сервер сообщества, который не создан Apple или OpenBot. Сервер управляет приложениями через AppleScript на этом компьютере, и ему не нужны аккаунт или ключ. При установке OpenBot может сразу запросить у macOS доступ ко всем этим приложениям, по одному запросу на приложение. Иначе macOS спросит, когда агент впервые использует приложение. Чтобы изменить это позже, откройте Системные настройки › Конфиденциальность и безопасность › Автоматизация. Агенты могут отправлять письма и iMessage, а также изменять или удалять события, контакты и напоминания, поэтому проверяйте каждую запись перед подтверждением. То, что читают инструменты, например текст писем, передаётся провайдеру модели агента.",
+    "Apple apps позволяет агентам работать с приложениями Почта, Календарь, Контакты, Напоминания, Заметки, Сообщения и Safari на этом Mac. Работает только в macOS. Zopb запускает mcp-icloud — сервер сообщества, который не создан Apple или Zopb. Сервер управляет приложениями через AppleScript на этом компьютере, и ему не нужны аккаунт или ключ. При установке Zopb может сразу запросить у macOS доступ ко всем этим приложениям, по одному запросу на приложение. Иначе macOS спросит, когда агент впервые использует приложение. Чтобы изменить это позже, откройте Системные настройки › Конфиденциальность и безопасность › Автоматизация. Агенты могут отправлять письма и iMessage, а также изменять или удалять события, контакты и напоминания, поэтому проверяйте каждую запись перед подтверждением. То, что читают инструменты, например текст писем, передаётся провайдеру модели агента.",
   "marketplace.plugin.appleApps.app":
     "Почта, Календарь, Контакты, Напоминания, Заметки, Сообщения и Safari через локальный сервер mcp-icloud. Нужны macOS и доступ в разделе «Автоматизация».",
   "marketplace.plugin.appleApps.prompt.unread": "Кратко перескажите мои непрочитанные письма за сегодня в Apple Почте.",
@@ -635,8 +635,8 @@ export const messages = {
   "marketplace.skills.source.all": "Все",
   "marketplace.skills.source.verified": "Проверенные",
   "marketplace.skills.source.public": "Публичные",
-  "marketplace.skills.source.verifiedLong": "Проверен OpenBot",
-  "marketplace.skills.source.publicLong": "Одобрен OpenBot",
+  "marketplace.skills.source.verifiedLong": "Проверен Zopb",
+  "marketplace.skills.source.publicLong": "Одобрен Zopb",
   "marketplace.skills.sortLabel": "Сортировка",
   "marketplace.skills.sortName": "Сортировка: {name}",
   "marketplace.skills.sort.installs": "Популярные",
@@ -664,7 +664,7 @@ export const messages = {
   "marketplace.skills.origin.github": "Из GitHub · {repository}",
   "marketplace.skills.github.search": "Поиск или ссылка на GitHub",
   "marketplace.skills.github.reading": "Поиск навыков в репозитории",
-  "marketplace.skills.github.trust": "OpenBot не проверял навыки из GitHub. Прочитайте навык, прежде чем добавить его.",
+  "marketplace.skills.github.trust": "Zopb не проверял навыки из GitHub. Прочитайте навык, прежде чем добавить его.",
   "marketplace.skills.github.source": "GitHub · {repository}, коммит {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "Открыть {repository} на GitHub",

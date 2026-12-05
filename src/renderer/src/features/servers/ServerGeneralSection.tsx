@@ -1,6 +1,6 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { AvatarImageInput, ServerAppearance } from "@openbot/contracts/ipc";
-import { REMOTE_CHAT_CONTENT_CAPABILITY } from "@openbot/contracts/team-protocol/remote-chat-content-v1";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
+import type { AvatarImageInput, ServerAppearance } from "@zopb/contracts/ipc";
+import { REMOTE_CHAT_CONTENT_CAPABILITY } from "@zopb/contracts/team-protocol/remote-chat-content-v1";
 import {
   Button,
   buttonVariants,
@@ -17,13 +17,13 @@ import {
   Popover,
   SettingsSection,
   Text,
-} from "@openbot/ui";
-import { avatarImageDataUrl, normalizeAvatarFile } from "@openbot/ui/avatar-image";
-import { LeaveServerDialog } from "@openbot/ui/features/servers/LeaveServerDialog";
-import { ServerAppearancePicker } from "@openbot/ui/features/servers/ServerAppearancePicker";
-import { ServerLogo } from "@openbot/ui/features/servers/ServerLogo";
-import { ServerPlushLogo } from "@openbot/ui/server-plush-logo";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { avatarImageDataUrl, normalizeAvatarFile } from "@zopb/ui/avatar-image";
+import { LeaveServerDialog } from "@zopb/ui/features/servers/LeaveServerDialog";
+import { ServerAppearancePicker } from "@zopb/ui/features/servers/ServerAppearancePicker";
+import { ServerLogo } from "@zopb/ui/features/servers/ServerLogo";
+import { ServerPlushLogo } from "@zopb/ui/server-plush-logo";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { type Accessor, createStore, Show, snapshot } from "solid-js";
 import { actionToast } from "../../action-toast";

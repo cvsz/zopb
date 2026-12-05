@@ -1,9 +1,9 @@
-import type { AgentApproval, CreditsHold, CreditsHoldAction } from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { Button, LabelTooltip, LabelTooltipTrigger, toast } from "@openbot/ui";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { CreditAmount } from "@openbot/ui/features/credits/CreditIcon";
-import { useText } from "@openbot/ui/text";
+import type { AgentApproval, CreditsHold, CreditsHoldAction } from "@zopb/contracts/ipc";
+import { classifyFailure } from "@zopb/telemetry";
+import { Button, LabelTooltip, LabelTooltipTrigger, toast } from "@zopb/ui";
+import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
+import { CreditAmount } from "@zopb/ui/features/credits/CreditIcon";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import type { AgentProfile } from "../../data";

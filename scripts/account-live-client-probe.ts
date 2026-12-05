@@ -1,12 +1,12 @@
-import { runTeamEffect } from "@openbot/team-client";
+import { runTeamEffect } from "@zopb/team-client";
 import {
   ACCOUNT_LIVE_TICKET_LIMIT_MS,
   ACCOUNT_LIVE_TICKETS_IN_FLIGHT,
   type AccountLiveClient,
   type AccountLiveSocket,
   startAccountLiveClient,
-} from "@openbot/team-client/account-live";
-import { RemoteTeamDirectoryClient } from "@openbot/team-client/remote-directory";
+} from "@zopb/team-client/account-live";
+import { RemoteTeamDirectoryClient } from "@zopb/team-client/remote-directory";
 import { Effect } from "effect";
 import WebSocket from "ws";
 

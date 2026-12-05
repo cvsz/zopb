@@ -1,6 +1,6 @@
-import type { BillingCurrency } from "@openbot/contracts/billing";
-import { CREDIT_PACK_INDEXES, type CreditStop, creditStopPrice } from "@openbot/contracts/credits";
-import type { AppFormat } from "@openbot/i18n";
+import type { BillingCurrency } from "@zopb/contracts/billing";
+import { CREDIT_PACK_INDEXES, type CreditStop, creditStopPrice } from "@zopb/contracts/credits";
+import type { AppFormat } from "@zopb/i18n";
 
 export function creditColorStep(index: number): number {
   const last = CREDIT_PACK_INDEXES.length - 1;

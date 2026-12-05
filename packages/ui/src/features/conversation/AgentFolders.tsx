@@ -7,7 +7,7 @@ import {
   agentExclusionPlace,
   agentFolderName,
   agentFolderParent,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   Button,
   Folder,
@@ -21,8 +21,8 @@ import {
   toast,
   Upload,
   X,
-} from "@openbot/ui";
-import { SettingsLinkGroup, SettingsLinkRow } from "@openbot/ui/components/SettingsPanel";
+} from "@zopb/ui";
+import { SettingsLinkGroup, SettingsLinkRow } from "@zopb/ui/components/SettingsPanel";
 import { createSignal, createStore, For, onSettled, Show } from "solid-js";
 import { useText } from "../../text";
 

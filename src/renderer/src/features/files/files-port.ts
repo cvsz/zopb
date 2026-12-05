@@ -1,11 +1,11 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface FilesPort {
-  agent: Pick<OpenBotDesktopApi["agent"], "listAgents">;
-  storage: Pick<OpenBotDesktopApi["storage"], "clear" | "deleteFile" | "getUsage" | "openFile"> &
+  agent: Pick<ZopbDesktopApi["agent"], "listAgents">;
+  storage: Pick<ZopbDesktopApi["storage"], "clear" | "deleteFile" | "getUsage" | "openFile"> &
     Partial<
       Pick<
-        OpenBotDesktopApi["storage"],
+        ZopbDesktopApi["storage"],
         | "getRemovableRuntimes"
         | "removeRemovableRuntimes"
         | "getMachineMetrics"
@@ -14,13 +14,13 @@ export interface FilesPort {
         | "changeLibraryFolders"
       >
     >;
-  hostAdmin?: Pick<OpenBotDesktopApi["hostAdmin"], "getMachineAlerts" | "setMachineAlerts">;
-  backgroundProcesses?: Pick<OpenBotDesktopApi["backgroundProcesses"], "list" | "stop">;
+  hostAdmin?: Pick<ZopbDesktopApi["hostAdmin"], "getMachineAlerts" | "setMachineAlerts">;
+  backgroundProcesses?: Pick<ZopbDesktopApi["backgroundProcesses"], "list" | "stop">;
   onLibraryFoldersChanged?: (serverId: string, listener: () => void) => () => void;
 }
 
 export function filesPort(): FilesPort {
-  const api = window.openbot;
+  const api = window.zopb;
   return {
     agent: api.agent,
     storage: api.storage,

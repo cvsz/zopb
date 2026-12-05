@@ -6,7 +6,7 @@ import type { WebhookRoute } from "./webhook-route";
 
 export const INGRESS_RESUME_CAPABILITY = "ingress-resume";
 
-export const INGRESS_RESUME_AUDIENCE = "openbot-ingress-resume";
+export const INGRESS_RESUME_AUDIENCE = "zopb-ingress-resume";
 
 export const INGRESS_RESUME_TTL_SECONDS = 10 * 60;
 

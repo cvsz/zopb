@@ -42,8 +42,8 @@ async function mcpRequest(
   return response.text();
 }
 
-async function callOpenBotTool(sessionId: string): Promise<boolean | null> {
-  const server = (servers.get(sessionId) ?? []).find((entry) => entry.type === "http" && entry.name === "openbot");
+async function callZopbTool(sessionId: string): Promise<boolean | null> {
+  const server = (servers.get(sessionId) ?? []).find((entry) => entry.type === "http" && entry.name === "zopb");
   if (!server) return null;
   await mcpRequest(server, "initialize", 1);
   const text = await mcpRequest(server, "tools/call", 3, { name: "list_agents", arguments: {} });
@@ -53,10 +53,10 @@ async function callOpenBotTool(sessionId: string): Promise<boolean | null> {
   return answer.result?.isError === false;
 }
 
-async function listOpenBotTools(sessionId: string): Promise<number> {
+async function listZopbTools(sessionId: string): Promise<number> {
   let count = 0;
   for (const server of servers.get(sessionId) ?? []) {
-    if (server.type !== "http" || !server.name.startsWith("openbot")) continue;
+    if (server.type !== "http" || !server.name.startsWith("zopb")) continue;
     await mcpRequest(server, "initialize", 1);
     count += toolCount(await mcpRequest(server, "tools/list", 2));
   }
@@ -71,7 +71,7 @@ const open = (sessionId: string, request: AcpRequest, peer: Parameters<AcpHandle
     peer.reply(request, request.method === "session/new" ? { sessionId, models: MODELS } : { models: MODELS });
   };
   if (mode === "never") return answer(null);
-  void listOpenBotTools(sessionId).then(answer);
+  void listZopbTools(sessionId).then(answer);
 };
 
 serveFakeAcpAgent({
@@ -96,8 +96,8 @@ serveFakeAcpAgent({
       peer.say(sessionId, "OK");
       peer.reply(request, { stopReason: "end_turn" });
     };
-    if (/\bcall\b/u.test(text)) void callOpenBotTool(sessionId).then((called) => finish(null, called));
-    else if (/\blist\b/u.test(text)) void listOpenBotTools(sessionId).then((listed) => finish(listed));
+    if (/\bcall\b/u.test(text)) void callZopbTool(sessionId).then((called) => finish(null, called));
+    else if (/\blist\b/u.test(text)) void listZopbTools(sessionId).then((listed) => finish(listed));
     else finish(null);
   },
 });

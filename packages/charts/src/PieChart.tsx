@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@zopb/ui/text";
 import { pie } from "d3-shape";
 import { createMemo, For, Show } from "solid-js";
 import { formatValue as defaultFormatValue } from "./chart-format";
@@ -165,11 +165,11 @@ export function PieChart(props: PieChartProps) {
   });
 
   return (
-    <figure class="openbot-chart openbot-chart-radial" aria-busy={ariaFlag(props.loading === true)}>
-      <div class="openbot-chart-radial-body">
+    <figure class="zopb-chart zopb-chart-radial" aria-busy={ariaFlag(props.loading === true)}>
+      <div class="zopb-chart-radial-body">
         <div
           ref={measure}
-          class="openbot-chart-plot"
+          class="zopb-chart-plot"
           style={plotStyle({ height: props.height ?? DEFAULT_HEIGHT })}
           role="img"
           aria-label={props.title}
@@ -186,7 +186,7 @@ export function PieChart(props: PieChartProps) {
         >
           <Show when={props.loading !== true} fallback={<ChartSkeleton kind="ring" />}>
             <Show when={frame().outer > 0}>
-              <svg class="openbot-chart-svg" width={frame().width} height={frame().height} aria-hidden="true">
+              <svg class="zopb-chart-svg" width={frame().width} height={frame().height} aria-hidden="true">
                 <g transform={`translate(${frame().cx},${frame().cy})`}>
                   <For each={slices()} keyed={false}>
                     {(slice, index) => (
@@ -206,7 +206,7 @@ export function PieChart(props: PieChartProps) {
                 </g>
               </svg>
               <Show when={frame().inner > 0 && centerSize() >= MIN_CENTER}>
-                <div class="openbot-chart-labels" aria-hidden="true">
+                <div class="zopb-chart-labels" aria-hidden="true">
                   <RadialCenter
                     x={frame().cx}
                     y={frame().cy}
@@ -271,7 +271,7 @@ function PieSliceMark(props: {
   };
   return (
     <path
-      class={["openbot-chart-pie-slice", { "is-faded": props.faded }]}
+      class={["zopb-chart-pie-slice", { "is-faded": props.faded }]}
       d={path()}
       fill={props.slice.color}
       transform={shift()}

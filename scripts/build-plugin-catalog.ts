@@ -10,11 +10,11 @@ import {
   mcpConfigErrors,
   normalizeMcpConfig,
   type SkillCategory,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@zopb/contracts/runtime-values";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 
-const logger = createOpenBotLogger("build-plugin-catalog");
+const logger = createZopbLogger("build-plugin-catalog");
 
 const scriptRoot = dirname(fileURLToPath(import.meta.url));
 const projectRoot = resolve(scriptRoot, "..");
@@ -624,7 +624,7 @@ function renderRendererModule(plugins: PluginDetail[]): string {
       installs: 0,
       featured: plugin.featured,
       updatedAt: plugin.updatedAt,
-      shareUrl: `https://openbot.run/plugins/${plugin.slug}`,
+      shareUrl: `https://zopb.zeaz.dev/plugins/${plugin.slug}`,
     })};`;
   });
   const list = plugins.map((plugin) => constName(plugin.slug)).join(",\n  ");
@@ -636,8 +636,8 @@ function renderRendererModule(plugins: PluginDetail[]): string {
  * bun run marketplace:build:plugins -- --check to verify.
  */
 
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import type { MarketplacePluginApp, MarketplacePluginDetail } from "@openbot/ui/features/settings/marketplace-plugins";
+import type { McpServerConfig } from "@zopb/contracts/ipc";
+import type { MarketplacePluginApp, MarketplacePluginDetail } from "@zopb/ui/features/settings/marketplace-plugins";
 
 export function createPluginAppConfig(app: MarketplacePluginApp): McpServerConfig {
   return {
@@ -684,7 +684,7 @@ function renderMobileModule(plugins: PluginDetail[]): string {
  * bun run marketplace:build:plugins -- --check to verify.
  */
 
-import type { SkillCategory } from "@openbot/contracts/ipc";
+import type { SkillCategory } from "@zopb/contracts/ipc";
 
 /** One credential the user types. It goes into a \`header\` (http) or an \`env\` value (stdio). */
 export interface MobilePluginAuthField {

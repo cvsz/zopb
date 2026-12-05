@@ -1,7 +1,7 @@
-import { type AppAppearance, isAppAppearance } from "@openbot/contracts/app-appearance";
-import type { AppLanguage } from "@openbot/contracts/app-language";
-import type { AvatarColor, CentralAuthUser } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import { type AppAppearance, isAppAppearance } from "@zopb/contracts/app-appearance";
+import type { AppLanguage } from "@zopb/contracts/app-language";
+import type { AvatarColor, CentralAuthUser } from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
 import {
   Button,
   CreditCard,
@@ -19,26 +19,26 @@ import {
   Tabs,
   toast,
   UserRound,
-} from "@openbot/ui";
-import { documentColorScheme } from "@openbot/ui/document-color-scheme";
-import { ReferralPanel } from "@openbot/ui/features/referral/ReferralPanel";
-import { createReferralStore, type ReferralCalls } from "@openbot/ui/features/referral/referral-store";
-import { AppearanceSelect } from "@openbot/ui/features/settings/AppearanceSelect";
-import { ACTION_SOUND_CHOICES, TASK_SOUND_CHOICES } from "@openbot/ui/features/settings/app-settings";
-import { ChatBackgroundSetting } from "@openbot/ui/features/settings/ChatBackgroundSetting";
-import { ChatBubbleStyleSelect } from "@openbot/ui/features/settings/ChatBubbleStyleSelect";
-import { OwnChatColorTrigger } from "@openbot/ui/features/settings/ChatColorSetting";
-import { LanguageSelect } from "@openbot/ui/features/settings/LanguageSelect";
-import { NotificationMatrix, NotificationScopeTitle } from "@openbot/ui/features/settings/NotificationMatrix";
-import { NotificationRules } from "@openbot/ui/features/settings/NotificationRules";
-import { SendShortcutSelect } from "@openbot/ui/features/settings/SendShortcutSelect";
-import { SettingsDialogShell, type SettingsPagePlacement } from "@openbot/ui/features/settings/SettingsDialogShell";
-import { SettingsProfileTab } from "@openbot/ui/features/settings/SettingsProfileTab";
-import { SidebarChatOrderSelect } from "@openbot/ui/features/settings/SidebarChatOrderSelect";
-import { SoundChoiceSelect } from "@openbot/ui/features/settings/SoundChoiceSelect";
-import { createSettingsProfileStore } from "@openbot/ui/features/settings/stores/profile-store";
-import { TalkKeyRecorder } from "@openbot/ui/features/settings/TalkKeyRecorder";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { documentColorScheme } from "@zopb/ui/document-color-scheme";
+import { ReferralPanel } from "@zopb/ui/features/referral/ReferralPanel";
+import { createReferralStore, type ReferralCalls } from "@zopb/ui/features/referral/referral-store";
+import { AppearanceSelect } from "@zopb/ui/features/settings/AppearanceSelect";
+import { ACTION_SOUND_CHOICES, TASK_SOUND_CHOICES } from "@zopb/ui/features/settings/app-settings";
+import { ChatBackgroundSetting } from "@zopb/ui/features/settings/ChatBackgroundSetting";
+import { ChatBubbleStyleSelect } from "@zopb/ui/features/settings/ChatBubbleStyleSelect";
+import { OwnChatColorTrigger } from "@zopb/ui/features/settings/ChatColorSetting";
+import { LanguageSelect } from "@zopb/ui/features/settings/LanguageSelect";
+import { NotificationMatrix, NotificationScopeTitle } from "@zopb/ui/features/settings/NotificationMatrix";
+import { NotificationRules } from "@zopb/ui/features/settings/NotificationRules";
+import { SendShortcutSelect } from "@zopb/ui/features/settings/SendShortcutSelect";
+import { SettingsDialogShell, type SettingsPagePlacement } from "@zopb/ui/features/settings/SettingsDialogShell";
+import { SettingsProfileTab } from "@zopb/ui/features/settings/SettingsProfileTab";
+import { SidebarChatOrderSelect } from "@zopb/ui/features/settings/SidebarChatOrderSelect";
+import { SoundChoiceSelect } from "@zopb/ui/features/settings/SoundChoiceSelect";
+import { createSettingsProfileStore } from "@zopb/ui/features/settings/stores/profile-store";
+import { TalkKeyRecorder } from "@zopb/ui/features/settings/TalkKeyRecorder";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
 import { readActionSoundChoice, setActionSoundChoice } from "../../action-sounds";
 import { setShowAgentSteps, useShowAgentSteps } from "../../agent-steps-preference";

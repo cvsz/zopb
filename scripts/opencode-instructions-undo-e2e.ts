@@ -3,18 +3,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { chmod, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_INSTRUCTIONS_CHANGE_ITEM_TYPE, AGENT_PROVIDERS } from "@openbot/contracts/ipc";
+import { AGENT_INSTRUCTIONS_CHANGE_ITEM_TYPE, AGENT_PROVIDERS } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { readJsonl } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-instructions-undo");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/opencode-instructions-undo");
 const START_TEXT = "# Rules\n- Docs: see docs/old-place.md\n";
 const OUTSIDE_EDIT = "# Rules\n- Docs: see docs/new-place.md\n- Routines: the user's sentence\n";
 const AGENT_FIRST = "# Rules\n- Docs: see docs/old-place.md\n- Agent rule\n";
 const AGENT_SECOND = "# Rules\n- Docs: see docs/old-place.md\n- Agent rule\n- Second agent rule\n";
 const SHELL_WRITE = "# Rules\n- Docs: see docs/shell-place.md\n";
-const root = await mkdtemp(join(tmpdir(), "openbot-opencode-instructions-undo-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-opencode-instructions-undo-"));
 const home = join(root, "home");
 
 process.env.HOME = home;
@@ -28,7 +28,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 
 type Approvals = "ask-first" | "automatic";
 
@@ -144,9 +144,9 @@ async function run(scenario: Scenario, index: number): Promise<ScenarioResult> {
     ].join("\n"),
   );
   await chmod(executable, 0o755);
-  process.env.OPENBOT_OPENCODE_PATH = executable;
+  process.env.ZOPB_OPENCODE_PATH = executable;
 
-  const database = new OpenBotDatabase(join(folder, "user-data"));
+  const database = new ZopbDatabase(join(folder, "user-data"));
   const store = new AgentStore(join(folder, "user-data"), home, database);
   const mailbox = new MailboxStore(join(folder, "user-data"), store.sharedRoot, store.database);
   const agents = new AgentService({
@@ -227,7 +227,7 @@ try {
   for (const [index, scenario] of SCENARIOS.entries()) {
     const result = await run(scenario, index + 1);
     report.scenarios.push(result);
-    assert.equal(result.permissionsAccepted, 2, `${scenario.name}: OpenBot accepts both writes.`);
+    assert.equal(result.permissionsAccepted, 2, `${scenario.name}: Zopb accepts both writes.`);
     assert.equal(
       result.approvalCards,
       scenario.approvals === "ask-first" ? 2 : 0,

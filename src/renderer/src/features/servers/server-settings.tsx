@@ -1,5 +1,5 @@
-import { parseHostedServerName } from "@openbot/contracts/hosted-servers";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { parseHostedServerName } from "@zopb/contracts/hosted-servers";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type {
   AvatarImageInput,
   CentralAuthUser,
@@ -9,9 +9,9 @@ import type {
   TeamInviteSummary,
   TeamPresenceMember,
   UpdateTeamMemberInput,
-} from "@openbot/contracts/ipc";
-import { accountRestartsServer } from "@openbot/ui/features/servers/ServerActionItems";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/contracts/ipc";
+import { accountRestartsServer } from "@zopb/ui/features/servers/ServerActionItems";
+import { currentText } from "@zopb/ui/text";
 import { createEffect, createMemo, createSignal, flush, onCleanup } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { createSimpleContext } from "../../simple-context";

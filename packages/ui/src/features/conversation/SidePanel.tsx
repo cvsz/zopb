@@ -1,4 +1,4 @@
-import type { AppTextKey } from "@openbot/i18n";
+import type { AppTextKey } from "@zopb/i18n";
 import {
   Archive,
   ArrowDown,
@@ -30,15 +30,15 @@ import {
   Ungroup,
   Workflow,
   X,
-} from "@openbot/ui";
+} from "@zopb/ui";
 import {
   AttachmentReferenceVisual,
   attachmentReferenceTone,
-} from "@openbot/ui/features/conversation/AttachmentReference";
-import { ComputerIcon } from "@openbot/ui/features/conversation/ConversationIcons";
-import { TabShape } from "@openbot/ui/features/conversation/TabShape";
-import { type ThreadItem, threadBusy } from "@openbot/ui/features/conversation/threads/thread-types";
-import { type TextValue, useText } from "@openbot/ui/text";
+} from "@zopb/ui/features/conversation/AttachmentReference";
+import { ComputerIcon } from "@zopb/ui/features/conversation/ConversationIcons";
+import { TabShape } from "@zopb/ui/features/conversation/TabShape";
+import { type ThreadItem, threadBusy } from "@zopb/ui/features/conversation/threads/thread-types";
+import { type TextValue, useText } from "@zopb/ui/text";
 import { type JSX, Portal } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, flush, onSettled, Show, untrack } from "solid-js";
 import { createTabRow } from "../../components/createTabRow";

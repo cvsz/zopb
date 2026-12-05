@@ -8,21 +8,21 @@ import {
   type NotificationRules,
   type ServerNotificationLevel,
   type WorkflowGraph,
-} from "@openbot/contracts/ipc";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
+} from "@zopb/contracts/ipc";
+import type { LiveActivityRelayPush } from "@zopb/contracts/live-activity-relay";
 import {
   type AndroidNotificationRelayPush,
   NOTIFICATION_SEALED_LIMIT,
   type NotificationRelayPush,
   type NotificationSound,
-} from "@openbot/contracts/notification-relay";
-import { TEAM_CHANNEL_ATTENTION_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { NOTIFICATION_RULES_CAPABILITY } from "@openbot/contracts/team-protocol/notification-rules-v1";
-import { PUSH_NOTIFICATION_THREADS_CAPABILITY } from "@openbot/contracts/team-protocol/push-notification-threads-v1";
-import { PUSH_NOTIFICATION_VOICE_CALL_QUIET_MS } from "@openbot/contracts/team-protocol/push-notification-voice-call-v1";
-import { PUSH_NOTIFICATION_WORKFLOWS_CAPABILITY } from "@openbot/contracts/team-protocol/push-notification-workflows-v1";
-import { resolveLocale, translateFor } from "@openbot/i18n";
-import { redactText, toLogValue } from "@openbot/logging";
+} from "@zopb/contracts/notification-relay";
+import { TEAM_CHANNEL_ATTENTION_CAPABILITY } from "@zopb/contracts/team-protocol/current";
+import { NOTIFICATION_RULES_CAPABILITY } from "@zopb/contracts/team-protocol/notification-rules-v1";
+import { PUSH_NOTIFICATION_THREADS_CAPABILITY } from "@zopb/contracts/team-protocol/push-notification-threads-v1";
+import { PUSH_NOTIFICATION_VOICE_CALL_QUIET_MS } from "@zopb/contracts/team-protocol/push-notification-voice-call-v1";
+import { PUSH_NOTIFICATION_WORKFLOWS_CAPABILITY } from "@zopb/contracts/team-protocol/push-notification-workflows-v1";
+import { resolveLocale, translateFor } from "@zopb/i18n";
+import { redactText, toLogValue } from "@zopb/logging";
 import {
   type AgentNotificationChannel,
   agentEventCanNotify,
@@ -33,20 +33,20 @@ import {
   type ProviderSignInWaitNotice,
   plainPreview,
   teammateTurnCompleted,
-} from "@openbot/team-client/agent-notifications";
+} from "@zopb/team-client/agent-notifications";
 import {
   decodeLiveActivityBytes,
   LIVE_ACTIVITY_NONCE_BYTES,
   LIVE_ACTIVITY_SECRET_BYTES,
-} from "@openbot/team-client/live-activity-seal";
-import { notificationKindForAgentEvent, notificationRulesAllow } from "@openbot/team-client/notification-rules";
+} from "@zopb/team-client/live-activity-seal";
+import { notificationKindForAgentEvent, notificationRulesAllow } from "@zopb/team-client/notification-rules";
 import {
   type PushNotificationContent,
   type PushNotificationKeys,
   type PushNotificationKind,
   pushNotificationKeys,
   sealPushNotification,
-} from "@openbot/team-client/push-notification-seal";
+} from "@zopb/team-client/push-notification-seal";
 import { Effect, Exit, Fiber, Result, Schema, Scope } from "effect";
 import type { ProviderSignInWait, ProviderSignInWaits } from "../backend/agent/provider-sign-in-waits";
 import { isNoUpdateAnswer } from "../backend/agent/routine-quiet-runs";

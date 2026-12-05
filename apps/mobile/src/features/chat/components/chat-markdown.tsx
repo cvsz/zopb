@@ -4,12 +4,12 @@ import {
   fileReferenceName,
   fileReferenceTone,
   isFileReference,
-} from "@openbot/brand/file-reference";
-import { chatMathStart } from "@openbot/contracts/chat-math";
-import { chatPreviewKind } from "@openbot/contracts/chat-preview";
-import { chatTagReferences } from "@openbot/contracts/chat-tag-references";
-import { isWordStarEmphasis, markdownInlinePlainText } from "@openbot/contracts/markdown-preview-text";
-import type { MobileTranslate } from "@openbot/i18n/mobile";
+} from "@zopb/brand/file-reference";
+import { chatMathStart } from "@zopb/contracts/chat-math";
+import { chatPreviewKind } from "@zopb/contracts/chat-preview";
+import { chatTagReferences } from "@zopb/contracts/chat-tag-references";
+import { isWordStarEmphasis, markdownInlinePlainText } from "@zopb/contracts/markdown-preview-text";
+import type { MobileTranslate } from "@zopb/i18n/mobile";
 import * as Linking from "expo-linking";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
@@ -206,14 +206,14 @@ function sourceEntries<T>(values: T[], source: (value: T) => string) {
 }
 
 const FILE_TONE_COLORS: Record<FileReferenceTone, [string, string]> = {
-  source: ["--openbot-file-blue", "--openbot-file-blue-soft"],
-  script: ["--openbot-file-yellow", "--openbot-file-yellow-soft"],
-  markup: ["--openbot-file-orange", "--openbot-file-orange-soft"],
-  style: ["--openbot-file-teal", "--openbot-file-teal-soft"],
-  data: ["--openbot-file-green", "--openbot-file-green-soft"],
-  document: ["--openbot-file-red", "--openbot-file-red-soft"],
-  media: ["--openbot-file-pink", "--openbot-file-pink-soft"],
-  default: ["--openbot-file-default", "--openbot-file-default-soft"],
+  source: ["--zopb-file-blue", "--zopb-file-blue-soft"],
+  script: ["--zopb-file-yellow", "--zopb-file-yellow-soft"],
+  markup: ["--zopb-file-orange", "--zopb-file-orange-soft"],
+  style: ["--zopb-file-teal", "--zopb-file-teal-soft"],
+  data: ["--zopb-file-green", "--zopb-file-green-soft"],
+  document: ["--zopb-file-red", "--zopb-file-red-soft"],
+  media: ["--zopb-file-pink", "--zopb-file-pink-soft"],
+  default: ["--zopb-file-default", "--zopb-file-default-soft"],
 };
 
 function CodeFileReference({
@@ -729,11 +729,11 @@ function withAlpha(color: string, alpha: string): string {
 
 function MarkdownTable({ token, presentation }: { token: Tokens.Table; presentation: TextPresentation }) {
   const [canvas, textColor = "", control = "", headerText, text] = useCSSVariable([
-    "--openbot-bg-native-canvas",
-    "--openbot-text-primary",
-    "--openbot-bg-control",
-    "--openbot-data-table-header-text",
-    "--openbot-data-table-text",
+    "--zopb-bg-native-canvas",
+    "--zopb-text-primary",
+    "--zopb-bg-control",
+    "--zopb-data-table-header-text",
+    "--zopb-data-table-text",
   ]).map((value) => (value === undefined ? "" : String(value)));
   const { tone } = presentation;
   const solidCard = useSolidChatFill(PLAIN_BUBBLE_SHARE);
@@ -1217,7 +1217,7 @@ export const ChatMarkdown = memo(function ChatMarkdown({
   );
   const { tokens: visibleTokens, playing } = useReplyPlayback(reveal, playback);
   const themeForeground = useThemeColor("foreground");
-  const textColor = String(useCSSVariable("--openbot-text-primary"));
+  const textColor = String(useCSSVariable("--zopb-text-primary"));
   const chipBackground = tone?.chip ?? withAlpha(textColor, "14");
   const codeColor = tone?.foreground ?? themeForeground;
   const animateTail = (streaming || playing) && animationEnabled && textReveal;

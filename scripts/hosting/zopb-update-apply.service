@@ -1,0 +1,12 @@
+[Unit]
+Description=Apply a staged Zopb update
+Before=zopb.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/Zopb/hosted/zopb-hosted-update boot
+TimeoutStartSec=15min
+
+[Install]
+WantedBy=multi-user.target

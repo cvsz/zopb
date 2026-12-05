@@ -4,7 +4,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { createServer, type Server } from "node:http";
 import { connect, createServer as createNetServer, type Socket } from "node:net";
 import { join } from "node:path";
-import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/ticket";
+import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@zopb/contracts/signal-protocol/ticket";
 import { app, BrowserWindow } from "electron";
 import { exportJWK, type JWK, SignJWT } from "jose";
 import { z } from "zod";
@@ -224,7 +224,7 @@ async function revoke(sessionId: string): Promise<number> {
   const signature = createHmac("sha256", AUTH_WEBHOOK_SECRET).update(`${timestamp}.${body}`).digest("base64url");
   const response = await fetch(`http://127.0.0.1:${signalPort}/internal/auth-events`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "OpenBot-Timestamp": timestamp, "OpenBot-Signature": signature },
+    headers: { "Content-Type": "application/json", "Zopb-Timestamp": timestamp, "Zopb-Signature": signature },
     body,
   });
   return response.status;

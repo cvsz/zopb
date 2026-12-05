@@ -1,6 +1,6 @@
 // @vitest-environment node
 
-import { TERMINAL_INPUT_LIMIT } from "@openbot/contracts/ipc";
+import { TERMINAL_INPUT_LIMIT } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { terminalIpcHandlers } from "./terminal-handlers";
@@ -20,7 +20,7 @@ vi.mock("electron", () => ({
 const MAIN_ID = 1;
 const OTHER_ID = 2;
 
-function event(senderId: number, url = "openbot-app://app/index.html") {
+function event(senderId: number, url = "zopb-app://app/index.html") {
   return { senderFrame: { url }, sender: { id: senderId } };
 }
 

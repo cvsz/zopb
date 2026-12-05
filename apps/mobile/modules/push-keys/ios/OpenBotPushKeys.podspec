@@ -1,11 +1,11 @@
 Pod::Spec.new do |s|
-  s.name           = 'OpenBotPushKeys'
+  s.name           = 'ZopbPushKeys'
   s.version        = '1.0.0'
-  s.summary        = 'Atomic writes of the OpenBot notification keys'
+  s.summary        = 'Atomic writes of the Zopb notification keys'
   s.description    = 'Replaces the notification keys file in one step, so the notification extension never reads a part of it.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
-  s.homepage       = 'https://openbot.run'
+  s.author         = 'Zopb'
+  s.homepage       = 'https://zopb.zeaz.dev'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'
   s.source         = { git: '' }

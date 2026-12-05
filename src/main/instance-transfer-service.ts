@@ -2,8 +2,8 @@ import { randomUUID } from "node:crypto";
 import { lstat, mkdir, open, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
-import { type AgentProviderId, MANAGED_SKILL_FOLDERS } from "@openbot/contracts/agent-providers";
-import { AVATAR_IMAGE_LIMITS, INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { type AgentProviderId, MANAGED_SKILL_FOLDERS } from "@zopb/contracts/agent-providers";
+import { AVATAR_IMAGE_LIMITS, INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   AGENT_IMPORT_LIMITS,
   type AgentImportPreviewAgent,
@@ -69,19 +69,19 @@ import {
   type SidebarPinKind,
   type UpdateAgentInput,
   type UpdateHostIdentityInput,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   type EventRoutine,
   type EventRoutineOwner,
   isEventRoutineTriggerInput,
   type SaveEventRoutineInput,
-} from "@openbot/contracts/ipc-events";
-import { withoutMcpAccountFragment } from "@openbot/contracts/mcp-accounts";
-import { isDynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
-import { INSTANCE_TRANSFER_REMOTE_BYTES } from "@openbot/contracts/team-protocol/instance-transfer-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
-import { copyManifestBytes, copyTail, ZIP_TAIL_BYTES, zipDirectory } from "@openbot/team-client/instance-transfer-copy";
+} from "@zopb/contracts/ipc-events";
+import { withoutMcpAccountFragment } from "@zopb/contracts/mcp-accounts";
+import { isDynamicRecord, isOneOf } from "@zopb/contracts/runtime-values";
+import { INSTANCE_TRANSFER_REMOTE_BYTES } from "@zopb/contracts/team-protocol/instance-transfer-v1";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
+import { copyManifestBytes, copyTail, ZIP_TAIL_BYTES, zipDirectory } from "@zopb/team-client/instance-transfer-copy";
 import { Cause, Deferred, Effect, Exit, Result } from "effect";
 import { Zip, ZipPassThrough, zipSync } from "fflate";
 import { isMissingFileError } from "../backend/file-errors";
@@ -168,7 +168,7 @@ const REMOTE_ARCHIVE: ArchiveLimits = {
   expandedTooLarge: sourceText("error.import.transferRemoteTooLarge"),
   invalid: sourceText("error.import.transferNotFile"),
 };
-const logger = createOpenBotLogger("instance-transfer");
+const logger = createZopbLogger("instance-transfer");
 const LOCAL_OWNER = "local";
 
 export interface MemberPreferences<Id> {
@@ -178,8 +178,8 @@ export interface MemberPreferences<Id> {
   pins: { kind: SidebarPinKind; id: Id }[];
 }
 const UPLOAD_TTL_MS = 30 * 60_000;
-const SKILL_STAGING = ".openbot/import-skills";
-const WORKSPACE_SKIPPED = [".openbot", ...MANAGED_SKILL_FOLDERS];
+const SKILL_STAGING = ".zopb/import-skills";
+const WORKSPACE_SKIPPED = [".zopb", ...MANAGED_SKILL_FOLDERS];
 const AVATAR_EXTENSIONS: Record<AvatarImageInput["mimeType"], string> = {
   "image/png": "png",
   "image/jpeg": "jpg",

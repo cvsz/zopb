@@ -1,6 +1,6 @@
-import type { AvatarMood } from "@openbot/brand/bloub-avatar-motion";
-import type { WatchSnapshot } from "@openbot/contracts/watch-protocol";
-import type { RemoteWorkspacePreferences } from "@openbot/team-client";
+import type { AvatarMood } from "@zopb/brand/bloub-avatar-motion";
+import type { WatchSnapshot } from "@zopb/contracts/watch-protocol";
+import type { RemoteWorkspacePreferences } from "@zopb/team-client";
 import * as Crypto from "expo-crypto";
 import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useCSSVariable } from "uniwind";
@@ -123,7 +123,7 @@ export function CarPlaySync(props: CarPlaySyncProps): ReactNode {
 function CarPlaySession({ servers, serversReady, agents, preferences }: CarPlaySyncProps): null {
   const text = useText();
   const { t } = text;
-  const accent = String(useCSSVariable("--openbot-accent"));
+  const accent = String(useCSSVariable("--zopb-accent"));
   const readWorkspace = useMobileWorkspaceReader();
   const actions = useMobileWorkspaceActions();
   const liveState = actions.liveState;

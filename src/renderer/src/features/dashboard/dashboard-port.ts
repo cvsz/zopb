@@ -1,12 +1,12 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface DashboardPort {
-  storage: Pick<OpenBotDesktopApi["storage"], "getDashboard" | "changeDashboard">;
+  storage: Pick<ZopbDesktopApi["storage"], "getDashboard" | "changeDashboard">;
   onDashboardChanged: (serverId: string, listener: (cards: number) => void) => () => void;
 }
 
 export function dashboardPort(): DashboardPort {
-  const api = window.openbot;
+  const api = window.zopb;
   return {
     storage: api.storage,
     onDashboardChanged: (serverId, listener) =>

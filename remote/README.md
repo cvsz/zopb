@@ -1,8 +1,8 @@
-# OpenBot Remote
+# Zopb Remote
 
 This directory holds our own control plane for WebRTC connections. The Remote API relays SDP and ICE.
 Team files, chats, commands and video never pass through the Remote API or Cloudflare. The exceptions
-are the OpenBot Slack app, the OpenBot Discord bot and the OpenBot Telegram bot: see
+are the Zopb Slack app, the Zopb Discord bot and the Zopb Telegram bot: see
 [Slack requests](#slack-requests), [Discord](#discord) and [Telegram updates](#telegram-updates).
 
 ## Flow
@@ -34,11 +34,11 @@ validation window.
 
 ## Slack requests
 
-The OpenBot Slack app sends the events and button presses of every workspace to one request URL,
-`https://hooks.openbot.run/v1/slack/events`, on every home. Signal checks Slack's signature with the app's signing
+The Zopb Slack app sends the events and button presses of every workspace to one request URL,
+`https://hooks.zopb.zeaz.dev/v1/slack/events`, on every home. Signal checks Slack's signature with the app's signing
 secret, answers Slack's `url_verification` challenge, and reads only the app ID (`api_app_id`), the
 workspace ID, and the event's type, channel type, thread and bot ID (to know whether it addresses
-OpenBot, not its text). `SLACK_SIGNING_SECRET` is a comma-separated list of `<app ID>:<signing secret>`,
+Zopb, not its text). `SLACK_SIGNING_SECRET` is a comma-separated list of `<app ID>:<signing secret>`,
 because the production and development apps share Signal. A request must name the app whose secret
 signed it, so one app's secret cannot reach the other app's hosts; a malformed value turns off only
 the Slack route. Then Signal passes the exact request body to the `ingress` socket of the host that
@@ -47,7 +47,7 @@ host does not answer in 2.5 seconds. Slack then sends the request again. For a h
 sleeps, Signal answers 200 instead (see [Sleeping hosted servers](#sleeping-hosted-servers)).
 
 An `ingress` socket names its workspaces with a Slack route ticket: an ES256 JWT with the audience
-`openbot-slack-route`, signed by the Worker with `SLACK_ROUTE_PRIVATE_JWK` (key id
+`zopb-slack-route`, signed by the Worker with `SLACK_ROUTE_PRIVATE_JWK` (key id
 `SLACK_ROUTE_KEY_ID`) for the workspaces, each with its app, that the account service links to that
 host. Its public key
 must be in the ticket JWKS that Signal loads (`REMOTE_TICKET_PUBLIC_JWKS` on the Worker, or
@@ -56,8 +56,8 @@ must be in the ticket JWKS that Signal loads (`REMOTE_TICKET_PUBLIC_JWKS` on the
 
 ## GitHub events
 
-The OpenBot GitHub App sends the events of every installation to one webhook URL,
-`https://signal.openbot.run/v1/github/events`. Signal checks GitHub's `X-Hub-Signature-256` with the
+The Zopb GitHub App sends the events of every installation to one webhook URL,
+`https://signal.zopb.zeaz.dev/v1/github/events`. Signal checks GitHub's `X-Hub-Signature-256` with the
 App's webhook secret (`GITHUB_WEBHOOK_SECRET`, at least 32 bytes), and reads only the event name, the
 delivery ID, the installation ID and the repository ID. Then it passes the exact body to the `ingress`
 socket of every host whose GitHub route names the repository, at the same time. It answers 202 when a
@@ -66,20 +66,20 @@ host did not answer. A body larger than 512 KiB gets 413. GitHub does not send a
 an event for a host that is offline is lost, and the host shows the gap in its event history.
 
 An `ingress` socket names its repositories with a GitHub route ticket: an ES256 JWT with the audience
-`openbot-github-route`, signed by the Worker with the remote ticket key, for 5 minutes. The Worker
+`zopb-github-route`, signed by the Worker with the remote ticket key, for 5 minutes. The Worker
 checks, with the host's GitHub sign-in, which of the repositories that the host's GitHub triggers watch
 the sign-in can see through an installation of the App. D1 keeps none of it. Signal does not store or
 log the body. Without `GITHUB_WEBHOOK_SECRET`, the GitHub route answers 503.
 
 ## Discord
 
-The OpenBot Discord bot is one bot for every guild that installs it. Signal holds its bot token
+The Zopb Discord bot is one bot for every guild that installs it. Signal holds its bot token
 (`DISCORD_BOT_TOKEN`) and its application ID (`DISCORD_APPLICATION_ID`). Without both, or with a
 malformed value, Discord is off: Signal logs one line without the value, keeps no Gateway
 connection, and `POST /v1/discord/api` answers 503. The remote sessions and the Slack route keep
 running.
 
-Signal asks for the privileged Message Content intent, so that OpenBot gets the text of the message
+Signal asks for the privileged Message Content intent, so that Zopb gets the text of the message
 a person replies to and of the conversation history. Turn on **Message Content Intent** in the
 Developer Portal. When Discord refuses the intent (close code 4014), Signal logs one line and connects
 without it. `DISCORD_MESSAGE_CONTENT=false` stops Signal asking for it.
@@ -95,14 +95,14 @@ still passes on only the messages that mention the bot. From the Gateway, Signal
   channel, author, the author's role IDs, text without the bot's mention, the replied message (with
   its author, text and time when a person wrote it and Discord gave its text), the Discord CDN
   addresses of the attachments and the time to the `ingress` socket of the host that the guild is linked to;
-- each press of an OpenBot button. Signal acknowledges it to Discord at once and passes it on;
+- each press of an Zopb button. Signal acknowledges it to Discord at once and passes it on;
 - the removal of the bot from a guild, which ends that guild's connection on the host.
 
 A direct message to the bot gets one fixed answer, at most once an hour for each user. Signal does not
 pass it on.
 
 An `ingress` socket names its guilds with a Discord route ticket: an ES256 JWT with the audience
-`openbot-discord-route`, signed by the Worker for the guilds that the account service links to that
+`zopb-discord-route`, signed by the Worker for the guilds that the account service links to that
 host. Its public key must be in the ticket JWKS that Signal loads, as for the Slack route ticket. The
 account service revokes a guild link through `/internal/auth-events`. After a start, Signal asks the
 account service which links are current until every older ticket has expired.
@@ -127,7 +127,7 @@ guild. So a link goes also when its host is off and the first unlink failed, or 
 
 ## Telegram updates
 
-One OpenBot bot serves every user, and only Signal has its token. `TELEGRAM_BOT_TOKENS` is a
+One Zopb bot serves every user, and only Signal has its token. `TELEGRAM_BOT_TOKENS` is a
 comma-separated list of bot tokens (`<bot ID>:<secret>`), because the production and development
 bots share Signal. `TELEGRAM_WEBHOOK_SECRET` (at least 32 bytes) is required with them: the webhook
 secret of each bot is the base64url HMAC-SHA256 of `telegram-webhook:<bot ID>` with it. A malformed
@@ -144,7 +144,7 @@ answers 200 to each signed update, also when no host holds the chat: Telegram ho
 other updates while one fails.
 
 An `ingress` socket names its chats with a Telegram route ticket: an ES256 JWT with the audience
-`openbot-telegram-route`, signed with the key of the Slack route ticket. When `ready` names the
+`zopb-telegram-route`, signed with the key of the Slack route ticket. When `ready` names the
 `telegram` capability, the host calls the Bot API through the socket (`telegram-call`). Signal
 accepts only the methods and parameters of `TelegramCallParams`, only for the chats routed to that
 socket, and returns only the reduced result. A host downloads a file from `/v1/telegram/files/<token>`
@@ -156,7 +156,7 @@ for the sealed queue of a hosted server that sleeps.
 
 All messaging platforms share one path (`src/ingress-queue.ts`). For an event whose route has no
 `ingress` socket, Signal asks the account service (`/v2/remote/route-wake`, signed), at most once a
-minute for each route. An event that addresses OpenBot starts a hosted server that sleeps. Signal
+minute for each route. An event that addresses Zopb starts a hosted server that sleeps. Signal
 then keeps the event's delivery frame, sealed with the host's queue key (`queueKey` in the `ingress`
 hello) and the host ID, for at most 10 minutes, 64 events and 192 KB for each host. When the host's
 socket holds the route again, Signal sends each kept event in order as `queued-delivery`, and keeps it
@@ -175,15 +175,15 @@ service before Signal.
 
 - Linux with Docker Engine and Docker Compose.
 - A static public IPv4 address.
-- `signal.openbot.run` and `turn.openbot.run` records in DNS only mode.
+- `signal.zopb.zeaz.dev` and `turn.zopb.zeaz.dev` records in DNS only mode.
 - Open ports TCP 443, TCP/UDP 3478, TCP 5349 and UDP 16384-65535 (the coturn relay range). With
-  ufw: `ufw allow 16384:65535/udp comment 'OpenBot TURN relay UDP'`. coturn uses host networking,
+  ufw: `ufw allow 16384:65535/udp comment 'Zopb TURN relay UDP'`. coturn uses host networking,
   so ufw applies to it. Without this rule, the firewall drops the first packets that a peer sends to
   a relay address, and relay connections become slow or fail.
-- A Cloudflare token scoped to DNS edit for the `openbot.run` zone.
+- A Cloudflare token scoped to DNS edit for the `zopb.zeaz.dev` zone.
 
-The `signal.openbot.run` and `turn.openbot.run` records must be in **DNS only** mode. Do not enable the
-Cloudflare proxy for them. `api.openbot.run` stays a Cloudflare Worker.
+The `signal.zopb.zeaz.dev` and `turn.zopb.zeaz.dev` records must be in **DNS only** mode. Do not enable the
+Cloudflare proxy for them. `api.zopb.zeaz.dev` stays a Cloudflare Worker.
 
 If you already run a reverse proxy on port `443`, set `REMOTE_SIGNAL_BIND_ADDRESS=127.0.0.1`,
 `REMOTE_SIGNAL_PUBLIC_PORT=8081`, `REMOTE_SIGNAL_PORT=8081` and `REMOTE_TLS_DISABLED=true`. The reverse proxy
@@ -225,7 +225,7 @@ the source addresses `127.0.0.2` to `127.0.0.5` (`split_clients` and `proxy_bind
 Docker proxy opens a second hop from one address to the container, and `proxy_bind` does not change
 that hop. Count both hops with `ss -tanH state established '( dport = :8081 )' | wc -l`.
 
-When a hop is near the limit, make the port range larger in `/etc/sysctl.d/90-openbot-signal.conf`.
+When a hop is near the limit, make the port range larger in `/etc/sysctl.d/90-zopb-signal.conf`.
 Keep the start above the fixed ports of the machine, and reserve each TCP port that a service on the
 machine listens on in the new range (`ss -ltnH`), also the ports of stopped containers. For example,
 on `signal1`:
@@ -235,7 +235,7 @@ net.ipv4.ip_local_port_range = 10000 65535
 net.ipv4.ip_local_reserved_ports = 11211,18123,45432
 ```
 
-Apply only this file with `sudo sysctl -p /etc/sysctl.d/90-openbot-signal.conf`. Do not use
+Apply only this file with `sudo sysctl -p /etc/sysctl.d/90-zopb-signal.conf`. Do not use
 `sysctl --system`: it applies all files again and can undo settings made at run time. To roll back,
 set `net.ipv4.ip_local_port_range = 32768 60999` and an empty `ip_local_reserved_ports`, then delete
 the file. The coturn relay range (16384-65535) already shares ports with the default range; coturn
@@ -244,27 +244,27 @@ tries another port when one is in use.
 For capacity, idle Signal sockets use about 14 MB of memory for each 1,000 sockets. The first limit
 is CPU: Bun runs Signal on one thread, so measure the CPU of the process over 60 s
 (`/proc/<pid>/stat`). Count the sockets from the file descriptors of the process, not from
-`openbot_remote_peer_connections`, which counts peers.
+`zopb_remote_peer_connections`, which counts peers.
 
 Before you reload Nginx with `proxy_bind`, make sure that Signal accepts a connection from another
 loopback address: `curl -fsS --interface 127.0.0.2 http://127.0.0.1:8081/health/live` (use the
 Signal port of the machine).
 
-The configurations in `nginx/signal.openbot.run.conf` and `nginx/hooks.openbot.run.conf` use the certificate
-from the ACME volume. `hooks.openbot.run` needs its name in `ACME_EXTRA_DOMAINS` (see
+The configurations in `nginx/signal.zopb.zeaz.dev.conf` and `nginx/hooks.zopb.zeaz.dev.conf` use the certificate
+from the ACME volume. `hooks.zopb.zeaz.dev` needs its name in `ACME_EXTRA_DOMAINS` (see
 [Hooks name](../docs/remote-session-deployment.md#hooks-name)). Install
-`openbot-remote-nginx-reload.path` and `openbot-remote-nginx-reload.service` into `/etc/systemd/system/` as
-well, and `openbot-remote-cert-changed` into `/usr/local/sbin/`. The unit reloads Nginx after the
+`zopb-remote-nginx-reload.path` and `zopb-remote-nginx-reload.service` into `/etc/systemd/system/` as
+well, and `zopb-remote-cert-changed` into `/usr/local/sbin/`. The unit reloads Nginx after the
 certificate is renewed. The ACME container sets the group and mode of the certificate every 12 hours,
 and this starts the path unit also when the certificate did not change. The script compares the
 certificate with the one of the last reload, so that the unit reloads Nginx only for a new certificate:
 
 ```sh
-sudo install -m 755 remote/nginx/openbot-remote-cert-changed /usr/local/sbin/
-sudo cp remote/nginx/openbot-remote-nginx-reload.* /etc/systemd/system/
-sudo /usr/local/sbin/openbot-remote-cert-changed --record
+sudo install -m 755 remote/nginx/zopb-remote-cert-changed /usr/local/sbin/
+sudo cp remote/nginx/zopb-remote-nginx-reload.* /etc/systemd/system/
+sudo /usr/local/sbin/zopb-remote-cert-changed --record
 sudo systemctl daemon-reload
-sudo systemctl enable --now openbot-remote-nginx-reload.path
+sudo systemctl enable --now zopb-remote-nginx-reload.path
 ```
 
 Production secrets are stored in the tracked `.env.production` file as encrypted Dotenvx values.
@@ -310,10 +310,10 @@ These settings are optional:
 ## Two Signal machines
 
 Two Signal machines can run at the same time. Each machine has its own name, and one more name, the
-entry (`signal.openbot.run`), goes to one of them. Set these on each machine:
+entry (`signal.zopb.zeaz.dev`), goes to one of them. Set these on each machine:
 
 - `SIGNAL_ID`: the name of this machine in the `signal` ticket claim, `^[a-z0-9-]{1,32}$`.
-- `SIGNAL_ENTRY_HOST`: the entry name, for example `signal.openbot.run`.
+- `SIGNAL_ENTRY_HOST`: the entry name, for example `signal.zopb.zeaz.dev`.
 - `SIGNAL_PUBLIC_IPV4`: the public IPv4 address of this machine.
 
 Set `SIGNAL_ENTRY_HOST` and `SIGNAL_PUBLIC_IPV4` together, or Signal does not start. Without them, the
@@ -340,13 +340,13 @@ the entry:
   again when the machine becomes the entry again.
 
 Set the GitHub and webhook URLs to the entry name. Set `TELEGRAM_WEBHOOK_ORIGIN` and the Slack request
-URL to `https://hooks.openbot.run`: each home sends the request to the home of the `ingress` socket.
+URL to `https://hooks.zopb.zeaz.dev`: each home sends the request to the home of the `ingress` socket.
 
 On failover, the entry name moves. With it move the bots (Slack, Telegram, Discord, GitHub, webhooks), the
 `ingress` sockets, and the hosts and clients whose tickets have no `signal` claim. A peer whose ticket
 names a machine stays on that machine, and needs a new ticket to move.
 
-`/metrics` shows `openbot_remote_signal_entry{signal="<SIGNAL_ID>"}`: 1 while this machine is the entry,
+`/metrics` shows `zopb_remote_signal_entry{signal="<SIGNAL_ID>"}`: 1 while this machine is the entry,
 0 when it is not. Without the entry rule the metric is absent. The health routes answer 200 on both machines.
 
 ## TURN relays
@@ -361,7 +361,7 @@ not allocate, because it is full or does not answer, gets no new peers until it 
 no relay allocates, Signal gives all of them. When a relay stops under a connected client, the client
 loses its path, opens a new Signal socket (`recoverPath` in `team-webrtc.ts`), gets the relay that
 Signal picks then, and restarts ICE. `/metrics` shows the last probe of each
-relay as `openbot_remote_turn_relay_available{host="<relay>"}`. `/health/turn` still reports only the
+relay as `zopb_remote_turn_relay_available{host="<relay>"}`. `/health/turn` still reports only the
 relay of `TURN_HOST`; the Signal on the machine of each other relay reports that relay.
 
 Each allocation uses one UDP port of the relay range (`min-port` to `max-port` in
@@ -378,7 +378,7 @@ relay became full. Use `/health/turn` (503 `turn_full`) or `turn_total_allocatio
 After a coturn restart, about 10 minutes of `check_stun_auth: Cannot find credentials` lines is
 normal: direct paths that stay keep the expired credentials of their last gathering.
 
-Production uses `turn2.openbot.run` on the second Signal machine as the second relay; see
+Production uses `turn2.zopb.zeaz.dev` on the second Signal machine as the second relay; see
 [the deployment procedure](../docs/remote-session-deployment.md#second-signal-machine).
 
 ## TURN on port 443
@@ -388,16 +388,16 @@ URLs on 3478 and 5349 fail, and a connection that needs a relay fails with `webr
 `TURN_TLS_PORT=443` makes Signal give `turns:<relay>:443` in place of `turns:<relay>:5349`. The number
 of URLs, and so of allocations, does not change. The default stays 5349.
 
-The remote desktop streamer on the host uses the same three URLs. It builds with the OpenBot patch of
-webrtc-rs (`vendor/remote-desktop/patches/webrtc-rs-0.17.1-openbot.patch`), which adds TURN over TCP
+The remote desktop streamer on the host uses the same three URLs. It builds with the Zopb patch of
+webrtc-rs (`vendor/remote-desktop/patches/webrtc-rs-0.17.1-zopb.patch`), which adds TURN over TCP
 and TLS. It makes one allocation for each URL. Before this patch it used only the UDP URL, so a host
 on a network that blocks UDP to the relay had no relay for its screen.
 
 Signal gives one port for all its relays, so set 443 only when the machine of each relay in
 `TURN_HOST` and `TURN_EXTRA_HOSTS` has this setup:
 
-1. `apt install libnginx-mod-stream`. Copy `nginx/openbot-remote-stream.conf` to `/etc/nginx/` and add
-   `include /etc/nginx/openbot-remote-stream.conf;` to `/etc/nginx/nginx.conf`, at the top level, after
+1. `apt install libnginx-mod-stream`. Copy `nginx/zopb-remote-stream.conf` to `/etc/nginx/` and add
+   `include /etc/nginx/zopb-remote-stream.conf;` to `/etc/nginx/nginx.conf`, at the top level, after
    the `modules-enabled` include.
 
    Each Signal socket now uses 4 nginx connections in place of 2: the stream accept, the hop to
@@ -432,8 +432,8 @@ Signal gives one port for all its relays, so set 443 only when the machine of ea
    from a checkout of the release:
 
    ```sh
-   slot=$(docker ps --format '{{.Names}}' | grep -E '^openbot-remote-remote-api-(blue|green)-1$' | head -1)
-   docker exec -i "$slot" sh -c 'cd /app/remote/api && bun -e "$(cat)" turn-<home>.openbot.run 443' < remote/scripts/turn-tls-probe.ts
+   slot=$(docker ps --format '{{.Names}}' | grep -E '^zopb-remote-remote-api-(blue|green)-1$' | head -1)
+   docker exec -i "$slot" sh -c 'cd /app/remote/api && bun -e "$(cat)" turn-<home>.zopb.zeaz.dev 443' < remote/scripts/turn-tls-probe.ts
    ```
 
    It sends the relay name as SNI and makes one allocation. Then it sends data through the relay to a
@@ -442,11 +442,11 @@ Signal gives one port for all its relays, so set 443 only when the machine of ea
    prove that peers can reach the relay. The optional third argument is the address to connect to, when
    it is not the relay name. `bun -e` puts the arguments right after `bun`, and the probe reads them
    from there.
-5. Set `TURN_TLS_PORT=443` in `/opt/openbot/remote/.env.production` and run `remote/scripts/signal-handoff.sh`.
+5. Set `TURN_TLS_PORT=443` in `/opt/zopb/remote/.env.production` and run `remote/scripts/signal-handoff.sh`.
    The new slot reads the file; the old slot keeps its sockets until the handoff moves them.
 
 The stream reads only the server name (SNI) of each TLS connection and does not decrypt it, so it adds
-almost no CPU. A `turn*.openbot.run` name goes to coturn; every other name goes to the HTTPS servers on
+almost no CPU. A `turn*.zopb.zeaz.dev` name goes to coturn; every other name goes to the HTTPS servers on
 `127.0.0.1:8444`. Thus no HTTPS server on the machine can keep a `listen 443`. Each proxied connection
 uses two nginx connections, and a TURN one uses three, so check `worker_connections` (see "Production
 requirements"). The stream keeps an idle connection for 1 day, because a Signal WebSocket can stay open
@@ -478,7 +478,7 @@ on the Signal server: a desktop environment does not change it.
 This also applies when the old client socket waits for its host to reconnect. Token signing finishes
 before Signal admits the new socket, so concurrent reconnects do not hold extra account slots.
 
-Production deployments keep `/opt/openbot/remote/.env.production`. A value in that file overrides
+Production deployments keep `/opt/zopb/remote/.env.production`. A value in that file overrides
 the default, even when a release changes the repository's environment file. Check the running
 container's effective limit after a configuration change and Signal restart.
 

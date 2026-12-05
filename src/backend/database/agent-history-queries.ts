@@ -7,7 +7,7 @@ import {
   isConversationTurnTrace,
   NO_ANSWER_NOTICE_ITEM_TYPE,
   TURN_FAILURE_NOTICE_ITEM_TYPE,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import { ORDER_KEY_COLUMNS, ORDER_KEY_DESC, ORDERED_THREAD_MESSAGES } from "./conversation-queries";
 import type { DatabaseCore } from "./database-core";
 import {

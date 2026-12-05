@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { sortConversationMessages } from "@zopb/contracts/conversation-order";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type {
   AgentEvent,
   AgentSummary,
@@ -19,17 +19,17 @@ import type {
   TestRoutineInput,
   UpdateRoutineInput,
   WorkflowRunSource,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   ROUTINE_MISSED_COUNT_LIMIT,
   routineConversationEventItemType,
   routineRunConversationEventItemType,
-} from "@openbot/contracts/ipc";
-import type { EventRoutine } from "@openbot/contracts/ipc-events";
-import { type DynamicRecord, isBoolean } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
-import { collapseMissedOccurrences, RoutineInputError } from "@openbot/team-client/routine-schedule";
+} from "@zopb/contracts/ipc";
+import type { EventRoutine } from "@zopb/contracts/ipc-events";
+import { type DynamicRecord, isBoolean } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, redactText } from "@zopb/logging";
+import { collapseMissedOccurrences, RoutineInputError } from "@zopb/team-client/routine-schedule";
 import { Effect, Schema } from "effect";
 import { AgentRoutineStore } from "../agent-routine-store";
 import type { AgentStore } from "../agent-store";
@@ -57,9 +57,9 @@ import { failedRunReason, routineStatusForDelivery, type SkippedRoutineRuns } fr
 import { quietRoutineRun } from "./routine-quiet-runs";
 import {
   localTimezone,
-  type OpenBotToolResponse,
-  openBotToolFailure,
-  openBotToolResult,
+  type ZopbToolResponse,
+  zopbToolFailure,
+  zopbToolResult,
   ROUTINE_LIST_TRUNCATION_NOTE,
   routineListInstruction,
   routineToolAgentId,
@@ -108,17 +108,17 @@ export interface RoutineHooks {
   routineDeleted(agentId: string, routineId: string): Effect.Effect<void>;
 }
 
-const logger = createOpenBotLogger("routine-scheduler");
+const logger = createZopbLogger("routine-scheduler");
 
 const DELIVERY_TIMEZONE_LIMIT = 10_000;
 const LONG_PROMPT_CACHE_MS = 60 * 60_000;
 const SKIPPED_WITHOUT_KNOWN_CAUSE =
-  "Skipped: OpenBot did not start the routine at the scheduled time. OpenBot does not know why.";
+  "Skipped: Zopb did not start the routine at the scheduled time. Zopb does not know why.";
 const QUEUED_RUN_REASONS: Record<string, string> = {
   "active-turn": "Waiting: another turn still runs in the same chat. This run starts when that turn ends.",
-  "provider-start": "Waiting: the provider did not start a new chat in time. OpenBot tries again later.",
+  "provider-start": "Waiting: the provider did not start a new chat in time. Zopb tries again later.",
   "usage-limit": "Waiting: the provider usage limit is reached. This run starts when the limit resets.",
-  "sign-in": "Waiting: the provider needs sign-in on the computer that runs OpenBot. This run starts after sign-in.",
+  "sign-in": "Waiting: the provider needs sign-in on the computer that runs Zopb. This run starts after sign-in.",
 };
 
 function queuedRunReason(hold: string): string {
@@ -382,7 +382,7 @@ export class RoutineScheduler implements RoutineDueSource {
     try {
       this.#routines.markPausedByRun(routineId, { scheduledFor });
     } catch (error) {
-      logger.warn("OpenBot could not keep why a run paused its routine.", {
+      logger.warn("Zopb could not keep why a run paused its routine.", {
         error: error instanceof Error ? error.message : String(error),
       });
       return;
@@ -638,12 +638,12 @@ export class RoutineScheduler implements RoutineDueSource {
     params: DynamicToolCallParams,
     senderAgentId: string,
     requestedByPerson: () => boolean,
-  ): Effect.Effect<OpenBotToolResponse | null, RoutineOperationFailed> {
+  ): Effect.Effect<ZopbToolResponse | null, RoutineOperationFailed> {
     return this.#handleTool(params, senderAgentId, requestedByPerson).pipe(
       Effect.catchDefect((cause) => Effect.fail(new RoutineOperationFailed({ cause }))),
       Effect.catch((failure) =>
         failure.cause instanceof RoutineInputError
-          ? Effect.succeed(openBotToolFailure(failure.cause.message))
+          ? Effect.succeed(zopbToolFailure(failure.cause.message))
           : Effect.fail(failure),
       ),
     );
@@ -691,7 +691,7 @@ export class RoutineScheduler implements RoutineDueSource {
           ...(onlyId === null ? routineListInstruction(routine.instruction) : {}),
           lastRun: this.#lastRun(agentId, routine.id),
         }));
-      return openBotToolResult({
+      return zopbToolResult({
         routines,
         ...(routines.some((routine) => "instructionTruncated" in routine)
           ? { truncatedInstructions: ROUTINE_LIST_TRUNCATION_NOTE }
@@ -755,7 +755,7 @@ export class RoutineScheduler implements RoutineDueSource {
         },
         this.#toolMutationOptions(agentId, senderAgentId, params),
       );
-      return openBotToolResult(routine);
+      return zopbToolResult(routine);
     }
 
     if (params.tool === CREATE_WEBHOOK_ROUTINE_TOOL) {
@@ -785,7 +785,7 @@ export class RoutineScheduler implements RoutineDueSource {
       });
       const turnId = agentId === senderAgentId ? params.turnId : undefined;
       const recorded = this.#recordWebhookEvent(agentId, "created", routine, turnId);
-      return openBotToolResult(webhookRoutineToolResult(routine, recorded && turnId !== undefined));
+      return zopbToolResult(webhookRoutineToolResult(routine, recorded && turnId !== undefined));
     }
 
     if (params.tool === UPDATE_WEBHOOK_ROUTINE_TOOL) {
@@ -833,7 +833,7 @@ export class RoutineScheduler implements RoutineDueSource {
       });
       const turnId = agentId === senderAgentId ? params.turnId : undefined;
       const recorded = this.#recordWebhookEvent(agentId, "updated", routine, turnId);
-      return openBotToolResult(webhookRoutineToolResult(routine, recorded && turnId !== undefined, true));
+      return zopbToolResult(webhookRoutineToolResult(routine, recorded && turnId !== undefined, true));
     }
 
     if (params.tool === "update_routine") {
@@ -881,7 +881,7 @@ export class RoutineScheduler implements RoutineDueSource {
       if (this.#requireToolRoutine(input.agentId, input.routineId).trigger.kind === "webhook") {
         throw new RoutineInputError(`Routine ${input.routineId} is a webhook routine. Use update_webhook_routine.`);
       }
-      return openBotToolResult(this.update(input, this.#toolMutationOptions(input.agentId, senderAgentId, params)));
+      return zopbToolResult(this.update(input, this.#toolMutationOptions(input.agentId, senderAgentId, params)));
     }
 
     if (params.tool === "delete_routine") {
@@ -898,7 +898,7 @@ export class RoutineScheduler implements RoutineDueSource {
       } else {
         yield* this.delete({ agentId, routineId }, agentId === senderAgentId ? { turnId: params.turnId } : {});
       }
-      return openBotToolResult({ deleted: true, agentId, routineId });
+      return zopbToolResult({ deleted: true, agentId, routineId });
     }
 
     if (params.tool === "test_routine") {
@@ -915,7 +915,7 @@ export class RoutineScheduler implements RoutineDueSource {
           `Routine ${routineId} is a webhook routine. Only the user tests it, in Routines settings. Tell the user to do it there.`,
         );
       }
-      return openBotToolResult(yield* this.test({ agentId, routineId }));
+      return zopbToolResult(yield* this.test({ agentId, routineId }));
     }
 
     return null;
@@ -1416,7 +1416,7 @@ export class RoutineScheduler implements RoutineDueSource {
     if (!webhooks) throw new RoutineInputError("This server cannot create webhook routines.");
     if (!requestedByPerson()) {
       throw new RoutineInputError(
-        "Only a person's message, in your OpenBot chat or a thread they opened, can create, change or delete a webhook routine. Ask the user to request it there.",
+        "Only a person's message, in your Zopb chat or a thread they opened, can create, change or delete a webhook routine. Ask the user to request it there.",
       );
     }
     return webhooks;

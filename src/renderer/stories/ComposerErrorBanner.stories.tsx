@@ -1,6 +1,6 @@
-import { Button } from "@openbot/ui";
-import { ComposerErrorBanner } from "@openbot/ui/features/conversation/ComposerErrorBanner";
-import { ComposerUsageLimitNotice } from "@openbot/ui/features/conversation/ComposerNotice";
+import { Button } from "@zopb/ui";
+import { ComposerErrorBanner } from "@zopb/ui/features/conversation/ComposerErrorBanner";
+import { ComposerUsageLimitNotice } from "@zopb/ui/features/conversation/ComposerNotice";
 import type { JSX } from "@solidjs/web";
 import { createSignal, Show } from "solid-js";
 import { fn } from "storybook/test";

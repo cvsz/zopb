@@ -6,23 +6,23 @@ import { createServer, type IncomingMessage, type Server } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { networkInterfaces } from "node:os";
 import { resolve } from "node:path";
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
+import { decodeSignalServerMessage } from "@zopb/contracts/signal-protocol/decode";
 import {
   SIGNAL_GO_AWAY_CAPABILITY,
   SIGNAL_RESUME_FROM_CAPABILITY,
   type SignalServerMessage,
-} from "@openbot/contracts/signal-protocol/messages";
-import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/ticket";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/signal-protocol/messages";
+import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@zopb/contracts/signal-protocol/ticket";
+import { createZopbLogger } from "@zopb/logging";
 import { exportJWK, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/signal-cross-home");
+const OUT = resolve(ROOT, ".zopb-build/signal-cross-home");
 const WAIT_MS = 15_000;
 const RETRY_MS = 200;
 const GO_AWAY_WITHIN_MS = 1_000;
 
-const logger = createOpenBotLogger("signal-cross-home-e2e");
+const logger = createZopbLogger("signal-cross-home-e2e");
 
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");
@@ -172,9 +172,9 @@ const validateCalls: string[] = [];
 function startControlPlane(port: number): Promise<Server> {
   const server = createServer(async (request, response) => {
     const body = await readBody(request);
-    const timestamp = String(request.headers["openbot-timestamp"] ?? "");
+    const timestamp = String(request.headers["zopb-timestamp"] ?? "");
     const signed =
-      String(request.headers["openbot-signature"] ?? "") === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`);
+      String(request.headers["zopb-signature"] ?? "") === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`);
     const path = request.url ?? "";
     const payload = body ? JSON.parse(body) : {};
     const answer = (status: number, value?: unknown) => {
@@ -620,8 +620,8 @@ async function postAuthEvent(home: Home, event: SessionEndedEvent | MembershipRe
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "OpenBot-Timestamp": timestamp,
-      "OpenBot-Signature": hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
+      "Zopb-Timestamp": timestamp,
+      "Zopb-Signature": hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
     },
     body,
   });
@@ -822,8 +822,8 @@ try {
 
   await check("go-away moves hosts and clients to the other home with no failed open", async () => {
     const failuresBefore =
-      (await metric(homeA, "openbot_remote_auth_failures_total")) +
-      (await metric(homeB, "openbot_remote_auth_failures_total"));
+      (await metric(homeA, "zopb_remote_auth_failures_total")) +
+      (await metric(homeB, "zopb_remote_auth_failures_total"));
     const capable = hosts.filter((host) => host.goAway && homeOf(host.url) === "b");
     const followers = clients.filter(
       (client) => client.goAway && !client.ended && capable.some((host) => host.hostId === client.hostId),
@@ -866,8 +866,8 @@ try {
       expect(onA.length > 0 && onA.every((entry) => entry.resumed), `peer-ready on a: ${JSON.stringify(onA)}`);
     }
     const failuresAfter =
-      (await metric(homeA, "openbot_remote_auth_failures_total")) +
-      (await metric(homeB, "openbot_remote_auth_failures_total"));
+      (await metric(homeA, "zopb_remote_auth_failures_total")) +
+      (await metric(homeB, "zopb_remote_auth_failures_total"));
     expect(failuresAfter === failuresBefore, `auth failures ${failuresBefore} -> ${failuresAfter}`);
     return `${JSON.stringify(summary)}; ${capable.length} hosts and ${followers.length} clients on a; failed opens 0; auth failures unchanged; kept peers resumed`;
   });
@@ -1059,5 +1059,5 @@ const report = {
   skipped,
 };
 writeFileSync(resolve(OUT, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
-logger.info(`Wrote .openbot-build/signal-cross-home/report.json: ${report.passed} passed, ${report.failed} failed.`);
+logger.info(`Wrote .zopb-build/signal-cross-home/report.json: ${report.passed} passed, ${report.failed} failed.`);
 process.exit(failed.length === 0 ? 0 : 1);

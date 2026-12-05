@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
+import type { McpServerConfig } from "@zopb/contracts/ipc";
 import { AcpAgentClient } from "../src/backend/acp-client";
 import {
   type AcpFlavor,
@@ -12,7 +12,7 @@ import {
   MISTRAL_ACP_FLAVOR,
 } from "../src/backend/acp-flavor";
 import { ANTIGRAVITY_ACP_FLAVOR } from "../src/backend/acp-flavor-antigravity";
-import { openBotTool, toolActivity, toolUsage, toThreadItem } from "../src/backend/agent/thread-items";
+import { zopbTool, toolActivity, toolUsage, toThreadItem } from "../src/backend/agent/thread-items";
 import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {
@@ -24,33 +24,33 @@ import {
 } from "../src/backend/protocol";
 import { installFakeAgent, readJsonl, runTurn, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/acp-workspace-bridge-tools-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/acp-workspace-bridge-tools-e2e");
 
 const BRIDGE_CALLS = [
-  { toolCallId: "agy-title", title: "Run mcp_openbot_send_message", kind: "other" },
-  { toolCallId: "agy-browser-title", title: "Run mcp_openbot_browser_open?", kind: "other" },
+  { toolCallId: "agy-title", title: "Run mcp_zopb_send_message", kind: "other" },
+  { toolCallId: "agy-browser-title", title: "Run mcp_zopb_browser_open?", kind: "other" },
   {
     toolCallId: "agy-server-name",
     title: "MCP Tool send_message",
     kind: "execute",
-    rawInput: { ServerName: "openbot", ToolName: "send_message" },
+    rawInput: { ServerName: "zopb", ToolName: "send_message" },
   },
-  { toolCallId: "grok-title", title: "openbot__send_message", kind: "other" },
+  { toolCallId: "grok-title", title: "zopb__send_message", kind: "other" },
   {
     toolCallId: "agy-meta-call",
     title: "MCP Tool tool_call",
     kind: "execute",
-    rawInput: { ServerName: "openbot", ToolName: "tool_call", Arguments: { name: "openbot.send_message" } },
+    rawInput: { ServerName: "zopb", ToolName: "tool_call", Arguments: { name: "zopb.send_message" } },
   },
 ];
 
 const CONFINED_COMMANDS = [
-  { toolCallId: "title-command", title: "Run mcp_openbot_send_message", kind: "execute" },
+  { toolCallId: "title-command", title: "Run mcp_zopb_send_message", kind: "execute" },
   {
     toolCallId: "command-line",
-    title: "Run mcp_openbot_send_message",
+    title: "Run mcp_zopb_send_message",
     kind: "execute",
-    rawInput: { CommandLine: "Run mcp_openbot_send_message" },
+    rawInput: { CommandLine: "Run mcp_zopb_send_message" },
   },
   { toolCallId: "shell", title: "ls attachments", kind: "execute" },
 ];
@@ -68,19 +68,19 @@ const OTHER_CALLS = [
     toolCallId: "unknown-tool",
     title: "MCP Tool delete_everything",
     kind: "execute",
-    rawInput: { ServerName: "openbot", ToolName: "delete_everything" },
+    rawInput: { ServerName: "zopb", ToolName: "delete_everything" },
   },
   {
     toolCallId: "server-name-edit",
     title: "Edit notes.md",
     kind: "edit",
-    rawInput: { TargetFile: "/tmp/notes.md", ServerName: "openbot", ToolName: "send_message" },
+    rawInput: { TargetFile: "/tmp/notes.md", ServerName: "zopb", ToolName: "send_message" },
   },
   {
     toolCallId: "server-name-command-line",
     title: "MCP Tool send_message",
     kind: "execute",
-    rawInput: { ServerName: "openbot", ToolName: "send_message", CommandLine: "rm -rf build" },
+    rawInput: { ServerName: "zopb", ToolName: "send_message", CommandLine: "rm -rf build" },
   },
 ];
 
@@ -96,7 +96,7 @@ const KIMI_CALLS = [
     rawInput: { command: "ls attachments" },
     idOnlyPermission: true,
   },
-  { toolCallId: "kimi-openbot-tool", title: "mcp__openbot__send_message", kind: "other", idOnlyPermission: true },
+  { toolCallId: "kimi-zopb-tool", title: "mcp__zopb__send_message", kind: "other", idOnlyPermission: true },
   {
     toolCallId: "kimi-write",
     title: "Write",
@@ -109,10 +109,10 @@ const KIMI_CALLS = [
 
 const KIMI_CLI_CARDLESS_CALLS = [
   { toolCallId: "kimi-cli-shell", title: "Shell: ls -1", idOnlyPermission: true },
-  { toolCallId: "kimi-cli-openbot-tool", title: 'send_message: {"text": "Review done"}', idOnlyPermission: true },
+  { toolCallId: "kimi-cli-zopb-tool", title: 'send_message: {"text": "Review done"}', idOnlyPermission: true },
   {
     toolCallId: "kimi-cli-tool-call",
-    title: 'tool_call: {"name": "openbot.channel_result", "arguments": {"text": "Done"}}',
+    title: 'tool_call: {"name": "zopb.channel_result", "arguments": {"text": "Done"}}',
     idOnlyPermission: true,
   },
 ];
@@ -140,15 +140,15 @@ const USER_MCP_SERVER: McpServerConfig = {
 };
 
 const MISTRAL_BRIDGE_CALLS = [
-  { toolCallId: "vibe-browser", title: "mcp_openbot_browser.open", kind: "other", untitledPermission: true },
-  { toolCallId: "vibe-openbot", title: "mcp_openbot.send_message", kind: "other", untitledPermission: true },
+  { toolCallId: "vibe-browser", title: "mcp_zopb_browser.open", kind: "other", untitledPermission: true },
+  { toolCallId: "vibe-zopb", title: "mcp_zopb.send_message", kind: "other", untitledPermission: true },
 ];
 
 const MISTRAL_OTHER_CALLS = [
-  { toolCallId: "vibe-longer-tool", title: "mcp_openbot_browser.open_extra", kind: "other", untitledPermission: true },
-  { toolCallId: "vibe-other-server", title: "mcp_openbot_browser_other.open", kind: "other", untitledPermission: true },
+  { toolCallId: "vibe-longer-tool", title: "mcp_zopb_browser.open_extra", kind: "other", untitledPermission: true },
+  { toolCallId: "vibe-other-server", title: "mcp_zopb_browser_other.open", kind: "other", untitledPermission: true },
   { toolCallId: "vibe-github", title: "mcp_github.create_issue", kind: "other", untitledPermission: true },
-  { toolCallId: "vibe-edit", title: "mcp_openbot.send_message", kind: "edit", untitledPermission: true },
+  { toolCallId: "vibe-edit", title: "mcp_zopb.send_message", kind: "edit", untitledPermission: true },
 ];
 
 const bridgeIds = new Set(BRIDGE_CALLS.map((call) => call.toolCallId));
@@ -156,8 +156,8 @@ const bridgeIds = new Set(BRIDGE_CALLS.map((call) => call.toolCallId));
 const DYNAMIC_TOOLS = [
   {
     type: "namespace",
-    name: "openbot",
-    description: "OpenBot tools",
+    name: "zopb",
+    description: "Zopb tools",
     tools: [
       { type: "function", name: "send_message", description: "Send a message", inputSchema: { type: "object" } },
       { type: "function", name: "tool_call", description: "Call a tool", inputSchema: { type: "object" } },
@@ -165,8 +165,8 @@ const DYNAMIC_TOOLS = [
   },
   {
     type: "namespace",
-    name: "openbot_browser",
-    description: "OpenBot browser",
+    name: "zopb_browser",
+    description: "Zopb browser",
     tools: [{ type: "function", name: "open", description: "Open a page", inputSchema: { type: "object" } }],
   },
 ];
@@ -194,7 +194,7 @@ interface Report {
   failure?: string;
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-acp-workspace-bridge-tools-e2e-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-acp-workspace-bridge-tools-e2e-"));
 process.env.GEMINI_HOME = join(root, "gemini");
 const report: Report = { passed: false };
 const clients: AgentClient[] = [];
@@ -268,7 +268,7 @@ try {
   assert.deepEqual(
     confined.cards,
     OTHER_CALLS.map((call) => call.title),
-    "Only the requests that are not OpenBot tools or sandboxed commands show a card.",
+    "Only the requests that are not Zopb tools or sandboxed commands show a card.",
   );
 
   const unconfined = await run("unconfined", false);
@@ -283,7 +283,7 @@ try {
   assert.deepEqual(
     unconfined.cards,
     [...CONFINED_COMMANDS, ...OTHER_CALLS].map((call) => call.title),
-    "Without Workspace only, OpenBot tools run without a card, and commands and other tools keep their card.",
+    "Without Workspace only, Zopb tools run without a card, and commands and other tools keep their card.",
   );
 
   const readAs = {
@@ -293,11 +293,11 @@ try {
   for (const [toolCallId, tool] of Object.entries(readAs)) {
     const item = unconfined.items[toolCallId];
     assert.ok(item, `${toolCallId} has a tool item.`);
-    assert.equal(openBotTool(item), tool, `${toolCallId} is read as the OpenBot tool ${tool}.`);
+    assert.equal(zopbTool(item), tool, `${toolCallId} is read as the Zopb tool ${tool}.`);
     assert.deepEqual(
       toolUsage(item),
-      { kind: "mcp", server: "openbot", tool, failed: false },
-      `${toolCallId} counts as an OpenBot MCP call, not a command.`,
+      { kind: "mcp", server: "zopb", tool, failed: false },
+      `${toolCallId} counts as an Zopb MCP call, not a command.`,
     );
   }
   const browserItem = unconfined.items["agy-browser-title"];
@@ -305,10 +305,10 @@ try {
   assert.equal(toolActivity(browserItem, false), "browsing", "A running Gemini browser call shows as browsing.");
   const metaCall = unconfined.items["agy-meta-call"];
   assert.ok(metaCall, "The tool_call call has a tool item.");
-  assert.equal(openBotTool(metaCall), "send_message", "A Gemini tool_call reads the OpenBot tool that it calls.");
+  assert.equal(zopbTool(metaCall), "send_message", "A Gemini tool_call reads the Zopb tool that it calls.");
   const shell = unconfined.items.shell;
   assert.ok(shell, "The shell call has a tool item.");
-  assert.equal(openBotTool(shell), null, "A shell command is not read as an OpenBot tool.");
+  assert.equal(zopbTool(shell), null, "A shell command is not read as an Zopb tool.");
 
   const otherUnconfined = await run("other-flavor-unconfined", false, DEFAULT_ACP_FLAVOR);
   report.otherUnconfined = otherUnconfined;
@@ -335,7 +335,7 @@ try {
   report.kimi = kimi;
   assert.equal(kimi.status, "completed", "The confined Kimi turn completes.");
   assert.equal(kimi.outcomes["kimi-bash"], "allow", "A Kimi command runs in the sandbox without a card.");
-  assert.equal(kimi.outcomes["kimi-openbot-tool"], "allow", "A Kimi call of an OpenBot tool runs without a card.");
+  assert.equal(kimi.outcomes["kimi-zopb-tool"], "allow", "A Kimi call of an Zopb tool runs without a card.");
   assert.deepEqual(
     kimi.requests,
     [
@@ -358,7 +358,7 @@ try {
   assert.deepEqual(
     kimiCli.cards,
     KIMI_CLI_CARD_CALLS.map((call) => call.title),
-    "Only Kimi CLI 1.x file changes and tools that are not OpenBot tools show a card.",
+    "Only Kimi CLI 1.x file changes and tools that are not Zopb tools show a card.",
   );
 
   const kimiCliWithServer = await run("kimi-cli-server", true, KIMI_CLI_ACP_FLAVOR, KIMI_CLI_CALLS, [USER_MCP_SERVER]);

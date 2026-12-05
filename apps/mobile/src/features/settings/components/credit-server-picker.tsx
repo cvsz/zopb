@@ -1,4 +1,4 @@
-import type { CreditServerWallet } from "@openbot/contracts/credits";
+import type { CreditServerWallet } from "@zopb/contracts/credits";
 import { router } from "expo-router";
 import { Typography } from "heroui-native";
 import ChevronRight from "lucide-react-native/icons/chevron-right";
@@ -36,7 +36,7 @@ export function CreditServerPicker({ wallets }: { wallets: readonly CreditServer
 
 function CreditServerRow({ wallet }: { wallet: CreditServerWallet }) {
   const { format } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--zopb-text-grouped-secondary"));
   const stored = useCreditMoveHighlight((state) => state.highlight);
   const clear = useCreditMoveHighlight((state) => state.clear);
   const highlighted =

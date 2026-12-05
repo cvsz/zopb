@@ -1,14 +1,14 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface OnboardingPort {
-  getSetupState: OpenBotDesktopApi["getSetupState"];
-  saveSetup: OpenBotDesktopApi["saveSetup"];
-  onSetupState: OpenBotDesktopApi["onSetupState"];
-  servers: Pick<OpenBotDesktopApi["servers"], "previewInvite">;
-  openUrl: OpenBotDesktopApi["openUrl"];
-  getAnalyticsDefault: OpenBotDesktopApi["getAnalyticsDefault"];
+  getSetupState: ZopbDesktopApi["getSetupState"];
+  saveSetup: ZopbDesktopApi["saveSetup"];
+  onSetupState: ZopbDesktopApi["onSetupState"];
+  servers: Pick<ZopbDesktopApi["servers"], "previewInvite">;
+  openUrl: ZopbDesktopApi["openUrl"];
+  getAnalyticsDefault: ZopbDesktopApi["getAnalyticsDefault"];
 }
 
 export function onboardingPort(): OnboardingPort {
-  return window.openbot;
+  return window.zopb;
 }

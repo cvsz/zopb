@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { agentProviderName } from "@openbot/contracts/agent-providers";
-import { sourceText } from "@openbot/i18n/source";
+import { agentProviderName } from "@zopb/contracts/agent-providers";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ModelCatalog } from "../src/backend/agent/model-catalog";
@@ -11,7 +11,7 @@ import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import type { AgentClient, AgentProvider } from "../src/backend/agent-client";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { getRecord, getString } from "../src/backend/protocol";
 import {
   BUILT_IN_PROVIDER_DRIVERS,
@@ -20,7 +20,7 @@ import {
 } from "../src/backend/provider-drivers";
 import { installFakeAgent, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/pi-slow-start-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/pi-slow-start-e2e");
 
 interface CatalogCase {
   timedOut: boolean;
@@ -45,7 +45,7 @@ interface Report {
   failure?: string;
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-pi-slow-start-e2e-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-pi-slow-start-e2e-"));
 const report: Report = { passed: false };
 const clients: AgentClient[] = [];
 
@@ -55,7 +55,7 @@ async function openRouterClient(name: string, env: Record<string, string>, reque
   const client = requireProviderDriver("openrouter").createClient(
     { executable, version: "1.5.2", source: "managed" },
     requestTimeoutMs,
-    { apiKey: () => "sk-or-v1-openbot-e2e-not-valid", customProviders: () => [], mcpServers: () => [] },
+    { apiKey: () => "sk-or-v1-zopb-e2e-not-valid", customProviders: () => [], mcpServers: () => [] },
   );
   clients.push(client);
   client.start();
@@ -91,11 +91,11 @@ async function readOverlappingPasses(requestTimeoutMs: number): Promise<NonNulla
   const gate = join(root, "runtime", "gate");
   const model = join(root, "runtime", "model");
   const piDirectory = join(root, "runtime", "pi-agent");
-  const names = ["OPENBOT_PI_PATH", "PI_CODING_AGENT_DIR"] as const;
+  const names = ["ZOPB_PI_PATH", "PI_CODING_AGENT_DIR"] as const;
   const saved = names.map((name) => [name, process.env[name]] as const);
   const listeners = new Set<() => void>();
   const shownErrors: string[] = [];
-  let database: OpenBotDatabase | null = null;
+  let database: ZopbDatabase | null = null;
   let providers: ProviderRuntime | null = null;
   try {
     await installFakeAgent(pi, "pi-slow-start", { FAKE_GATE_FILE: gate, FAKE_MODEL_FILE: model });
@@ -103,10 +103,10 @@ async function readOverlappingPasses(requestTimeoutMs: number): Promise<NonNulla
     await writeFile(join(piDirectory, "auth.json"), JSON.stringify({ openrouter: { type: "api_key", key: "fake" } }));
     await writeFile(model, "fake/before");
     await writeFile(gate, "");
-    process.env.OPENBOT_PI_PATH = pi;
+    process.env.ZOPB_PI_PATH = pi;
     process.env.PI_CODING_AGENT_DIR = piDirectory;
     const profile = join(root, "runtime", "profile");
-    database = new OpenBotDatabase(profile);
+    database = new ZopbDatabase(profile);
     const store = new AgentStore(profile, join(root, "runtime", "home"), database);
     const runtime = new ProviderRuntime({
       offProviders: BUILT_IN_PROVIDER_DRIVERS.map((driver) => driver.id).filter((id) => id !== "pi"),

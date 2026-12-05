@@ -4,8 +4,8 @@ import type {
   NotificationOpenedEvent,
   ServerSummary,
   WorkflowNotificationOpenedEvent,
-} from "@openbot/contracts/ipc";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/contracts/ipc";
+import { currentText } from "@zopb/ui/text";
 import { onSettled } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { desktopAnalytics } from "../../analytics";

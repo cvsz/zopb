@@ -16,8 +16,8 @@ import type {
   RespondToPromptInput,
   SendMessageInput,
   TeamMemberSummary,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import {
   openWatchReply,
   sealWatchRequest,
@@ -26,21 +26,21 @@ import {
   type WatchRelayRequest,
   watchProofMessage,
   watchSealedDigest,
-} from "@openbot/contracts/signal-protocol/watch-relay";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { encodeTeamCapabilitiesV10, TEAM_CURRENT_CAPABILITIES } from "@openbot/contracts/team-protocol/current";
+} from "@zopb/contracts/signal-protocol/watch-relay";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
+import { encodeTeamCapabilitiesV10, TEAM_CURRENT_CAPABILITIES } from "@zopb/contracts/team-protocol/current";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol/v1";
-import { TEAM_ABSENT_CAPABILITIES_HEADER, TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
+} from "@zopb/contracts/team-protocol/v1";
+import { TEAM_ABSENT_CAPABILITIES_HEADER, TEAM_PROTOCOL_V10 } from "@zopb/contracts/team-protocol/v10";
 import {
   decodeWatchRelaySetup,
   WATCH_RELAY_ROUTES,
   WATCH_RELAY_TEAM_CAPABILITY,
-} from "@openbot/contracts/team-protocol/watch-relay-v1";
-import type { WatchCommand, WatchResult, WatchSnapshot } from "@openbot/contracts/watch-protocol";
+} from "@zopb/contracts/team-protocol/watch-relay-v1";
+import type { WatchCommand, WatchResult, WatchSnapshot } from "@zopb/contracts/watch-protocol";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
@@ -52,12 +52,12 @@ import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { SidebarPinStore } from "../src/main/sidebar-pin-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/watch-relay-host-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/watch-relay-host-e2e");
 const APP_VERSION = "0.0.0-e2e";
 const STEP_DEADLINE_MS = 30_000;
 const AUTH_URL = "https://auth.watch-e2e.invalid";
@@ -154,7 +154,7 @@ async function step<T>(name: string, run: () => Promise<T>, summarize: (value: T
 
 const base64url = (bytes: ArrayBuffer | Uint8Array) => Buffer.from(new Uint8Array(bytes)).toString("base64url");
 
-const root = await mkdtemp(join(tmpdir(), "openbot-watch-relay-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-watch-relay-"));
 const userData = join(root, "user-data");
 const unused = () => Effect.die(new Error("Not used by this check."));
 const agentBrowser: AgentBrowserHost = {
@@ -208,12 +208,12 @@ const teamBrowser: TeamApiBrowser = {
   answerViewDialog: unused,
 };
 
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
 const sidebarPins = new SidebarPinStore(join(userData, "sidebar-pins.json"));
-const team = new TeamStore(join(userData, "openbot-team-server-v2.json"));
+const team = new TeamStore(join(userData, "zopb-team-server-v2.json"));
 const cipher = {
   encrypt: (value: string) => Buffer.from(value, "utf8").reverse(),
   decrypt: (value: Buffer) => Buffer.from(value).reverse().toString("utf8"),
@@ -1111,7 +1111,7 @@ try {
       (await Effect.runPromise(host.deliver(built.delivery))).status;
     const refresh: WatchCommand = { type: "refresh" };
     const statuses = {
-      badAudience: await statusOf(await delivery(refresh, { ticket: await ticket({}, "openbot-remote") })),
+      badAudience: await statusOf(await delivery(refresh, { ticket: await ticket({}, "zopb-remote") })),
       badProof: await statusOf(await delivery(refresh, { proofHost: "another-host" })),
       staleClock: await statusOf(await delivery(refresh, { ts: Date.now() - 10 * 60_000 })),
       wrongHost: await statusOf(await delivery(refresh, { ticket: await ticket({ hostId: "another-host" }) })),

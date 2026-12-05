@@ -6,8 +6,8 @@ import {
   type FirstTouchSourcePlatform,
   firstTouchDay,
   rememberFirstTouch,
-} from "@openbot/contracts/first-touch";
-import { isBoolean, isOneOf } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/first-touch";
+import { isBoolean, isOneOf } from "@zopb/contracts/runtime-values";
 import { OpenPanel, OpenPanelBase, type OpenPanelOptions, type TrackProperties } from "@openpanel/web";
 import { BRAND_ROUTE } from "./brand-page";
 import { CHROME_EXTENSION } from "./browser-extension";
@@ -19,11 +19,11 @@ import { type CollectionId, type ContentCollection, findArticle } from "./conten
 import { DOWNLOAD_PLATFORM_ORDER, type DownloadPlatform } from "./download-platforms";
 import { DPA_ROUTE } from "./dpa";
 import {
-  OPENBOT_ALTERNATE_DOWNLOAD_LINKS,
-  OPENBOT_ANDROID_APK_LINK,
-  OPENBOT_DOWNLOAD_LINKS,
-  OPENBOT_DOWNLOAD_PAGE_LINKS,
-  OPENBOT_LINKS,
+  ZOPB_ALTERNATE_DOWNLOAD_LINKS,
+  ZOPB_ANDROID_APK_LINK,
+  ZOPB_DOWNLOAD_LINKS,
+  ZOPB_DOWNLOAD_PAGE_LINKS,
+  ZOPB_LINKS,
 } from "./landing-links";
 import { MARKETPLACE_TAB_ROUTES } from "./marketplace-routes";
 import { MOBILE_APPS } from "./mobile-apps";
@@ -33,7 +33,7 @@ import { localizedPagePath, TRANSLATED_SITE_LOCALES } from "./site-paths";
 import { TEAMS_ROUTE } from "./teams-page";
 import { TERMS_ROUTE } from "./terms";
 
-const OPENPANEL_API_URL = "https://analytics.openbot.run/api";
+const OPENPANEL_API_URL = "https://analytics.zopb.zeaz.dev/api";
 const OPENPANEL_CLIENT_ID = "6c989975-87ef-4f0c-857e-ab449a65b5c2";
 const ANALYTICS_SCHEMA_VERSION = 10;
 
@@ -132,7 +132,7 @@ type LandingDestination =
   | "claude";
 
 type CollectionIndexRoute = ContentCollection["indexRoute"];
-type DownloadPagePath = (typeof OPENBOT_DOWNLOAD_PAGE_LINKS)[keyof typeof OPENBOT_DOWNLOAD_PAGE_LINKS];
+type DownloadPagePath = (typeof ZOPB_DOWNLOAD_PAGE_LINKS)[keyof typeof ZOPB_DOWNLOAD_PAGE_LINKS];
 type MarketplaceTabPath = (typeof MARKETPLACE_TAB_ROUTES)[keyof typeof MARKETPLACE_TAB_ROUTES];
 export type LandingScreenPath =
   | "/"
@@ -164,7 +164,7 @@ const FIXED_SCREEN_PATHS = [
   COMMERCIAL_LICENSE_ROUTE,
   DPA_ROUTE,
   CLA_ROUTE,
-  ...Object.values(OPENBOT_DOWNLOAD_PAGE_LINKS),
+  ...Object.values(ZOPB_DOWNLOAD_PAGE_LINKS),
   ...Object.values(MARKETPLACE_TAB_ROUTES),
   "/news",
   "/guides",
@@ -212,23 +212,23 @@ function createOpenPanelClient(options: OpenPanelOptions): OpenPanelClient {
 }
 
 const DOWNLOAD_PLATFORMS_BY_HREF = new Map<string, LandingDownloadPlatform>([
-  [OPENBOT_DOWNLOAD_LINKS.macos, "macos"],
-  [OPENBOT_DOWNLOAD_LINKS.windows, "windows"],
-  [OPENBOT_DOWNLOAD_LINKS.linux, "linux"],
-  [OPENBOT_ALTERNATE_DOWNLOAD_LINKS.macos, "macos"],
-  [OPENBOT_ALTERNATE_DOWNLOAD_LINKS.linux, "linux"],
+  [ZOPB_DOWNLOAD_LINKS.macos, "macos"],
+  [ZOPB_DOWNLOAD_LINKS.windows, "windows"],
+  [ZOPB_DOWNLOAD_LINKS.linux, "linux"],
+  [ZOPB_ALTERNATE_DOWNLOAD_LINKS.macos, "macos"],
+  [ZOPB_ALTERNATE_DOWNLOAD_LINKS.linux, "linux"],
   [MOBILE_APPS.ios.href, "ios"],
   [MOBILE_APPS.android.href, "android"],
-  [OPENBOT_ANDROID_APK_LINK, "android"],
+  [ZOPB_ANDROID_APK_LINK, "android"],
   [CHROME_EXTENSION.href, "chrome"],
 ]);
 
 const LINK_DESTINATIONS = new Map<string, LandingDestination>([
-  [OPENBOT_LINKS.download, "download_section"],
-  ...Object.values(OPENBOT_DOWNLOAD_PAGE_LINKS).map((path) => [path, "download_page"] as const),
-  [OPENBOT_LINKS.news, "news"],
-  [OPENBOT_LINKS.guides, "guides"],
-  [OPENBOT_LINKS.contact, "contact"],
+  [ZOPB_LINKS.download, "download_section"],
+  ...Object.values(ZOPB_DOWNLOAD_PAGE_LINKS).map((path) => [path, "download_page"] as const),
+  [ZOPB_LINKS.news, "news"],
+  [ZOPB_LINKS.guides, "guides"],
+  [ZOPB_LINKS.contact, "contact"],
   [TEAMS_ROUTE, "teams"],
   [PRICING_ROUTE, "pricing"],
   ...TRANSLATED_SITE_LOCALES.flatMap((locale) => [
@@ -236,26 +236,26 @@ const LINK_DESTINATIONS = new Map<string, LandingDestination>([
     [localizedPagePath(locale, "/teams"), "teams"] as const,
     [localizedPagePath(locale, "/pricing"), "pricing"] as const,
   ]),
-  [OPENBOT_LINKS.x, "x"],
-  [OPENBOT_LINKS.threads, "threads"],
-  [OPENBOT_LINKS.linkedin, "linkedin"],
-  [OPENBOT_LINKS.reddit, "reddit"],
-  [OPENBOT_LINKS.instagram, "instagram"],
-  [OPENBOT_LINKS.tiktok, "tiktok"],
-  [OPENBOT_LINKS.facebook, "facebook"],
-  [OPENBOT_LINKS.discord, "discord"],
-  [OPENBOT_LINKS.repository, "repository"],
-  [OPENBOT_LINKS.releases, "releases"],
-  [OPENBOT_LINKS.changelog, "releases"],
-  [OPENBOT_LINKS.license, "license"],
-  [OPENBOT_LINKS.privacy, "privacy"],
+  [ZOPB_LINKS.x, "x"],
+  [ZOPB_LINKS.threads, "threads"],
+  [ZOPB_LINKS.linkedin, "linkedin"],
+  [ZOPB_LINKS.reddit, "reddit"],
+  [ZOPB_LINKS.instagram, "instagram"],
+  [ZOPB_LINKS.tiktok, "tiktok"],
+  [ZOPB_LINKS.facebook, "facebook"],
+  [ZOPB_LINKS.discord, "discord"],
+  [ZOPB_LINKS.repository, "repository"],
+  [ZOPB_LINKS.releases, "releases"],
+  [ZOPB_LINKS.changelog, "releases"],
+  [ZOPB_LINKS.license, "license"],
+  [ZOPB_LINKS.privacy, "privacy"],
   [PRIVACY_POLICY_ROUTE, "privacy"],
-  [OPENBOT_LINKS.documentation, "documentation"],
-  [OPENBOT_LINKS.troubleshooting, "troubleshooting"],
-  [OPENBOT_LINKS.architecture, "architecture"],
-  [OPENBOT_LINKS.contributing, "contributing"],
-  [OPENBOT_LINKS.codex, "codex"],
-  [OPENBOT_LINKS.claude, "claude"],
+  [ZOPB_LINKS.documentation, "documentation"],
+  [ZOPB_LINKS.troubleshooting, "troubleshooting"],
+  [ZOPB_LINKS.architecture, "architecture"],
+  [ZOPB_LINKS.contributing, "contributing"],
+  [ZOPB_LINKS.codex, "codex"],
+  [ZOPB_LINKS.claude, "claude"],
 ]);
 
 const EVENT_PROPERTY_ALLOWLIST = {
@@ -273,7 +273,7 @@ const EVENT_PROPERTY_ALLOWLIST = {
 const PENDING_EVENT_LIMIT = 4;
 
 function shouldEnableLandingAnalytics(hostname: string, productionBuild: boolean): boolean {
-  return productionBuild && hostname === "openbot.run";
+  return productionBuild && hostname === "zopb.zeaz.dev";
 }
 
 class LandingAnalytics {
@@ -333,12 +333,12 @@ class LandingAnalytics {
     const handleClick = (event: MouseEvent) => {
       const target = event.target;
       const link = target instanceof Element ? target.closest<HTMLAnchorElement>("a[href]") : null;
-      if (link?.getAttribute("href")?.startsWith("openbot://")) {
+      if (link?.getAttribute("href")?.startsWith("zopb://")) {
         this.#track("join_page_action", { action: "open_app" });
         return;
       }
       const href = link?.getAttribute("href");
-      const platform = DOWNLOAD_PLATFORM_ORDER.find((id) => OPENBOT_DOWNLOAD_LINKS[id] === href);
+      const platform = DOWNLOAD_PLATFORM_ORDER.find((id) => ZOPB_DOWNLOAD_LINKS[id] === href);
       if (platform) this.#track("join_page_action", { action: "download", platform });
     };
     return this.#replaceClickListener(document, handleClick, "/join");

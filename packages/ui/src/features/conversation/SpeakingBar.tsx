@@ -1,9 +1,9 @@
-import { Button } from "@openbot/ui";
-import type { AgentProfile } from "@openbot/ui/data";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { StopIcon } from "@openbot/ui/features/conversation/ConversationIcons";
-import { VoiceWaveform } from "@openbot/ui/features/conversation/VoiceRecordingMorph";
-import { useText } from "@openbot/ui/text";
+import { Button } from "@zopb/ui";
+import type { AgentProfile } from "@zopb/ui/data";
+import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
+import { StopIcon } from "@zopb/ui/features/conversation/ConversationIcons";
+import { VoiceWaveform } from "@zopb/ui/features/conversation/VoiceRecordingMorph";
+import { useText } from "@zopb/ui/text";
 
 export interface SpeakingBarProps {
   agent: AgentProfile;

@@ -5,7 +5,7 @@ import {
   type EmailMessage,
   type EmailMessageRef,
   type EmailPerson,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   Archive,
   ArrowDown,
@@ -30,8 +30,8 @@ import {
   Spinner,
   Star,
   Tag,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { createSignal, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { Composer, composeContent, type EmailDraft, FromMenu } from "./EmailCompose";
 import { DictationGlow } from "./EmailDictation";

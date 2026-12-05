@@ -6,19 +6,19 @@ import {
   type AgentVoiceChange,
   type AgentVoiceChanges,
   agentDefaultChoiceValues,
-  type OpenBotDesktopApi,
+  type ZopbDesktopApi,
   type UpdateAgentDefaultsInput,
   withAgentVoiceChange,
-} from "@openbot/contracts/ipc";
-import { Alert, AlertContent, AlertDescription, ItemGroup, SettingsSection } from "@openbot/ui";
-import type { RoleAgent } from "@openbot/ui/features/servers/ServerRoles";
-import { AgentVoicesList, type AgentVoiceValue } from "@openbot/ui/features/settings/AgentVoiceSelect";
+} from "@zopb/contracts/ipc";
+import { Alert, AlertContent, AlertDescription, ItemGroup, SettingsSection } from "@zopb/ui";
+import type { RoleAgent } from "@zopb/ui/features/servers/ServerRoles";
+import { AgentVoicesList, type AgentVoiceValue } from "@zopb/ui/features/settings/AgentVoiceSelect";
 import {
   type AgentDefaultsAgent,
   agentDefaultSettingTitle,
   SettingsAgentsTab,
-} from "@openbot/ui/features/settings/SettingsAgentsTab";
-import { currentText, useText } from "@openbot/ui/text";
+} from "@zopb/ui/features/settings/SettingsAgentsTab";
+import { currentText, useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, onSettled, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
@@ -31,7 +31,7 @@ import { serverCanAdminister, serverHasAgentDefaults } from "./server-capabiliti
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 
 export type HostAgentDefaultsCalls = Pick<
-  OpenBotDesktopApi["agent"],
+  ZopbDesktopApi["agent"],
   "getAgentDefaultsOverview" | "updateAgentDefaultsOverview" | "setAgentDefaultChoice"
 >;
 
@@ -89,7 +89,7 @@ export function createServerAgentsSection(
 ): ServerAgentsSection {
   const { t } = useText();
   const { props, local, actionsAvailable, busy, run } = host;
-  const calls = (): HostAgentDefaultsCalls => props.agentDefaults?.calls ?? window.openbot.agent;
+  const calls = (): HostAgentDefaultsCalls => props.agentDefaults?.calls ?? window.zopb.agent;
   const [state, setState] = createStore<AgentsState>({
     overview: null,
     profiles: [],
@@ -157,7 +157,7 @@ export function createServerAgentsSection(
     const options = props.agentDefaults;
     if (!options) return;
     if (options.onAgentsChanged) return options.onAgentsChanged(listener);
-    return window.openbot.agent.onScopedEvent(({ serverId, event }) => {
+    return window.zopb.agent.onScopedEvent(({ serverId, event }) => {
       if (event.type === "agents-changed" || event.type === "agent-voices-changed") listener(serverId);
     });
   });
@@ -240,7 +240,7 @@ export function createServerAgentsSection(
     const serverId = props.server.id;
     const input: AgentVoiceChanges = { agents: [...entries] };
     const send =
-      props.agentDefaults?.setAgentVoices ?? ((voices) => window.openbot.agent.setAgentVoices(voices, serverId));
+      props.agentDefaults?.setAgentVoices ?? ((voices) => window.zopb.agent.setAgentVoices(voices, serverId));
     writes++;
     setState((draft) => {
       for (const entry of entries) {

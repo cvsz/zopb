@@ -36,9 +36,9 @@ export function createProviderAwareCodec(profile: ProviderAwareProfile) {
 
 export const OPEN_PROVIDER_ID = PROVIDER_ID_PATTERN;
 
-export const TEAM_PROTOCOL_VERSION_HEADER = "OpenBot-Protocol-Version";
-export const TEAM_APP_VERSION_HEADER = "OpenBot-App-Version";
-export const TEAM_CAPABILITIES_HEADER = "OpenBot-Capabilities";
+export const TEAM_PROTOCOL_VERSION_HEADER = "Zopb-Protocol-Version";
+export const TEAM_APP_VERSION_HEADER = "Zopb-App-Version";
+export const TEAM_CAPABILITIES_HEADER = "Zopb-Capabilities";
 
 export const TEAM_PROTOCOL_ProviderAware_CAPABILITIES = [
   "agent-runtime-snapshots",
@@ -2050,7 +2050,7 @@ export function teamProtocolProviderAwareHttpRoute(
   method: string,
   path: string,
 ): TeamProtocolProviderAwareHttpRoute | null {
-  const pathname = new URL(path, "http://openbot.invalid").pathname;
+  const pathname = new URL(path, "http://zopb.invalid").pathname;
   const exact: Record<string, TeamProtocolProviderAwareHttpRoute> = {
     "GET /v1/compatibility": "GET compatibility",
     "GET /v1/identity": "GET identity",

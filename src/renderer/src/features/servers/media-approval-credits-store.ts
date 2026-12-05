@@ -1,12 +1,12 @@
 import type {
   MediaApprovalCreditsSetting,
   MediaApprovalCreditsUpdate,
-  OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
+  ZopbDesktopApi,
+} from "@zopb/contracts/ipc";
 import { createStore } from "solid-js";
 
 export type HostMediaApprovalCreditsCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  ZopbDesktopApi["hostAdmin"],
   "getMediaApprovalCredits" | "setMediaApprovalCredits"
 >;
 

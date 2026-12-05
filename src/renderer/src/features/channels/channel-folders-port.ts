@@ -1,15 +1,15 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
-import type { ChannelFolderCalls } from "@openbot/ui/features/channels/ChannelFolders";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
+import type { ChannelFolderCalls } from "@zopb/ui/features/channels/ChannelFolders";
 
 export type ChannelFoldersApi = Pick<
-  OpenBotDesktopApi["agent"],
+  ZopbDesktopApi["agent"],
   "listChannelFolders" | "addChannelFolder" | "removeChannelFolder" | "browseChannelFolders"
 >;
 
 export type ChannelFoldersMode = "local" | "remote";
 
 export function localChannelFolderCalls(
-  api: ChannelFoldersApi & Pick<OpenBotDesktopApi["agent"], "chooseChannelFolder">,
+  api: ChannelFoldersApi & Pick<ZopbDesktopApi["agent"], "chooseChannelFolder">,
 ): ChannelFolderCalls {
   return {
     list: (channelId) => api.listChannelFolders(channelId),

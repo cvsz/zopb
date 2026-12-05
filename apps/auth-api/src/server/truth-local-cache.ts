@@ -2,8 +2,8 @@ import { Effect } from "effect";
 import { sha256 } from "./crypto";
 
 const CACHE_NAME = "truth-answers";
-const CACHE_ORIGIN = "https://openbot.run";
-const ENTRY_PATH = "/__openbot/truth-answer/v1/";
+const CACHE_ORIGIN = "https://zopb.zeaz.dev";
+const ENTRY_PATH = "/__zopb/truth-answer/v1/";
 const DEFAULT_TTL_S = 30;
 const MAX_TTL_S = 60;
 
@@ -45,7 +45,7 @@ const entryRequest = Effect.fn("TruthLocalCache.entryRequest")(function* (
   kind: "answer" | "purge",
   key: TruthAnswerKey,
 ) {
-  const digest = yield* sha256(`openbot-truth-answer:v1:${kind}:${key}`);
+  const digest = yield* sha256(`zopb-truth-answer:v1:${kind}:${key}`);
   return new Request(`${CACHE_ORIGIN}${ENTRY_PATH}${kind}/${digest}`);
 });
 

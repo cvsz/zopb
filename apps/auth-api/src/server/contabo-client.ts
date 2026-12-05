@@ -6,7 +6,7 @@ const CONTABO_TOKEN_URL = "https://auth.contabo.com/auth/realms/contabo/protocol
 const REQUEST_TIMEOUT_MS = 30_000;
 const PAGE_SIZE = 100;
 const IMAGE_NAMES = ["ubuntu-26.04", "ubuntu-24.04"];
-const OPERATOR_KEY_SECRET_PREFIX = "openbot-operator-";
+const OPERATOR_KEY_SECRET_PREFIX = "zopb-operator-";
 
 export const CONTABO_REGION = "EU";
 const CONTABO_PERIOD_MONTHS = 12;

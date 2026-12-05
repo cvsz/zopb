@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { translateFor } from "@openbot/i18n";
+import { translateFor } from "@zopb/i18n";
 import { chromium, type Page } from "playwright-core";
 
 interface SwitchProbe {
@@ -19,7 +19,7 @@ declare global {
   }
 }
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/server-switch-speed-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/server-switch-speed-e2e");
 const t = translateFor("en");
 const argument = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(`--${name}=`.length);
 const storybook = argument("storybook");
@@ -29,7 +29,7 @@ assert.ok(Number.isFinite(latencyMs) && latencyMs >= 0, "--latency must be a num
 const reducedMotion = process.argv.includes("--reduced-motion");
 
 const REMOTE_ID = "team";
-const REMOTE_NAME = "OpenBot team";
+const REMOTE_NAME = "Zopb team";
 const LOCAL_NAME = "Local";
 const REMOTE_ONLY_AGENT = "Oh My Pi helper";
 const SHARED_AGENT = "Chief";
@@ -66,7 +66,7 @@ async function installSlowRemote(page: Page): Promise<void> {
         loadingScreenSeen: false,
       };
       window.switchProbe = probe;
-      const agent = window.openbot.agent;
+      const agent = window.zopb.agent;
       const slow =
         <A extends unknown[], R>(call: (...args: A) => Promise<R>) =>
         async (...args: A): Promise<R> => {
@@ -177,7 +177,7 @@ try {
     .waitFor({ timeout: FIRST_LOAD_LIMIT_MS });
   await page.evaluate(() => {
     for (const key of Object.keys(window.localStorage))
-      if (key.startsWith("openbot:remote-frame:")) window.localStorage.removeItem(key);
+      if (key.startsWith("zopb:remote-frame:")) window.localStorage.removeItem(key);
   });
   await installSlowRemote(page);
 

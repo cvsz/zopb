@@ -2,16 +2,16 @@ import { spawn } from "node:child_process";
 import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { delimiter, join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 
-const logger = createOpenBotLogger("windows-launcher-short-commands-e2e");
-const OUTPUT = resolve(".openbot-build/windows-launcher-short-commands-e2e");
+const logger = createZopbLogger("windows-launcher-short-commands-e2e");
+const OUTPUT = resolve(".zopb-build/windows-launcher-short-commands-e2e");
 const BUNDLE = join(OUTPUT, "bundle");
 const STAND_INS = join(OUTPUT, "stand-ins");
 const REPORT = join(OUTPUT, "report.json");
 const ELECTRON = String(createRequire(import.meta.url)("electron"));
-const STAND_IN_SYSTEM_ROOT = "openbot-stand-in";
-const PROBE = "openbot-where-probe";
+const STAND_IN_SYSTEM_ROOT = "zopb-stand-in";
+const PROBE = "zopb-where-probe";
 
 const TASKKILL_STAND_IN = `#!/bin/sh
 pid="$2"

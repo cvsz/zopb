@@ -1,12 +1,12 @@
-import { CHROME_EXTENSION_URL } from "@openbot/contracts/browser-extension";
+import { CHROME_EXTENSION_URL } from "@zopb/contracts/browser-extension";
 import type {
   AddedAgent,
   InstallMarketplaceAgentInput,
   McpAccessSnapshot,
   McpSignInRelayPage,
   SetMcpAccessInput,
-} from "@openbot/contracts/ipc";
-import type { PluginCatalog } from "@openbot/contracts/plugin-catalog";
+} from "@zopb/contracts/ipc";
+import type { PluginCatalog } from "@zopb/contracts/plugin-catalog";
 import { appPort } from "../../app-port";
 import { type AgentSkillCalls, agentSkillCalls, type SkillsPort, skillsPort } from "../../skills-port";
 

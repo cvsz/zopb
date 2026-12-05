@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { CreditMediaJob, CreditMediaModel } from "@openbot/contracts/credit-media";
+import type { CreditMediaJob, CreditMediaModel } from "@zopb/contracts/credit-media";
 import { Effect, Exit, Fiber, Scope } from "effect";
 import { TestClock } from "effect/testing";
 import { CreditMediaTools } from "../src/backend/agent/credit-media-tools";
@@ -11,7 +11,7 @@ import {
   CreditMediaWorkflows,
 } from "../src/backend/workflows/credit-media";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/credit-media-hold-recovery-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/credit-media-hold-recovery-e2e");
 const MINUTE = 60_000;
 const LEASE_MS = 3 * MINUTE;
 const PRICE = 22;

@@ -3,28 +3,28 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_PROTOCOL_V1_WEBSOCKET,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol";
+} from "@zopb/contracts/team-protocol";
 import {
   addAttachmentDimensions,
   TEAM_ATTACHMENT_DIMENSIONS_CAPABILITY,
-} from "@openbot/contracts/team-protocol/attachment-dimensions-v1";
+} from "@zopb/contracts/team-protocol/attachment-dimensions-v1";
 import {
   ATTACHMENT_THUMBHASH_CAPABILITY,
   isAttachmentThumbhash,
-} from "@openbot/contracts/team-protocol/attachment-thumbhash-v1";
+} from "@zopb/contracts/team-protocol/attachment-thumbhash-v1";
 import {
   decodeTeamProtocolSupportExpanded,
   teamCapabilitiesForProtocol,
   teamCapabilityHeaders,
-} from "@openbot/contracts/team-protocol/current";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { decodeTeamProtocolV10WebRtcHttpResponse } from "@openbot/contracts/team-protocol/v10-webrtc-adapter";
+} from "@zopb/contracts/team-protocol/current";
+import { TEAM_PROTOCOL_V10 } from "@zopb/contracts/team-protocol/v10";
+import { decodeTeamProtocolV10WebRtcHttpResponse } from "@zopb/contracts/team-protocol/v10-webrtc-adapter";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import { rgbaToThumbHash } from "thumbhash";
@@ -33,11 +33,11 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/attachment-dimensions-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/attachment-dimensions-e2e");
 const HOST_VERSION = "0.0.0-e2e";
 const OWNER = { username: "owner-user", password: "owner-password-123" };
 const STEP_DEADLINE_MS = 60_000;
@@ -213,12 +213,12 @@ function rotatedJpegHeader(width: number, height: number): Buffer {
   return Buffer.concat([Buffer.from([0xff, 0xd8]), app1, exif, frame, Buffer.from([0xff, 0xd9])]);
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-attachment-dimensions-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-attachment-dimensions-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 
 interface Host {
-  database: OpenBotDatabase;
+  database: ZopbDatabase;
   agents: AgentService;
   mailbox: MailboxStore;
   server: InstanceType<typeof TeamApiServer>;
@@ -239,11 +239,11 @@ const attachmentPreviews = {
 };
 
 async function startHost(): Promise<Host> {
-  const database = new OpenBotDatabase(userData);
+  const database = new ZopbDatabase(userData);
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
-  const team = new TeamStore(join(userData, "openbot-team-server-v2.json"));
+  const team = new TeamStore(join(userData, "zopb-team-server-v2.json"));
   await runCauseEffect(sidebar.initialize());
   await runCauseEffect(agentStore.initialize());
   await runCauseEffect(mailbox.initialize());
@@ -500,7 +500,7 @@ try {
   await step("the first live event for a new picture has its size", async () => {
     const socket = new WebSocket(`ws://127.0.0.1:${current().port}${TEAM_API_ROUTES.events}`, [
       TEAM_PROTOCOL_V1_WEBSOCKET,
-      `openbot-token.${token}`,
+      `zopb-token.${token}`,
     ]);
     try {
       await new Promise<void>((resolveOpen, reject) => {

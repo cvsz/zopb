@@ -9,8 +9,8 @@ import {
   type AgentEvent,
   type AgentPromptQuestion,
   defaultProviderModel,
-} from "@openbot/contracts/ipc";
-import { keepWholePrompts, withWholePromptText } from "@openbot/team-client/runtime-attention";
+} from "@zopb/contracts/ipc";
+import { keepWholePrompts, withWholePromptText } from "@zopb/team-client/runtime-attention";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
@@ -25,8 +25,8 @@ import {
 } from "../src/renderer/src/features/agents/agent-runtime-snapshot";
 import { messagePromptRequestKey, promptRequestKey } from "../src/renderer/src/features/conversation/conversation-keys";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/question-steer-order-e2e");
-const root = await mkdtemp(join(tmpdir(), "openbot-question-steer-order-"));
+const OUT = resolve(import.meta.dirname, "../.zopb-build/question-steer-order-e2e");
+const root = await mkdtemp(join(tmpdir(), "zopb-question-steer-order-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const claudeConfig = join(home, ".claude");
@@ -50,7 +50,7 @@ const NO_MESSAGE_ANSWER = "You did not pick a pet. I wait for your new message."
 const SHOWN_ORDER = [`Question: ${QUESTION}`, MESSAGE, ANSWER];
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.ZOPB_CLAUDE_PATH = claudeExecutable;
 process.env.CLAUDE_CONFIG_DIR = claudeConfig;
 mkdirSync(claudeConfig, { recursive: true });
 
@@ -59,7 +59,7 @@ const { AgentStore } = await import("../src/backend/agent-store");
 const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 
 const STAND_IN_CLAUDE = `#!${process.execPath}
 const fs = require("node:fs");
@@ -277,7 +277,7 @@ const standInEvents = () =>
     : [];
 
 await writeFile(claudeExecutable, STAND_IN_CLAUDE, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

@@ -20,9 +20,9 @@ import {
   type VoiceTurnPause,
   type WhisperLanguage,
   type XaiSpeechVoice,
-} from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/contracts/ipc";
+import { toast } from "@zopb/ui";
+import { currentText } from "@zopb/ui/text";
 import { createEffect, createStore } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { readAloud, stopSpeech } from "../speech/speech-playback";

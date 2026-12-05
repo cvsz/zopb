@@ -16,7 +16,7 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { CustomAgentStore } from "../src/main/custom-agent-store";
 import { installFakeAgent, readJsonl, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/acp-permission-stop-waiting-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/acp-permission-stop-waiting-e2e");
 const WAIT_MS = 15_000;
 
 type Mode = "answer" | "give up" | "cancel" | "cancel at once";
@@ -43,7 +43,7 @@ interface Report {
   failure?: string;
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-acp-permission-stop-waiting-e2e-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-acp-permission-stop-waiting-e2e-"));
 const report: Report = { passed: false, cases: {} };
 const clients: AgentClient[] = [];
 

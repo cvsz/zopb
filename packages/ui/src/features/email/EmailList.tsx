@@ -1,4 +1,4 @@
-import type { EmailFolder } from "@openbot/contracts/ipc";
+import type { EmailFolder } from "@zopb/contracts/ipc";
 import {
   Archive,
   AtSign,
@@ -28,8 +28,8 @@ import {
   UserRound,
   UsersRound,
   X,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { AliasDialog } from "./EmailAliases";
 import { FolderMark, MenuMark, RowTags, SenderMark, TagMark, useEmailTime } from "./EmailParts";

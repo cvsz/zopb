@@ -2,14 +2,14 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, realpath, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
+import type { McpServerConfig } from "@zopb/contracts/ipc";
 import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { resolveClaudeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { type AppServerNotification, getRecord, getString, isRecord } from "../src/backend/protocol";
 import { makeGitWorkspace, removeRun } from "./claude-agent-harness";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-routine-mcp-reconnect-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/claude-routine-mcp-reconnect-e2e");
 const MODEL = "claude-haiku-5-5";
 const FAIL_MS = 8_000;
 const TURN_DEADLINE_MS = 180_000;
@@ -163,7 +163,7 @@ async function runScenario(root: string, scenario: ScenarioReport["scenario"]): 
   return report;
 }
 
-const root = await realpath(await mkdtemp(join(tmpdir(), "openbot-claude-routine-mcp-reconnect-e2e-")));
+const root = await realpath(await mkdtemp(join(tmpdir(), "zopb-claude-routine-mcp-reconnect-e2e-")));
 const routine = await runScenario(root, "routine");
 const chat = await runScenario(root, "chat");
 await removeRun(root);

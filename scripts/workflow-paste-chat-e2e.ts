@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { translateFor } from "@openbot/i18n";
+import { translateFor } from "@zopb/i18n";
 import type { Page } from "playwright-core";
 import { connectChannelE2e, writeReport } from "./channel-e2e-support";
 
@@ -81,7 +81,7 @@ async function pastePicture(target: Page, name: string, text = false): Promise<P
   );
 }
 
-const before = new Set((await page.evaluate(() => window.openbot.workflows.list())).map((entry) => entry.id));
+const before = new Set((await page.evaluate(() => window.zopb.workflows.list())).map((entry) => entry.id));
 try {
   await page.bringToFront();
   await openChat();
@@ -146,8 +146,8 @@ try {
   await page
     .evaluate(
       async (known) => {
-        for (const entry of await window.openbot.workflows.list())
-          if (!known.includes(entry.id)) await window.openbot.workflows.delete(entry.id);
+        for (const entry of await window.zopb.workflows.list())
+          if (!known.includes(entry.id)) await window.zopb.workflows.delete(entry.id);
       },
       [...before],
     )

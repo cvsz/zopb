@@ -8,7 +8,7 @@ function includeWearModule(contents) {
   return mergeContents({
     src: contents,
     newSrc: WEAR_MODULE,
-    tag: "openbot-wear-app",
+    tag: "zopb-wear-app",
     anchor: /^include ':app'\s*$/m,
     offset: 1,
     comment: "//",

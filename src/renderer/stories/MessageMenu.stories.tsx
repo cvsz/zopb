@@ -1,7 +1,7 @@
-import type { MessageReaction } from "@openbot/contracts/ipc";
-import type { AgentMessage } from "@openbot/ui/data";
-import { ChatMessageRow } from "@openbot/ui/features/conversation/ChatMessageRow";
-import { MessageActions, MessageMenu, MessageMenuItems } from "@openbot/ui/features/conversation/MessageRendering";
+import type { MessageReaction } from "@zopb/contracts/ipc";
+import type { AgentMessage } from "@zopb/ui/data";
+import { ChatMessageRow } from "@zopb/ui/features/conversation/ChatMessageRow";
+import { MessageActions, MessageMenu, MessageMenuItems } from "@zopb/ui/features/conversation/MessageRendering";
 import { createStore } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

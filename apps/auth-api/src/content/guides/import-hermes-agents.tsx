@@ -10,19 +10,19 @@ export function ImportHermesAgents() {
   return (
     <>
       <p>
-        You can move your Hermes Agent setup into OpenBot without rebuilding every agent from scratch. Each Hermes
-        profile becomes an OpenBot agent, with its own instructions, saved memories and custom skills where available.
+        You can move your Hermes Agent setup into Zopb without rebuilding every agent from scratch. Each Hermes
+        profile becomes an Zopb agent, with its own instructions, saved memories and custom skills where available.
       </p>
 
       <p>
-        OpenBot shows you what it found before you import. You choose the profiles to bring over, check which items will
+        Zopb shows you what it found before you import. You choose the profiles to bring over, check which items will
         move and allow any optional items you want to include. Your original Hermes profiles stay where they are.
       </p>
 
       <h2>Before you start</h2>
 
       <p>
-        Update OpenBot and select the computer or server where the imported agents should live. You can read the Hermes
+        Update Zopb and select the computer or server where the imported agents should live. You can read the Hermes
         folder directly when Hermes runs on that same computer or server.
       </p>
 
@@ -31,14 +31,14 @@ export function ImportHermesAgents() {
         desktop app, the browser app or the mobile app.
       </p>
 
-      <h2>1. Open Import in OpenBot</h2>
+      <h2>1. Open Import in Zopb</h2>
 
       <p>
         Open <strong>Server settings → Import</strong>, then choose <strong>Hermes Agent</strong>.
       </p>
       <ArticleImage
         src={importSource}
-        alt="OpenBot Import settings with Hermes Agent, Grok Bot and another OpenBot computer as source options."
+        alt="Zopb Import settings with Hermes Agent, Grok Bot and another Zopb computer as source options."
         width={1184}
         height={737}
         caption="Choose Hermes Agent in the Import settings."
@@ -51,7 +51,7 @@ export function ImportHermesAgents() {
       <table>
         <thead>
           <tr>
-            <th>Option in OpenBot</th>
+            <th>Option in Zopb</th>
             <th>When to use it</th>
           </tr>
         </thead>
@@ -60,13 +60,13 @@ export function ImportHermesAgents() {
             <td>
               <strong>Read this computer</strong> or <strong>Read the server</strong>
             </td>
-            <td>Hermes and the destination OpenBot run on the same machine. No ZIP is needed.</td>
+            <td>Hermes and the destination Zopb run on the same machine. No ZIP is needed.</td>
           </tr>
           <tr>
             <td>
               <strong>Install with a command</strong>
             </td>
-            <td>Add the export skill in Hermes with one command, then import its ZIP into OpenBot.</td>
+            <td>Add the export skill in Hermes with one command, then import its ZIP into Zopb.</td>
           </tr>
           <tr>
             <td>
@@ -79,15 +79,15 @@ export function ImportHermesAgents() {
 
       <p>
         For the two ZIP options, prepare the export on the computer where Hermes runs. You can then import it through
-        the OpenBot desktop app, browser app or mobile app. Select the destination server before choosing the file.
+        the Zopb desktop app, browser app or mobile app. Select the destination server before choosing the file.
       </p>
 
       <h3>Option 1: Read this computer</h3>
 
       <p>
         For the computer running the desktop app, select <strong>Read this computer</strong>. For a joined server
-        running OpenBot 0.67.0 or later, its owner or an admin can select <strong>Read the server</strong> in the
-        desktop or browser app. OpenBot reads the folder on the selected machine.
+        running Zopb 0.67.0 or later, its owner or an admin can select <strong>Read the server</strong> in the
+        desktop or browser app. Zopb reads the folder on the selected machine.
       </p>
       <ArticleImage
         src={readFolder}
@@ -99,19 +99,19 @@ export function ImportHermesAgents() {
 
       <p>
         Select <strong>Read the Hermes folder</strong> to preview the profiles. On the local desktop, the usual folder
-        is <code>~/.hermes</code>. If OpenBot cannot find your local profiles, use{" "}
+        is <code>~/.hermes</code>. If Zopb cannot find your local profiles, use{" "}
         <strong>Choose the Hermes folder</strong> and select the folder your installation uses. On the profile preview,{" "}
         <strong>Choose another folder</strong> lets you change it.
       </p>
 
-      <p>You do not need to make a ZIP for this method. OpenBot takes you straight to the profiles it found.</p>
+      <p>You do not need to make a ZIP for this method. Zopb takes you straight to the profiles it found.</p>
 
       <p>Once the folder has been read, continue to step 3 to review the profiles.</p>
 
       <h3>Option 2: Install with a command</h3>
 
       <p>
-        This option adds the OpenBot export skill to Hermes. Use it to move profiles between machines or to start the
+        This option adds the Zopb export skill to Hermes. Use it to move profiles between machines or to start the
         import from the mobile app.
       </p>
 
@@ -128,13 +128,13 @@ export function ImportHermesAgents() {
       />
 
       <pre>
-        <code>/skills install nightly-labs/openbot/resources/agent-import/hermes-agent</code>
+        <code>/skills install cvsz/zopb/resources/agent-import/hermes-agent</code>
       </pre>
 
       <p>Hermes scans the skill before installing it. If you prefer the terminal, use:</p>
 
       <pre>
-        <code>hermes skills install nightly-labs/openbot/resources/agent-import/hermes-agent</code>
+        <code>hermes skills install cvsz/zopb/resources/agent-import/hermes-agent</code>
       </pre>
 
       <p>After installing the skill, follow the ZIP export steps below.</p>
@@ -142,7 +142,7 @@ export function ImportHermesAgents() {
       <h3>Option 3: Set it up yourself</h3>
 
       <p>
-        Use this option if you prefer to add the export skill as a file. On the Hermes Agent import page in OpenBot,
+        Use this option if you prefer to add the export skill as a file. On the Hermes Agent import page in Zopb,
         choose <strong>Set it up yourself</strong>.
       </p>
       <ArticleImage
@@ -159,9 +159,9 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        Save it at <code>~/.hermes/skills/openbot-export/SKILL.md</code>. If your Hermes installation uses a different
-        home folder, put it in that folder under <code>skills/openbot-export/SKILL.md</code>. Create the{" "}
-        <code>openbot-export</code> folder if needed.
+        Save it at <code>~/.hermes/skills/zopb-export/SKILL.md</code>. If your Hermes installation uses a different
+        home folder, put it in that folder under <code>skills/zopb-export/SKILL.md</code>. Create the{" "}
+        <code>zopb-export</code> folder if needed.
       </p>
 
       <p>
@@ -177,12 +177,12 @@ export function ImportHermesAgents() {
       </p>
 
       <pre>
-        <code>/openbot-export</code>
+        <code>/zopb-export</code>
       </pre>
 
       <p>
         Choose the profiles you want to export and wait for the completed ZIP in Downloads. Its name will look like{" "}
-        <code>openbot-export-hermes-2026-10-28.zip</code>.
+        <code>zopb-export-hermes-2026-10-28.zip</code>.
       </p>
 
       <p>
@@ -192,21 +192,21 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        Return to OpenBot, select <strong>Choose export file</strong>, and choose the completed ZIP without unzipping
-        it. OpenBot opens a preview. Continue to step 3 to review it before importing.
+        Return to Zopb, select <strong>Choose export file</strong>, and choose the completed ZIP without unzipping
+        it. Zopb opens a preview. Continue to step 3 to review it before importing.
       </p>
 
       <h2>3. Review what will move</h2>
 
       <p>
-        You can review the import before OpenBot adds the agents. The preview depends on whether you read the Hermes
+        You can review the import before Zopb adds the agents. The preview depends on whether you read the Hermes
         folder or selected a ZIP.
       </p>
 
       <h3>If you read the Hermes folder</h3>
 
       <p>
-        Use the checkbox beside each profile to choose which agents you want in OpenBot. You can start with one profile
+        Use the checkbox beside each profile to choose which agents you want in Zopb. You can start with one profile
         and bring over the others later. The default profile appears as <strong>Hermes</strong>; named profiles appear
         separately.
       </p>
@@ -243,13 +243,13 @@ export function ImportHermesAgents() {
       />
 
       <p>
-        If a profile has saved memories, OpenBot can bring over entries from <code>MEMORY.md</code> and{" "}
+        If a profile has saved memories, Zopb can bring over entries from <code>MEMORY.md</code> and{" "}
         <code>USER.md</code>. Custom skills can come too; skills bundled with Hermes are left out. If the profile only
-        has Hermes's starting persona text, the new agent keeps OpenBot's starting instructions.
+        has Hermes's starting persona text, the new agent keeps Zopb's starting instructions.
       </p>
 
       <p>
-        Supported scheduled jobs become OpenBot routines. Check their schedules and enabled state before importing:
+        Supported scheduled jobs become Zopb routines. Check their schedules and enabled state before importing:
         enabled routines can remain enabled. Jobs that only run a script and unsupported schedules are left out with a
         reason.
       </p>
@@ -268,7 +268,7 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        A ZIP import creates separate agents. If a name already exists, OpenBot asks you to confirm the duplicate when
+        A ZIP import creates separate agents. If a name already exists, Zopb asks you to confirm the duplicate when
         you start the import. It does not offer the folder method's linked-profile update.
       </p>
 
@@ -280,7 +280,7 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        When the process finishes, OpenBot shows <strong>Import finished</strong> and lists the imported agents. Read
+        When the process finishes, Zopb shows <strong>Import finished</strong> and lists the imported agents. Read
         any warnings or <strong>Not imported</strong> results, then open an agent from the list or select{" "}
         <strong>Done</strong>.
       </p>
@@ -289,12 +289,12 @@ export function ImportHermesAgents() {
         alt="Hermes Agent import result showing Import finished, 1 agent imported, the Hermes agent and a Done button."
         width={1504}
         height={669}
-        caption="The result screen lists the agents imported into OpenBot."
+        caption="The result screen lists the agents imported into Zopb."
       />
 
       <p>
-        If you read the same Hermes folder again later, OpenBot recognizes profiles it imported before.{" "}
-        <strong>Update it</strong> updates the linked agent while keeping its OpenBot chats. <strong>Leave it</strong>{" "}
+        If you read the same Hermes folder again later, Zopb recognizes profiles it imported before.{" "}
+        <strong>Update it</strong> updates the linked agent while keeping its Zopb chats. <strong>Leave it</strong>{" "}
         keeps that agent as it is.
       </p>
 
@@ -302,7 +302,7 @@ export function ImportHermesAgents() {
 
       <p>
         Open the imported agent and check its instructions, memories, skills and routines. Choose the provider and model
-        you want it to use in OpenBot, then complete any sign-in it needs.
+        you want it to use in Zopb, then complete any sign-in it needs.
       </p>
 
       <p>
@@ -311,9 +311,9 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        If you allowed MCP settings, check them in OpenBot in Marketplace, Apps, supply any required values and enable
+        If you allowed MCP settings, check them in Zopb in Marketplace, Apps, supply any required values and enable
         the connection when ready. Messaging connections and Hermes terminal backends also need to be set up for the way
-        you work in OpenBot.
+        you work in Zopb.
       </p>
 
       <p>
@@ -333,12 +333,12 @@ export function ImportHermesAgents() {
       <h2>What stays in Hermes?</h2>
 
       <p>
-        Full chat history stays in Hermes. OpenBot brings over saved memory entries, subject to its memory limits. Read
+        Full chat history stays in Hermes. Zopb brings over saved memory entries, subject to its memory limits. Read
         any warnings to see what could not be included.
       </p>
 
       <p>
-        Credential files and login sessions are not transferred. Reconnect providers and services in OpenBot. Also check
+        Credential files and login sessions are not transferred. Reconnect providers and services in Zopb. Also check
         any sensitive information you may have written into your own instructions or memories.
       </p>
 

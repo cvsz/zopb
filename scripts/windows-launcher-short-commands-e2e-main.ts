@@ -12,8 +12,8 @@ import { forkProcessLauncherHost, ProcessLauncher } from "../src/main/process-la
 
 const reportPath = process.env.SHORT_COMMANDS_E2E_REPORT ?? "";
 const hostPath = process.env.SHORT_COMMANDS_E2E_HOST ?? "";
-const PROBE = "openbot-where-probe";
-const MISSING_PROBE = "openbot-missing-probe";
+const PROBE = "zopb-where-probe";
+const MISSING_PROBE = "zopb-missing-probe";
 const GONE_DEADLINE_MS = 10_000;
 
 const TREE_PROGRAM = `
@@ -139,7 +139,7 @@ async function resolverCase(launch: ProcessLaunch) {
 
 async function withProbe<A>(work: (folder: string | null) => Promise<A>): Promise<A> {
   if (process.platform !== "win32") return work(null);
-  const folder = await mkdtemp(join(tmpdir(), "openbot where probe "));
+  const folder = await mkdtemp(join(tmpdir(), "zopb where probe "));
   await writeFile(join(folder, `${PROBE}.cmd`), "@echo off\r\n");
   try {
     return await work(folder);

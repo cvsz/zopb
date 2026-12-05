@@ -1,7 +1,7 @@
-import { avatarHeadColor } from "@openbot/brand/bloub-avatar";
-import type { AvatarColor, ClientAgentSummary } from "@openbot/contracts/ipc";
-import type { AppFormat } from "@openbot/i18n";
-import { toAgentProfile } from "@openbot/ui/features/agents/agent-profile";
+import { avatarHeadColor } from "@zopb/brand/bloub-avatar";
+import type { AvatarColor, ClientAgentSummary } from "@zopb/contracts/ipc";
+import type { AppFormat } from "@zopb/i18n";
+import { toAgentProfile } from "@zopb/ui/features/agents/agent-profile";
 import type { AgentPicture } from "./agent-pictures";
 
 export interface AgentLook {

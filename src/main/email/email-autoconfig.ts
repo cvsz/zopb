@@ -1,5 +1,5 @@
-import type { EmailSecurity, EmailServer } from "@openbot/contracts/ipc";
-import { isEmailServer } from "@openbot/contracts/ipc";
+import type { EmailSecurity, EmailServer } from "@zopb/contracts/ipc";
+import { isEmailServer } from "@zopb/contracts/ipc";
 import { Effect, Schema } from "effect";
 import { readLimitedBody } from "../../backend/limited-body";
 import { decodeEntities } from "./email-text";

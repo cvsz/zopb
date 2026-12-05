@@ -1,9 +1,9 @@
-import type { AccountLiveFeature, AccountLiveTopic } from "@openbot/contracts/account-live";
+import type { AccountLiveFeature, AccountLiveTopic } from "@zopb/contracts/account-live";
 import { Effect } from "effect";
 import type { AccountAnalytics, AccountAnalyticsEvent, CreditActionEvent } from "./account-analytics";
 import type { AccountLive } from "./account-live-object";
 
-export const ACCOUNT_LIVE_ACCOUNT_HEADER = "x-openbot-live-account";
+export const ACCOUNT_LIVE_ACCOUNT_HEADER = "x-zopb-live-account";
 
 const ACCOUNT_LIVE_CHANGE_LIMIT = "1 second";
 const ACCOUNT_LIVE_CHANGE_CONCURRENCY = 6;

@@ -10,8 +10,8 @@ export const messages = {
   "error.voice.modelUnavailable": "Голосовая модель недоступна.",
   "error.voice.transcriptionTimedOut": "Время расшифровки голоса истекло.",
   "error.voice.prepareRequired":
-    "Локальная расшифровка голоса недоступна. Выполните `bun run voice:prepare` и перезапустите OpenBot.",
-  "error.voice.transcriptionFailed": "OpenBot не смог расшифровать эту запись.",
+    "Локальная расшифровка голоса недоступна. Выполните `bun run voice:prepare` и перезапустите Zopb.",
+  "error.voice.transcriptionFailed": "Zopb не смог расшифровать эту запись.",
   "error.voice.videoModelMissing":
     "В разделе «Настройки» → «Голос» не настроена модель распознавания речи для записей.",
   "error.voice.videoModelMissingServer":
@@ -27,9 +27,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "Локальный синтез речи недоступен на этой платформе.",
   "error.voice.speech.modelRequired": "Скачайте модель синтеза речи в разделе «Настройки» → «Голос».",
   "error.voice.speech.timedOut": "Время чтения ответа вслух истекло.",
-  "error.voice.speech.failed": "OpenBot не смог прочитать ответ вслух.",
+  "error.voice.speech.failed": "Zopb не смог прочитать ответ вслух.",
   "error.voice.speech.providerRefused": "{provider} отказался создать аудио: {reason}",
-  "error.voice.recordingNotKept": "OpenBot не смог сохранить голосовую запись.",
+  "error.voice.recordingNotKept": "Zopb не смог сохранить голосовую запись.",
   "error.voice.live.timedOut": "Живой голос Codex не запустился вовремя. Попробуйте ещё раз.",
   "error.voice.live.failed": "Живой голос остановлен: {reason}",
   "error.voice.live.disconnected": "Живой голос отключён.",
@@ -37,7 +37,7 @@ export const messages = {
   "error.voice.live.startFailed":
     "Не удалось запустить живой голос. Повторите попытку позже или выключите живой голос в Настройках, чтобы говорить голосом. Причина: {reason}",
   "error.voice.live.hostFailed":
-    "Сервер не смог запустить живой голос. Если на нём старая версия OpenBot, попросите владельца обновить OpenBot на этом компьютере, затем попробуйте снова. Или выключите живой голос в Настройках, чтобы говорить голосом.",
+    "Сервер не смог запустить живой голос. Если на нём старая версия Zopb, попросите владельца обновить Zopb на этом компьютере, затем попробуйте снова. Или выключите живой голос в Настройках, чтобы говорить голосом.",
   "error.voice.live.signIn": "Войдите в Codex с аккаунтом ChatGPT, чтобы использовать живой голос.",
   "error.voice.live.chooseAccount":
     "Этот аккаунт ChatGPT не может использовать живой голос. В разделе Настройки → Голос выберите аккаунт, тариф которого включает голос.",

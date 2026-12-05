@@ -1,6 +1,6 @@
-import { buttonVariants, Check, ChevronDown, DropdownMenu, MessageCirclePlus, MessageSquare } from "@openbot/ui";
-import { sidebarMessageTime } from "@openbot/ui/features/sidebar/sidebar-filtering";
-import { useText } from "@openbot/ui/text";
+import { buttonVariants, Check, ChevronDown, DropdownMenu, MessageCirclePlus, MessageSquare } from "@zopb/ui";
+import { sidebarMessageTime } from "@zopb/ui/features/sidebar/sidebar-filtering";
+import { useText } from "@zopb/ui/text";
 import { For, Show } from "solid-js";
 import { ThreadStatusMark } from "../conversation/threads/ThreadStatusMark";
 import { ThreadTitle } from "../conversation/threads/ThreadTitle";

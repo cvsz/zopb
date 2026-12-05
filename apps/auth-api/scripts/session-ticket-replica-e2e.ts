@@ -3,16 +3,16 @@ import { readdirSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import { ACCOUNT_BOOKMARK_HEADER } from "@openbot/contracts/account-bookmark";
+import { ACCOUNT_BOOKMARK_HEADER } from "@zopb/contracts/account-bookmark";
 import { plugin } from "bun";
 import { Effect, Schema } from "effect";
 import { issueAccessToken } from "../src/server/access-tokens";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", process.env.SESSION_TICKET_REPLICA_REPORT ?? "session-ticket-replica-e2e");
+const OUT = join(ROOT, ".zopb-build", process.env.SESSION_TICKET_REPLICA_REPORT ?? "session-ticket-replica-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
-const API = "https://account.openbot.test";
+const API = "https://account.zopb.test";
 const NOW = Date.now();
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -174,7 +174,7 @@ const env = {
   GITHUB_TOKEN_RATE_LIMITER: limiter,
   AUTH_EXPOSE_DEVELOPMENT_CODE: "true",
   SITE_REPORT_HASH_SECRET: ACCESS_TOKEN_SECRET,
-  REMOTE_SIGNAL_URL: "wss://signal.openbot.test",
+  REMOTE_SIGNAL_URL: "wss://signal.zopb.test",
   REMOTE_TICKET_KEY_ID: "ticket-1",
   REMOTE_TICKET_PRIVATE_JWK: JSON.stringify({
     ...(await crypto.subtle.exportKey("jwk", ticketKeyPair.privateKey)),
@@ -311,8 +311,8 @@ function ticketRequest(
       : {
           "Content-Type": "application/json",
           Origin: API,
-          "X-OpenBot-Browser": "1",
-          ...(token ? { Cookie: `__Host-openbot-web=${token}` } : {}),
+          "X-Zopb-Browser": "1",
+          ...(token ? { Cookie: `__Host-zopb-web=${token}` } : {}),
         };
   if (bookmark) headers[ACCOUNT_BOOKMARK_HEADER] = bookmark;
   return send(path, { method: "POST", headers, body: JSON.stringify(body) });
@@ -322,7 +322,7 @@ function sessionRequest(client: "me" | "browser", bookmark: string | null) {
   const headers: Record<string, string> = {
     ...(client === "me"
       ? { Authorization: `Bearer ${accountToken}` }
-      : { Cookie: `__Host-openbot-web=${accountToken}` }),
+      : { Cookie: `__Host-zopb-web=${accountToken}` }),
     ...(bookmark ? { [ACCOUNT_BOOKMARK_HEADER]: bookmark } : {}),
   };
   return send(client === "me" ? "/v1/me" : "/api/browser/session", { headers });

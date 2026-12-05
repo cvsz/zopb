@@ -1,10 +1,10 @@
-import type { ConversationMessage, ConversationPlan, ConversationTraceStep } from "@openbot/contracts/ipc";
+import type { ConversationMessage, ConversationPlan, ConversationTraceStep } from "@zopb/contracts/ipc";
 import { Schema } from "effect";
 import { ROUTINE_NO_UPDATE_TOOL, ROUTINE_REPORT_FAILURE_TOOL } from "./routine-quiet-runs";
 
 export const FINISH_CHECK_DEADLINE_MS = 30_000;
 
-const FINISH_CHECK_MARKER = "OpenBot finish check";
+const FINISH_CHECK_MARKER = "Zopb finish check";
 
 export const FINISH_CHECK_ABORT_POLL = "250 millis";
 
@@ -80,7 +80,7 @@ function earlierTurnLines(answers: readonly string[], gaps: readonly string[]): 
   if (answers.length === 0 && gaps.length === 0) return [];
   return [
     "",
-    "OpenBot already continued this request automatically. The work of the earlier turns counts for the request.",
+    "Zopb already continued this request automatically. The work of the earlier turns counts for the request.",
     ...(answers.length > 0
       ? [
           "The agent's earlier answers to the user in this request, oldest first. The user already sees them:",
@@ -135,7 +135,7 @@ function completedFormLines(forms: readonly string[]): string[] {
   if (forms.length === 0) return [];
   return [
     "",
-    "Forms of this request that the user already completed in the chat. OpenBot keeps the values private and gave the result to the agent:",
+    "Forms of this request that the user already completed in the chat. Zopb keeps the values private and gave the result to the agent:",
     "<completed-forms>",
     ...forms.slice(-COMPLETED_FORMS).map((form) => `- ${clip(oneLine(form), STEP_CHARACTERS)}`),
     "</completed-forms>",
@@ -221,7 +221,7 @@ export function finishCheckPrompt(input: FinishCheckInput): string {
           "</tool-steps>",
           ...(resultsShortened
             ? [
-                `OpenBot shortened each tool result that is longer than ${RESULT_CHARACTERS} characters for this check. A shortened result does not show that the output of the tool was cut off. Do not tell the agent to run a step again only to show more of its result.`,
+                `Zopb shortened each tool result that is longer than ${RESULT_CHARACTERS} characters for this check. A shortened result does not show that the output of the tool was cut off. Do not tell the agent to run a step again only to show more of its result.`,
               ]
             : []),
         ]),
@@ -243,7 +243,7 @@ export function finishCheckPrompt(input: FinishCheckInput): string {
     ...(input.awaitsTeammate
       ? [
           "",
-          "The agent sent requests to teammate agents, and they still work on them. OpenBot gives each reply to the agent automatically, and the reply starts a new turn of the agent.",
+          "The agent sent requests to teammate agents, and they still work on them. Zopb gives each reply to the agent automatically, and the reply starts a new turn of the agent.",
         ]
       : []),
     "",

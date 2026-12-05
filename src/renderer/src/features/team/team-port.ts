@@ -1,9 +1,9 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface TeamPort {
-  servers: Pick<OpenBotDesktopApi["servers"], "onPresence" | "setTyping">;
+  servers: Pick<ZopbDesktopApi["servers"], "onPresence" | "setTyping">;
 }
 
 export function teamPort(): TeamPort {
-  return window.openbot;
+  return window.zopb;
 }

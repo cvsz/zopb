@@ -1,8 +1,8 @@
-import { DISCORD_ORCHESTRATOR_AVATAR } from "@openbot/contracts/discord-app";
-import type { MessagingConnection, MessagingPlatform, MessagingRole } from "@openbot/contracts/ipc";
-import { MESSAGING_LIMITS } from "@openbot/contracts/ipc";
-import { SLACK_ORCHESTRATOR_AVATAR } from "@openbot/contracts/slack-app";
-import type { AppMessages, AppTextKey } from "@openbot/i18n";
+import { DISCORD_ORCHESTRATOR_AVATAR } from "@zopb/contracts/discord-app";
+import type { MessagingConnection, MessagingPlatform, MessagingRole } from "@zopb/contracts/ipc";
+import { MESSAGING_LIMITS } from "@zopb/contracts/ipc";
+import { SLACK_ORCHESTRATOR_AVATAR } from "@zopb/contracts/slack-app";
+import type { AppMessages, AppTextKey } from "@zopb/i18n";
 import {
   Button,
   Checkbox,
@@ -17,7 +17,7 @@ import {
   SettingsSection,
   Spinner,
   Text,
-} from "@openbot/ui";
+} from "@zopb/ui";
 import { createEffect, createSignal, createStore, createUniqueId, For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { DiscordTile, SlackTile } from "./brand-marks";

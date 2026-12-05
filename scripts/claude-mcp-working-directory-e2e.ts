@@ -3,7 +3,7 @@ import { mkdtemp, realpath, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import type { McpServerStatus, Query } from "@anthropic-ai/claude-agent-sdk";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
+import type { McpServerConfig } from "@zopb/contracts/ipc";
 import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { resolveClaudeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
@@ -11,7 +11,7 @@ import { testMcpServer } from "../src/backend/mcp-probe";
 import { getRecord, getString } from "../src/backend/protocol";
 import { makeGitWorkspace, observedQuery, removeRun } from "./claude-agent-harness";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/claude-mcp-working-directory-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/claude-mcp-working-directory-e2e");
 const SERVER_NAME = "workdir";
 const STATUS_DEADLINE_MS = 60_000;
 const SETTLED = new Set(["connected", "failed", "needs-auth", "disabled"]);
@@ -110,7 +110,7 @@ async function claudeStatus(root: string, server: McpServerConfig) {
   };
 }
 
-const root = await realpath(await mkdtemp(join(tmpdir(), "openbot-claude-mcp-working-directory-e2e-")));
+const root = await realpath(await mkdtemp(join(tmpdir(), "zopb-claude-mcp-working-directory-e2e-")));
 const serverFolder = join(root, "server");
 mkdirSync(serverFolder, { recursive: true });
 await writeFile(join(serverFolder, "server.mjs"), SERVER_SOURCE);

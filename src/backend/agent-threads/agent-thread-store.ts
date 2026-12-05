@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   AGENT_TASK_OUTCOMES,
   AGENT_WELCOME_ITEM_TYPE,
@@ -7,8 +7,8 @@ import {
   type AttachmentSummary,
   CHANNEL_RESUME_ITEM_TYPE,
   type ConversationMessage,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@zopb/contracts/runtime-values";
 import { ORDER_KEY_DESC } from "../database/conversation-queries";
 import { deleteAggregateHistory, deleteThreadAttachments } from "../database/database-core";
 import {
@@ -20,7 +20,7 @@ import {
 } from "../database/database-rows";
 import { cachedStatement } from "../database/statement-cache";
 import { refreshThreadOrder } from "../database/thread-message-order";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { ZopbDatabase } from "../zopb-database";
 
 const AGENT_THREAD_ORIGINS = ["user", "agent"] as const;
 export type AgentThreadOrigin = (typeof AGENT_THREAD_ORIGINS)[number];
@@ -76,9 +76,9 @@ export interface AgentThreadInput {
 const SELECT_THREAD = "SELECT *, COALESCE(legacy_task_id, thread_id) AS task_id FROM projection_agent_threads";
 
 export class AgentThreadStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: ZopbDatabase;
 
-  constructor(database: OpenBotDatabase) {
+  constructor(database: ZopbDatabase) {
     this.#database = database;
   }
 
@@ -366,7 +366,7 @@ export class AgentThreadStore {
   }
 
   create(input: AgentThreadInput): AgentThreadRecord {
-    const threadId = `openbot-thread-${randomUUID()}`;
+    const threadId = `zopb-thread-${randomUUID()}`;
     this.#database.dispatch(
       `agent-thread:${threadId}`,
       [
@@ -541,7 +541,7 @@ export function copyBranchMessages(
 
 const BY_TASK_ID = "(legacy_task_id = ? OR (legacy_task_id IS NULL AND thread_id = ?))";
 
-type Connection = OpenBotDatabase["connection"];
+type Connection = ZopbDatabase["connection"];
 
 function deleteThreadRows(db: Connection, threads: readonly AgentThreadRecord[]): void {
   deleteAggregateHistory(

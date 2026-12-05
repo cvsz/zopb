@@ -59,9 +59,9 @@ enum WatchJSON {
 }
 
 enum WatchCrypto {
-  static let requestInfo = "openbot-watch-request-v1"
-  static let proofLabel = "openbot-watch-request-v1"
-  static let ticketProofLabel = "openbot-watch-ticket-v1"
+  static let requestInfo = "zopb-watch-request-v1"
+  static let proofLabel = "zopb-watch-request-v1"
+  static let ticketProofLabel = "zopb-watch-ticket-v1"
   static let envelopeVersion = 1
   static let responseKeyBytes = 32
 

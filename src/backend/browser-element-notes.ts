@@ -2,8 +2,8 @@ import {
   BROWSER_ELEMENT_NOTE_LIMITS,
   type BrowserElementNote,
   type BrowserElementPickerLabels,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect, Option } from "effect";
 import { type BrowserOperationError, browserCall, browserFailure } from "./browser-effects";
 import {

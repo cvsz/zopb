@@ -1,6 +1,6 @@
 import type { Readable } from "node:stream";
-import type { EmailAttachmentInput } from "@openbot/contracts/ipc";
-import { EMAIL_LIMITS } from "@openbot/contracts/ipc";
+import type { EmailAttachmentInput } from "@zopb/contracts/ipc";
+import { EMAIL_LIMITS } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import { emailError } from "./email-errors";
 import type { ImapSession } from "./email-imap";

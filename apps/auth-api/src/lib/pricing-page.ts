@@ -1,5 +1,5 @@
-import { BILLING_PLANS, type BillingPlanId, billingListPrices, storageTierGb } from "@openbot/contracts/billing";
-import type { HostedServerCatalogPlan } from "@openbot/contracts/hosted-servers";
+import { BILLING_PLANS, type BillingPlanId, billingListPrices, storageTierGb } from "@zopb/contracts/billing";
+import type { HostedServerCatalogPlan } from "@zopb/contracts/hosted-servers";
 
 export const PRICING_ROUTE = "/pricing";
 

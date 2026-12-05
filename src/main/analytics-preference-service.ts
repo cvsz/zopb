@@ -1,5 +1,5 @@
-import type { CentralAuthState, CentralAuthUser } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import type { CentralAuthState, CentralAuthUser } from "@zopb/contracts/ipc";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { Effect, Semaphore } from "effect";
 import {
   readAnalyticsPreference,
@@ -9,7 +9,7 @@ import {
   writeAnalyticsPreference,
 } from "./analytics-preference-store";
 
-const logger = createOpenBotLogger("analytics-preference");
+const logger = createZopbLogger("analytics-preference");
 
 export interface AnalyticsAccount {
   getState(): CentralAuthState;

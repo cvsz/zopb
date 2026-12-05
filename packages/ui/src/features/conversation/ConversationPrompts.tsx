@@ -8,21 +8,21 @@ import type {
   MediaApprovalChoice,
   MediaApprovalOffer,
   MediaApprovalRead,
-} from "@openbot/contracts/ipc";
-import { browserPermissionSite } from "@openbot/contracts/team-protocol/browser-permissions-v1";
-import { type FeedbackApproval, feedbackApproval } from "@openbot/team-client/feedback-approval";
-import { approvalIsCut } from "@openbot/team-client/runtime-attention";
-import { classifyFailure } from "@openbot/telemetry";
-import { Button, LogIn, Maximize2, Monitor, toast } from "@openbot/ui";
-import { StandingApprovalConfirmation } from "@openbot/ui/components/StandingApprovalConfirmation";
-import { BrowserSecretCard, type BrowserSecretVault } from "@openbot/ui/features/conversation/BrowserSecretCard";
-import { BrowserTakeoverPreview } from "@openbot/ui/features/conversation/BrowserTakeoverPreview";
+} from "@zopb/contracts/ipc";
+import { browserPermissionSite } from "@zopb/contracts/team-protocol/browser-permissions-v1";
+import { type FeedbackApproval, feedbackApproval } from "@zopb/team-client/feedback-approval";
+import { approvalIsCut } from "@zopb/team-client/runtime-attention";
+import { classifyFailure } from "@zopb/telemetry";
+import { Button, LogIn, Maximize2, Monitor, toast } from "@zopb/ui";
+import { StandingApprovalConfirmation } from "@zopb/ui/components/StandingApprovalConfirmation";
+import { BrowserSecretCard, type BrowserSecretVault } from "@zopb/ui/features/conversation/BrowserSecretCard";
+import { BrowserTakeoverPreview } from "@zopb/ui/features/conversation/BrowserTakeoverPreview";
 import {
   MediaApprovalCard,
   type MediaApprovalControls,
   mediaApprovalCandidate,
-} from "@openbot/ui/features/conversation/MediaApprovalCard";
-import { type TextValue, useText } from "@openbot/ui/text";
+} from "@zopb/ui/features/conversation/MediaApprovalCard";
+import { type TextValue, useText } from "@zopb/ui/text";
 import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
 import { createAnswerHold, type HoldAnswer } from "./answer-hold";
 import { type AppToolInputField, appToolCall, appToolInputFields } from "./app-tool-approval";

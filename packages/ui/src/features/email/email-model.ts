@@ -33,8 +33,8 @@ import {
   isEmailAddress,
   isEmailDomain,
   ownsEmailAddress,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
 
 export const EMAIL_SYSTEM_PLACES = ["inbox", "unread", "starred", "drafts", "sent", "archive"] as const;
 export type EmailSystemPlace = (typeof EMAIL_SYSTEM_PLACES)[number];

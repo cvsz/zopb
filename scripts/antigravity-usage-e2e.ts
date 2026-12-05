@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { chmod, mkdir, mkdtemp, readFile, realpath, rm, stat, writeFile } from "node:fs/promises";
 import { devNull, homedir, tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
-import { isAccountUsage, usageQuotaForModel } from "@openbot/contracts/ipc";
+import { isAccountUsage, usageQuotaForModel } from "@zopb/contracts/ipc";
 import { normalizeAccountUsage } from "../src/backend/agent/account-usage";
 import type { AgentClient } from "../src/backend/agent-client";
 import { type AgentCliInfo, resolveAntigravityCli } from "../src/backend/cli";
@@ -14,7 +14,7 @@ import {
   requireProviderDriver,
 } from "../src/backend/provider-drivers";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-usage-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/antigravity-usage-e2e");
 const TOKEN_FILE = "antigravity-oauth-token";
 const FIRST = "first@example.com";
 const SECOND = "second@example.com";
@@ -197,7 +197,7 @@ interface Report {
   prompted?: UsageCase & { later: UsageCase };
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-antigravity-usage-e2e-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-antigravity-usage-e2e-"));
 const log = join(root, "agy.jsonl");
 const answers = join(root, "answers.json");
 const report: Report = { passed: false };
@@ -206,7 +206,7 @@ const savedEnvironment = { GEMINI_HOME: process.env.GEMINI_HOME, GEMINI_API_KEY:
 process.env.FAKE_AGY_LOG = log;
 process.env.FAKE_AGY_ANSWERS = answers;
 process.env.GEMINI_API_KEY = "a-key-in-the-app-environment";
-delete process.env.OPENBOT_ANTIGRAVITY_PATH;
+delete process.env.ZOPB_ANTIGRAVITY_PATH;
 await writeFile(
   answers,
   JSON.stringify({ [FIRST]: FIRST_USAGE, [SECOND]: SECOND_USAGE, [SIGNED_OUT]: "signin", [PROMPTED]: "prompt" }),
@@ -316,7 +316,7 @@ try {
   assert.equal(basename(run.cwd ?? ""), basename(run.home ?? "-"), "it runs in the private home");
   assert.equal(run.email, FIRST, "the command reads the account's own token");
   assert.equal(run.target, await realpath(first.token), "through a link to the account's token file");
-  if (process.platform !== "win32") assert.equal(run.symlinked, true, "OpenBot links the token and does not copy it");
+  if (process.platform !== "win32") assert.equal(run.symlinked, true, "Zopb links the token and does not copy it");
   assert.deepEqual(run.env, {
     force: "1",
     update: "true",

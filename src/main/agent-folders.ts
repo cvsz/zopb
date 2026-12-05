@@ -15,7 +15,7 @@ import {
   agentExclusionCoverage,
   agentFolderCoverage,
   folderInside,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import type { AgentFolderCheck } from "../backend/agent/agent-folders-tool";
 import { effectiveAgentFolders } from "../backend/agent/workspace-sandbox";
 import type { AgentService } from "../backend/agent-service";
@@ -99,12 +99,12 @@ export async function isProtectedFolder(
   sharedRoot: string,
   userDataPath: string,
 ): Promise<boolean> {
-  const [openbot, userData] = await Promise.all([realFolder(dirname(sharedRoot)), realFolder(userDataPath)]);
+  const [zopb, userData] = await Promise.all([realFolder(dirname(sharedRoot)), realFolder(userDataPath)]);
   return (
     parse(path).root === path ||
     folderInside(userData, path) ||
-    folderInside(openbot, path) ||
-    [openbot, userData, ...roots].some((root) => folderInside(path, root))
+    folderInside(zopb, path) ||
+    [zopb, userData, ...roots].some((root) => folderInside(path, root))
   );
 }
 

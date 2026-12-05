@@ -94,7 +94,7 @@ try {
   style.textContent = "html,body,#root,.video-stream{background:" + background + " !important}body::before{display:none !important}.video-stats{display:none !important}.video-stream{transition:none !important}.local-touch-cursor{display:none !important}";
   (document.head || document.documentElement).appendChild(style);
 } catch {}
-if (window.__openbotRemote) return;
+if (window.__zopbRemote) return;
 const KEYS = ${JSON.stringify(usKeyboard())};
 const KEY_ONLY = [" ", "\\n", "\\t"];
 const STATS_PATH = ${JSON.stringify(VIEWER_STATS_FILE)};
@@ -179,7 +179,7 @@ const zoomAt = (scale, ax, ay, dx, dy) => {
   view.scale = next; view.x = x; view.y = y;
   apply();
 };
-window.__openbotRemote = {
+window.__zopbRemote = {
   key(code, key) { tap(code, key, false); },
   modifier(code, down) {
     if (!(code in FLAGS)) return;
@@ -300,8 +300,8 @@ requestAnimationFrame(follow);
 true;`;
 }
 
-export const VIEWER_STATS_FILE = "openbot-phone-stats";
-export const VIEWER_NETWORK_FILE = "openbot-phone-network";
+export const VIEWER_STATS_FILE = "zopb-phone-stats";
+export const VIEWER_NETWORK_FILE = "zopb-phone-network";
 const VIEWER_STUCK_CHECKING_MS = 12_000;
 
 export function viewerCall(
@@ -309,7 +309,7 @@ export function viewerCall(
   ...values: unknown[]
 ): string {
   const args = values.map((value) => JSON.stringify(value)).join(",");
-  return `window.__openbotRemote && window.__openbotRemote.${method}(${args});true;`;
+  return `window.__zopbRemote && window.__zopbRemote.${method}(${args});true;`;
 }
 
 export function viewerTouchModeValue(mode: ViewerTouchMode): string {

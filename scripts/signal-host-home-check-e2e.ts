@@ -5,14 +5,14 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { resolve } from "node:path";
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
-import { SIGNAL_HOME_WATCH_CAPABILITY, type SignalServerMessage } from "@openbot/contracts/signal-protocol/messages";
-import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/ticket";
-import { createOpenBotLogger } from "@openbot/logging";
+import { decodeSignalServerMessage } from "@zopb/contracts/signal-protocol/decode";
+import { SIGNAL_HOME_WATCH_CAPABILITY, type SignalServerMessage } from "@zopb/contracts/signal-protocol/messages";
+import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@zopb/contracts/signal-protocol/ticket";
+import { createZopbLogger } from "@zopb/logging";
 import { exportJWK, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/signal-host-home-check");
+const OUT = resolve(ROOT, ".zopb-build/signal-host-home-check");
 const WAIT_MS = 20_000;
 const RETRY_MS = 100;
 const HOST_MOVE_AFTER_MS = 1_500;
@@ -21,7 +21,7 @@ const HOME_CHECK_INTERVAL_MS = 1_000;
 const HOME_WATCH_GO_AWAY_LIMIT_MS = 4 * HOME_CHECK_INTERVAL_MS;
 const HOME_WATCH_QUIET_MS = 3 * HOME_CHECK_INTERVAL_MS;
 
-const logger = createOpenBotLogger("signal-host-home-check-e2e");
+const logger = createZopbLogger("signal-host-home-check-e2e");
 
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");
@@ -170,9 +170,9 @@ async function renewHost(hostId: string, failedSignalUrl: string | null) {
 function startControlPlane(port: number): Promise<Server> {
   const server = createServer(async (request, response) => {
     const body = await readBody(request);
-    const timestamp = String(request.headers["openbot-timestamp"] ?? "");
+    const timestamp = String(request.headers["zopb-timestamp"] ?? "");
     const signed =
-      String(request.headers["openbot-signature"] ?? "") === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`);
+      String(request.headers["zopb-signature"] ?? "") === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`);
     const path = request.url ?? "";
     const payload = body ? JSON.parse(body) : {};
     const answer = (status: number, value?: unknown) => {

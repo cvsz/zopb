@@ -6,16 +6,16 @@ import {
   type CustomAgentUsage,
   type DeleteCustomAgentInput,
   LOCAL_SERVER_ID,
-  type OpenBotDesktopApi,
+  type ZopbDesktopApi,
   type SaveCustomAgentInput,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 
 interface CustomAgentsPort {
-  customAgents: OpenBotDesktopApi["customAgents"];
+  customAgents: ZopbDesktopApi["customAgents"];
 }
 
 function customAgentsPort(): CustomAgentsPort {
-  return window.openbot;
+  return window.zopb;
 }
 
 export interface CustomAgentsEndpointApi {

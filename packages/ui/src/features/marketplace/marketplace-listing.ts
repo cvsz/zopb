@@ -3,8 +3,8 @@ import {
   type MarketplaceSkillSort,
   SKILL_CATEGORIES,
   type SkillCategory,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
 import { createEffect, createStore, onCleanup, untrack } from "solid-js";
 import { currentText } from "../../text";
 

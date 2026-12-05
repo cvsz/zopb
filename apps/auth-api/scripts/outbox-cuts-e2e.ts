@@ -7,7 +7,7 @@ import { getPlatformProxy } from "wrangler";
 
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "outbox-cuts-e2e");
+const OUT = join(ROOT, ".zopb-build", "outbox-cuts-e2e");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const SIGNAL_EVENTS_URL = "https://signal.test/internal/auth-events";
 const SECRET = "webhook-secret";
@@ -182,14 +182,14 @@ async function localDatabase(side: SideName, migrations: string) {
       d1_databases: [
         {
           binding: "DB",
-          database_name: "openbot-auth",
+          database_name: "zopb-auth",
           database_id: `outbox-cuts-${side}`,
           migrations_dir: migrations,
         },
       ],
     }),
   );
-  await run(WRANGLER, ["d1", "migrations", "apply", "openbot-auth", "--local", "--persist-to", state, "-c", config], {
+  await run(WRANGLER, ["d1", "migrations", "apply", "zopb-auth", "--local", "--persist-to", state, "-c", config], {
     cwd: work,
     env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" },
     maxBuffer: 64 * 1024 * 1024,

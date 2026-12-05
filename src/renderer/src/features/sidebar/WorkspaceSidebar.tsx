@@ -1,17 +1,17 @@
-import type { ChatWindowTarget } from "@openbot/contracts/ipc";
-import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
-import { CONVERSATION_UNREAD_FROM_CAPABILITY } from "@openbot/contracts/team-protocol/conversation-unread-from-v1";
-import { AGENT_HIDDEN_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
-import { Sidebar } from "@openbot/ui/features/sidebar/Sidebar";
-import { SidebarChromeExtensionCard } from "@openbot/ui/features/sidebar/SidebarChromeExtensionCard";
-import { SidebarCommunityCard } from "@openbot/ui/features/sidebar/SidebarCommunityCard";
-import { SidebarMobileAppCard } from "@openbot/ui/features/sidebar/SidebarMobileAppCard";
-import { type SidebarPromoCard, SidebarPromoDeck } from "@openbot/ui/features/sidebar/SidebarPromoDeck";
-import { sidebarAgentOrder } from "@openbot/ui/features/sidebar/sidebar-agent-order";
-import { sidebarChannelWaits } from "@openbot/ui/features/sidebar/sidebar-agent-states";
-import { teamMemberName } from "@openbot/ui/features/team/TeamPersonAvatar";
-import { useText } from "@openbot/ui/text";
+import type { ChatWindowTarget } from "@zopb/contracts/ipc";
+import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-notification-levels-v1";
+import { CONVERSATION_UNREAD_FROM_CAPABILITY } from "@zopb/contracts/team-protocol/conversation-unread-from-v1";
+import { AGENT_HIDDEN_CAPABILITY } from "@zopb/contracts/team-protocol/current";
+import { MAIN_THREAD_ID } from "@zopb/ui/features/conversation/threads/thread-types";
+import { Sidebar } from "@zopb/ui/features/sidebar/Sidebar";
+import { SidebarChromeExtensionCard } from "@zopb/ui/features/sidebar/SidebarChromeExtensionCard";
+import { SidebarCommunityCard } from "@zopb/ui/features/sidebar/SidebarCommunityCard";
+import { SidebarMobileAppCard } from "@zopb/ui/features/sidebar/SidebarMobileAppCard";
+import { type SidebarPromoCard, SidebarPromoDeck } from "@zopb/ui/features/sidebar/SidebarPromoDeck";
+import { sidebarAgentOrder } from "@zopb/ui/features/sidebar/sidebar-agent-order";
+import { sidebarChannelWaits } from "@zopb/ui/features/sidebar/sidebar-agent-states";
+import { teamMemberName } from "@zopb/ui/features/team/TeamPersonAvatar";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createMemo, createSignal, onSettled, Show } from "solid-js";
 import { appPort } from "../../app-port";
 import { type ChatHistoryEntry, chatHistoryKeys } from "../../chat-history";
@@ -47,8 +47,8 @@ import { createSidebarAlertCards, SidebarAlertCards } from "./SidebarAlertCards"
 import { ServerUpgradeOffer } from "./server-upgrade-offer";
 import { useSidebar } from "./sidebar-context";
 
-const MOBILE_APP_DISMISSED_STORAGE_KEY = "openbot:mobile-app-card-dismissed";
-const CHROME_EXTENSION_DISMISSED_STORAGE_KEY = "openbot:chrome-extension-card-dismissed";
+const MOBILE_APP_DISMISSED_STORAGE_KEY = "zopb:mobile-app-card-dismissed";
+const CHROME_EXTENSION_DISMISSED_STORAGE_KEY = "zopb:chrome-extension-card-dismissed";
 
 export function WorkspaceSidebar(props: { peopleEnabled: boolean }) {
   const { t } = useText();

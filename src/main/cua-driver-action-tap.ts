@@ -3,9 +3,9 @@ import { chmod } from "node:fs/promises";
 import { connect, createServer, type Server, type Socket } from "node:net";
 import { Transform, type TransformCallback } from "node:stream";
 import { StringDecoder } from "node:string_decoder";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, type Logger, toLogValue } from "@openbot/logging";
+import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, type Logger, toLogValue } from "@zopb/logging";
 import { Effect, Result } from "effect";
 import { CuaDriverFailure, cuaIO } from "./cua-driver-effects";
 import { parseAnswerLine, rewriteCallAnswer } from "./cua-driver-structured-text";
@@ -23,7 +23,7 @@ const COMPUTER_USE_SESSION_IDLE_MS = 60_000;
 
 const SESSION_END_TIMEOUT_MS = 2_000;
 
-const defaultLogger = createOpenBotLogger("cua-driver-tap");
+const defaultLogger = createZopbLogger("cua-driver-tap");
 
 export interface ObservedAction {
   tool: string;

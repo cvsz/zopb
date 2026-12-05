@@ -1,6 +1,6 @@
-import { type AgentProviderId, agentProviderName, KEY_ONLY_PROVIDERS } from "@openbot/contracts/agent-providers";
-import { isNarrationItemId } from "@openbot/contracts/conversation-narration";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { type AgentProviderId, agentProviderName, KEY_ONLY_PROVIDERS } from "@zopb/contracts/agent-providers";
+import { isNarrationItemId } from "@zopb/contracts/conversation-narration";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   type AgentEvent,
   type AgentStepActivity,
@@ -31,12 +31,12 @@ import {
   SIGN_IN_FAILURE_ITEM_TYPE_PREFIX,
   TURN_FAILURE_NOTICE_ITEM_TYPE,
   type TurnRetryWait,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText } from "@openbot/logging";
-import { type CauseCode, classifyFailure, isCauseCode } from "@openbot/telemetry";
-import { classifyUserError, userErrorMessage } from "@openbot/user-errors";
+} from "@zopb/contracts/ipc";
+import { type DynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, redactText } from "@zopb/logging";
+import { type CauseCode, classifyFailure, isCauseCode } from "@zopb/telemetry";
+import { classifyUserError, userErrorMessage } from "@zopb/user-errors";
 import { Cause, Deferred, Effect, Exit, Schedule, Schema, Scope } from "effect";
 import type { AgentClient } from "../agent-client";
 import type { AgentStore } from "../agent-store";
@@ -73,7 +73,7 @@ import { type ContextCompaction, compactsOnRequest } from "./context-compaction"
 import type { ConversationRuntime } from "./conversation-runtime";
 import { HANDOFF_START } from "./delivery-content";
 import type { DeltaBuffer } from "./delta-buffer";
-import { type OpenBotStop, openBotStopNote, type StopNote } from "./developer-instructions";
+import { type ZopbStop, zopbStopNote, type StopNote } from "./developer-instructions";
 import type { FailureContext, FailureSignal } from "./failure-signal";
 import {
   completedFormLine,
@@ -142,7 +142,7 @@ import {
   isCodexLiveSearchFallback,
   isNonActionableCodexWarning,
   isToolItem,
-  openBotTool,
+  zopbTool,
   refusedSessionFailure,
   type ToolUsageSignal,
   toolActivity,
@@ -161,7 +161,7 @@ import { collectProviderUsage } from "./usage-collection";
 import { USAGE_LIMIT_METHOD, type UsageLimitGate } from "./usage-limit-gate";
 import { codexSandboxMode } from "./workspace-sandbox";
 
-const logger = createOpenBotLogger("turn-lifecycle");
+const logger = createZopbLogger("turn-lifecycle");
 const RETRY_NOTICE_ATTEMPTS = 3;
 const GAVE_UP_RETRY_LIMIT = 64;
 const CAPACITY_CAUSE: CauseCode = "provider_unavailable";
@@ -513,7 +513,7 @@ export class TurnLifecycle {
   readonly #heldNoAnswerNotices = new Map<string, HeldNoAnswerNotice>();
   readonly #quietEndTimers = new Map<string, NodeJS.Timeout>();
   readonly #quietStops = new Set<string>();
-  readonly #openBotStops = new Map<string, OpenBotStop>();
+  readonly #zopbStops = new Map<string, ZopbStop>();
   readonly #stopNotes = new Map<string, StopNote & { agentId: string }>();
   readonly #quietRepeats = new Set<string>();
   readonly #reportedFailures = new Map<string, string>();
@@ -602,11 +602,11 @@ export class TurnLifecycle {
   }
 
   markAgentStop(turnId: string): void {
-    this.#openBotStops.set(turnId, "agent");
+    this.#zopbStops.set(turnId, "agent");
   }
 
-  forgetOpenBotStop(turnId: string): void {
-    this.#openBotStops.delete(turnId);
+  forgetZopbStop(turnId: string): void {
+    this.#zopbStops.delete(turnId);
   }
 
   gaveUpRetries(turnId: string): number | undefined {
@@ -631,8 +631,8 @@ export class TurnLifecycle {
   }
 
   #keepStopNote(agentId: string, threadId: string, turnId: string, status: string): void {
-    const stop = this.#openBotStops.get(turnId);
-    this.#openBotStops.delete(turnId);
+    const stop = this.#zopbStops.get(turnId);
+    this.#zopbStops.delete(turnId);
     if (this.#hooks.turnStopped(agentId, this.#taskForThread(agentId, threadId), turnId)) {
       this.#stopNotes.delete(threadId);
       return;
@@ -642,7 +642,7 @@ export class TurnLifecycle {
       (status !== "completed" || stop === "quiet") &&
       !this.#conversation.isRoutineSession(threadId)
     )
-      this.#stopNotes.set(threadId, { agentId, text: openBotStopNote(stop) });
+      this.#stopNotes.set(threadId, { agentId, text: zopbStopNote(stop) });
   }
 
   deliveriesStarting(deliveryIds: readonly string[], start: DeliveryStart): void {
@@ -765,7 +765,7 @@ export class TurnLifecycle {
     for (const timer of this.#quietEndTimers.values()) clearTimeout(timer);
     this.#quietEndTimers.clear();
     this.#quietStops.clear();
-    this.#openBotStops.clear();
+    this.#zopbStops.clear();
     this.#stopNotes.clear();
     this.#quietRepeats.clear();
     this.#reportedFailures.clear();
@@ -1155,7 +1155,7 @@ export class TurnLifecycle {
     const timer = setTimeout(() => {
       this.#compactionDeadlines.delete(threadId);
       if (this.#observedCompactions.get(threadId) !== turnId || !this.#runningTurns.has(turnId)) return;
-      logger.warn("A provider compaction did not end; OpenBot stops its turn.", { provider: client.provider, runMs });
+      logger.warn("A provider compaction did not end; Zopb stops its turn.", { provider: client.provider, runMs });
       this.#holdCompactionFailure(
         turnId,
         {
@@ -1168,7 +1168,7 @@ export class TurnLifecycle {
         true,
         client,
       );
-      this.#interruptForOpenBot(client, threadId, turnId, "compaction");
+      this.#interruptForZopb(client, threadId, turnId, "compaction");
     }, runMs);
     timer.unref?.();
     this.#compactionDeadlines.set(threadId, timer);
@@ -1195,7 +1195,7 @@ export class TurnLifecycle {
   #stopCompactionLoop(agentId: string, threadId: string, turnId: string, client: AgentClient, message: string): void {
     this.#clearCompactionDeadline(threadId);
     if (this.#compactionFailures.get(turnId)?.loop) return;
-    logger.warn("A provider compacted again and again; OpenBot stops its turn.", { provider: client.provider });
+    logger.warn("A provider compacted again and again; Zopb stops its turn.", { provider: client.provider });
     this.#holdCompactionFailure(
       turnId,
       {
@@ -1209,14 +1209,14 @@ export class TurnLifecycle {
       client,
       message,
     );
-    this.#interruptForOpenBot(client, threadId, turnId, "compaction");
+    this.#interruptForZopb(client, threadId, turnId, "compaction");
   }
 
-  #interruptForOpenBot(client: AgentClient, threadId: string, turnId: string, stop: OpenBotStop): void {
-    this.#openBotStops.set(turnId, stop);
+  #interruptForZopb(client: AgentClient, threadId: string, turnId: string, stop: ZopbStop): void {
+    this.#zopbStops.set(turnId, stop);
     Effect.runFork(
       client.request("turn/interrupt", { threadId, turnId }, decodeRecordResponse).pipe(
-        Effect.tapError(() => Effect.sync(() => this.forgetOpenBotStop(turnId))),
+        Effect.tapError(() => Effect.sync(() => this.forgetZopbStop(turnId))),
         Effect.ignore,
       ),
     );
@@ -1626,7 +1626,7 @@ export class TurnLifecycle {
       const names = recipientAgentIds.map((id) => `${this.#store.get(id)?.name ?? "agent"} (${id})`).join(", ");
       return `- To ${names}: ${redactText(text).slice(0, SENT_MESSAGE_TEXT_LIMIT)}`;
     });
-    return `Messages that this turn already sent with openbot.send_message. Do not send them again:\n${lines.join("\n")}`;
+    return `Messages that this turn already sent with zopb.send_message. Do not send them again:\n${lines.join("\n")}`;
   }
 
   #carriesWork(agentId: string, turnId: string, running: { acted: boolean } | undefined): boolean {
@@ -1879,7 +1879,7 @@ export class TurnLifecycle {
     if (
       threadId &&
       agentId &&
-      ["turn/started", "thread/tokenUsage/updated", "openbot/usage", "model/rerouted"].includes(notification.method)
+      ["turn/started", "thread/tokenUsage/updated", "zopb/usage", "model/rerouted"].includes(notification.method)
     ) {
       const usage = this.#usageSession(agentId, threadId, source);
       if (usage) {
@@ -2202,7 +2202,7 @@ export class TurnLifecycle {
           );
         return;
       }
-      case "openbot/turn-continues": {
+      case "zopb/turn-continues": {
         const turnId = getString(params, "turnId") ?? "";
         const running = this.#runningTurns.get(turnId);
         if (!running) return;
@@ -2216,14 +2216,14 @@ export class TurnLifecycle {
           this.#noteSelfStartedOrigins(turnId, [...(this.#selfStartedOrigins.get(turnId) ?? []), origin]);
         return;
       }
-      case "openbot/unread-steers": {
+      case "zopb/unread-steers": {
         const turnId = getString(params, "turnId");
         if (!threadId || !agentId || !turnId) return;
         yield* this.#requeueUnreadSteers(agentId, threadId, turnId, getArray(params, "unreadSteers").filter(isString));
         this.#hooks.scheduleDrain(agentId);
         return;
       }
-      case "openbot/background-work": {
+      case "zopb/background-work": {
         if (!threadId || !agentId) return;
         const runs = isRecord(params) && params.running === true;
         if (runs)
@@ -2238,7 +2238,7 @@ export class TurnLifecycle {
         this.#hooks.emitRuntimeSnapshot();
         return;
       }
-      case "openbot/context-compaction": {
+      case "zopb/context-compaction": {
         if (!threadId || !agentId || this.#conversation.openClientFor(threadId) !== source) return;
         const status = getString(params, "status");
         if (status !== "running" && status !== "completed" && status !== "failed") return;
@@ -2251,7 +2251,7 @@ export class TurnLifecycle {
           this.#countHandoffCompaction(agentId, threadId, source);
         return;
       }
-      case "openbot/turn-progress": {
+      case "zopb/turn-progress": {
         const turnId = getString(params, "turnId");
         const detail = getString(params, "detail");
         if (!threadId || !agentId || !turnId || !detail || !this.#runningTurns.has(turnId)) return;
@@ -2379,8 +2379,8 @@ export class TurnLifecycle {
             this.#noteGaveUpRetries(errorTurnId, Math.round(params.retryAttempts));
           this.#turnErrors.set(errorTurnId, shownMessage);
           this.#turnCauses.set(errorTurnId, causeCode);
-          if (causeCode === "stalled" || (isRecord(params) && params.stoppedBy === "openbot"))
-            this.#openBotStops.set(errorTurnId, causeCode === "turn_limit" ? "toolLoop" : "stalled");
+          if (causeCode === "stalled" || (isRecord(params) && params.stoppedBy === "zopb"))
+            this.#zopbStops.set(errorTurnId, causeCode === "turn_limit" ? "toolLoop" : "stalled");
           if (isRecord(params) && params.freshSession === true) this.#freshSessionTurns.add(errorTurnId);
           if (refusedSessionFailure(source.provider, message) !== null) return;
           const errorInfo = error?.codexErrorInfo;
@@ -2649,7 +2649,7 @@ export class TurnLifecycle {
       !this.#hooks.mayFailOver(agentId)
     )
       return false;
-    logger.info("A model is at capacity, so OpenBot moves the turn to a backup model.", { provider, model });
+    logger.info("A model is at capacity, so Zopb moves the turn to a backup model.", { provider, model });
     this.#turnErrors.set(turnId, message);
     this.#turnCauses.set(turnId, CAPACITY_CAUSE);
     this.#failoverTurns.set(turnId, {
@@ -2657,13 +2657,13 @@ export class TurnLifecycle {
       context: { causeCode: CAPACITY_CAUSE, provider, model, turnId, severity: "error" },
       movesToBackup: true,
     });
-    this.#openBotStops.set(turnId, "capacity");
+    this.#zopbStops.set(turnId, "capacity");
     Effect.runFork(
       running.client.request("turn/interrupt", { threadId, turnId }, decodeRecordResponse).pipe(
         Effect.catch((error) =>
           Effect.sync(() => {
             if (!this.#dropCapacityHandOff(turnId) || !this.#runningTurns.has(turnId)) return;
-            logger.warn("OpenBot could not stop a turn at capacity, so the provider tries again.", { provider, error });
+            logger.warn("Zopb could not stop a turn at capacity, so the provider tries again.", { provider, error });
             this.#hooks.emitError("agent_warning", sourceText("error.backend.providerModelAtCapacity"), agentId, {
               provider,
               model,
@@ -2680,7 +2680,7 @@ export class TurnLifecycle {
 
   #dropCapacityHandOff(turnId: string): boolean {
     if (!this.#failoverTurns.get(turnId)?.movesToBackup) return false;
-    this.forgetOpenBotStop(turnId);
+    this.forgetZopbStop(turnId);
     this.#failoverTurns.delete(turnId);
     this.#turnErrors.delete(turnId);
     this.#turnCauses.delete(turnId);
@@ -2814,13 +2814,13 @@ export class TurnLifecycle {
       this.#quietStops.add(turnId);
       logger.info(
         repeated
-          ? "A quiet turn called the no-update tool again; OpenBot ends it."
+          ? "A quiet turn called the no-update tool again; Zopb ends it."
           : silentFor < quietFor
-            ? "A quiet turn did not end in time after its no-update call; OpenBot ends it."
-            : "A quiet turn sent nothing after its no-update call; OpenBot ends it.",
+            ? "A quiet turn did not end in time after its no-update call; Zopb ends it."
+            : "A quiet turn sent nothing after its no-update call; Zopb ends it.",
         { agentId, turnId, provider: client.provider },
       );
-      this.#interruptForOpenBot(client, threadId, turnId, "quiet");
+      this.#interruptForZopb(client, threadId, turnId, "quiet");
     };
     const wait = (ms: number) => {
       const timer = setTimeout(check, ms);
@@ -3898,7 +3898,7 @@ export class TurnLifecycle {
     provider: AgentClient["provider"],
     images: readonly string[] = [],
   ) {
-    logger.warn("A provider session cannot answer; OpenBot opens a new one.", {
+    logger.warn("A provider session cannot answer; Zopb opens a new one.", {
       provider,
       images: images.length,
     });
@@ -4729,7 +4729,7 @@ const NO_RESULT_FILE_LIMIT = 8;
 const NO_RESULT_TEXT_LIMIT = 160;
 const NO_REPLY_NOTE = [
   "Status: no reply",
-  "Result: OpenBot note, not written by this teammate: the teammate read your message and ended its turn without a reply. Do not send this message again.",
+  "Result: Zopb note, not written by this teammate: the teammate read your message and ended its turn without a reply. Do not send this message again.",
   "Evidence: none",
 ].join("\n");
 
@@ -4786,7 +4786,7 @@ function noResultNote(
         : "Check what is done, then finish the rest yourself or send the teammate a narrower request.";
   return [
     "Status: blocked",
-    "Result: OpenBot note, not written by this teammate: the teammate's turn ended with no written result and no error. The requested work can be unfinished.",
+    "Result: Zopb note, not written by this teammate: the teammate's turn ended with no written result and no error. The requested work can be unfinished.",
     `Evidence: ${evidence.length > 0 ? evidence.join(" ") : "none"}`,
     `Unblock: ${unblock}`,
   ].join("\n");
@@ -4837,22 +4837,22 @@ const NARRATION_KEEPING_TOOLS = new Set([
 function keepsNarration(item: DynamicRecord, completed: boolean): boolean {
   const threadItem = toThreadItem(item);
   if (threadItem === null) return false;
-  const tool = openBotTool(threadItem);
+  const tool = zopbTool(threadItem);
   if (tool !== null) return NARRATION_KEEPING_TOOLS.has(tool);
   if (threadItem.type !== "toolCall" || getString(threadItem, "name") !== "execute") return false;
   if (!completed) return true;
   const calls = getArray(getRecord(getRecord(threadItem, "result"), "metadata"), "toolCalls");
-  return calls.length > 0 && calls.every((call) => NARRATION_KEEPING_TOOLS.has(codeModeOpenBotTool(call) ?? ""));
+  return calls.length > 0 && calls.every((call) => NARRATION_KEEPING_TOOLS.has(codeModeZopbTool(call) ?? ""));
 }
 
 const CHANNEL_RESULT_NAME = /(?:^|[._])channel_result$/u;
 const BRIDGE_TOOL = /(?:^|[._])(?:tool_call|use_tool)$/u;
-const CODE_CHANNEL_RESULT_CALL = /\bchannel_result\s*\(|["'`]openbot\.channel_result["'`]/u;
+const CODE_CHANNEL_RESULT_CALL = /\bchannel_result\s*\(|["'`]zopb\.channel_result["'`]/u;
 
 function channelNoteStep(item: DynamicRecord): "result" | "other" | null {
   const threadItem = toThreadItem(item);
   if (threadItem === null || !isToolItem(threadItem)) return null;
-  if (openBotTool(threadItem) === "channel_result") return "result";
+  if (zopbTool(threadItem) === "channel_result") return "result";
   if (threadItem.type !== "toolCall") return "other";
   const name = getString(threadItem, "name") ?? "";
   if (name === "execute") {
@@ -4867,15 +4867,15 @@ function channelNoteStep(item: DynamicRecord): "result" | "other" | null {
   return CHANNEL_RESULT_NAME.test(called) ? "result" : "other";
 }
 
-function codeModeOpenBotTool(call: unknown): string | null {
+function codeModeZopbTool(call: unknown): string | null {
   const tool = getString(call, "tool");
-  const name = tool === "openbot.tool_call" ? getString(getRecord(call, "input"), "name") : tool;
-  return name?.startsWith("openbot.") ? name.slice("openbot.".length) : null;
+  const name = tool === "zopb.tool_call" ? getString(getRecord(call, "input"), "name") : tool;
+  return name?.startsWith("zopb.") ? name.slice("zopb.".length) : null;
 }
 
 function isUserReactionCall(item: DynamicRecord): boolean {
   const threadItem = toThreadItem(item);
-  return threadItem !== null && openBotTool(threadItem) === "react_to_user_message";
+  return threadItem !== null && zopbTool(threadItem) === "react_to_user_message";
 }
 
 const FILE_WRITE_TOOL_KINDS: readonly unknown[] = ["edit", "delete", "move"];
@@ -4926,7 +4926,7 @@ const ENDED_TASK_REPORT_REASON_LIMIT = 2_000;
 function endedTaskReportNote(reason: string | null, fallback: string): string {
   return [
     "Status: blocked",
-    `Result: OpenBot note, not written by this teammate: the task for this request ended, but the teammate's turn that read its result ended before the teammate answered. ${(reason ?? fallback).slice(0, ENDED_TASK_REPORT_REASON_LIMIT)}`,
+    `Result: Zopb note, not written by this teammate: the task for this request ended, but the teammate's turn that read its result ended before the teammate answered. ${(reason ?? fallback).slice(0, ENDED_TASK_REPORT_REASON_LIMIT)}`,
     "Evidence: none",
     "Unblock: The teammate's chat has the task result. Send the request again if you still need the answer.",
   ].join("\n");

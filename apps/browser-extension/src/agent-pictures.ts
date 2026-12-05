@@ -1,11 +1,11 @@
-import { isAvatarMimeType } from "@openbot/contracts/avatar-images";
-import type { ClientAgentSummary } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
-import { currentText } from "@openbot/ui/text";
+import { isAvatarMimeType } from "@zopb/contracts/avatar-images";
+import type { ClientAgentSummary } from "@zopb/contracts/ipc";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
+import type { TeamApiRequest } from "@zopb/team-client/team-api-requests";
+import { currentText } from "@zopb/ui/text";
 
-const HOST_PICTURE_SCHEME = "openbot-avatar:";
+const HOST_PICTURE_SCHEME = "zopb-avatar:";
 const PARALLEL_READS = 2;
 
 export interface AgentPicture {

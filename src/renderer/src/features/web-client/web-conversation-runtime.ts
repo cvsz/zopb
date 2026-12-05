@@ -1,5 +1,5 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { NearWalletDesktopApi } from "@openbot/contracts/ipc";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
+import type { NearWalletDesktopApi } from "@zopb/contracts/ipc";
 import {
   type AgentEvent,
   type AskSideQuestionInput,
@@ -12,39 +12,39 @@ import {
   STORAGE_CAPABILITY,
   type TeamRealtimeEvent,
   type TestRoutineInput,
-} from "@openbot/contracts/ipc";
-import { AGENT_FOLDERS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-folders-v1";
-import { AGENT_INSTRUCTIONS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-instructions-v1";
-import { AGENT_MEMORY_LIMIT_CAPABILITY } from "@openbot/contracts/team-protocol/agent-memory-limit-v1";
-import { AGENT_TURN_RETRY_CAPABILITY } from "@openbot/contracts/team-protocol/agent-turn-retry-v1";
+} from "@zopb/contracts/ipc";
+import { AGENT_FOLDERS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-folders-v1";
+import { AGENT_INSTRUCTIONS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-instructions-v1";
+import { AGENT_MEMORY_LIMIT_CAPABILITY } from "@zopb/contracts/team-protocol/agent-memory-limit-v1";
+import { AGENT_TURN_RETRY_CAPABILITY } from "@zopb/contracts/team-protocol/agent-turn-retry-v1";
 import {
   decodeFeedbackWithdrawResult,
   FEEDBACK_WITHDRAW_CAPABILITY,
   FEEDBACK_WITHDRAW_ROUTES,
-} from "@openbot/contracts/team-protocol/feedback-withdraw-v1";
-import { LIVE_VOICE_CAPABILITY } from "@openbot/contracts/team-protocol/live-voice-v1";
-import { NEAR_WALLET_CAPABILITY } from "@openbot/contracts/team-protocol/near-wallet-v1";
+} from "@zopb/contracts/team-protocol/feedback-withdraw-v1";
+import { LIVE_VOICE_CAPABILITY } from "@zopb/contracts/team-protocol/live-voice-v1";
+import { NEAR_WALLET_CAPABILITY } from "@zopb/contracts/team-protocol/near-wallet-v1";
 import {
   ROUTINE_PAUSE_REASONS_CAPABILITY,
   ROUTINE_PAUSE_REASONS_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-pause-reasons-v1";
-import { ROUTINE_RESULTS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-results-v1";
+} from "@zopb/contracts/team-protocol/routine-pause-reasons-v1";
+import { ROUTINE_RESULTS_CAPABILITY } from "@zopb/contracts/team-protocol/routine-results-v1";
 import {
   decodeRoutineRunCommandResponse,
   ROUTINE_RUN_COMMAND_CAPABILITY,
   ROUTINE_RUN_COMMAND_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-run-command-v1";
-import { ROUTINE_RUN_PLACE_ROUTES } from "@openbot/contracts/team-protocol/routine-run-place-v1";
-import { ROUTINES_ONCE_CAPABILITY, ROUTINES_ONCE_ROUTES } from "@openbot/contracts/team-protocol/routines-once-v1";
+} from "@zopb/contracts/team-protocol/routine-run-command-v1";
+import { ROUTINE_RUN_PLACE_ROUTES } from "@zopb/contracts/team-protocol/routine-run-place-v1";
+import { ROUTINES_ONCE_CAPABILITY, ROUTINES_ONCE_ROUTES } from "@zopb/contracts/team-protocol/routines-once-v1";
 import {
   decodeSideQuestionResponse,
   SIDE_QUESTION_ROUTES,
   SIDE_QUESTION_THREADS_CAPABILITY,
-} from "@openbot/contracts/team-protocol/side-question-v1";
-import { SKILL_LEARNING_ROUTES } from "@openbot/contracts/team-protocol/skill-learning-v1";
-import { VOICE_TRANSCRIPTION_CAPABILITY } from "@openbot/contracts/team-protocol/voice-transcription-v1";
-import { WEBHOOK_AGENT_SECRET_CAPABILITY } from "@openbot/contracts/team-protocol/webhook-agent-secret-v1";
-import { runTeamEffect } from "@openbot/team-client";
+} from "@zopb/contracts/team-protocol/side-question-v1";
+import { SKILL_LEARNING_ROUTES } from "@zopb/contracts/team-protocol/skill-learning-v1";
+import { VOICE_TRANSCRIPTION_CAPABILITY } from "@zopb/contracts/team-protocol/voice-transcription-v1";
+import { WEBHOOK_AGENT_SECRET_CAPABILITY } from "@zopb/contracts/team-protocol/webhook-agent-secret-v1";
+import { runTeamEffect } from "@zopb/team-client";
 import {
   deleteSharedTable,
   installAgentSkill,
@@ -60,14 +60,14 @@ import {
   testMcpServer,
   uninstallAgentSkill,
   unpublishAgentTemplate,
-} from "@openbot/team-client/team-admin-requests";
+} from "@zopb/team-client/team-admin-requests";
 import {
   listInstalledSkills,
   retryAgentTurn,
   type TeamApiRequest,
   teamAgentRoutinesApi,
-} from "@openbot/team-client/team-api-requests";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/team-client/team-api-requests";
+import { currentText } from "@zopb/ui/text";
 import { Effect } from "effect";
 import { onCleanup } from "solid-js";
 import type { SkillCatalogCalls } from "../../skills-port";
@@ -150,9 +150,9 @@ function webHostAdmin(
       return {
         read: (agentId: string) =>
           runTeamEffect(readAgentSessionSettings(request(), agentId).pipe(Effect.mapError((error) => error.cause))),
-        set: (input: import("@openbot/contracts/ipc").SetAgentSessionSettingInput) =>
+        set: (input: import("@zopb/contracts/ipc").SetAgentSessionSettingInput) =>
           runTeamEffect(setAgentSessionSetting(request(), input).pipe(Effect.mapError((error) => error.cause))),
-        reset: (input: import("@openbot/contracts/ipc").ResetAgentSessionSettingInput) =>
+        reset: (input: import("@zopb/contracts/ipc").ResetAgentSessionSettingInput) =>
           runTeamEffect(resetAgentSessionSetting(request(), input).pipe(Effect.mapError((error) => error.cause))),
         ...(onHostEvent
           ? {

@@ -1,4 +1,4 @@
-name: openbot-remote
+name: zopb-remote
 
 x-remote-api-environment: &remote-api-environment
   REMOTE_TLS_DISABLED: ${REMOTE_TLS_DISABLED:-false}
@@ -35,7 +35,7 @@ services:
   acme:
     image: goacme/lego:v5.3.1
     restart: unless-stopped
-    entrypoint: ["/bin/sh", "/opt/openbot/renew.sh"]
+    entrypoint: ["/bin/sh", "/opt/zopb/renew.sh"]
     environment:
       ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL is required}
       SIGNAL_DOMAIN: ${SIGNAL_DOMAIN:?SIGNAL_DOMAIN is required}
@@ -45,7 +45,7 @@ services:
       ACME_CERTIFICATE_GROUP_ID: ${ACME_CERTIFICATE_GROUP_ID:-2000}
     volumes:
       - acme-data:/acme
-      - ./acme/renew.sh:/opt/openbot/renew.sh:ro
+      - ./acme/renew.sh:/opt/zopb/renew.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "test -s /acme/certificates/$${SIGNAL_DOMAIN}.crt && test -s /acme/certificates/$${SIGNAL_DOMAIN}.key"]
       interval: 10s
@@ -57,7 +57,7 @@ services:
       context: ..
       dockerfile: remote/api/Dockerfile
       args:
-        OPENBOT_SOURCE_COMMIT: ${OPENBOT_SOURCE_COMMIT:-unknown}
+        ZOPB_SOURCE_COMMIT: ${ZOPB_SOURCE_COMMIT:-unknown}
     restart: unless-stopped
     depends_on: &remote-api-depends-on
       acme:
@@ -82,7 +82,7 @@ services:
       - no-new-privileges:true
 
   remote-api-blue: &remote-api-slot
-    image: openbot-remote-remote-api
+    image: zopb-remote-remote-api
     build: *remote-api-build
     profiles: ["slots"]
     restart: unless-stopped
@@ -101,11 +101,11 @@ services:
       REMOTE_DRAIN_INGRESS_PER_SECOND: ${REMOTE_DRAIN_INGRESS_PER_SECOND:-10}
       REMOTE_STATE_SNAPSHOT_SECONDS: ${REMOTE_STATE_SNAPSHOT_SECONDS:-30}
       REMOTE_HOST_HOME_CHECK_SECONDS: ${REMOTE_HOST_HOME_CHECK_SECONDS:-300}
-      REMOTE_STATE_DIR: /var/lib/openbot-signal
+      REMOTE_STATE_DIR: /var/lib/zopb-signal
     group_add: *remote-api-groups
     volumes:
       - acme-data:/acme:ro
-      - remote-api-state:/var/lib/openbot-signal
+      - remote-api-state:/var/lib/zopb-signal
     read_only: true
     tmpfs: *remote-api-tmpfs
     security_opt: *remote-api-security
@@ -118,7 +118,7 @@ services:
       REMOTE_HANDOFF_PEER_PORT: 9642
 
   remote-api-worker-blue: &remote-api-worker-slot
-    image: openbot-remote-remote-api
+    image: zopb-remote-remote-api
     build: *remote-api-build
     profiles: ["worker"]
     restart: unless-stopped
@@ -134,7 +134,7 @@ services:
       REMOTE_HEALTH_PORT: ${SIGNAL_WORKER_HEALTH_PORT:-9652}
       REMOTE_HANDOFF_PEER_PORT: ${SIGNAL_WORKER_PEER_PORT:-9653}
     volumes:
-      - remote-api-worker-state:/var/lib/openbot-signal
+      - remote-api-worker-state:/var/lib/zopb-signal
     read_only: true
     tmpfs: *remote-api-tmpfs
     security_opt: *remote-api-security
@@ -150,7 +150,7 @@ services:
     build:
       context: ..
       dockerfile: remote/coturn/Dockerfile
-    container_name: openbot-coturn
+    container_name: zopb-coturn
     restart: unless-stopped
     network_mode: host
     depends_on:
@@ -182,7 +182,7 @@ services:
       context: ..
       dockerfile: remote/api/Dockerfile
       args:
-        OPENBOT_SOURCE_COMMIT: ${OPENBOT_SOURCE_COMMIT:-unknown}
+        ZOPB_SOURCE_COMMIT: ${ZOPB_SOURCE_COMMIT:-unknown}
     restart: on-failure
     network_mode: host
     entrypoint: ["bun", "src/capacity-report.ts"]

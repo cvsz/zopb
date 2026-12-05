@@ -5,29 +5,29 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentEvent, AgentRuntimeSnapshot } from "@openbot/contracts/ipc";
-import type { AndroidLiveUpdateRelayPush } from "@openbot/contracts/live-activity-relay";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+import type { AgentEvent, AgentRuntimeSnapshot } from "@zopb/contracts/ipc";
+import type { AndroidLiveUpdateRelayPush } from "@zopb/contracts/live-activity-relay";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_PROTOCOL_VERSION_HEADER,
   teamCapabilitiesForProtocol,
   teamCapabilityHeaders,
-} from "@openbot/contracts/team-protocol";
+} from "@zopb/contracts/team-protocol";
 import {
   ANDROID_LIVE_ACTIVITY_PUSH_CAPABILITY,
   ANDROID_LIVE_ACTIVITY_PUSH_CODECS,
   ANDROID_LIVE_ACTIVITY_PUSH_ROUTES,
   type AndroidLiveActivityPushRegistration,
-} from "@openbot/contracts/team-protocol/live-activity-push-android-v1";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/team-protocol/live-activity-push-android-v1";
+import { TEAM_PROTOCOL_V10 } from "@zopb/contracts/team-protocol/v10";
+import { createZopbLogger } from "@zopb/logging";
 import {
   encodeLiveActivityBytes,
   LIVE_ACTIVITY_SECRET_BYTES,
   liveActivityKeys,
-} from "@openbot/team-client/live-activity-seal";
+} from "@zopb/team-client/live-activity-seal";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activity/model/live-activity-open";
@@ -36,18 +36,18 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { LiveActivityPushService } from "../src/main/live-activity-push";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/live-update-android-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/live-update-android-e2e");
 const APP_VERSION = "0.0.0-e2e";
 const STEP_DEADLINE_MS = 30_000;
 const OWNER = { username: "owner-user", password: "owner-password-123" };
 const FIXTURE_AGENT = "fixture-agent";
 const FCM_TOKEN = "fixture-fcm-token:".padEnd(64, "x");
-const logger = createOpenBotLogger("live-update-android-e2e");
+const logger = createZopbLogger("live-update-android-e2e");
 
 plugin({
   name: "live-update-android-electron-boundary",
@@ -208,7 +208,7 @@ function service(withAndroid: boolean): LiveActivityPushService {
   });
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-live-update-android-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-live-update-android-"));
 const userData = join(root, "user-data");
 const unused = () => Effect.die(new Error("Not used by this check."));
 const agentBrowser: AgentBrowserHost = {
@@ -262,11 +262,11 @@ const teamBrowser: TeamApiBrowser = {
   takeElementNotes: unused,
 };
 
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
-const team = new TeamStore(join(userData, "openbot-team-server-v2.json"));
+const team = new TeamStore(join(userData, "zopb-team-server-v2.json"));
 const androidPush = service(true);
 const iosOnlyPush = service(false);
 let agents: AgentService | undefined;

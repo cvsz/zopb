@@ -1,4 +1,4 @@
-import { redactText } from "@openbot/logging";
+import { redactText } from "@zopb/logging";
 
 export const REDACTED = "[redacted]";
 

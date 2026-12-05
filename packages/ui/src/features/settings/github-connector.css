@@ -5,11 +5,11 @@
   height: 32px;
   place-items: center;
   overflow: hidden;
-  border-radius: var(--openbot-radius-pill);
-  background: linear-gradient(135deg, var(--openbot-accent-strong), var(--openbot-onboarding-desktop-indigo));
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-sm);
-  font-weight: var(--openbot-weight-semibold);
+  border-radius: var(--zopb-radius-pill);
+  background: linear-gradient(135deg, var(--zopb-accent-strong), var(--zopb-onboarding-desktop-indigo));
+  color: var(--zopb-text-primary);
+  font-size: var(--zopb-text-sm);
+  font-weight: var(--zopb-weight-semibold);
 }
 
 .github-connector-avatar > img {
@@ -26,22 +26,22 @@
 
 .github-connector-search > svg {
   position: absolute;
-  inset-inline-start: var(--openbot-space-3);
-  width: var(--openbot-icon-sm);
-  height: var(--openbot-icon-sm);
-  color: var(--openbot-text-muted);
+  inset-inline-start: var(--zopb-space-3);
+  width: var(--zopb-icon-sm);
+  height: var(--zopb-icon-sm);
+  color: var(--zopb-text-muted);
   pointer-events: none;
 }
 
 .github-connector-search input {
   width: 100%;
-  padding-inline-start: calc(var(--openbot-space-3) * 2 + var(--openbot-icon-sm));
+  padding-inline-start: calc(var(--zopb-space-3) * 2 + var(--zopb-icon-sm));
 }
 
 .github-connector-repository-list {
   display: grid;
   max-height: 260px;
-  margin: 0 calc(var(--openbot-space-2) * -1);
+  margin: 0 calc(var(--zopb-space-2) * -1);
   padding: 0;
   overflow-y: auto;
   list-style: none;
@@ -49,17 +49,17 @@
 
 .github-connector-repository {
   display: flex;
-  gap: var(--openbot-space-2);
+  gap: var(--zopb-space-2);
   align-items: center;
   justify-content: space-between;
   min-height: 36px;
-  padding: 0 var(--openbot-space-2);
-  border-radius: var(--openbot-radius-md);
-  transition: background-color var(--openbot-duration-fast) var(--openbot-ease-out);
+  padding: 0 var(--zopb-space-2);
+  border-radius: var(--zopb-radius-md);
+  transition: background-color var(--zopb-duration-fast) var(--zopb-ease-out);
 }
 
 .github-connector-repository:hover {
-  background: var(--openbot-hover);
+  background: var(--zopb-hover);
 }
 
 .github-connector-repository-name {
@@ -67,12 +67,12 @@
 }
 
 .github-connector-repository-owner {
-  color: var(--openbot-text-muted);
+  color: var(--zopb-text-muted);
 }
 
 .github-connector-private {
   flex: none;
-  gap: var(--openbot-space-1);
+  gap: var(--zopb-space-1);
 }
 
 .github-connector-center {
@@ -83,7 +83,7 @@
 
 .github-connector-code {
   display: flex;
-  gap: var(--openbot-space-1-5);
+  gap: var(--zopb-space-1-5);
   justify-content: center;
 }
 
@@ -92,35 +92,35 @@
   width: 36px;
   height: 48px;
   place-items: center;
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-md);
-  background: var(--openbot-bg-surface);
-  font-family: var(--openbot-font-mono);
-  font-size: var(--openbot-text-xl);
-  font-weight: var(--openbot-weight-semibold);
+  border: 1px solid var(--zopb-border);
+  border-radius: var(--zopb-radius-md);
+  background: var(--zopb-bg-surface);
+  font-family: var(--zopb-font-mono);
+  font-size: var(--zopb-text-xl);
+  font-weight: var(--zopb-weight-semibold);
 }
 
 .github-connector-code-char[data-separator="true"] {
   width: 12px;
-  border-color: var(--openbot-transparent);
-  background: var(--openbot-transparent);
-  color: var(--openbot-text-muted);
+  border-color: var(--zopb-transparent);
+  background: var(--zopb-transparent);
+  color: var(--zopb-text-muted);
 }
 
 .github-connector-waiting {
   display: flex;
-  gap: var(--openbot-space-2);
+  gap: var(--zopb-space-2);
   align-items: center;
   justify-content: center;
 }
 
 .github-connector-done {
   display: flex;
-  gap: var(--openbot-space-3);
+  gap: var(--zopb-space-3);
   align-items: center;
-  padding: var(--openbot-space-3) var(--openbot-space-4);
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-success-wash);
+  padding: var(--zopb-space-3) var(--zopb-space-4);
+  border-radius: var(--zopb-radius-lg);
+  background: var(--zopb-success-wash);
 }
 
 .github-connector-done > div {

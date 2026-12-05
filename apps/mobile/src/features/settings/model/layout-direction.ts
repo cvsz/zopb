@@ -1,4 +1,4 @@
-import { localeDirection } from "@openbot/i18n/mobile";
+import { localeDirection } from "@zopb/i18n/mobile";
 import { Alert, DevSettings, I18nManager } from "react-native";
 import { reloadAppOnce } from "@/shared/lib/app-reload";
 import { currentLocale, currentText } from "@/shared/lib/text";

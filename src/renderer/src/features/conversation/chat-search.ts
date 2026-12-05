@@ -1,5 +1,5 @@
-const RESULTS_HIGHLIGHT = "openbot-chat-search-results";
-const CURRENT_HIGHLIGHT = "openbot-chat-search-current";
+const RESULTS_HIGHLIGHT = "zopb-chat-search-results";
+const CURRENT_HIGHLIGHT = "zopb-chat-search-current";
 
 export interface ChatSearchMatch {
   range: Range;

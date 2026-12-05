@@ -1,11 +1,11 @@
-import type { ChannelSummary } from "@openbot/contracts/ipc";
-import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
-import { AGENT_HIDDEN_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { SIDEBAR_PINS_CAPABILITY } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
-import { createRemoteConnectionRecovery, type RemoteRecoveryStatus } from "@openbot/team-client/remote-recovery";
-import { markRemoteSync } from "@openbot/team-client/sync-profile";
-import { currentText } from "@openbot/ui/text";
-import type { UserErrorDetails } from "@openbot/user-errors";
+import type { ChannelSummary } from "@zopb/contracts/ipc";
+import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-notification-levels-v1";
+import { AGENT_HIDDEN_CAPABILITY } from "@zopb/contracts/team-protocol/current";
+import { SIDEBAR_PINS_CAPABILITY } from "@zopb/contracts/team-protocol/sidebar-pins-v1";
+import { createRemoteConnectionRecovery, type RemoteRecoveryStatus } from "@zopb/team-client/remote-recovery";
+import { markRemoteSync } from "@zopb/team-client/sync-profile";
+import { currentText } from "@zopb/ui/text";
+import type { UserErrorDetails } from "@zopb/user-errors";
 import {
   createEffect,
   createMemo,

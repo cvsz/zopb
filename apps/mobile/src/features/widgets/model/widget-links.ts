@@ -1,6 +1,6 @@
 import { pendingNavigation } from "@/shared/lib/pending-navigation";
 
-const WIDGET_URL = "openbot://widget";
+const WIDGET_URL = "zopb://widget";
 
 export function widgetHomeUrl(): string {
   return WIDGET_URL;
@@ -19,7 +19,7 @@ export function widgetRoutinesUrl(serverId: string): string {
 function widgetUrl(path: string): URL | null {
   try {
     const url = new URL(path);
-    return url.protocol === "openbot:" && url.host === "widget" ? url : null;
+    return url.protocol === "zopb:" && url.host === "widget" ? url : null;
   } catch {
     return null;
   }

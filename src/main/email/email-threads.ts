@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import type { EmailOwner, EmailPerson, EmailTag, EmailThreadSummary } from "@openbot/contracts/ipc";
-import { EMAIL_LIMITS, isEmailNoReplyAddress, ownsEmailAddress } from "@openbot/contracts/ipc";
+import type { EmailOwner, EmailPerson, EmailTag, EmailThreadSummary } from "@zopb/contracts/ipc";
+import { EMAIL_LIMITS, isEmailNoReplyAddress, ownsEmailAddress } from "@zopb/contracts/ipc";
 import { hasReplyPrefix, normalizeSubject } from "./email-text";
 
 export interface ListedMessage {

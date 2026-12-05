@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import { ACCOUNT_BOOKMARK_HEADER, isAccountBookmark, newerAccountBookmark } from "@openbot/contracts/account-bookmark";
+import { ACCOUNT_BOOKMARK_HEADER, isAccountBookmark, newerAccountBookmark } from "@zopb/contracts/account-bookmark";
 
 const READ_METHODS = new Set(["GET", "HEAD"]);
 const REFUSALS_TO_RECHECK = new Set([403, 404]);
@@ -209,7 +209,7 @@ function withBookmark(request: Request, response: Response, bookmark: D1SessionB
 function sentByAccountClient(request: Request): boolean {
   return (
     request.headers.has("Authorization") ||
-    request.headers.has("X-OpenBot-Browser") ||
+    request.headers.has("X-Zopb-Browser") ||
     request.headers.has(ACCOUNT_BOOKMARK_HEADER)
   );
 }

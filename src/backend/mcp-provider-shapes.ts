@@ -9,9 +9,9 @@ import {
   isReservedMcpServerName,
   type McpServerConfig,
   type McpTransport,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
 import { Deferred, Effect, Option, Schema } from "effect";
 import { agentLaunchPath, isExecutable, isWindowsRunnable, windowsPathExtensions } from "./cli";
 import { causeHelpers } from "./effect-boundary";
@@ -54,7 +54,7 @@ export type McpEndpointSource = (
 
 export type McpReconnectSource = (mcpServerId: string) => number;
 
-export const MCP_RECONNECT_HEADER = "X-OpenBot-Reconnect";
+export const MCP_RECONNECT_HEADER = "X-Zopb-Reconnect";
 
 type McpDropReason =
   | "command_not_found"
@@ -127,7 +127,7 @@ export function computerUseParam(params: unknown): boolean {
 }
 
 export function mcpAgentParam(params: unknown): string | null {
-  return isDynamicRecord(params) && typeof params.openbotAgentId === "string" ? params.openbotAgentId : null;
+  return isDynamicRecord(params) && typeof params.zopbAgentId === "string" ? params.zopbAgentId : null;
 }
 
 export const usableMcpServers = Effect.fnUntraced(function* (
@@ -370,7 +370,7 @@ export function acpMcpServerName(
 ): string {
   const name = form(providerMcpServerName(config.name));
   if (config.id === COMPUTER_USE_MCP_SERVER_ID || !own.includes(name)) return name;
-  const renamed = form(`openbot_${name}`);
+  const renamed = form(`zopb_${name}`);
   return own.includes(renamed) || isReservedMcpServerName(renamed) ? name : renamed;
 }
 
@@ -451,7 +451,7 @@ export type CodexMcpServer =
     }
   | { url: string; http_headers: Record<string, string> };
 
-export const CODEX_PLACEHOLDER_COMMAND = "openbot-mcp";
+export const CODEX_PLACEHOLDER_COMMAND = "zopb-mcp";
 export const CODEX_PLACEHOLDER_URL = "http://127.0.0.1:1";
 
 export type CodexOwnTransports = Readonly<Record<string, McpTransport>>;
@@ -502,7 +502,7 @@ export function providerMcpServerName(name: string): string {
 export function codexMcpServerKey(config: McpServerConfig, own: CodexOwnTransports = {}): string {
   const name = providerMcpServerName(config.name);
   if (config.id === COMPUTER_USE_MCP_SERVER_ID) return name;
-  const renamed = `openbot_${name}`;
+  const renamed = `zopb_${name}`;
   const renamedTaken = Object.hasOwn(own, renamed) || isReservedMcpServerName(renamed);
   return renamedTaken && (!Object.hasOwn(own, name) || own[name] === config.transport) ? name : renamed;
 }

@@ -1,8 +1,8 @@
-import { ErrorReference, IconButton, X } from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { PageHeader, type PageHeaderParent } from "@openbot/ui/features/window/PageHeader";
-import { useText } from "@openbot/ui/text";
-import { holdFlag } from "@openbot/ui/utils";
+import { ErrorReference, IconButton, X } from "@zopb/ui";
+import { createScrollFades } from "@zopb/ui/components/createScrollFades";
+import { PageHeader, type PageHeaderParent } from "@zopb/ui/features/window/PageHeader";
+import { useText } from "@zopb/ui/text";
+import { holdFlag } from "@zopb/ui/utils";
 import { createEffect, Match, onCleanup, onSettled, Show, Switch } from "solid-js";
 import { MarketplaceAgentPage } from "./MarketplaceAgentPage";
 import { AgentGroupPage } from "./MarketplaceAgents";

@@ -6,11 +6,11 @@ import {
   type AgentModelOption,
   type AgentSummary,
   CHANNEL_RESUME_ITEM_TYPE,
-} from "@openbot/contracts/ipc";
-import { isFixedSourceText, matchingSourceKeys, sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
-import { classifyFailure } from "@openbot/telemetry";
-import { classifyUserError } from "@openbot/user-errors";
+} from "@zopb/contracts/ipc";
+import { isFixedSourceText, matchingSourceKeys, sourceText } from "@zopb/i18n/source";
+import { createZopbLogger } from "@zopb/logging";
+import { classifyFailure } from "@zopb/telemetry";
+import { classifyUserError } from "@zopb/user-errors";
 import { Deferred, Effect, Result, Schema } from "effect";
 import {
   type AgentProvider,
@@ -71,7 +71,7 @@ import { checkAgentFolders, codexSandboxPolicy, providerWorkspace } from "./work
 
 export const REMOVED_ENDPOINT_MESSAGE = sourceText("error.agent.endpointRemoved");
 
-const logger = createOpenBotLogger("drain-scheduler");
+const logger = createZopbLogger("drain-scheduler");
 const CHANNEL_START_FAILED = "The provider could not start this assignment. Resume to try again.";
 const PROVIDER_MISSING_KEYS: ReadonlySet<string> = new Set([
   "error.provider.codexMissing",
@@ -1045,7 +1045,7 @@ export class DrainScheduler {
         const stopNote = this.#hooks.stopNote(providerThreadId);
         if (!stopNote) return {};
         sentStopNotes.set(providerThreadId, stopNote);
-        return { openBotStopNote: stopNote.text };
+        return { zopbStopNote: stopNote.text };
       };
       const inputForThread = (providerThreadId: string) => {
         const handoff = this.#threads.consumePendingHandoff(providerThreadId);

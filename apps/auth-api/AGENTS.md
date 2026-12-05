@@ -72,7 +72,7 @@ and to its clients. Decided by the developer on 2026-11-29.
 ### Objects Worker
 
 `AccountLive`, `HostState` and `ApnsProviderToken` run in a separate small Worker,
-`<main Worker name>-objects` (`openbot-auth-api-objects`, `openbot-auth-api-test-objects`). Its
+`<main Worker name>-objects` (`zopb-auth-api-objects`, `zopb-auth-api-test-objects`). Its
 entry is `src/objects-entry.ts`. `scripts/auth-api-objects-worker.ts` makes its config from the
 built main config, and the main Worker binds the objects with `script_name`. Measured on
 2026-12-03: an object in the 51 MB main Worker started in 1-2 s; in the 1 MB objects Worker it
@@ -133,6 +133,6 @@ starts in about 50 ms. A deploy of the main Worker does not close the live socke
   no `lower()` join, one query at a time, and print aggregates only.
 - **Sessions.** `mobile_auth_sessions.platform` `unknown` is the browser extension.
 - **Cache.** The Worker cache key has no host and no scheme, so `canonicalHostRedirect` runs only on a
-  cache miss. Do host and scheme redirects for `openbot.run` in zone rules, not in the Worker.
+  cache miss. Do host and scheme redirects for `zopb.zeaz.dev` in zone rules, not in the Worker.
 - **Test database.** Keep read replication `auto` on the test D1, as on production. Without it, a
   load test gets 500s at the normal load.

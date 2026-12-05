@@ -5,8 +5,8 @@ import type {
   AttachmentSummary,
   BrowserTakeoverRequest,
   ConversationMessage,
-} from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
+} from "@zopb/contracts/ipc";
+import { markdownPreviewText } from "@zopb/contracts/markdown-preview-text";
 import {
   ATTENTION_QUEUE_ITEM_LIMIT,
   ATTENTION_QUEUE_PICTURE_LIMIT,
@@ -15,7 +15,7 @@ import {
   type AttentionQueueItem,
   type AttentionQueueKind,
   type AttentionQueuePicture,
-} from "@openbot/contracts/team-protocol/attention-queue-v1";
+} from "@zopb/contracts/team-protocol/attention-queue-v1";
 
 export const AGENT_ATTACHMENT_ITEM_TYPE = "agent_attachment";
 const TURN_ATTACHMENT_MESSAGES = 8;

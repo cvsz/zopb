@@ -1,5 +1,5 @@
-import { HOST_RELEASE_METHODS, HOST_RELEASE_PHASES, type HostReleaseStatus } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
+import { HOST_RELEASE_METHODS, HOST_RELEASE_PHASES, type HostReleaseStatus } from "@zopb/contracts/ipc";
+import { isDynamicRecord, isOneOf, isString } from "@zopb/contracts/runtime-values";
 
 export function decodeHostReleaseStatusFromMain(value: unknown): HostReleaseStatus {
   if (

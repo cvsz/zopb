@@ -1,7 +1,7 @@
 import { readFile, rm } from "node:fs/promises";
-import type { EmailMessage, EmailMessageRef } from "@openbot/contracts/ipc";
-import { isEmailThread } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import type { EmailMessage, EmailMessageRef } from "@zopb/contracts/ipc";
+import { isEmailThread } from "@zopb/contracts/ipc";
+import { isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
 import { Effect, Semaphore } from "effect";
 import { writeFileAtomically } from "../../backend/atomic-json-file";
 import type { SecretStorageCipher } from "../secret-storage-cipher";

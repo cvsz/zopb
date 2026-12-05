@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { translateFor } from "@openbot/i18n";
-import { createOpenBotLogger } from "@openbot/logging";
+import { translateFor } from "@zopb/i18n";
+import { createZopbLogger } from "@zopb/logging";
 import { writeReport } from "./channel-e2e-support";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 const NAME = "channel-history-loading-e2e";
-const OUT = resolve(import.meta.dirname, "../.openbot-build", NAME);
+const OUT = resolve(import.meta.dirname, "../.zopb-build", NAME);
 const TIMEOUT_MS = 30_000;
 const t = translateFor("en");
 const instances = readDevInstanceRecords().filter(
@@ -17,7 +17,7 @@ const instances = readDevInstanceRecords().filter(
 assert.equal(
   instances.length,
   1,
-  "Start OPENBOT_DEV_CLIENT_TRANSPORT=webrtc OPENBOT_DEV_RTT_MS=1200 bun run dev:test-client in this worktree.",
+  "Start ZOPB_DEV_CLIENT_TRANSPORT=webrtc ZOPB_DEV_RTT_MS=1200 bun run dev:test-client in this worktree.",
 );
 const [instance] = instances;
 assert.ok(instance);
@@ -28,7 +28,7 @@ assertMutationAllowed({
   target: instance.instanceId,
 });
 
-const session = await connectToDevApp(instance.remoteDebuggingPort, createOpenBotLogger(NAME), {
+const session = await connectToDevApp(instance.remoteDebuggingPort, createZopbLogger(NAME), {
   expectedRendererPort: instance.rendererPort,
   ownerPid: instance.pid,
 });
@@ -43,14 +43,14 @@ const report = { firstOpenShowsLoading: false, backShowsCachedMessage: false, ba
 
 try {
   const remote = await page.evaluate(async () => {
-    const server = (await window.openbot.servers.list()).find((entry) => entry.kind === "remote");
+    const server = (await window.zopb.servers.list()).find((entry) => entry.kind === "remote");
     if (!server) return false;
-    if (!server.active) await window.openbot.servers.select(server.id);
+    if (!server.active) await window.zopb.servers.select(server.id);
     return true;
   });
   assert.ok(remote, "The test client must be on the joined dev server.");
 
-  await page.evaluate(() => localStorage.removeItem("openbot:selected-channel:v1"));
+  await page.evaluate(() => localStorage.removeItem("zopb:selected-channel:v1"));
   await page.reload();
   await agent.click({ timeout: TIMEOUT_MS });
   await conversation.getByRole("heading", { level: 1, name: /^Research / }).waitFor({ timeout: TIMEOUT_MS });

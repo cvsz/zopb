@@ -10,15 +10,15 @@ import { issueAccessToken } from "../src/server/access-tokens";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "session-start-ticket-e2e");
+const OUT = join(ROOT, ".zopb-build", "session-start-ticket-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
-const API = "https://account.openbot.test";
+const API = "https://account.zopb.test";
 const NOW = Date.now();
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TOKEN = "session-start-ticket-token-0001";
 const HOST = "host-1";
 const ACCESS_TOKEN_SECRET = "session-start-ticket-e2e-access-secret";
-const SIGNAL_URL = "wss://signal.openbot.test";
+const SIGNAL_URL = "wss://signal.zopb.test";
 const START_PATH = "/v2/remote/sessions/";
 const TICKET_PATH = "/v2/remote/sessions/:id/ticket";
 const OLD_START_KEYS = ["expiresAt", "hostId", "sessionId"];
@@ -283,7 +283,7 @@ function bearerFetch(input: string | URL | Request, init?: RequestInit): Promise
 function browserFetch(input: string | URL | Request, init?: RequestInit): Promise<Response> {
   const request = new Request(input, init);
   request.headers.set("Origin", API);
-  request.headers.set("Cookie", `__Host-openbot-web=${TOKEN}`);
+  request.headers.set("Cookie", `__Host-zopb-web=${TOKEN}`);
   return workerFetch(request);
 }
 
@@ -416,7 +416,7 @@ async function rawStart(client: "bearer" | "browser", body: StartRequest, creden
         })
       : await browserFetch(new URL(`/api/browser${START_PATH}`, API), {
           method: "POST",
-          headers: { "X-OpenBot-Browser": "1", "Content-Type": "application/json" },
+          headers: { "X-Zopb-Browser": "1", "Content-Type": "application/json" },
           body: JSON.stringify(body),
         });
   const decoded = Schema.decodeUnknownSync(Schema.fromJsonString(StartBody))(await response.text());
@@ -530,7 +530,7 @@ async function startFirstCase() {
 
 async function desktopCase() {
   useDatabase(seededDatabase());
-  const storagePath = join(await mkdtemp(join(tmpdir(), "openbot-session-start-ticket-")), "auth.bin");
+  const storagePath = join(await mkdtemp(join(tmpdir(), "zopb-session-start-ticket-")), "auth.bin");
   await writeFile(storagePath, Buffer.from(JSON.stringify({ version: 2, sessionToken: TOKEN })).toString("base64"));
   const manager = new desktopModule.CentralAuthManager({
     apiUrl: API,

@@ -1,5 +1,5 @@
-import { DEFAULT_REMOTE_CONTROL_POLICY, isRemoteControlAccess, type RemoteControlPolicy } from "@openbot/contracts/ipc";
-import { isBoolean, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { DEFAULT_REMOTE_CONTROL_POLICY, isRemoteControlAccess, type RemoteControlPolicy } from "@zopb/contracts/ipc";
+import { isBoolean, isDynamicRecord } from "@zopb/contracts/runtime-values";
 import { PreferenceStore } from "./preference-file";
 
 export type RemoteControlPolicyStore = PreferenceStore<RemoteControlPolicy>;

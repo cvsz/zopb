@@ -2,20 +2,20 @@ import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
+import type { McpServerConfig } from "@zopb/contracts/ipc";
 import {
   decodePluginCatalog,
   PLUGIN_CATALOG_PATH,
   type PluginCatalog,
   pluginsForHost,
   withBundledPlugins,
-} from "@openbot/contracts/plugin-catalog";
-import { teamCapabilitiesForProtocol } from "@openbot/contracts/team-protocol/current";
-import { PLUGIN_CATALOG_CAPABILITY } from "@openbot/contracts/team-protocol/plugin-catalog-v1";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { runTeamEffect } from "@openbot/team-client";
-import { createMarketplaceCatalog } from "@openbot/team-client/marketplace-catalog";
+} from "@zopb/contracts/plugin-catalog";
+import { teamCapabilitiesForProtocol } from "@zopb/contracts/team-protocol/current";
+import { PLUGIN_CATALOG_CAPABILITY } from "@zopb/contracts/team-protocol/plugin-catalog-v1";
+import { TEAM_PROTOCOL_V9 } from "@zopb/contracts/team-protocol/v9";
+import { TEAM_PROTOCOL_V10 } from "@zopb/contracts/team-protocol/v10";
+import { runTeamEffect } from "@zopb/team-client";
+import { createMarketplaceCatalog } from "@zopb/team-client/marketplace-catalog";
 import { Effect } from "effect";
 import { createPluginCatalogResponder, pluginCatalogResponse } from "../apps/auth-api/src/lib/plugin-catalog-response";
 import { catalogPluginSlug, loadCatalogPluginServers } from "../src/main/analytics-plugin-catalog";
@@ -23,11 +23,11 @@ import { PluginCatalogService } from "../src/main/plugin-catalog-service";
 import { buildPluginCatalog, defaultPluginCatalogPaths } from "./build-plugin-catalog";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "plugin-catalog-e2e");
+const OUT = join(ROOT, ".zopb-build", "plugin-catalog-e2e");
 const BUNDLED_SNAPSHOT = join(ROOT, "resources", "plugin-catalog");
 const HTTP_SLUG = "e2e-remote-http";
 const STDIO_SLUG = "e2e-remote-stdio";
-const STDIO_COMMAND = { command: "npx", args: ["-y", "@openbot-e2e/remote-mcp@1.0.0"] };
+const STDIO_COMMAND = { command: "npx", args: ["-y", "@zopb-e2e/remote-mcp@1.0.0"] };
 
 const checks: { name: string; passed: boolean; detail?: unknown }[] = [];
 
@@ -68,13 +68,13 @@ function pluginSource(slug: string, server: PluginSourceServer): PluginSourceFil
     tagline: "Added after the release",
     description: "A plugin that the catalog adds after the client release.",
     category: "productivity",
-    creatorName: "OpenBot",
+    creatorName: "Zopb",
     iconUrl: null,
     version: "1.0.0",
     prompts: [{ id: "prompt-try", text: "Try the new app." }],
     apps: [{ id: `app-${slug}`, name: `E2E ${slug}`, description: "The new app.", iconUrl: null, server }],
     skills: [],
-    websiteUrl: "https://openbot.run",
+    websiteUrl: "https://zopb.zeaz.dev",
     privacyPolicyUrl: null,
     termsUrl: null,
   };
@@ -133,7 +133,7 @@ function slugs(catalog: PluginCatalog): string[] {
 async function main(): Promise<void> {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
-  const work = await mkdtemp(join(tmpdir(), "openbot-plugin-catalog-e2e-"));
+  const work = await mkdtemp(join(tmpdir(), "zopb-plugin-catalog-e2e-"));
   const bundledServers = await Effect.runPromise(loadCatalogPluginServers(BUNDLED_SNAPSHOT));
   const bundledSlugs = new Set(bundledServers.map((server) => server.slug));
   const bundledIndex = JSON.parse(await readFile(join(BUNDLED_SNAPSHOT, "catalog.json"), "utf8"));
@@ -161,7 +161,7 @@ async function main(): Promise<void> {
   );
   try {
     await check("the released Worker catalog decodes with no dropped entry", async () => {
-      const response = pluginCatalogResponse(new Request(`https://openbot.run${PLUGIN_CATALOG_PATH}`));
+      const response = pluginCatalogResponse(new Request(`https://zopb.zeaz.dev${PLUGIN_CATALOG_PATH}`));
       assert.equal(response.status, 200);
       assert.ok(response.headers.get("ETag"));
       const catalog = decodePluginCatalog(await response.json());

@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { isNarrationItemId, showsNarration } from "@openbot/contracts/conversation-narration";
+import { isNarrationItemId, showsNarration } from "@zopb/contracts/conversation-narration";
 import type {
   AgentEvent,
   AgentProviderId,
@@ -11,10 +11,10 @@ import type {
   VoiceLiveEvent,
   VoiceLiveSession,
   VoiceLiveStart,
-} from "@openbot/contracts/ipc";
-import { speechTextFromMarkdown } from "@openbot/contracts/speech-text";
-import { isFixedSourceText, matchingSourceKeys, sourceText, sourceTextValues } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { speechTextFromMarkdown } from "@zopb/contracts/speech-text";
+import { isFixedSourceText, matchingSourceKeys, sourceText, sourceTextValues } from "@zopb/i18n/source";
+import { createZopbLogger } from "@zopb/logging";
 import { Deferred, Effect, Fiber, Schema, Semaphore } from "effect";
 import type { AgentClient } from "../agent-client";
 import {
@@ -42,7 +42,7 @@ const FORBIDDEN = /^(?=[\s\S]*\brealtime\b)[\s\S]*(?:\bstatus 403\b|\b403 Forbid
 const CONNECTION_LOST =
   /^(?![\s\S]*\bcontent_filter\b)(?:[\s\S]*\bstream disconnected before completion\b|transport_closed$)/;
 const ASK_TOOL = "ask_agent";
-const ASK_NAMESPACE = "openbot";
+const ASK_NAMESPACE = "zopb";
 const RELAY_VERBATIM_BYTES = 600;
 const RELAY_SUMMARY_WORDS = 150;
 const LONG_ANSWER_MARK = "[long answer]";
@@ -102,7 +102,7 @@ const requestWords = (text: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
-const logger = createOpenBotLogger("live-voice");
+const logger = createZopbLogger("live-voice");
 
 class LiveVoiceFailed extends Schema.TaggedError<LiveVoiceFailed>()("LiveVoiceFailed", {
   cause: Schema.Defect(),
@@ -290,7 +290,7 @@ export class LiveVoice {
               {
                 type: "namespace",
                 name: ASK_NAMESPACE,
-                description: "OpenBot, which runs the agent.",
+                description: "Zopb, which runs the agent.",
                 tools: [
                   {
                     type: "function",

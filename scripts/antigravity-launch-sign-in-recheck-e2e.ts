@@ -2,16 +2,16 @@ import assert from "node:assert/strict";
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentProviderState } from "@openbot/contracts/ipc";
+import type { AgentProviderState } from "@zopb/contracts/ipc";
 import { Effect, Exit } from "effect";
 import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-launch-sign-in-recheck-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/antigravity-launch-sign-in-recheck-e2e");
 const RECOVERY_WAIT_MS = 30_000;
 const PI_VERSION_DELAY_MS = 7_000;
 const EXHAUSTION_WAIT_MS = 75_000;
@@ -89,7 +89,7 @@ interface Report {
   error?: string;
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-antigravity-launch-recheck-e2e-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-antigravity-launch-recheck-e2e-"));
 const log = join(root, "agy.jsonl");
 const signedInFile = join(root, "signed-in");
 const offlineFile = join(root, "offline");
@@ -98,21 +98,21 @@ const slowPi = join(root, "bin", "pi");
 const report: Report = { passed: false };
 const saved = {
   GEMINI_HOME: process.env.GEMINI_HOME,
-  OPENBOT_ANTIGRAVITY_PATH: process.env.OPENBOT_ANTIGRAVITY_PATH,
+  ZOPB_ANTIGRAVITY_PATH: process.env.ZOPB_ANTIGRAVITY_PATH,
   FAKE_AGY_LOG: process.env.FAKE_AGY_LOG,
   FAKE_AGY_SIGNED_IN: process.env.FAKE_AGY_SIGNED_IN,
   FAKE_AGY_OFFLINE: process.env.FAKE_AGY_OFFLINE,
-  OPENBOT_PI_PATH: process.env.OPENBOT_PI_PATH,
-  OPENBOT_GROK_PATH: process.env.OPENBOT_GROK_PATH,
+  ZOPB_PI_PATH: process.env.ZOPB_PI_PATH,
+  ZOPB_GROK_PATH: process.env.ZOPB_GROK_PATH,
   PI_CODING_AGENT_DIR: process.env.PI_CODING_AGENT_DIR,
 };
 process.env.GEMINI_HOME = join(root, "gemini");
-delete process.env.OPENBOT_ANTIGRAVITY_PATH;
+delete process.env.ZOPB_ANTIGRAVITY_PATH;
 process.env.FAKE_AGY_LOG = log;
 process.env.FAKE_AGY_SIGNED_IN = signedInFile;
 process.env.FAKE_AGY_OFFLINE = offlineFile;
-process.env.OPENBOT_PI_PATH = slowPi;
-process.env.OPENBOT_GROK_PATH = join(root, "bin", "missing-grok");
+process.env.ZOPB_PI_PATH = slowPi;
+process.env.ZOPB_GROK_PATH = join(root, "bin", "missing-grok");
 process.env.PI_CODING_AGENT_DIR = join(root, "pi-agent");
 
 async function starts(): Promise<number> {
@@ -120,7 +120,7 @@ async function starts(): Promise<number> {
   return text.split("\n").filter(Boolean).length;
 }
 
-const store = new AgentStore(join(root, "profile"), join(root, "home"), new OpenBotDatabase(join(root, "profile")));
+const store = new AgentStore(join(root, "profile"), join(root, "home"), new ZopbDatabase(join(root, "profile")));
 
 function createRuntime(states: (AgentProviderState | undefined)[], onStatus: () => void): ProviderRuntime {
   return new ProviderRuntime({

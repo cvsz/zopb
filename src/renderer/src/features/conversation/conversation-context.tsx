@@ -7,11 +7,11 @@ import {
   type ConversationReadState,
   type ConversationSnapshot,
   openExchangesOutside,
-} from "@openbot/contracts/ipc";
-import { THREAD_MESSAGE_SEARCH_PAGE_LIMIT } from "@openbot/contracts/team-protocol/thread-message-search-v1";
-import { cleanAgentMessageText } from "@openbot/team-client/agent-message-text";
-import type { AgentMessage, ComposerThreadMessageMatch } from "@openbot/ui/data";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/contracts/ipc";
+import { THREAD_MESSAGE_SEARCH_PAGE_LIMIT } from "@zopb/contracts/team-protocol/thread-message-search-v1";
+import { cleanAgentMessageText } from "@zopb/team-client/agent-message-text";
+import type { AgentMessage, ComposerThreadMessageMatch } from "@zopb/ui/data";
+import { currentText } from "@zopb/ui/text";
 import { createEffect, createMemo, createStore, onCleanup, untrack } from "solid-js";
 import { noteAgentRequest } from "../../agent-requests";
 import { desktopAnalytics } from "../../analytics";

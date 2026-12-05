@@ -1,6 +1,6 @@
-import { ProviderLogo } from "@openbot/brand";
-import { usagePaceRemainingPercent } from "@openbot/team-client/plan-limits";
-import { Button, Eye, EyeOff, Gauge, RefreshCw } from "@openbot/ui";
+import { ProviderLogo } from "@zopb/brand";
+import { usagePaceRemainingPercent } from "@zopb/team-client/plan-limits";
+import { Button, Eye, EyeOff, Gauge, RefreshCw } from "@zopb/ui";
 import { type JSX, Portal } from "@solidjs/web";
 import { createEffect, createSignal, For, onCleanup, Show } from "solid-js";
 import { createScrollFades } from "../../components/createScrollFades";

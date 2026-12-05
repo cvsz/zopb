@@ -4,9 +4,9 @@ import {
   graphAgentIds,
   type WorkflowGraph,
   type WorkflowSummary,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { RoutineInputError } from "@openbot/team-client/routine-schedule";
+} from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
+import { RoutineInputError } from "@zopb/team-client/routine-schedule";
 import type { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { WorkflowStoreError } from "../../backend/workflows/workflow-store";

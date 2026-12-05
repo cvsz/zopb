@@ -14,11 +14,11 @@ import { getArray, getRecord, getString, isRecord } from "../src/backend/protoco
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { runTurn, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-instructions-once");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/opencode-instructions-once");
 const ENDPOINT = "spark";
 const MODEL = "agent-model";
-const TAG = "<openbot-developer-instructions>";
-const INSTRUCTIONS = "You are a teammate in OpenBot. Answer in one short sentence.";
+const TAG = "<zopb-developer-instructions>";
+const INSTRUCTIONS = "You are a teammate in Zopb. Answer in one short sentence.";
 const run = promisify(execFile);
 
 type Answer = "failure-after-text" | "failure" | "text";
@@ -142,7 +142,7 @@ async function freePort(): Promise<number> {
   return address.port;
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-opencode-instructions-once-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-opencode-instructions-once-"));
 const clients: AgentClient[] = [];
 let cliPath: string | null = null;
 try {

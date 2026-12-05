@@ -4,7 +4,7 @@ import {
   isLiveWebNearSignatureMark,
   WEB_NEAR_SIGNATURE_CHANNEL,
   webNearSignatureKey,
-} from "@openbot/contracts/web-near-signature";
+} from "@zopb/contracts/web-near-signature";
 
 const RECEIPT_TIMEOUT_MS = 20_000;
 

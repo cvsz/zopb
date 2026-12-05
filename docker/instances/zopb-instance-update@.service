@@ -1,0 +1,8 @@
+[Unit]
+Description=Update Zopb instance %i
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/zopb-docker/instances/zopb-instance update-request %i
+TimeoutStartSec=45min

@@ -26,7 +26,7 @@ Checked in this worktree:
 | Backend state | Pending prompts, approvals and takeovers are in memory (`#prompts`, `#approvals`, `#takeovers`). The thread keeps a `questionPrompt` message; its `resolution` is written when it closes. | `src/backend/agent/attention-registry.ts:149-167,3120-3155` |
 | Lifecycle | A prompt expires at turn end (`clearForTurn`), after 10 minutes (`USER_ANSWER_LIMIT_MS`), or detaches so the turn goes on and a late answer goes to the agent later. A user message closes the prompts of that turn. There is no withdraw. | `attention-registry.ts:354,2558-2790` |
 | Restart | Boot recovery sets each open `questionPrompt` to `expired`. | `src/backend/agent/boot-recovery.ts:447-470` |
-| Tools | `ask_user` (1-3 questions, blocks), `ask_ui` (confirm card, blocks), `acknowledge_request` (plan card), `request_api_key`, `request_location`. | `src/backend/openbot-tools.ts:695-770`, router `src/backend/agent/openbot-tool-router.ts:1031-1066` |
+| Tools | `ask_user` (1-3 questions, blocks), `ask_ui` (confirm card, blocks), `acknowledge_request` (plan card), `request_api_key`, `request_location`. | `src/backend/zopb-tools.ts:695-770`, router `src/backend/agent/zopb-tool-router.ts:1031-1066` |
 | Wire | `pending-prompts-v1` lists open prompts (limit 200), questions only, no approvals. The runtime snapshot carries at most 4 attention items (`AGENT_RUNTIME_ATTENTION_LIMIT = 4`) with `attentionComplete`. | `packages/contracts/src/team-protocol/pending-prompts-v1.ts`, `packages/contracts/src/ipc-agent-runtime.ts:18` |
 | Other desktop | Dynamic Island reads `attentionByAgent` and has a `review-attention` action. The sidebar shows waits through `threadWaitsOf`. `TasksPanel` shows approvals. | `src/renderer/src/features/dynamic-island/dynamic-island-bridge.tsx:10,68,113,150`, `src/renderer/src/features/sidebar/WorkspaceSidebar.tsx:216-218`, `src/renderer/src/features/tasks/TasksPanel.tsx:39-75` |
 | Mobile | Approval cards render at the end of the message list. A question prompt has its own component and hook. | `apps/mobile/src/features/chat/components/chat-message-list.tsx:2374-2389`, `chat-question-prompt.tsx`, `use-question-prompt.ts` |
@@ -102,7 +102,7 @@ SQLite is the source of truth.
 
 ### 3.4 Agent tools
 
-Add to `src/backend/openbot-tools.ts`, route in `openbot-tool-router.ts`, guidance in
+Add to `src/backend/zopb-tools.ts`, route in `zopb-tool-router.ts`, guidance in
 `tool-guidance.ts`:
 
 | Tool | Input | Result |
@@ -186,7 +186,7 @@ Also let CI run `test:team-protocol-v10` and `test:team-legacy-clients`.
   stays visible. Not confirmed: that the composer stack already reserves that space.
 - Scope: the card shows the items of the open conversation (one agent thread, or all agents in a
   channel). A footer line "3 more agents wait on you" moves to the next waiting agent.
-- Interface text: new `requests.*` keys in `@openbot/i18n`.
+- Interface text: new `requests.*` keys in `@zopb/i18n`.
 - Links: open only `https` links through the existing external link path
   (`openExternalMessageUrl`). Do not change the navigation policy.
 
@@ -261,7 +261,7 @@ with Reopen.
 | `scripts/requests-inbox-team-api-e2e.ts` (new) | Team API client, as in `scripts/team-api-routes-e2e.ts` | withdraw latency on the wire, batch respond, reopen, protocol 9 fallback |
 
 `bench-fake-codex.ts` needs a new `asks` scenario: the fake app server sends a scripted list of
-requests (`item/tool/call` for `openbot.ask_user` and `openbot.raise_request`, and one command
+requests (`item/tool/call` for `zopb.ask_user` and `zopb.raise_request`, and one command
 approval) at fixed points of the stream, and keeps the stream going.
 
 ### 6.2 Scenario
@@ -290,12 +290,12 @@ Run each measure 5 times; report the median and the spread (`bench-stats.ts`).
 ### 6.4 Before and after
 
 - Before: run `bun scripts/requests-inbox-bench.ts --label=before` on the commit before slice 1.
-  Write `.openbot-build/requests-inbox/before/report.json` and screenshots. The report keeps the
+  Write `.zopb-build/requests-inbox/before/report.json` and screenshots. The report keeps the
   commit SHA.
 - After: run `--label=after` after each UI slice; write
-  `.openbot-build/requests-inbox/after/report.json`.
-- `--compare` writes `.openbot-build/requests-inbox/compare.json` (before, after, change per measure).
-- Team API: `.openbot-build/requests-inbox/team-api/report.json`.
+  `.zopb-build/requests-inbox/after/report.json`.
+- `--compare` writes `.zopb-build/requests-inbox/compare.json` (before, after, change per measure).
+- Team API: `.zopb-build/requests-inbox/team-api/report.json`.
 
 Targets (to confirm with the developer): actions to answer all 3 at most half of before; time to find
 under 1 s from agent C; withdraw under 500 ms on desktop.
@@ -311,7 +311,7 @@ Each slice is one PR, ships alone, and has its notes in `changelog.d/<branch>.md
 | 2 | Mobile card for today's blocking items above the composer | mobile (OTA) | Keyboard and safe area; long approvals |
 | 3 | Batch, Next, dismiss with undo, local reopen of hidden items | desktop, web, mobile | Undo window vs. agent deadline |
 | 4 | `agent_requests` table, `raise_request`, `withdraw_request`, `complete_request`, `list_requests`; fallback message on every surface | backend, migration, tools | Migration fixtures; agent prompt size; late answer delivery |
-| 5 | `agent-requests-v1` capability, list and respond routes, event; step, notice, access rows with Done, withdraw, reopen on all clients | contracts, `src/main/team-api`, IPC `remote` branch, desktop, web, mobile, `mock-openbot.ts` | Wire contract; per-item permissions |
+| 5 | `agent-requests-v1` capability, list and respond routes, event; step, notice, access rows with Done, withdraw, reopen on all clients | contracts, `src/main/team-api`, IPC `remote` branch, desktop, web, mobile, `mock-zopb.ts` | Wire contract; per-item permissions |
 | 6 | Sidebar, Dynamic Island, watch and widget counts; `phone` wait for new kinds | desktop, mobile, watch, widgets | Native decoders |
 | 7 | After report and `docs/architecture/agents.md` update | docs, scripts | None |
 

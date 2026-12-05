@@ -545,7 +545,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 	}
 
 	const sendMessageAck = async (node: BinaryNode, errorCode?: number) => {
-		// OPENBOT PATCH: a node can arrive before the device is linked (upstream #2738, #2749).
+		// ZOPB PATCH: a node can arrive before the device is linked (upstream #2738, #2749).
 		const stanza = buildAckStanza(node, errorCode, authState.creds.me?.id)
 		logger.debug({ recv: { tag: node.tag, attrs: node.attrs }, sent: stanza.attrs }, 'sent ack')
 		await sendNode(stanza)
@@ -1749,7 +1749,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 							// message was sent by us from a different device
 							type = 'sender'
 							// need to specially handle this case
-							// OPENBOT PATCH: a sender receipt for a bot chat also goes to our sending device.
+							// ZOPB PATCH: a sender receipt for a bot chat also goes to our sending device.
 							if (isLidUser(msg.key.remoteJid!) || isLidUser(msg.key.remoteJidAlt) || isJidMetaAI(msg.key.remoteJid!)) {
 								participant = author // TODO: investigate sending receipts to LIDs and not PNs
 							}
@@ -1951,21 +1951,21 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 		}
 	}
 
-	// OPENBOT PATCH: the socket emits 'openbot:node' with `true` when the handler of a node starts and with
+	// ZOPB PATCH: the socket emits 'zopb:node' with `true` when the handler of a node starts and with
 	// `false` when it ends, so the app can find a node whose handling stalled. A stalled handler holds the
 	// ack, and WhatsApp then stops delivering messages while keep-alives still pass (upstream #2491).
 	const trackNode =
 		(handler: (node: BinaryNode) => Promise<void>) =>
 		async (node: BinaryNode): Promise<void> => {
-			ws.emit('openbot:node', node, true)
+			ws.emit('zopb:node', node, true)
 			try {
 				await handler(node)
 			} finally {
-				ws.emit('openbot:node', node, false)
+				ws.emit('zopb:node', node, false)
 			}
 		}
 
-	// OPENBOT PATCH: WhatsApp now sends contacts' statuses as a top-level <status> stanza. OpenBot does not
+	// ZOPB PATCH: WhatsApp now sends contacts' statuses as a top-level <status> stanza. Zopb does not
 	// read statuses, but each one needs an ack: else WhatsApp ends the stream about 50 minutes later
 	// ("Stream Errored (ack)"), sends the stanza again at each connect, and holds new messages behind it
 	// (upstream #2858, PR #2883).
@@ -1983,7 +1983,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 			['call', trackNode(handleCall)],
 			['receipt', trackNode(handleReceipt)],
 			['notification', trackNode(handleNotification)],
-			// OPENBOT PATCH: see handleStatus.
+			// ZOPB PATCH: see handleStatus.
 			['status', trackNode(handleStatus)]
 		]),
 		{
@@ -2022,7 +2022,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 		if (isOffline) {
 			offlineNodeProcessor.enqueue(type, node)
 		} else {
-			// OPENBOT PATCH: see trackNode.
+			// ZOPB PATCH: see trackNode.
 			await processNodeWithBuffer(node, identifier, trackNode(exec))
 		}
 	}
@@ -2044,7 +2044,7 @@ export const makeMessagesRecvSocket = (config: SocketConfig) => {
 		await processNode('notification', node, 'handling notification', handleNotification)
 	})
 
-	// OPENBOT PATCH: see handleStatus. processNode acks an ignored JID itself, outside handleStatus.
+	// ZOPB PATCH: see handleStatus. processNode acks an ignored JID itself, outside handleStatus.
 	ws.on('CB:status', async (node: BinaryNode) => {
 		await processNode('status', node, 'acking status stanza', handleStatus).catch(error =>
 			onUnexpectedError(error, 'acking status stanza')

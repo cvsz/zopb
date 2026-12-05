@@ -181,7 +181,7 @@ Wire, in `packages/contracts/src/account-live.ts`:
 
 Security:
 
-- The route authenticates the upgrade and sets the header `x-openbot-live-account`. It always
+- The route authenticates the upgrade and sets the header `x-zopb-live-account`. It always
   replaces a value from the client. For a session token the value is the token hash and whether the
   socket came from the browser cookie; for an access token it is the auth session ID, the user ID and
   the token expiry. The object keeps the value in
@@ -237,7 +237,7 @@ setting `SESSION_START_TICKET` turns it on (`on`). It is `off` in the production
   use a ticket again in the same session. A reconnect uses the resume token, or a new ticket.
 
 Requests for one connect with a new session (`bun run test:session-start-ticket`, report in
-`.openbot-build/session-start-ticket-e2e/report.json`): 2 with the setting `off` (start and ticket),
+`.zopb-build/session-start-ticket-e2e/report.json`): 2 with the setting `off` (start and ticket),
 1 with it `on`. Rollback: set `SESSION_START_TICKET` to `off`, or remove it. Clients then use the
 ticket route again. No data changes.
 
@@ -295,7 +295,7 @@ Browser extension:
   (`closeOffscreenIfIdle`). A socket would open again in each cycle, and one WebSocket upgrade costs
   about as much as one list request. So a socket does not reduce its requests.
 - Instead, the extension keeps the last list that is not empty in `chrome.storage.local`
-  (`openbot.host-list.v1`) for 15 minutes, for the same account. It loads the list again only when
+  (`zopb.host-list.v1`) for 15 minutes, for the same account. It loads the list again only when
   the 15 minutes end, after a sign-in, or after a server error that can come from an old list
   (`identity_changed` or `unavailable`). An offline server (`server_off`) and `update_required` keep
   the list. Sign-out deletes it.
@@ -314,7 +314,7 @@ Route and setting:
 
 - `GET /v2/remote/hosts/<id>/live` is a WebSocket upgrade. The host sends its machine credential in
   `Authorization: Bearer`. The route checks it with `assertHostCredential`, as the other host routes
-  do, removes the header, and sets `x-openbot-live-host` to the host ID. The object never sees the
+  do, removes the header, and sets `x-zopb-live-host` to the host ID. The object never sees the
   credential.
 - The Worker setting `HOST_LIVE_MODE` turns the route on (`on`). When it is not `on`, or the
   `HOST_STATE` binding is missing, the route answers 404. A request that is not GET gets 405, and a
@@ -379,7 +379,7 @@ Known gaps:
   this. A client must not treat a missing `offline` as proof that the host is online.
 
 `bun run test:host-live` (`apps/auth-api/scripts/host-live-e2e.ts`) drives the route, both objects
-and the released decoder in the local Worker, and writes `.openbot-build/host-live/report.json`.
+and the released decoder in the local Worker, and writes `.zopb-build/host-live/report.json`.
 It checks: mode off gives 404; no token, a bad token and a session token give 401; `offline` arrives
 in less than 5 s (about 3.0 s); a reconnect in less than 3 s sends nothing; the row counts above; a
 socket without the cap and a user who is not a member get nothing; the old client keeps its version. It
@@ -417,7 +417,7 @@ Known gaps: a silent network loss on the host is found only by the missing `pong
 less than 30 s after its open, can wait more than 3 s and send a false `offline`.
 
 `bun run test:host-live-client` (`scripts/host-live-client-e2e.ts`) drives the real service against
-a local Bun WebSocket server and writes `.openbot-build/host-live-client/report.json`. It checks the
+a local Bun WebSocket server and writes `.zopb-build/host-live-client/report.json`. It checks the
 path and the bearer, the reconnect delay after a server close, ping and pong, the backoff after
 failed opens, 404, 401, 403, a new credential, sign-out and shutdown. CI runs it in the Signal E2E
 job.
@@ -446,7 +446,7 @@ random delay of 0 to 1 s, so that the members of one host do not all connect at 
 `bun run test:account-live-presence-client` (`scripts/account-live-presence-client-e2e.ts`) drives
 the shared client, the desktop account live connection and `RemoteServerManager` against a local Bun
 server, and the shared recovery and router directly. It writes
-`.openbot-build/account-live-presence-client/report.json`. It checks the cap, an older `at`, offline
+`.zopb-build/account-live-presence-client/report.json`. It checks the cap, an older `at`, offline
 and the slow retry, `online` in about 1 s, an unknown host, `offline` while Signal is connected, and
 no host list. It does not drive the web or mobile UI. CI runs it in the Signal E2E job.
 
@@ -473,7 +473,7 @@ Switch:
 Wire, in `packages/contracts/src/account-live.ts`:
 
 - While `HOST_LIVE_MODE` is `on`, the route gives the SHA-256 of the machine credential (base64url)
-  to the object in `x-openbot-live-credential`. The route removes this header from the client
+  to the object in `x-zopb-live-credential`. The route removes this header from the client
   request first. The object keeps the hash in the socket attachment. When its own
   `HOST_LIVE_PUSH` is `on`, it sends the hello `{"type":"state","features":["live-activity"]}`. The
   object never sees the credential itself.

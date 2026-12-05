@@ -1,5 +1,5 @@
-import type { ProviderCodeLoginStart } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { ProviderCodeLoginStart } from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect, Exit, Fiber, Schema, Scope } from "effect";
 import type { AgentClient, AgentProvider } from "./../agent-client";
 import type { AgentCliInfo } from "./../cli";

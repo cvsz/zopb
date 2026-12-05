@@ -1,5 +1,5 @@
-import type { AvatarColor, AvatarHue } from "@openbot/contracts/ipc";
-import { isString } from "@openbot/contracts/runtime-values";
+import type { AvatarColor, AvatarHue } from "@zopb/contracts/ipc";
+import { isString } from "@zopb/contracts/runtime-values";
 import { create } from "zustand";
 import type { LiveConversation } from "@/features/chat/components/use-live-conversation";
 import { outboxChatKey } from "@/features/chat/model/outbox";

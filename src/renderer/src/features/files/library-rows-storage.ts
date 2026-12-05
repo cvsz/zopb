@@ -1,7 +1,7 @@
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 
-const COLLAPSED_KEY = "openbot:library-collapsed-rows";
-const FAVORITES_KEY = "openbot:library-favorites";
+const COLLAPSED_KEY = "zopb:library-collapsed-rows";
+const FAVORITES_KEY = "zopb:library-favorites";
 
 const ROW_LIMIT = 500;
 

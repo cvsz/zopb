@@ -3,31 +3,31 @@
 
 @import "heroui-native/styles";
 
-@import "@openbot/brand/tokens.css";
-@import "@openbot/brand/tokens-native.css";
+@import "@zopb/brand/tokens.css";
+@import "@zopb/brand/tokens-native.css";
 
 @theme inline {
-  --color-sheet: var(--openbot-bg-sheet);
-  --color-grouped: var(--openbot-bg-grouped);
-  --color-grouped-secondary: var(--openbot-text-grouped-secondary);
-  --color-grouped-border: var(--openbot-border-grouped);
-  --radius-grouped: var(--openbot-radius-grouped);
-  --color-canvas: var(--openbot-bg-native-canvas);
-  --color-sidebar: var(--openbot-bg-native-sidebar);
-  --color-control: var(--openbot-bg-control);
-  --color-control-active: var(--openbot-bg-control-active);
-  --color-raised: var(--openbot-bg-surface-raised);
-  --color-text-secondary: var(--openbot-text-secondary);
-  --color-text-dim: var(--openbot-text-dim);
-  --color-accent-text: var(--openbot-accent-text);
-  --color-success-text: var(--openbot-success-text);
-  --color-warning-text: var(--openbot-warning-text);
-  --color-danger-text: var(--openbot-danger-text);
-  --color-brand-logo: var(--openbot-logo-production);
-  --color-action: var(--openbot-action);
-  --color-action-foreground: var(--openbot-action-foreground);
-  --color-drawer-scrim: var(--openbot-drawer-scrim);
-  --color-scroll-edge-overlay: var(--openbot-scroll-edge-overlay);
+  --color-sheet: var(--zopb-bg-sheet);
+  --color-grouped: var(--zopb-bg-grouped);
+  --color-grouped-secondary: var(--zopb-text-grouped-secondary);
+  --color-grouped-border: var(--zopb-border-grouped);
+  --radius-grouped: var(--zopb-radius-grouped);
+  --color-canvas: var(--zopb-bg-native-canvas);
+  --color-sidebar: var(--zopb-bg-native-sidebar);
+  --color-control: var(--zopb-bg-control);
+  --color-control-active: var(--zopb-bg-control-active);
+  --color-raised: var(--zopb-bg-surface-raised);
+  --color-text-secondary: var(--zopb-text-secondary);
+  --color-text-dim: var(--zopb-text-dim);
+  --color-accent-text: var(--zopb-accent-text);
+  --color-success-text: var(--zopb-success-text);
+  --color-warning-text: var(--zopb-warning-text);
+  --color-danger-text: var(--zopb-danger-text);
+  --color-brand-logo: var(--zopb-logo-production);
+  --color-action: var(--zopb-action);
+  --color-action-foreground: var(--zopb-action-foreground);
+  --color-drawer-scrim: var(--zopb-drawer-scrim);
+  --color-scroll-edge-overlay: var(--zopb-scroll-edge-overlay);
 
   --text-display: 2rem;
   --text-display--line-height: 2.375rem;
@@ -42,12 +42,12 @@
   --text-caption: 0.75rem;
   --text-caption--line-height: 1rem;
 
-  --tracking-openbot-tight: var(--openbot-tracking-tight);
-  --tracking-openbot-wide: var(--openbot-tracking-wide);
+  --tracking-zopb-tight: var(--zopb-tracking-tight);
+  --tracking-zopb-wide: var(--zopb-tracking-wide);
 }
 
 @theme static {
-  --color-accent-hover: color-mix(in oklab, var(--openbot-action) 90%, var(--openbot-action-foreground) 10%);
+  --color-accent-hover: color-mix(in oklab, var(--zopb-action) 90%, var(--zopb-action-foreground) 10%);
 }
 
 @layer components {
@@ -65,43 +65,43 @@
     color-scheme: light dark;
 
     @variant dark {
-      --background: var(--openbot-bg-native-canvas);
-      --overlay: var(--openbot-bg-surface-raised);
+      --background: var(--zopb-bg-native-canvas);
+      --overlay: var(--zopb-bg-surface-raised);
     }
 
-    --foreground: var(--openbot-text-primary);
-    --surface: var(--openbot-bg-surface);
-    --surface-foreground: var(--openbot-text-primary);
-    --surface-secondary: var(--openbot-bg-control);
-    --surface-secondary-foreground: var(--openbot-text-primary);
-    --surface-tertiary: var(--openbot-bg-surface-raised);
-    --surface-tertiary-foreground: var(--openbot-text-primary);
-    --overlay-foreground: var(--openbot-text-primary);
-    --backdrop: var(--openbot-bg-overlay);
-    --muted: var(--openbot-text-muted);
-    --default: var(--openbot-bg-control);
-    --default-foreground: var(--openbot-text-primary);
-    --accent: var(--openbot-accent);
-    --accent-foreground: var(--openbot-text-on-accent);
-    --success: var(--openbot-success);
-    --success-foreground: var(--openbot-text-on-status);
-    --warning: var(--openbot-warning);
-    --warning-foreground: var(--openbot-text-on-status);
-    --danger: var(--openbot-danger);
-    --danger-foreground: var(--openbot-text-on-accent);
-    --border: var(--openbot-border);
-    --separator: var(--openbot-border-strong);
-    --focus: var(--openbot-accent);
-    --link: var(--openbot-accent-text);
-    --field-background: var(--openbot-bg-control);
-    --field-foreground: var(--openbot-text-primary);
-    --field-placeholder: var(--openbot-text-muted);
-    --field-border: var(--openbot-border-strong);
+    --foreground: var(--zopb-text-primary);
+    --surface: var(--zopb-bg-surface);
+    --surface-foreground: var(--zopb-text-primary);
+    --surface-secondary: var(--zopb-bg-control);
+    --surface-secondary-foreground: var(--zopb-text-primary);
+    --surface-tertiary: var(--zopb-bg-surface-raised);
+    --surface-tertiary-foreground: var(--zopb-text-primary);
+    --overlay-foreground: var(--zopb-text-primary);
+    --backdrop: var(--zopb-bg-overlay);
+    --muted: var(--zopb-text-muted);
+    --default: var(--zopb-bg-control);
+    --default-foreground: var(--zopb-text-primary);
+    --accent: var(--zopb-accent);
+    --accent-foreground: var(--zopb-text-on-accent);
+    --success: var(--zopb-success);
+    --success-foreground: var(--zopb-text-on-status);
+    --warning: var(--zopb-warning);
+    --warning-foreground: var(--zopb-text-on-status);
+    --danger: var(--zopb-danger);
+    --danger-foreground: var(--zopb-text-on-accent);
+    --border: var(--zopb-border);
+    --separator: var(--zopb-border-strong);
+    --focus: var(--zopb-accent);
+    --link: var(--zopb-accent-text);
+    --field-background: var(--zopb-bg-control);
+    --field-foreground: var(--zopb-text-primary);
+    --field-placeholder: var(--zopb-text-muted);
+    --field-border: var(--zopb-border-strong);
 
     --radius: 0.25rem;
     --field-radius: 0.75rem;
-    --surface-shadow: var(--openbot-shadow-card);
-    --overlay-shadow: var(--openbot-shadow-overlay);
+    --surface-shadow: var(--zopb-shadow-card);
+    --overlay-shadow: var(--zopb-shadow-overlay);
     --field-shadow: 0 0 0 0 transparent inset;
   }
 }

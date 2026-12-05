@@ -1,8 +1,8 @@
-import { type AgentTemplatePreview, isAgentTemplateCardPng } from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import { PublishAgentDialog } from "@openbot/ui/features/agents/PublishAgentDialog";
-import { currentText } from "@openbot/ui/text";
+import { type AgentTemplatePreview, isAgentTemplateCardPng } from "@zopb/contracts/ipc";
+import { classifyFailure } from "@zopb/telemetry";
+import { toast } from "@zopb/ui";
+import { PublishAgentDialog } from "@zopb/ui/features/agents/PublishAgentDialog";
+import { currentText } from "@zopb/ui/text";
 import { createStore } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";

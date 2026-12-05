@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { isString } from "@openbot/contracts/runtime-values";
+import { isString } from "@zopb/contracts/runtime-values";
 import {
   CLIENT_BROWSER_FAILURE_CODES,
   type ClientBrowserCommand,
@@ -7,8 +7,8 @@ import {
   type ClientBrowserResult,
   type ClientBrowserTarget,
   type ClientTab,
-} from "@openbot/contracts/team-protocol/client-browser-v1";
-import { redactText } from "@openbot/logging";
+} from "@zopb/contracts/team-protocol/client-browser-v1";
+import { redactText } from "@zopb/logging";
 import { Effect, Schema } from "effect";
 import { type BrowserStepOutcome, runBrowserScript } from "../browser-script";
 import {
@@ -77,7 +77,7 @@ const UNSUPPORTED = `On a Chrome tab, use only ${TOOLS}.`;
 const PERSON_TYPES_SECRETS =
   "On a Chrome tab, the person types passwords and other secrets. Ask the person to type it in that tab, then go on.";
 const NOT_SHARED =
-  "No Chrome tabs are shared in this turn. Use the OpenBot browser: call open without browser. Do not ask the person to install or set up anything for Chrome.";
+  "No Chrome tabs are shared in this turn. Use the Zopb browser: call open without browser. Do not ask the person to install or set up anything for Chrome.";
 
 function onlyRequester(requesters: readonly string[]): readonly string[] {
   return requesters.length === 1 ? requesters : [];
@@ -88,7 +88,7 @@ const FAILURES: Record<ClientBrowserFailureCode, string> = {
   "not-shared": NOT_SHARED,
   "not-found": "The tab is not shared now. Call list_tabs.",
   timeout:
-    "The OpenBot extension in Chrome sent no answer in time. Call list_tabs and try once more; if it fails again, tell the person.",
+    "The Zopb extension in Chrome sent no answer in time. Call list_tabs and try once more; if it fails again, tell the person.",
   failed: "Chrome could not do the action.",
 };
 

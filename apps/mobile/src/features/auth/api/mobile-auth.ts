@@ -1,20 +1,20 @@
-import { type AvatarMimeType, isValidAvatarImage } from "@openbot/contracts/avatar-images";
-import { companySignInErrorKey, MOBILE_COMPANY_SIGN_IN_RETURN } from "@openbot/contracts/company-sign-in";
-import { AVATAR_IMAGE_LIMITS } from "@openbot/contracts/input-limits";
-import { OPENBOT_CONTROL_PLANE_ORIGIN } from "@openbot/contracts/invite-links";
-import type { CentralAuthUser } from "@openbot/contracts/ipc";
+import { type AvatarMimeType, isValidAvatarImage } from "@zopb/contracts/avatar-images";
+import { companySignInErrorKey, MOBILE_COMPANY_SIGN_IN_RETURN } from "@zopb/contracts/company-sign-in";
+import { AVATAR_IMAGE_LIMITS } from "@zopb/contracts/input-limits";
+import { ZOPB_CONTROL_PLANE_ORIGIN } from "@zopb/contracts/invite-links";
+import type { CentralAuthUser } from "@zopb/contracts/ipc";
 import {
   isMobileConnectDevelopmentHost,
   isMobileConnectHostBinding,
   type MobileConnectHostBinding,
   parseMobileConnectUrl,
   validateMobileConnectHostBinding,
-} from "@openbot/contracts/mobile-connect";
-import { type DynamicRecord, isBoolean, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { normalizeEmailAddress, normalizeOneTimeCode, validateProfileName } from "@openbot/contracts/validation";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
-import { accountBookmarkHeaders, rememberAccountBookmark } from "@openbot/team-client/account-bookmark";
-import { bytesToBase64Url } from "@openbot/team-client/base64";
+} from "@zopb/contracts/mobile-connect";
+import { type DynamicRecord, isBoolean, isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import { normalizeEmailAddress, normalizeOneTimeCode, validateProfileName } from "@zopb/contracts/validation";
+import type { MobileTextKey } from "@zopb/i18n/mobile";
+import { accountBookmarkHeaders, rememberAccountBookmark } from "@zopb/team-client/account-bookmark";
+import { bytesToBase64Url } from "@zopb/team-client/base64";
 import * as Crypto from "expo-crypto";
 import * as Device from "expo-device";
 import * as SecureStore from "expo-secure-store";
@@ -27,9 +27,9 @@ import { fetch } from "../../support/model/logged-fetch";
 import { companySignInReturnParams } from "../model/company-sign-in-return";
 import { fetchMobileAccount, forgetMobileAccountAccess } from "./account-fetch";
 
-const MOBILE_SESSION_KEY = "openbot.mobile.session.v1";
-const MOBILE_REVOCATIONS_KEY = "openbot.mobile.pending-revocations.v1";
-const MOBILE_DEVICE_ID_KEY = "openbot.mobile.device-id.v1";
+const MOBILE_SESSION_KEY = "zopb.mobile.session.v1";
+const MOBILE_REVOCATIONS_KEY = "zopb.mobile.pending-revocations.v1";
+const MOBILE_DEVICE_ID_KEY = "zopb.mobile.device-id.v1";
 const MOBILE_AUTH_REQUEST_TIMEOUT_MS = 10_000;
 const MOBILE_EMAIL_CODE_REQUEST_TIMEOUT_MS = 35_000;
 const MOBILE_COMPANY_START_TIMEOUT_MS = 20_000;
@@ -127,8 +127,8 @@ async function redeemMobileConnectSession(value: string): Promise<MobileSession>
 }
 
 function mobileAccountApiUrl(): string {
-  const override = process.env.EXPO_PUBLIC_OPENBOT_API_URL;
-  return (override && __DEV__ && normalizeAccountApiUrl(override)) || OPENBOT_CONTROL_PLANE_ORIGIN;
+  const override = process.env.EXPO_PUBLIC_ZOPB_API_URL;
+  return (override && __DEV__ && normalizeAccountApiUrl(override)) || ZOPB_CONTROL_PLANE_ORIGIN;
 }
 
 export interface MobileEmailChallenge {
@@ -788,7 +788,7 @@ function decodeStoredMobileCredential(value: unknown): MobileCredential {
 
 function normalizeAccountApiUrl(value: string): string | null {
   return (
-    parseMobileConnectUrl(`openbot://mobile-connect?api=${encodeURIComponent(value)}&ticket=${"x".repeat(32)}`)
+    parseMobileConnectUrl(`zopb://mobile-connect?api=${encodeURIComponent(value)}&ticket=${"x".repeat(32)}`)
       ?.apiUrl ?? null
   );
 }

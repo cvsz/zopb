@@ -1,9 +1,9 @@
-import { agentSteersTurns } from "@openbot/contracts/agent-providers";
-import { attachmentReferenceIds } from "@openbot/contracts/attachment-references";
-import type { AgentTask, QueueDelivery } from "@openbot/contracts/ipc";
-import { isQueueEditRejected } from "@openbot/contracts/team-protocol/queue-edit-v1";
-import type { AgentThreadQueue } from "@openbot/ui/features/conversation/threads/AgentThreadView";
-import { currentText } from "@openbot/ui/text";
+import { agentSteersTurns } from "@zopb/contracts/agent-providers";
+import { attachmentReferenceIds } from "@zopb/contracts/attachment-references";
+import type { AgentTask, QueueDelivery } from "@zopb/contracts/ipc";
+import { isQueueEditRejected } from "@zopb/contracts/team-protocol/queue-edit-v1";
+import type { AgentThreadQueue } from "@zopb/ui/features/conversation/threads/AgentThreadView";
+import { currentText } from "@zopb/ui/text";
 import { createEffect, createSignal } from "solid-js";
 import { actionToast } from "../../../action-toast";
 import {

@@ -1,6 +1,6 @@
-import { PREFERRED_VOICE_LANGUAGES_LIMIT, WHISPER_LANGUAGES, type WhisperLanguage } from "@openbot/contracts/ipc";
-import { Button, Checkbox, Dialog, Globe2, Heading, IconButton, Input, Search, Text, X } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { PREFERRED_VOICE_LANGUAGES_LIMIT, WHISPER_LANGUAGES, type WhisperLanguage } from "@zopb/contracts/ipc";
+import { Button, Checkbox, Dialog, Globe2, Heading, IconButton, Input, Search, Text, X } from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { VOICE_LANGUAGE_NAME } from "./voice-model-catalog";
 

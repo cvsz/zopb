@@ -2,7 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/auth";
 
 export const messages = {
-  "mobile.auth.logo.animate": "OpenBot logosunu hareketlendir",
+  "mobile.auth.logo.animate": "Zopb logosunu hareketlendir",
   "mobile.auth.logo.animateHint": "Logonun göz kırpmasını sağlar",
   "mobile.auth.scanQrCode": "QR kodunu tara",
   "mobile.auth.closeScanner": "Tarayıcıyı kapat",
@@ -16,25 +16,25 @@ export const messages = {
   "mobile.auth.scanner.verifying": "Tek kullanımlık kod doğrulanıyor.",
   "mobile.auth.scanner.checkingServer": "Sunucu kimliği kontrol ediliyor.",
   "mobile.auth.scanner.keepCentered": "QR kodunu çerçevenin içinde ortalanmış tutun.",
-  "mobile.auth.scanner.connectFallback": "OpenBot bu telefonu bağlayamadı.",
+  "mobile.auth.scanner.connectFallback": "Zopb bu telefonu bağlayamadı.",
   "mobile.auth.scanner.cameraFailed": "Kamera başlatılamadı. Tekrar deneyin.",
   "mobile.auth.camera.title": "Kamera erişimi gerekli",
   "mobile.auth.camera.pairingReason":
-    "OpenBot kamerayı yalnızca masaüstü uygulamasında gösterilen tek kullanımlık QR kodunu taramak için kullanır.",
-  "mobile.auth.camera.invitationReason": "OpenBot kamerayı yalnızca davet QR kodunu taramak için kullanır.",
+    "Zopb kamerayı yalnızca masaüstü uygulamasında gösterilen tek kullanımlık QR kodunu taramak için kullanır.",
+  "mobile.auth.camera.invitationReason": "Zopb kamerayı yalnızca davet QR kodunu taramak için kullanır.",
   "mobile.auth.camera.blocked":
-    "Kamera erişimi engellendi. Cihaz ayarlarından OpenBot için kamerayı etkinleştirin, ardından kodu taramak için buraya dönün.",
+    "Kamera erişimi engellendi. Cihaz ayarlarından Zopb için kamerayı etkinleştirin, ardından kodu taramak için buraya dönün.",
   "mobile.auth.camera.allow": "Kamera erişimine izin ver",
   "mobile.auth.camera.openSettings": "Ayarları aç",
   "mobile.auth.signIn.title": "Ajanlarınız, her yerde.",
-  "mobile.auth.signIn.subtitle": "Bilgisayarınızdaki OpenBot'a bağlanın.",
+  "mobile.auth.signIn.subtitle": "Bilgisayarınızdaki Zopb'a bağlanın.",
   "mobile.auth.signIn.helpTitle": "QR kodu nerede?",
-  "mobile.auth.signIn.helpStep1": "1. Bilgisayarınızda OpenBot'u açın.",
+  "mobile.auth.signIn.helpStep1": "1. Bilgisayarınızda Zopb'u açın.",
   "mobile.auth.signIn.helpStep2": "2. Ayarlar → Mobil Bağlantı bölümüne gidin.",
   "mobile.auth.signIn.helpStep3":
     "3. “Telefon ekle” → “Evet, oturum aç” seçeneğini seçin, ardından kodu buradan tarayın.",
   "mobile.auth.signIn.helpEmail":
-    "OpenBot'u bir tarayıcıda veya sunucuda kullanıyorsanız E-posta ile devam et'e dokunun. OpenBot hesabınızın e-postasını kullanın.",
+    "Zopb'u bir tarayıcıda veya sunucuda kullanıyorsanız E-posta ile devam et'e dokunun. Zopb hesabınızın e-postasını kullanın.",
   "mobile.auth.signIn.emailButton": "E-posta ile devam et",
   "mobile.auth.done.title": "Bağlandı",
   "mobile.auth.done.body": "Oturum açtınız.",
@@ -66,25 +66,25 @@ export const messages = {
   "mobile.auth.email.error.invalidEmail": "Geçerli bir e-posta adresi girin.",
   "mobile.auth.email.error.wait": "Başka bir kod istemeden önce bekleyin.",
   "mobile.auth.email.error.deliveryUnconfirmed":
-    "OpenBot kodun gönderildiğini doğrulayamadı. Başka bir kod göndermeden önce teslimatı kontrol edin.",
-  "mobile.auth.email.error.sendFailed": "OpenBot kodu gönderemedi. Tekrar deneyin.",
+    "Zopb kodun gönderildiğini doğrulayamadı. Başka bir kod göndermeden önce teslimatı kontrol edin.",
+  "mobile.auth.email.error.sendFailed": "Zopb kodu gönderemedi. Tekrar deneyin.",
   "mobile.auth.email.error.codeIncorrect": "Bu kod yanlış. Tekrar deneyin.",
   "mobile.auth.email.error.codeExpired": "Bu kodun süresi doldu. Yeni bir kod gönderin.",
   "mobile.auth.email.error.tooManyAttempts": "Çok fazla yanlış kod. Yeni bir kod gönderin.",
-  "mobile.auth.email.error.verifyFailed": "OpenBot kodu doğrulayamadı. Tekrar deneyin.",
+  "mobile.auth.email.error.verifyFailed": "Zopb kodu doğrulayamadı. Tekrar deneyin.",
   "mobile.auth.error.sessionEnded": "Oturumunuz sona erdi. Tekrar oturum açın.",
   "mobile.auth.error.connectionInProgress": "Başka bir bağlantı işlemi sürüyor. Bitmesini bekleyin.",
-  "mobile.auth.error.invalidCode": "Bu geçerli bir OpenBot Mobile Connect kodu değil.",
+  "mobile.auth.error.invalidCode": "Bu geçerli bir Zopb Mobile Connect kodu değil.",
   "mobile.auth.error.codeOutdated": "Güncellenmiş bir masaüstü uygulamasında yeni bir Mobile Connect kodu oluşturun.",
   "mobile.auth.error.alreadySignedIn": "Zaten oturum açtınız. Başka bir hesap bağlamadan önce oturumu kapatın.",
   "mobile.auth.error.desktopUnreachable":
-    "OpenBot masaüstünüze ulaşamadı. Her iki cihazı da aynı Wi-Fi ağında tutun ve Yerel Ağ erişimine izin verin.",
+    "Zopb masaüstünüze ulaşamadı. Her iki cihazı da aynı Wi-Fi ağında tutun ve Yerel Ağ erişimine izin verin.",
   "mobile.auth.error.accountServiceUnreachable":
-    "OpenBot hesap hizmetine ulaşamadı. Bağlantınızı kontrol edip tekrar deneyin.",
+    "Zopb hesap hizmetine ulaşamadı. Bağlantınızı kontrol edip tekrar deneyin.",
   "mobile.auth.error.codeExpired": "Bu Mobile Connect kodu geçersiz veya süresi dolmuş.",
   "mobile.auth.error.revokePreviousFailed":
     "Önceki mobil oturum iptal edilemedi. Bağlantınızı kontrol edin ve tekrar tarayın.",
-  "mobile.auth.error.verifyFailed": "OpenBot bu mobil oturumu doğrulayamadı.",
+  "mobile.auth.error.verifyFailed": "Zopb bu mobil oturumu doğrulayamadı.",
   "mobile.auth.error.sessionsLoadFailed": "Hesap oturumları yüklenemedi. Tekrar deneyin.",
   "mobile.auth.error.useSignOut": "Bu cihazın bağlantısını kesmek için “Oturumu kapat” seçeneğini kullanın.",
   "mobile.auth.error.desktopSession": "Masaüstü oturumlarının bağlantısı mobilden kesilemez.",
@@ -113,9 +113,9 @@ export const messages = {
   "mobile.auth.extensionSignIn.snoozeOff": "Tekrar açana kadar",
   "mobile.auth.extensionSignIn.snoozedTitle": "Oturum açma istekleri ertelendi",
   "mobile.auth.extensionSignIn.snoozedBody":
-    "OpenBot bu isteği reddetti. Uzantıdan gelen yeni oturum açma istekleri şu zamana kadar gizli kalır: {time}.",
+    "Zopb bu isteği reddetti. Uzantıdan gelen yeni oturum açma istekleri şu zamana kadar gizli kalır: {time}.",
   "mobile.auth.extensionSignIn.snoozedBodyOff":
-    "OpenBot bu isteği reddetti. Uzantıdan gelen yeni oturum açma istekleri, siz Ayarlar > Profil bölümünden tekrar açana kadar gizli kalır.",
+    "Zopb bu isteği reddetti. Uzantıdan gelen yeni oturum açma istekleri, siz Ayarlar > Profil bölümünden tekrar açana kadar gizli kalır.",
   "mobile.auth.extensionSignIn.undo": "Geri al",
   "mobile.auth.extensionSignIn.approvedTitle": "Uzantıda oturum açıldı",
   "mobile.auth.extensionSignIn.approvedBody": "Uzantı artık {email} hesabını kullanıyor.",
@@ -123,7 +123,7 @@ export const messages = {
   "mobile.auth.extensionSignIn.blockedBody":
     "Sayı eşleşmedi, bu yüzden kimse oturum açmadı. Bunu siz istemediyseniz yok sayabilirsiniz.",
   "mobile.auth.extensionSignIn.failedTitle": "Yanıtlanamadı",
-  "mobile.auth.extensionSignIn.failedBody": "OpenBot hesap hizmetine ulaşamadı. Uzantı hâlâ bekliyor.",
+  "mobile.auth.extensionSignIn.failedBody": "Zopb hesap hizmetine ulaşamadı. Uzantı hâlâ bekliyor.",
   "mobile.auth.extensionSignIn.expiredTitle": "İsteğin süresi doldu",
   "mobile.auth.extensionSignIn.expiredBody": "Uzantı beklemeyi bıraktı. Uzantıda yeniden başlayın.",
 } as const satisfies PartialTranslation<typeof source>;

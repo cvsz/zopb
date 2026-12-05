@@ -5,9 +5,9 @@ import {
   type AgentSyncChangedEvent,
   isAgentEvent,
   type ScopedAgentEvent,
-} from "@openbot/contracts/ipc";
-import { decodeRecord, nullableString, requiredString } from "@openbot/contracts/ipc-decoding";
-import { isBoolean, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { decodeRecord, nullableString, requiredString } from "@zopb/contracts/ipc-decoding";
+import { isBoolean, isNumber, isOneOf, isString } from "@zopb/contracts/runtime-values";
 
 const APPROVAL_KINDS = ["command", "file-change", "permissions"] as const;
 

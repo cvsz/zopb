@@ -1,6 +1,6 @@
 import {
   decodeWorkflowSummary,
-  isOpenBotCreditBalance,
+  isZopbCreditBalance,
   isWorkflowDetail,
   isWorkflowFields,
   isWorkflowFileHostExport,
@@ -44,9 +44,9 @@ import {
   type WorkflowStepSettings,
   workflowFormatIsNewer,
   workflowGraphPlaceholders,
-} from "@openbot/contracts/ipc";
-import { guardedDecoder, guardedListDecoder } from "@openbot/contracts/ipc-decoding";
-import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { guardedDecoder, guardedListDecoder } from "@zopb/contracts/ipc-decoding";
+import { type DynamicRecord, isDynamicRecord, isOneOf, isString } from "@zopb/contracts/runtime-values";
 
 type Json = DynamicRecord;
 
@@ -185,9 +185,9 @@ export function decodeRemoteHiggsfieldCredits(value: unknown): { higgsfield: Wor
   return { higgsfield: remoteCreditBalance(value.higgsfield) };
 }
 
-export function decodeRemoteCreditMediaCredits(value: unknown): { openbot: WorkflowMediaCreditBalance | null } {
+export function decodeRemoteCreditMediaCredits(value: unknown): { zopb: WorkflowMediaCreditBalance | null } {
   if (!isDynamicRecord(value)) throw new Error("Invalid remote workflow credits.");
-  return { openbot: remoteCreditBalance(value.openbot, isOpenBotCreditBalance) };
+  return { zopb: remoteCreditBalance(value.zopb, isZopbCreditBalance) };
 }
 
 function remoteAccountList<T>(value: unknown, item: (entry: unknown) => entry is T): T[] {

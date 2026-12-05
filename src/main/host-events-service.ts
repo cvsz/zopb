@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID } from "node:crypto";
-import type { WorkflowTriggerInput, WorkflowWebhookSecret } from "@openbot/contracts/ipc";
+import type { WorkflowTriggerInput, WorkflowWebhookSecret } from "@zopb/contracts/ipc";
 import type {
   AgentWebhookSecret,
   EventFilter,
@@ -14,17 +14,17 @@ import type {
   SaveEventRoutineInput,
   SetWebhookSecretInput,
   WebhookTestResult,
-} from "@openbot/contracts/ipc-events";
-import { isEventJsonValue } from "@openbot/contracts/ipc-events";
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc-events";
+import { isEventJsonValue } from "@zopb/contracts/ipc-events";
+import { type DynamicRecord, isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
 import {
   WEBHOOK_DELIVERY_BODY_BYTES_LIMIT,
   type WebhookDeliveryStatus,
-} from "@openbot/contracts/signal-protocol/messages";
-import { STANDARD_WEBHOOKS_FORMAT, WEBHOOK_ROUTES_LIMIT } from "@openbot/contracts/signal-protocol/webhook-route";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, registerSecretValue } from "@openbot/logging";
-import { RoutineInputError } from "@openbot/team-client/routine-schedule";
+} from "@zopb/contracts/signal-protocol/messages";
+import { STANDARD_WEBHOOKS_FORMAT, WEBHOOK_ROUTES_LIMIT } from "@zopb/contracts/signal-protocol/webhook-route";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, registerSecretValue } from "@zopb/logging";
+import { RoutineInputError } from "@zopb/team-client/routine-schedule";
 import { Effect, Semaphore } from "effect";
 import { RoutineOperationFailed } from "../backend/agent/routine-scheduler";
 import {
@@ -55,10 +55,10 @@ import type { WebhookIngressDelivery } from "./signal-ingress";
 import type { HostWebhookEventFiles } from "./webhook-event-files";
 import { signWebhookBody, verifyStandardWebhookSignature, verifyWebhookSignature } from "./webhook-security";
 
-const logger = createOpenBotLogger("host-events");
+const logger = createZopbLogger("host-events");
 const DEFAULT_ACTIVITY_LIMIT = 50;
 const DEFAULT_RUN_LIMIT = 10;
-const TEST_EVENT_TYPE = "openbot.test";
+const TEST_EVENT_TYPE = "zopb.test";
 
 export interface HostWebhookRelay {
   connected(): boolean;
@@ -93,7 +93,7 @@ type WebhookIgnoredReason = "event-type" | "filter" | "inactive" | "busy" | "ref
 
 export interface WebhookDeliveryReport {
   ownerKind: WebhookRouteOwner["kind"] | null;
-  format: "openbot" | "standard";
+  format: "zopb" | "standard";
   result: WebhookDeliveryResult;
   ignoredReason: WebhookIgnoredReason | null;
   status: WebhookDeliveryStatus;
@@ -457,7 +457,7 @@ export class HostEventsService implements HostEventsApi {
       JSON.stringify({ type: eventType, data: testEventData(routine.trigger.filters) }),
     );
     const timestamp = String(Math.floor(Date.now() / 1000));
-    const deliveryId = `openbot-test-${randomUUID()}`;
+    const deliveryId = `zopb-test-${randomUUID()}`;
     const { status, received } = yield* this.#deliver(
       {
         routeId: route.routeId,
@@ -588,7 +588,7 @@ export class HostEventsService implements HostEventsApi {
     const received = processed?.received ?? null;
     this.#options.onDelivery?.({
       ownerKind: processed?.ownerKind ?? null,
-      format: input.format === STANDARD_WEBHOOKS_FORMAT ? "standard" : "openbot",
+      format: input.format === STANDARD_WEBHOOKS_FORMAT ? "standard" : "zopb",
       result: processed ? (processed.refusal ?? (received ? deliveryResult(received) : "failed")) : "failed",
       ignoredReason: received?.kind === "ignored" ? received.reason : null,
       status: processed?.status ?? 503,

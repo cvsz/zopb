@@ -1,7 +1,7 @@
-import { chatChartFenceType, parseChatChart } from "@openbot/contracts/chat-chart";
-import { chatHtmlPreviewDocument, mermaidMayLoadRemoteContent } from "@openbot/contracts/chat-preview";
-import { Button, Dialog, Maximize2, SlidingTabs } from "@openbot/ui";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import { chatChartFenceType, parseChatChart } from "@zopb/contracts/chat-chart";
+import { chatHtmlPreviewDocument, mermaidMayLoadRemoteContent } from "@zopb/contracts/chat-preview";
+import { Button, Dialog, Maximize2, SlidingTabs } from "@zopb/ui";
+import { prefersReducedMotion } from "@zopb/ui/utils";
 import { Dynamic, type JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, Errored, Match, onSettled, Show, Switch } from "solid-js";
 import { ScrollEdges } from "../../components/ScrollEdges";

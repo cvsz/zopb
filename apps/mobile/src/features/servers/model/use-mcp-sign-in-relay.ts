@@ -1,5 +1,5 @@
-import { type McpServerConfig, relayCallbackQuery } from "@openbot/contracts/ipc";
-import { matchingSourceKeys } from "@openbot/i18n/source";
+import { type McpServerConfig, relayCallbackQuery } from "@zopb/contracts/ipc";
+import { matchingSourceKeys } from "@zopb/i18n/source";
 import { useEffect, useRef, useState } from "react";
 import { Linking } from "react-native";
 import { relayPage } from "@/features/servers/model/provider-admin";

@@ -208,10 +208,10 @@ export function Sparkline(props: SparklineProps) {
   };
 
   return (
-    <figure class={["openbot-chart", "openbot-chart-sparkline", { "is-bar": isBar() }]}>
+    <figure class={["zopb-chart", "zopb-chart-sparkline", { "is-bar": isBar() }]}>
       <div
         ref={measure}
-        class={["openbot-chart-plot", "openbot-chart-sparkline-plot", { "is-static": props.interactive === false }]}
+        class={["zopb-chart-plot", "zopb-chart-sparkline-plot", { "is-static": props.interactive === false }]}
         style={{
           width: props.width === undefined ? "100%" : `${props.width}px`,
           height: `${height()}px`,
@@ -224,7 +224,7 @@ export function Sparkline(props: SparklineProps) {
         onPointerLeave={() => choose(null)}
       >
         <Show when={ready()}>
-          <svg class="openbot-chart-svg" width={size().width} height={height()} aria-hidden="true">
+          <svg class="zopb-chart-svg" width={size().width} height={height()} aria-hidden="true">
             <defs>
               <linearGradient id={`${id}-fill`} x1="0" x2="0" y1="0" y2="1">
                 <stop offset="0" stop-color={color()} stop-opacity={AREA_OPACITY} />
@@ -242,17 +242,17 @@ export function Sparkline(props: SparklineProps) {
             <Show when={!isBar()}>
               <g
                 class={[
-                  "openbot-chart-sparkline-marks",
-                  { "openbot-chart-sparkline-wipe": entering() && variant() === "area" },
+                  "zopb-chart-sparkline-marks",
+                  { "zopb-chart-sparkline-wipe": entering() && variant() === "area" },
                 ]}
               >
                 <Show when={variant() === "area"}>
-                  <path class="openbot-chart-sparkline-area" d={paths().area} fill={`url(#${id}-fill)`} />
+                  <path class="zopb-chart-sparkline-area" d={paths().area} fill={`url(#${id}-fill)`} />
                 </Show>
                 <path
                   class={[
-                    "openbot-chart-sparkline-line",
-                    { "openbot-chart-sparkline-draw": entering() && variant() === "line" },
+                    "zopb-chart-sparkline-line",
+                    { "zopb-chart-sparkline-draw": entering() && variant() === "line" },
                   ]}
                   d={paths().line}
                   pathLength={1}
@@ -263,8 +263,8 @@ export function Sparkline(props: SparklineProps) {
               <Show when={highlights()}>
                 <path
                   class={[
-                    "openbot-chart-sparkline-line",
-                    "openbot-chart-sparkline-highlight",
+                    "zopb-chart-sparkline-line",
+                    "zopb-chart-sparkline-highlight",
                     { "is-visible": isActive() },
                   ]}
                   d={paths().line}
@@ -276,12 +276,12 @@ export function Sparkline(props: SparklineProps) {
             </Show>
             <Show when={isBar()}>
               <g
-                class={["openbot-chart-sparkline-bars", { "openbot-chart-sparkline-grow": entering() }]}
+                class={["zopb-chart-sparkline-bars", { "zopb-chart-sparkline-grow": entering() }]}
                 style={{ "transform-origin": `0 ${layout().baselineY}px` }}
               >
-                <path class="openbot-chart-sparkline-marks" d={paths().bars} fill={color()} />
+                <path class="zopb-chart-sparkline-marks" d={paths().bars} fill={color()} />
                 <path
-                  class={["openbot-chart-sparkline-focus", { "is-visible": isActive() }]}
+                  class={["zopb-chart-sparkline-focus", { "is-visible": isActive() }]}
                   d={focusBar()}
                   fill={color()}
                 />
@@ -290,7 +290,7 @@ export function Sparkline(props: SparklineProps) {
             <Show when={endPoint()}>
               {(point) => (
                 <circle
-                  class={["openbot-chart-sparkline-dot", { "openbot-chart-end-intro": entering() }]}
+                  class={["zopb-chart-sparkline-dot", { "zopb-chart-end-intro": entering() }]}
                   cx={point().x}
                   cy={point().y ?? 0}
                   r={DOT_RADIUS}
@@ -298,13 +298,13 @@ export function Sparkline(props: SparklineProps) {
                 />
               )}
             </Show>
-            <g class={["openbot-chart-hover", { "is-visible": isActive() }]}>
+            <g class={["zopb-chart-hover", { "is-visible": isActive() }]}>
               <Show when={crosshair() === "gradient"}>
                 <rect x={hoverX() - 0.5} y="0" width="1" height={height()} fill={`url(#${id}-crosshair)`} />
               </Show>
               <Show when={crosshair() === "dashed" || crosshair() === "solid"}>
                 <line
-                  class={["openbot-chart-sparkline-crosshair", { "is-dashed": crosshair() === "dashed" }]}
+                  class={["zopb-chart-sparkline-crosshair", { "is-dashed": crosshair() === "dashed" }]}
                   x1={hoverX()}
                   x2={hoverX()}
                   y1={padding().top / 2}
@@ -312,7 +312,7 @@ export function Sparkline(props: SparklineProps) {
                 />
               </Show>
               <Show when={hasDot()}>
-                <circle class="openbot-chart-sparkline-dot" cx={hoverX()} cy={hoverY()} r={DOT_RADIUS} fill={color()} />
+                <circle class="zopb-chart-sparkline-dot" cx={hoverX()} cy={hoverY()} r={DOT_RADIUS} fill={color()} />
               </Show>
             </g>
           </svg>

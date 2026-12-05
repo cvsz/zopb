@@ -1,4 +1,4 @@
-import { rankAgentMentions } from "@openbot/contracts/agent-mention-rank";
+import { rankAgentMentions } from "@zopb/contracts/agent-mention-rank";
 import { GlassView } from "expo-glass-effect";
 import { router, useIsFocused } from "expo-router";
 import type { NativeStackNavigationProp } from "expo-router/native-stack";
@@ -610,7 +610,7 @@ export const ChatComposer = memo(function ChatComposer({
   const busy = preparing || sendingDictation;
   const attachmentsBlocked = disabled || preparing || sendingDictation;
   const leadingBlocked = attachmentsBlocked;
-  const [warningColor, dangerColor] = useCSSVariable(["--openbot-warning", "--openbot-danger"]);
+  const [warningColor, dangerColor] = useCSSVariable(["--zopb-warning", "--zopb-danger"]);
   const contextAlert =
     contextMeter && !contextMeter.compacting && (contextMeter.level === "warning" || contextMeter.level === "danger")
       ? contextMeter

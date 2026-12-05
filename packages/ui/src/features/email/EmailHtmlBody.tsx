@@ -1,6 +1,6 @@
-import type { EmailMessage, EmailMessageRef } from "@openbot/contracts/ipc";
-import { Button, Image } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { EmailMessage, EmailMessageRef } from "@zopb/contracts/ipc";
+import { Button, Image } from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createMemo, createSignal, onCleanup, Show } from "solid-js";
 import {
   cleanEmailHtml,

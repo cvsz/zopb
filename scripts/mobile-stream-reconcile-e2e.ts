@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { AgentEvent, ConversationMessage, ConversationPage } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { AgentEvent, ConversationMessage, ConversationPage } from "@zopb/contracts/ipc";
+import { createZopbLogger } from "@zopb/logging";
 import { replyCatchUpStep } from "../apps/mobile/src/features/chat/model/reply-catch-up";
 import { createStreamRevealPool } from "../apps/mobile/src/features/chat/model/stream-reveal-pool";
 import { MobileConversationStore } from "../apps/mobile/src/features/workspace/model/conversation-store";
@@ -9,7 +9,7 @@ import { MobileConversationStore } from "../apps/mobile/src/features/workspace/m
 type Delta = Extract<AgentEvent, { type: "conversation-delta" }>;
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-stream-reconcile-e2e");
+const OUT = join(ROOT, ".zopb-build", "mobile-stream-reconcile-e2e");
 const AGENT = "agent-1";
 const THREAD = "thread-1";
 const NEW_THREAD = "thread-2";
@@ -377,7 +377,7 @@ async function run() {
   };
   const reportPath = join(OUT, "report.json");
   await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
-  const logger = createOpenBotLogger("mobile-stream-reconcile-e2e");
+  const logger = createZopbLogger("mobile-stream-reconcile-e2e");
   for (const item of checks) {
     if (item.passed) logger.info(`ok ${item.name}`);
     else logger.error(`FAIL ${item.name}`);

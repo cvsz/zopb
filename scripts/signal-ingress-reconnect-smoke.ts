@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { SIGNAL_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/messages";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import { SIGNAL_PROTOCOL_VERSION } from "@zopb/contracts/signal-protocol/messages";
 import { Effect } from "effect";
 import { RemoteWorkflowError } from "../src/main/remote-service-effects";
 import { SignalIngress } from "../src/main/signal-ingress";
@@ -13,7 +13,7 @@ const ONLINE_MIN_MS = 900;
 const ONLINE_MAX_MS = 16_500;
 const FAILED_MAX_MS = 2_500;
 const READY_HOLD_MS = 150;
-const outputDir = join(process.cwd(), ".openbot-build", "signal-ingress-reconnect-smoke");
+const outputDir = join(process.cwd(), ".zopb-build", "signal-ingress-reconnect-smoke");
 
 interface HostTrace {
   ticketAt: number[];

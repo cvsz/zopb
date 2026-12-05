@@ -1,4 +1,4 @@
-import { isCodexLiveVoice, type VoiceLiveEvent, type VoiceLiveSession } from "@openbot/contracts/ipc";
+import { isCodexLiveVoice, type VoiceLiveEvent, type VoiceLiveSession } from "@zopb/contracts/ipc";
 import {
   decodeLiveVoiceStartRequest,
   decodeLiveVoiceStopRequest,
@@ -8,9 +8,9 @@ import {
   LIVE_VOICE_ROUTES,
   LIVE_VOICE_TRANSCRIPT_LIMIT,
   type LiveVoiceEvent,
-} from "@openbot/contracts/team-protocol/live-voice-v1";
-import { matchingSourceKeys, sourceText } from "@openbot/i18n/source";
-import { redactText } from "@openbot/logging";
+} from "@zopb/contracts/team-protocol/live-voice-v1";
+import { matchingSourceKeys, sourceText } from "@zopb/i18n/source";
+import { redactText } from "@zopb/logging";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents, TeamApiLiveVoice } from "./dependencies";
 import { HttpError } from "./http-error";

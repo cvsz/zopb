@@ -1,7 +1,7 @@
 // @vitest-environment node
 
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { BROWSER_ELEMENT_NOTE_LIMITS, type BrowserDockPresentation } from "@openbot/contracts/ipc";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
+import { BROWSER_ELEMENT_NOTE_LIMITS, type BrowserDockPresentation } from "@zopb/contracts/ipc";
 import { describe, expect, it } from "vitest";
 import {
   decodeBrowserDockAction,

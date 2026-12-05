@@ -1,5 +1,5 @@
 {
-  "name": "@openbot/browser-extension",
+  "name": "@zopb/browser-extension",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,12 +11,12 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",
-    "@openbot/brand": "workspace:*",
-    "@openbot/contracts": "workspace:*",
-    "@openbot/i18n": "workspace:*",
-    "@openbot/telemetry": "workspace:*",
-    "@openbot/team-client": "workspace:*",
-    "@openbot/ui": "workspace:*",
+    "@zopb/brand": "workspace:*",
+    "@zopb/contracts": "workspace:*",
+    "@zopb/i18n": "workspace:*",
+    "@zopb/telemetry": "workspace:*",
+    "@zopb/team-client": "workspace:*",
+    "@zopb/ui": "workspace:*",
     "@solidjs/signals": "catalog:",
     "@solidjs/web": "catalog:",
     "solid-js": "2.0.3"

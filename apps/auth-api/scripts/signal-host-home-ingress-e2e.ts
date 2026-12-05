@@ -7,19 +7,19 @@ import { createServer, type IncomingMessage, type Server } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import type { IngressHomeRequest, IngressTicketRoute } from "@openbot/contracts/remote-control-plane";
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
-import type { SignalClientMessage } from "@openbot/contracts/signal-protocol/messages";
-import { TELEGRAM_UPDATES_PATH } from "@openbot/contracts/signal-protocol/telegram-route";
-import { STANDARD_WEBHOOKS_FORMAT, WEBHOOK_EVENTS_PATH } from "@openbot/contracts/signal-protocol/webhook-route";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { IngressHomeRequest, IngressTicketRoute } from "@zopb/contracts/remote-control-plane";
+import { decodeSignalServerMessage } from "@zopb/contracts/signal-protocol/decode";
+import type { SignalClientMessage } from "@zopb/contracts/signal-protocol/messages";
+import { TELEGRAM_UPDATES_PATH } from "@zopb/contracts/signal-protocol/telegram-route";
+import { STANDARD_WEBHOOKS_FORMAT, WEBHOOK_EVENTS_PATH } from "@zopb/contracts/signal-protocol/webhook-route";
+import { createZopbLogger } from "@zopb/logging";
 import { Cause, Effect, Exit } from "effect";
 import { decodeJwt } from "jose";
 import { RemoteControlPlane } from "../src/server/remote-control-plane";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = resolve(ROOT, ".openbot-build/signal-host-home-ingress");
+const OUT = resolve(ROOT, ".zopb-build/signal-host-home-ingress");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const WAIT_MS = 20_000;
 const ENTRY_HOST = "signal.entry.test";
@@ -35,7 +35,7 @@ const CHAT_ID = "-1009000001";
 const DIRECT_CHAT_ID = "-1009000002";
 const SIGNAL_START_RESUME_WINDOW_MS = 6_000;
 
-const logger = createOpenBotLogger("signal-host-home-ingress-e2e");
+const logger = createZopbLogger("signal-host-home-ingress-e2e");
 
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");
@@ -264,8 +264,8 @@ function metric(text: string, name: string): number {
 async function forwardCounters(home: Home) {
   const text = await metrics(home);
   return {
-    forwarded: metric(text, 'openbot_remote_ingress_forwards_total{result="forwarded"}'),
-    received: metric(text, 'openbot_remote_ingress_forwards_received_total{result="accepted"}'),
+    forwarded: metric(text, 'zopb_remote_ingress_forwards_total{result="forwarded"}'),
+    received: metric(text, 'zopb_remote_ingress_forwards_received_total{result="accepted"}'),
   };
 }
 
@@ -274,7 +274,7 @@ async function waitForEntryState(home: Home, isEntry: boolean) {
     async () => {
       if (home.child.exitCode !== null) throw new Error(`Signal ${home.id} exited with code ${home.child.exitCode}.`);
       const text = await metrics(home).catch(() => "");
-      return metric(text, `openbot_remote_signal_entry{signal="${home.id}"}`) === (isEntry ? 1 : 0);
+      return metric(text, `zopb_remote_signal_entry{signal="${home.id}"}`) === (isEntry ? 1 : 0);
     },
     `Signal ${home.id} entry state ${isEntry}`,
     30_000,
@@ -402,7 +402,7 @@ function plane(): RemoteControlPlane {
     REMOTE_SIGNAL_URL: ENTRY_URL,
     REMOTE_SIGNAL_HOMES: `a=${ENTRY_URL}, b=${HOME_B_URL}`,
     TELEGRAM_BOT_ID: BOT_ID,
-    TELEGRAM_BOT_USERNAME: "openbot_host_home_e2e_bot",
+    TELEGRAM_BOT_USERNAME: "zopb_host_home_e2e_bot",
     ...(switchValue === undefined ? {} : { SIGNAL_INGRESS_HOME_MODE: switchValue }),
   });
   planes.set(key, created);
@@ -417,9 +417,9 @@ function storedIngressHome(): string | null {
 function startControlPlane(port: number): Promise<Server> {
   const server = createServer(async (request, response) => {
     const body = await readBody(request);
-    const timestamp = String(request.headers["openbot-timestamp"] ?? "");
+    const timestamp = String(request.headers["zopb-timestamp"] ?? "");
     const signed =
-      String(request.headers["openbot-signature"] ?? "") === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`);
+      String(request.headers["zopb-signature"] ?? "") === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`);
     const path = request.url ?? "";
     const payload = body ? JSON.parse(body) : {};
     const answer = (status: number, value?: unknown) => {

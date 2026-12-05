@@ -1,5 +1,5 @@
-import type { BillingCurrency, BillingInterval, BillingPlanId } from "@openbot/contracts/billing";
-import { isOneOf } from "@openbot/contracts/runtime-values";
+import type { BillingCurrency, BillingInterval, BillingPlanId } from "@zopb/contracts/billing";
+import { isOneOf } from "@zopb/contracts/runtime-values";
 import type { BillingProduct, PlanChangeDirection, PlanEndReason } from "./account-analytics";
 
 export const BILLING_HISTORY_EVENT = "billing_history";

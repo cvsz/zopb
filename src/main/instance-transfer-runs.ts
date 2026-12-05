@@ -1,6 +1,6 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { ROUTINE_RUN_SOURCES, type RoutineRunFields } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
+import { ROUTINE_RUN_SOURCES, type RoutineRunFields } from "@zopb/contracts/ipc";
+import { isDynamicRecord, isOneOf, isString } from "@zopb/contracts/runtime-values";
 import type { ImportedRoutineRun } from "../backend/routine-store";
 
 export interface TransferRun extends ImportedRoutineRun {

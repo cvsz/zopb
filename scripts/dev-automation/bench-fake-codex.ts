@@ -95,16 +95,16 @@ const MARKDOWN_PIECES = MARKDOWN_CORPUS.match(/\S+\s*|\s+/gu) ?? [];
 const FAKE_CODEX = `#!/usr/bin/env node
 const fs = require("node:fs");
 if (process.argv.includes("--version")) {
-  process.stdout.write("codex-cli " + (process.env.OPENBOT_BENCH_CODEX_VERSION || "0.160.1") + "\\n");
+  process.stdout.write("codex-cli " + (process.env.ZOPB_BENCH_CODEX_VERSION || "0.160.1") + "\\n");
   process.exit(0);
 }
-const LOG = process.env.OPENBOT_BENCH_CODEX_LOG;
-const DELTA_MS = Number(process.env.OPENBOT_BENCH_CODEX_DELTA_MS || "50");
-const DELTAS = Number(process.env.OPENBOT_BENCH_CODEX_DELTAS || "400");
-const MARKDOWN = process.env.OPENBOT_BENCH_CODEX_CORPUS === "markdown";
-const REASONING = process.env.OPENBOT_BENCH_CODEX_REASONING === "1";
-const COMMANDS = process.env.OPENBOT_BENCH_CODEX_COMMANDS === "1";
-const ASKS = process.env.OPENBOT_BENCH_CODEX_ASKS === "1";
+const LOG = process.env.ZOPB_BENCH_CODEX_LOG;
+const DELTA_MS = Number(process.env.ZOPB_BENCH_CODEX_DELTA_MS || "50");
+const DELTAS = Number(process.env.ZOPB_BENCH_CODEX_DELTAS || "400");
+const MARKDOWN = process.env.ZOPB_BENCH_CODEX_CORPUS === "markdown";
+const REASONING = process.env.ZOPB_BENCH_CODEX_REASONING === "1";
+const COMMANDS = process.env.ZOPB_BENCH_CODEX_COMMANDS === "1";
+const ASKS = process.env.ZOPB_BENCH_CODEX_ASKS === "1";
 const ASK_KINDS = ["question", "approval", "step"];
 const ASK_TAIL = "\\n\\nThe last line before the ask: I need an answer from you.";
 const REASONING_DELTAS = 40;
@@ -261,7 +261,7 @@ const answer = (message) => {
   const params = message.params || {};
   switch (message.method) {
     case "initialize":
-      sideProcess = (params.clientInfo || {}).name === "openbot-profile";
+      sideProcess = (params.clientInfo || {}).name === "zopb-profile";
       return write({ id: message.id, result: {} });
     case "account/read": return write({ id: message.id, result: { account: { type: "chatgpt", email: "codex@example.com" } } });
     case "account/rateLimits/read": return write({ id: message.id, result: { rateLimits: { limitId: "codex", primary: null, secondary: null }, rateLimitsByLimitId: null } });
@@ -324,16 +324,16 @@ export async function writeFakeCodex(directory: string, options: FakeCodexOption
   return {
     logPath,
     environment: {
-      OPENBOT_CODEX_PATH: path,
+      ZOPB_CODEX_PATH: path,
       CODEX_HOME: join(directory, "codex-home"),
-      OPENBOT_BENCH_CODEX_LOG: logPath,
-      OPENBOT_BENCH_CODEX_DELTA_MS: String(options.deltaMs),
-      OPENBOT_BENCH_CODEX_DELTAS: String(options.deltas),
-      OPENBOT_BENCH_CODEX_CORPUS: options.corpus ?? "words",
-      OPENBOT_BENCH_CODEX_REASONING: options.reasoning ? "1" : "0",
-      OPENBOT_BENCH_CODEX_COMMANDS: options.commands ? "1" : "0",
-      OPENBOT_BENCH_CODEX_ASKS: options.asks ? "1" : "0",
-      ...(options.version ? { OPENBOT_BENCH_CODEX_VERSION: options.version } : {}),
+      ZOPB_BENCH_CODEX_LOG: logPath,
+      ZOPB_BENCH_CODEX_DELTA_MS: String(options.deltaMs),
+      ZOPB_BENCH_CODEX_DELTAS: String(options.deltas),
+      ZOPB_BENCH_CODEX_CORPUS: options.corpus ?? "words",
+      ZOPB_BENCH_CODEX_REASONING: options.reasoning ? "1" : "0",
+      ZOPB_BENCH_CODEX_COMMANDS: options.commands ? "1" : "0",
+      ZOPB_BENCH_CODEX_ASKS: options.asks ? "1" : "0",
+      ...(options.version ? { ZOPB_BENCH_CODEX_VERSION: options.version } : {}),
     },
   };
 }

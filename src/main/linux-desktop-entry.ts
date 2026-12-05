@@ -4,19 +4,19 @@ import { access, mkdir, readdir, readFile, realpath, writeFile } from "node:fs/p
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { Effect, Schema } from "effect";
 import { causeHelpers } from "../backend/effect-boundary";
 
-const logger = createOpenBotLogger("linux-desktop-entry");
+const logger = createZopbLogger("linux-desktop-entry");
 
-const DESKTOP_FILE_NAME = "openbot.desktop";
-const ICON_FILE_NAME = "openbot.png";
-const WM_CLASS = "openbot";
+const DESKTOP_FILE_NAME = "zopb.desktop";
+const ICON_FILE_NAME = "zopb.png";
+const WM_CLASS = "zopb";
 const LAUNCHER_READ_CONCURRENCY = 16;
 const GSETTINGS_TIMEOUT_MS = 2_000;
 const DESKTOP_TOOL_TIMEOUT_MS = 5_000;
-const SCHEME_MIME_TYPE = "x-scheme-handler/openbot";
+const SCHEME_MIME_TYPE = "x-scheme-handler/zopb";
 const EXEC_CHARACTERS_THAT_NEED_QUOTES = /[\s"'\\><~|&;$*?#()`]/u;
 const execFileAsync = promisify(execFile);
 
@@ -24,7 +24,7 @@ function linuxDesktopEntry(executablePath: string, iconPath: string, ownsWindow:
   return `${[
     "[Desktop Entry]",
     "Type=Application",
-    "Name=OpenBot",
+    "Name=Zopb",
     "Comment=A local-first multi-agent desktop workspace.",
     `Exec=${execTarget(executablePath)} %U`,
     `Icon=${iconPath}`,
@@ -144,7 +144,7 @@ const registerSchemeHandler = Effect.fn("LinuxDesktopEntry.registerSchemeHandler
   const result = yield* Effect.result(runDesktopTool("xdg-mime", ["default", DESKTOP_FILE_NAME, SCHEME_MIME_TYPE]));
   if (result._tag === "Success") return;
   logger.warn(
-    "Unable to register the openbot:// scheme. Invitation links will not open OpenBot.",
+    "Unable to register the zopb:// scheme. Invitation links will not open Zopb.",
     toLogValue(result.failure.cause),
   );
 });
@@ -161,7 +161,7 @@ export const installLinuxDesktopEntry = Effect.fn("LinuxDesktopEntry.install")(f
   const directory = join(dataDirectory, "applications");
   const path = join(directory, DESKTOP_FILE_NAME);
   if (!appImagePath && (yield* anotherInstallOwnsEntry(path, executablePath))) {
-    logger.info(`Kept the desktop entry at ${path}, because it starts another installed OpenBot.`);
+    logger.info(`Kept the desktop entry at ${path}, because it starts another installed Zopb.`);
     return null;
   }
   const iconPath = yield* installIcon(dataDirectory, options.iconPath);
@@ -185,7 +185,7 @@ export const installLinuxDesktopEntry = Effect.fn("LinuxDesktopEntry.install")(f
     return result.success;
   }
   logger.warn(
-    "Unable to install the desktop entry, so openbot:// links stay unregistered.",
+    "Unable to install the desktop entry, so zopb:// links stay unregistered.",
     toLogValue(result.failure.cause),
   );
   return null;

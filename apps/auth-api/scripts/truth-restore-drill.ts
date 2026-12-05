@@ -1,15 +1,15 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-values";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build/truth-restore-drill");
+const OUT = join(ROOT, ".zopb-build/truth-restore-drill");
 const CLOUDFLARE = "https://api.cloudflare.com/client/v4";
-const TEST_WORKER = "openbot-auth-api-test";
-const TEST_API = "https://openbot-auth-api-test.internal9671.workers.dev";
-const TEST_DATABASE = "openbot-auth-test";
-const TEST_BILLING_DATABASE = "openbot-billing-test";
+const TEST_WORKER = "zopb-auth-api-test";
+const TEST_API = "https://zopb-auth-api-test.internal9671.workers.dev";
+const TEST_DATABASE = "zopb-auth-test";
+const TEST_BILLING_DATABASE = "zopb-billing-test";
 const PRODUCTION_DATABASES = new Set(["0cf7e5c1-63ad-4089-810a-e9eb67dd863d", "8c184820-1d86-43e4-9a6d-72b416465d85"]);
 const ADMIN_SECRET = "SITE_OPERATIONS_ADMIN_TOKEN";
 const HOST_STATE_VAR = "HOST_STATE_MODE";

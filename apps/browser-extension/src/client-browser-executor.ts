@@ -1,4 +1,4 @@
-import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
 import {
   CLIENT_BROWSER_LIMITS,
   type ClientBrowserCommand,
@@ -6,7 +6,7 @@ import {
   type ClientBrowserResult,
   type ClientBrowserTarget,
   type ClientTab,
-} from "@openbot/contracts/team-protocol/client-browser-v1";
+} from "@zopb/contracts/team-protocol/client-browser-v1";
 import type { AskKind } from "./client-browser-messages";
 
 const ATTACH_IDLE_MS = 30_000;
@@ -24,10 +24,10 @@ const NETWORK_NO_BODIES = { maxTotalBufferSize: 0, maxResourceBufferSize: 0 };
 const SCREENSHOT_WAIT_MS = 15_000;
 const SEND_WAIT_MS = 20_000;
 const TAB_NOT_ANSWERING =
-  "The tab did not answer in time, so OpenBot stopped this action. The action may have happened: read the page before you try again.";
+  "The tab did not answer in time, so Zopb stopped this action. The action may have happened: read the page before you try again.";
 const OTHER_EXTENSION_REFUSAL = /Cannot access a chrome-extension:\/\/ URL of different extension/iu;
 const OTHER_EXTENSION_BLOCKS =
-  'Another Chrome extension shows its own part inside this page, so Chrome does not let OpenBot read or use the page. Do not try again now. Tell the person: in Chrome, click the Extensions button (the puzzle piece) next to the address bar, and turn off the other extensions for this site one at a time, or set their site access to "When you click the extension". Password managers and writing helpers often do this. Then reload the page. Try again only after the person says that it is done.';
+  'Another Chrome extension shows its own part inside this page, so Chrome does not let Zopb read or use the page. Do not try again now. Tell the person: in Chrome, click the Extensions button (the puzzle piece) next to the address bar, and turn off the other extensions for this site one at a time, or set their site access to "When you click the extension". Password managers and writing helpers often do this. Then reload the page. Try again only after the person says that it is done.';
 const SNAPSHOT_TEXT = 40_000;
 const SNAPSHOT_ELEMENTS = 400;
 const FRAME_WAIT_MS = 5_000;
@@ -343,7 +343,7 @@ async function world(tabId: number, fresh: boolean, frame?: Frame): Promise<numb
   }
   if (!frameId) throw new BrowserCommandError("failed", "The page has no frame yet.");
   const waitMs = waitFor(frame?.session);
-  const params = { frameId, worldName: "openbot" };
+  const params = { frameId, worldName: "zopb" };
   const created = await send(tabId, "Page.createIsolatedWorld", params, waitMs, frame?.session);
   if (!isNumber(created.executionContextId))
     throw new BrowserCommandError("failed", "Chrome did not make a script context for the page.");
@@ -674,7 +674,7 @@ async function openTab(url: string, context: CommandContext): Promise<ClientBrow
   if (created.id === undefined) throw new BrowserCommandError("failed", "Chrome did not open the tab.");
   await context.addToGroup(created.id);
   const tab = await newTabLoaded(created.id);
-  return result(`Opened ${tab.url ?? url} in a new tab of the OpenBot group.`, tab);
+  return result(`Opened ${tab.url ?? url} in a new tab of the Zopb group.`, tab);
 }
 
 async function navigate(
@@ -1160,7 +1160,7 @@ function pageSnapshot(input: { text: number; elements: number; interactive: stri
     return text.length > max ? `${text.slice(0, max - 1)}…` : text;
   };
   const refs = new Map<string, WeakRef<Element>>();
-  globalThis.openbotRefs = refs;
+  globalThis.zopbRefs = refs;
   const lines: string[] = [];
   let count = 0;
   for (const element of document.querySelectorAll(input.interactive)) {
@@ -1222,7 +1222,7 @@ function pageOverlay(input: {
   x: number;
   y: number;
 }) {
-  const TAG = "openbot-agent-overlay";
+  const TAG = "zopb-agent-overlay";
   const ACCENT = "214 173 242";
   const EDGE = "217 138 201";
   const INK = "#040007";
@@ -1404,7 +1404,7 @@ function pageLocate(input: { target: ClientBrowserTarget; focus: boolean; intera
       .trim();
   let element: Element | null = null;
   if ("ref" in target) {
-    const found = globalThis.openbotRefs?.get(target.ref)?.deref();
+    const found = globalThis.zopbRefs?.get(target.ref)?.deref();
     element = found?.isConnected ? found : null;
   } else if ("css" in target) {
     try {

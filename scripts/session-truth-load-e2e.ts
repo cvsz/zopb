@@ -1,18 +1,18 @@
 import { createHash, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import WebSocket from "ws";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/session-truth-load");
+const OUT = resolve(ROOT, ".zopb-build/session-truth-load");
 const STATE = resolve(OUT, "state.json");
 const REPORT = resolve(OUT, "report.json");
-const TEST_WORKER = "openbot-auth-api-test";
-const TEST_OBJECTS_WORKER = "openbot-auth-api-test-objects";
-const TEST_DATABASE = "openbot-auth-test";
-const API = "https://openbot-auth-api-test.internal9671.workers.dev";
+const TEST_WORKER = "zopb-auth-api-test";
+const TEST_OBJECTS_WORKER = "zopb-auth-api-test-objects";
+const TEST_DATABASE = "zopb-auth-test";
+const API = "https://zopb-auth-api-test.internal9671.workers.dev";
 const CLOUDFLARE = "https://api.cloudflare.com/client/v4";
 const MODE_VAR = "SESSION_TRUTH_MODE";
 const RESTORED_MODE = "off";
@@ -44,7 +44,7 @@ const SEEDED_KEYS = {
   remote_sessions: "session_id",
 };
 
-const logger = createOpenBotLogger("session-truth-load-e2e");
+const logger = createZopbLogger("session-truth-load-e2e");
 
 type Route = "issue" | "me" | "hosts" | "sessionTicket" | "hostTicket" | "live";
 type Mode = "compare" | "read";
@@ -184,7 +184,7 @@ function assertTestWorker(bindings: DynamicRecord[], database: string): void {
   const db = bindings.find((binding) => binding.name === "DB");
   if (text(db?.id) !== database)
     throw new Error(`${TEST_WORKER} does not bind ${TEST_DATABASE}. Refusing to continue.`);
-  const environment = bindings.find((binding) => binding.name === "OPENBOT_ENVIRONMENT");
+  const environment = bindings.find((binding) => binding.name === "ZOPB_ENVIRONMENT");
   if (environment && text(environment.text) === "production") throw new Error("The Worker is production. Refusing.");
 }
 

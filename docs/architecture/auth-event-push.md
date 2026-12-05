@@ -67,12 +67,12 @@ These writers stay on the D1 outbox in both modes. They are rare:
 
 ## Signal capability
 
-The Worker adds `OpenBot-Auth-Event-Store: 1` to each push. The route, the body and the HMAC
+The Worker adds `Zopb-Auth-Event-Store: 1` to each push. The route, the body and the HMAC
 signature do not change.
 
 A Signal of this release with a state directory (`REMOTE_STATE_DIR`) appends the event to its auth
 event journal before it applies it. When the append is on disk (`datasync`), it answers 204 with
-`OpenBot-Auth-Event-Stored: 1`. A Signal of an older release ignores the request header and
+`Zopb-Auth-Event-Stored: 1`. A Signal of an older release ignores the request header and
 answers 204 with no answer header. A Signal with no state directory also answers with no header.
 
 The Worker decides for each event and each Signal home, from that answer:
@@ -99,7 +99,7 @@ and the host truth sync runs also when that write fails.
 - One file for each 5-minute period and each process (`auth-events-<period>-<pid>-<start>.journal`,
   mode 600). Two processes of a handoff never write the same file.
 - Each line is `{at, body, mac}`. The MAC is HMAC-SHA256 with `REMOTE_SESSION_SECRET` over
-  `openbot-signal-auth-event-v1.`, the time and the body.
+  `zopb-signal-auth-event-v1.`, the time and the body.
 - The appends that arrive during a write go in the next write (group commit). Each write ends with
   `datasync`.
 - A file is deleted 15 minutes after the end of its period. A snapshot older than 10 minutes is
@@ -144,7 +144,7 @@ the mode `on`, an older Signal does not answer `Stored`, so the Worker writes th
 
 `bun run test:auth-event-push` (`apps/auth-api/scripts/auth-event-push-e2e.ts`) runs the Worker
 code on SQLite and starts real Signal processes. It counts the writes to `remote_auth_events` with
-temporary triggers. The report is in `.openbot-build/auth-event-push/report.json`. It checks:
+temporary triggers. The report is in `.zopb-build/auth-event-push/report.json`. It checks:
 
 - Mode `on` with a capable Signal: a host session end, an end of all sessions, an account session
   revoke and a sign-out make 0 writes. Each event is in the journal. The running Signal refuses the

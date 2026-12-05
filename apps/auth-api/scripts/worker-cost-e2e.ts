@@ -7,7 +7,7 @@ import { join, resolve } from "node:path";
 import { Option, Schema } from "effect";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "worker-cost");
+const OUT = join(ROOT, ".zopb-build", "worker-cost");
 const KEY_ID = "worker-cost-1";
 const EMAIL = "worker-cost@example.test";
 const HOST_ID = "worker-cost-host";
@@ -393,9 +393,9 @@ async function call(worker: Worker, path: string, init: CallInit = {}): Promise<
   if (init.body) headers.set("Content-Type", "application/json");
   if (init.auth === "browser") {
     headers.set("Origin", worker.origin);
-    headers.set("X-OpenBot-Browser", "1");
+    headers.set("X-Zopb-Browser", "1");
     headers.set("Sec-Fetch-Site", "same-origin");
-    if (init.token) headers.set("Cookie", `__Host-openbot-web=${init.token}`);
+    if (init.token) headers.set("Cookie", `__Host-zopb-web=${init.token}`);
   } else if (init.auth === "bearer" && init.token) {
     headers.set("Authorization", `Bearer ${init.token}`);
   }
@@ -682,7 +682,7 @@ async function viewPage(worker: Worker, path: string, headers: Record<string, st
     body,
     locale: /\blocale:"([a-z]+)"/u.exec(body)?.[1] ?? null,
     headers: Object.fromEntries(PAGE_HEADERS.map((name) => [name, response.headers.get(name)])),
-    internalHeaders: [...response.headers.keys()].filter((name) => name.startsWith("x-openbot-page-cache")),
+    internalHeaders: [...response.headers.keys()].filter((name) => name.startsWith("x-zopb-page-cache")),
   };
 }
 
@@ -697,7 +697,7 @@ async function pageChecks(worker: Worker, session: Session) {
     checks.push({ name, passed, ...(detail === undefined ? {} : { detail }) });
   const english = { "Accept-Language": "en-US,en;q=0.9" };
   const german = { "Accept-Language": "de-DE,de;q=0.9" };
-  const signedIn = { ...english, Cookie: `__Host-openbot-web=${session.token}; op_visitor=worker-cost-visitor` };
+  const signedIn = { ...english, Cookie: `__Host-zopb-web=${session.token}; op_visitor=worker-cost-visitor` };
   const cacheUse: Record<string, { firstGermanVisit: Counts; secondGermanVisit: Counts }> = {};
   for (const path of PAGE_PATHS) {
     await takeCounts(worker);
@@ -707,7 +707,7 @@ async function pageChecks(worker: Worker, session: Session) {
     const secondCounts = await takeCounts(worker);
     const anonymous = await viewPage(worker, path, english);
     const withCookie = await viewPage(worker, path, signedIn);
-    const chosen = await viewPage(worker, path, { ...english, Cookie: "openbot_lang=fr" });
+    const chosen = await viewPage(worker, path, { ...english, Cookie: "zopb_lang=fr" });
     cacheUse[path] = { firstGermanVisit: firstCounts, secondGermanVisit: secondCounts };
     check(
       `${path}: the first visit in a new locale stores the page and the second reads it`,
@@ -851,7 +851,7 @@ async function measureBuild(build: Build, options: Options) {
 
 async function prepareBefore(commit: string): Promise<{ build: Build; cleanup: () => Promise<void> }> {
   const sha = (await run("git", ["rev-parse", "--verify", `${commit}^{commit}`], ROOT)).trim();
-  const directory = await mkdtemp(join(tmpdir(), "openbot-worker-cost-"));
+  const directory = await mkdtemp(join(tmpdir(), "zopb-worker-cost-"));
   const checkout = join(directory, "checkout");
   await run("git", ["worktree", "add", "--detach", checkout, sha], ROOT);
   const cleanup = async () => {

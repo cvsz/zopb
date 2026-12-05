@@ -1,6 +1,6 @@
 "use dom";
 
-import { CHAT_MERMAID_FONT_FAMILY, mermaidImageUrl, sizedMermaidSvg } from "@openbot/contracts/chat-preview";
+import { CHAT_MERMAID_FONT_FAMILY, mermaidImageUrl, sizedMermaidSvg } from "@zopb/contracts/chat-preview";
 import mermaid from "mermaid";
 import { useEffect, useRef } from "react";
 import type { MermaidJob, MermaidResult } from "../model/mermaid-diagrams";
@@ -20,9 +20,9 @@ const NO_JOBS: readonly MermaidJob[] = [];
 const STRICT_POLICY = "img-src data: blob:; font-src data:; media-src 'none'; object-src 'none'; frame-src 'none'";
 
 function applyStrictPolicy(): void {
-  if (document.getElementById("openbot-mermaid-policy")) return;
+  if (document.getElementById("zopb-mermaid-policy")) return;
   const policy = document.createElement("meta");
-  policy.id = "openbot-mermaid-policy";
+  policy.id = "zopb-mermaid-policy";
   policy.httpEquiv = "Content-Security-Policy";
   policy.content = STRICT_POLICY;
   document.head.prepend(policy);
@@ -60,7 +60,7 @@ async function draw(job: MermaidJob): Promise<MermaidResult> {
       htmlLabels: false,
       suppressErrorRendering: true,
     });
-    const { svg } = await mermaid.render(`openbot-mermaid-${job.id}`, job.source);
+    const { svg } = await mermaid.render(`zopb-mermaid-${job.id}`, job.source);
     const sized = sizedMermaidSvg(svg);
     const width = Number(/<svg\b[^>]*\bwidth="([\d.]+)"/u.exec(sized)?.[1] ?? 0);
     const height = Number(/<svg\b[^>]*\bheight="([\d.]+)"/u.exec(sized)?.[1] ?? 0);

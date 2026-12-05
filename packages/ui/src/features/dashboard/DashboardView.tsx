@@ -1,4 +1,4 @@
-import { parseChatChart } from "@openbot/contracts/chat-chart";
+import { parseChatChart } from "@zopb/contracts/chat-chart";
 import {
   DASHBOARD_LIMITS,
   DASHBOARD_SIZES,
@@ -7,8 +7,8 @@ import {
   dashboardChartType,
   dashboardNearestSize,
   dashboardSizeFits,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
 import {
   AppWindow,
   Button,
@@ -23,10 +23,10 @@ import {
   RefreshCw,
   Trash2,
   TriangleAlert,
-} from "@openbot/ui";
-import { useChatChartView } from "@openbot/ui/features/conversation/chat-chart-view";
-import { PageHeader } from "@openbot/ui/features/window/PageHeader";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { useChatChartView } from "@zopb/ui/features/conversation/chat-chart-view";
+import { PageHeader } from "@zopb/ui/features/window/PageHeader";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, flush, Show } from "solid-js";
 

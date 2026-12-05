@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { AgentSummary, ConversationMessage, ConversationSnapshot } from "@openbot/contracts/ipc";
+import type { AgentSummary, ConversationMessage, ConversationSnapshot } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
@@ -12,9 +12,9 @@ import type { ChannelAssignment } from "../src/backend/channel-store";
 import { withTransaction } from "../src/backend/database/sqlite-transaction";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/channel-large-history-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/channel-large-history-e2e");
 const PERSON = { id: "member-e2e", name: "Owner" };
 const HISTORY_MESSAGES = 20_000;
 const SETTLED_TASKS = 3_000;
@@ -132,8 +132,8 @@ const report: {
   failure?: string;
 } = { passed: false };
 
-const directory = await mkdtemp(join(tmpdir(), "openbot-channel-large-history-"));
-const database = new OpenBotDatabase(directory);
+const directory = await mkdtemp(join(tmpdir(), "zopb-channel-large-history-"));
+const database = new ZopbDatabase(directory);
 
 try {
   await Effect.runPromise(database.initialize());

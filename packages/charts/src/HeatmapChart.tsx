@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { quantileSorted } from "d3-array";
 import { createMemo, createSignal, For, Show } from "solid-js";
@@ -244,13 +244,13 @@ export function HeatmapChart(props: HeatmapChartProps) {
 
   return (
     <figure
-      class="openbot-chart openbot-chart-heatmap"
+      class="zopb-chart zopb-chart-heatmap"
       style={rootStyle()}
       aria-busy={ariaFlag(props.loading === true)}
     >
       <div
         ref={measure}
-        class="openbot-chart-plot"
+        class="zopb-chart-plot"
         style={{ height: `${layout().height}px` }}
         role="img"
         aria-label={props.title}
@@ -268,14 +268,14 @@ export function HeatmapChart(props: HeatmapChartProps) {
         onKeyDown={(event) => hover.onKeyDown(event)}
       >
         <Show when={layout().step > 0}>
-          <svg class="openbot-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
+          <svg class="zopb-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
             <Show
               when={props.loading !== true}
               fallback={
                 <For each={shimmer()} keyed={false}>
                   {(cell) => (
                     <rect
-                      class="openbot-chart-heatmap-shimmer"
+                      class="zopb-chart-heatmap-shimmer"
                       x={cell().x}
                       y={cell().y}
                       width={layout().cell}
@@ -291,8 +291,8 @@ export function HeatmapChart(props: HeatmapChartProps) {
                 {(cell) => (
                   <rect
                     class={[
-                      "openbot-chart-heatmap-cell",
-                      { "openbot-chart-heatmap-enter": enters(), "is-dimmed": isCellDimmed(cell().day) },
+                      "zopb-chart-heatmap-cell",
+                      { "zopb-chart-heatmap-enter": enters(), "is-dimmed": isCellDimmed(cell().day) },
                     ]}
                     x={cell().x}
                     y={cell().y}
@@ -308,11 +308,11 @@ export function HeatmapChart(props: HeatmapChartProps) {
               </For>
             </Show>
           </svg>
-          <div class="openbot-chart-labels" aria-hidden="true">
+          <div class="zopb-chart-labels" aria-hidden="true">
             <Show when={props.loading !== true}>
               <For each={months()} keyed={false}>
                 {(label) => (
-                  <span class="openbot-chart-heatmap-month" style={label().style}>
+                  <span class="zopb-chart-heatmap-month" style={label().style}>
                     {label().text}
                   </span>
                 )}
@@ -320,7 +320,7 @@ export function HeatmapChart(props: HeatmapChartProps) {
             </Show>
             <For each={weekdays()} keyed={false}>
               {(label) => (
-                <span class="openbot-chart-heatmap-weekday" style={label().style}>
+                <span class="zopb-chart-heatmap-weekday" style={label().style}>
                   {label().text}
                 </span>
               )}
@@ -330,13 +330,13 @@ export function HeatmapChart(props: HeatmapChartProps) {
         </Show>
       </div>
       <Show when={legendMode() !== "none" && props.loading !== true}>
-        <div class="openbot-chart-heatmap-footer" aria-hidden="true">
+        <div class="zopb-chart-heatmap-footer" aria-hidden="true">
           <span>{t("chart.heatmap.less")}</span>
-          <div class={["openbot-chart-heatmap-scale", { "is-gradient": legendMode() === "gradient" }]}>
+          <div class={["zopb-chart-heatmap-scale", { "is-gradient": legendMode() === "gradient" }]}>
             <For each={LEVELS}>
               {(level) => (
                 <span
-                  class={["openbot-chart-heatmap-step", { "is-dimmed": isStepDimmed(level) }]}
+                  class={["zopb-chart-heatmap-step", { "is-dimmed": isStepDimmed(level) }]}
                   style={{
                     "--chart-heatmap-step": `var(--chart-heatmap-${level})`,
                     "--chart-heatmap-offset": `${(level / TOP_LEVEL) * 100}%`,

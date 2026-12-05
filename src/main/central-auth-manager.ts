@@ -2,9 +2,9 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { chmod, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import { ACCOUNT_LIVE_PATH } from "@openbot/contracts/account-live";
-import { companySignInErrorKey } from "@openbot/contracts/company-sign-in";
-import { CREDIT_MEDIA_HOST_HEADER, CREDIT_MEDIA_HOST_TOKEN_HEADER } from "@openbot/contracts/credit-media";
+import { ACCOUNT_LIVE_PATH } from "@zopb/contracts/account-live";
+import { companySignInErrorKey } from "@zopb/contracts/company-sign-in";
+import { CREDIT_MEDIA_HOST_HEADER, CREDIT_MEDIA_HOST_TOKEN_HEADER } from "@zopb/contracts/credit-media";
 import {
   decodeExtensionSignInAnswer,
   decodeExtensionSignInDenial,
@@ -16,9 +16,9 @@ import {
   type ExtensionSignInRequests,
   type ExtensionSignInSnooze,
   extensionSignInRequestPath,
-} from "@openbot/contracts/extension-sign-in";
-import type { HostKeyHandover } from "@openbot/contracts/host-key-handover";
-import { parseHostedServerClaim } from "@openbot/contracts/hosted-servers";
+} from "@zopb/contracts/extension-sign-in";
+import type { HostKeyHandover } from "@zopb/contracts/host-key-handover";
+import { parseHostedServerClaim } from "@zopb/contracts/hosted-servers";
 import type {
   AvatarColor,
   AvatarImageInput,
@@ -30,21 +30,21 @@ import type {
   MobileConnectedDevice,
   MobileConnectLink,
   MobileConnectTicket,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   decodeCompanySignInScimToken,
   decodeCompanySignInSettings,
   isSignalHomeId,
   type TestCompanySignInInput,
   type TestCompanySignInResult,
-} from "@openbot/contracts/ipc";
-import { decodeRecord, requiredString } from "@openbot/contracts/ipc-decoding";
-import type { AndroidLiveUpdateRelayPush, LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
+} from "@zopb/contracts/ipc";
+import { decodeRecord, requiredString } from "@zopb/contracts/ipc-decoding";
+import type { AndroidLiveUpdateRelayPush, LiveActivityRelayPush } from "@zopb/contracts/live-activity-relay";
 import {
   createMobileConnectUrl,
   isMobileConnectHostBinding,
   type MobileConnectHostBinding,
-} from "@openbot/contracts/mobile-connect";
+} from "@zopb/contracts/mobile-connect";
 import {
   type AcceptedOwnerTransfer,
   decodeAcceptedOwnerTransfer,
@@ -53,7 +53,7 @@ import {
   decodeOwnerTransfer,
   decodePendingOwnerTransfer,
   type OwnerTransfer,
-} from "@openbot/contracts/owner-transfer";
+} from "@zopb/contracts/owner-transfer";
 import {
   decodeIngressTickets,
   decodeRemoteSessionStart,
@@ -63,25 +63,25 @@ import {
   type IngressTickets,
   type RemoteSessionStart,
   type RemoteSessionTicket,
-} from "@openbot/contracts/remote-control-plane";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/remote-control-plane";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
 import {
   GITHUB_REPOSITORY_NAME_PATTERN,
   type GitHubRouteRepository,
-} from "@openbot/contracts/signal-protocol/github-route";
-import { TELEGRAM_LINK_CODE_PATTERN } from "@openbot/contracts/signal-protocol/telegram-route";
+} from "@zopb/contracts/signal-protocol/github-route";
+import { TELEGRAM_LINK_CODE_PATTERN } from "@zopb/contracts/signal-protocol/telegram-route";
 import {
   REMOTE_TICKET_AUDIENCE,
   type RemoteMemberRole,
   type RemoteTicketClaims,
-} from "@openbot/contracts/signal-protocol/ticket";
-import { WATCH_TICKET_AUDIENCE, type WatchTicketClaims } from "@openbot/contracts/signal-protocol/watch-relay";
-import type { ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
-import { AccountAccessTokens, isAccountAccessTokenExpired } from "@openbot/team-client/account-access-token";
-import { ListedOwnerTransfers } from "@openbot/team-client/listed-owner-transfers";
-import { referenceFrom, safeReference } from "@openbot/user-errors";
+} from "@zopb/contracts/signal-protocol/ticket";
+import { WATCH_TICKET_AUDIENCE, type WatchTicketClaims } from "@zopb/contracts/signal-protocol/watch-relay";
+import type { ServerAppearance } from "@zopb/contracts/team-protocol/host-appearance-v1";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
+import { AccountAccessTokens, isAccountAccessTokenExpired } from "@zopb/team-client/account-access-token";
+import { ListedOwnerTransfers } from "@zopb/team-client/listed-owner-transfers";
+import { referenceFrom, safeReference } from "@zopb/user-errors";
 import { Deferred, Duration, Effect, Exit, type Layer, Result, Schema, Semaphore } from "effect";
 import { createLocalJWKSet, type JWTPayload, jwtVerify } from "jose";
 import { z } from "zod";
@@ -148,7 +148,7 @@ interface StoredMobileConnectLink {
 
 const MOBILE_CONNECT_LINK_TOKEN = /^[A-Za-z0-9_-]{32,128}$/u;
 
-const logger = createOpenBotLogger("central-auth");
+const logger = createZopbLogger("central-auth");
 
 type StoredSessionStage = "read" | "decrypt" | "decode" | "encrypt" | "write";
 
@@ -1768,7 +1768,7 @@ export class CentralAuthManager extends EventEmitter<CentralAuthEvents> {
         `/v2/remote/hosts/${encodeURIComponent(hostId)}/logo`,
         {
           method: "PUT",
-          headers: { "Content-Type": image.mimeType, ...(version ? { "OpenBot-Logo-Version": version } : {}) },
+          headers: { "Content-Type": image.mimeType, ...(version ? { "Zopb-Logo-Version": version } : {}) },
           body: Buffer.from(image.bytes),
         },
         (value) => requiredString(decodeRecord(value, "remote host logo"), "logoKey"),
@@ -3041,7 +3041,7 @@ export function readCentralAuthApiUrl(value: string | undefined, fallback = "htt
   const url = new URL(value ?? fallback);
   const loopback = url.hostname === "127.0.0.1" || url.hostname === "localhost";
   if ((url.protocol !== "https:" && !(url.protocol === "http:" && loopback)) || url.pathname !== "/") {
-    throw new Error("OPENBOT_AUTH_API_URL must be HTTPS or an HTTP loopback origin.");
+    throw new Error("ZOPB_AUTH_API_URL must be HTTPS or an HTTP loopback origin.");
   }
   return url.origin;
 }

@@ -5,14 +5,14 @@ import {
   letterFromText,
   renderEmailDesign,
   renderSignatureCardEmail,
-} from "@openbot/brand/email-designs";
+} from "@zopb/brand/email-designs";
 import type {
   EmailMessageRef,
   EmailSendInput,
   EmailSignatureCard,
   EmailTemplatePicture,
   EmailTemplateStyle,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import { createTransport } from "nodemailer";
 import MailComposer from "nodemailer/lib/mail-composer";
@@ -112,7 +112,7 @@ const inlinePicture = Effect.fn("EmailSend.inlinePicture")(function* (
   if (!picture) return null;
   const stored = yield* readPicture(picture.id);
   if (!stored) return null;
-  const cid = `${picture.id}@openbot`;
+  const cid = `${picture.id}@zopb`;
   return {
     design: { src: `cid:${cid}`, width: picture.width, height: picture.height },
     attachment: {

@@ -1,11 +1,11 @@
 Pod::Spec.new do |s|
-  s.name           = 'OpenBotStorefront'
+  s.name           = 'ZopbStorefront'
   s.version        = '1.0.0'
-  s.summary        = 'App Store storefront country for OpenBot'
+  s.summary        = 'App Store storefront country for Zopb'
   s.description    = 'Reads the country of the App Store account, so the app shows web offers only where the store permits them.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
-  s.homepage       = 'https://openbot.run'
+  s.author         = 'Zopb'
+  s.homepage       = 'https://zopb.zeaz.dev'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'
   s.source         = { git: '' }

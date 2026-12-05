@@ -4,14 +4,14 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import { Effect } from "effect";
 import * as targetWindow from "../src/main/computer-use-target-window";
 import { computerUseTrayItems } from "../src/main/computer-use-tray-menu";
 import { CuaDriverDaemonClient } from "../src/main/cua-driver-daemon-client";
 import { CuaDriverRuntime } from "../src/main/cua-driver-runtime";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/computer-use-stop");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/computer-use-stop");
 const DRIVER = resolve(import.meta.dirname, `../build/cua-driver/${process.platform}/${process.arch}/cua-driver`);
 const WAIT_LIMIT_MS = 15_000;
 const WATCH_AFTER_STOP_MS = 2_000;
@@ -160,7 +160,7 @@ async function main(): Promise<void> {
     endpoint: { kind: "unix-socket", directory: join(directory, "e") },
     stateDirectory: join(directory, "home"),
     supported: true,
-    hostBundleId: "run.openbot.computer-use-stop-e2e",
+    hostBundleId: "run.zopb.computer-use-stop-e2e",
     platform: process.platform,
     drawsCursor: false,
   });

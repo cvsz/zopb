@@ -1,4 +1,4 @@
-import { Button } from "@openbot/ui";
+import { Button } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show } from "solid-js";
 

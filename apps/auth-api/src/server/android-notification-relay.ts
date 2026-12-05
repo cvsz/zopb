@@ -1,12 +1,12 @@
-import { type AndroidLiveUpdateRelayPush, LIVE_ACTIVITY_SEALED_LIMIT } from "@openbot/contracts/live-activity-relay";
+import { type AndroidLiveUpdateRelayPush, LIVE_ACTIVITY_SEALED_LIMIT } from "@zopb/contracts/live-activity-relay";
 import {
   type AndroidNotificationRelayPush,
   NOTIFICATION_SEALED_LIMIT,
   NOTIFICATION_SOUNDS,
   type NotificationSound,
-} from "@openbot/contracts/notification-relay";
-import { type DynamicRecord, isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { ANDROID_PUSH_TOKEN_PATTERN } from "@openbot/contracts/team-protocol/push-notifications-android-v1";
+} from "@zopb/contracts/notification-relay";
+import { type DynamicRecord, isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import { ANDROID_PUSH_TOKEN_PATTERN } from "@zopb/contracts/team-protocol/push-notifications-android-v1";
 import { Effect, Schema } from "effect";
 import { importPKCS8, SignJWT } from "jose";
 
@@ -30,9 +30,9 @@ const ASSERTION_LIFETIME_SECONDS = 60 * 60;
 const TOKEN_MARGIN_SECONDS = 5 * 60;
 const NOTIFICATION_LIFETIME = "86400s";
 const WEAR_PUSH_LIFETIME = "3600s";
-const WEAR_PUSH_COLLAPSE_KEY = "openbot-watch-refresh";
+const WEAR_PUSH_COLLAPSE_KEY = "zopb-watch-refresh";
 const LIVE_UPDATE_LIFETIME = "900s";
-const LIVE_UPDATE_COLLAPSE_KEY = "openbot-live-update";
+const LIVE_UPDATE_COLLAPSE_KEY = "zopb-live-update";
 const REQUEST_TIMEOUT_MS = 5_000;
 const GONE_ERRORS = new Set(["UNREGISTERED", "SENDER_ID_MISMATCH"]);
 
@@ -233,7 +233,7 @@ function wearPushMessage(push: WearRelayPush) {
   return {
     message: {
       token: push.token,
-      data: { openbot: "watch-refresh" },
+      data: { zopb: "watch-refresh" },
       android: {
         priority: push.urgent ? "HIGH" : "NORMAL",
         ttl: WEAR_PUSH_LIFETIME,

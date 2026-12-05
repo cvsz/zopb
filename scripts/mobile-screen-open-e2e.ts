@@ -2,20 +2,20 @@ import { execFile } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
+import { createZopbLogger } from "@zopb/logging";
 import WebSocket from "ws";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-screen-open");
-const APP_ID = "run.openbot.mobile";
-const PROBE = "__openbotScreenOpen";
+const OUT = join(ROOT, ".zopb-build", "mobile-screen-open");
+const APP_ID = "run.zopb.mobile";
+const PROBE = "__zopbScreenOpen";
 const DEFAULT_RUNS = 10;
 const PROBE_TIMEOUT_MS = 120_000;
 const EVALUATE_TIMEOUT_MS = 30_000;
 const POLL_INTERVAL_MS = 500;
 
-const logger = createOpenBotLogger("mobile-screen-open-e2e");
+const logger = createZopbLogger("mobile-screen-open-e2e");
 const run = promisify(execFile);
 
 interface InspectorTarget {
@@ -263,7 +263,7 @@ async function waitForProbe(inspector: Inspector): Promise<ProbeInfo> {
     await new Promise((done) => setTimeout(done, POLL_INTERVAL_MS));
   }
   throw new Error(
-    "The app has no ready screen-open probe. Sign in, open the agent list, and use a development bundle or EXPO_PUBLIC_OPENBOT_SCREEN_METRICS=1.",
+    "The app has no ready screen-open probe. Sign in, open the agent list, and use a development bundle or EXPO_PUBLIC_ZOPB_SCREEN_METRICS=1.",
   );
 }
 

@@ -1,5 +1,5 @@
-import type { BrowserJsonValue } from "@openbot/contracts/ipc";
-import { isString } from "@openbot/contracts/runtime-values";
+import type { BrowserJsonValue } from "@zopb/contracts/ipc";
+import { isString } from "@zopb/contracts/runtime-values";
 
 export const BROWSER_VALUE_TEXT_LIMIT = 16_000;
 
@@ -31,7 +31,7 @@ export function cutModelText(text: string, limit: number, more: (end: number) =>
   const end = code >= 0xd800 && code <= 0xdbff ? limit - 1 : limit;
   return {
     text: text.slice(0, end),
-    note: `[OpenBot cut this result: you got the first ${end} of ${text.length} characters. ${more(end)}]`,
+    note: `[Zopb cut this result: you got the first ${end} of ${text.length} characters. ${more(end)}]`,
   };
 }
 

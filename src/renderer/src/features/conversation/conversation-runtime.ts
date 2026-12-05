@@ -5,7 +5,7 @@ import type {
   AttachmentSummary,
   FilePreview,
   NearWalletDesktopApi,
-  OpenBotDesktopApi,
+  ZopbDesktopApi,
   ResetAgentSessionSettingInput,
   RetryTurnInput,
   SaveSkillSuggestionInput,
@@ -13,9 +13,9 @@ import type {
   SetAgentSessionSettingInput,
   TestRoutineInput,
   WithdrawFeedbackResult,
-} from "@openbot/contracts/ipc";
-import type { AttachmentMediaSource } from "@openbot/ui/features/conversation/AttachmentCards";
-import type { ImageCopies } from "@openbot/ui/features/conversation/ImageLightbox";
+} from "@zopb/contracts/ipc";
+import type { AttachmentMediaSource } from "@zopb/ui/features/conversation/AttachmentCards";
+import type { ImageCopies } from "@zopb/ui/features/conversation/ImageLightbox";
 import type { AgentSkillCalls, SkillCatalogCalls } from "../../skills-port";
 import type { AgentTemplatePublishCalls } from "../agent-templates/agent-templates-port";
 import type { BrowserProfileCalls } from "../browser/browser-profiles-port";
@@ -30,7 +30,7 @@ import type { CodexLivePort } from "./stores/codex-live-conversation-store";
 
 export interface ConversationRuntime {
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    ZopbDesktopApi["agent"],
     | "discardDraftAttachment"
     | "importAttachmentData"
     | "downloadAttachments"
@@ -47,12 +47,12 @@ export interface ConversationRuntime {
     | "respondToBrowserSecret"
     | "setMessageReaction"
   > &
-    Partial<Pick<OpenBotDesktopApi["agent"], "openMessageLink" | "pasteMessageLink" | "cancelMessageLink">> &
-    Partial<Pick<OpenBotDesktopApi["agent"], "stopAttachmentDownload" | "onAttachmentDownload">> &
-    Partial<Pick<OpenBotDesktopApi["agent"], "retryAttachmentImport" | "discardAttachmentImport">> &
-    Partial<Pick<OpenBotDesktopApi["agent"], "testMcpServer">>;
+    Partial<Pick<ZopbDesktopApi["agent"], "openMessageLink" | "pasteMessageLink" | "cancelMessageLink">> &
+    Partial<Pick<ZopbDesktopApi["agent"], "stopAttachmentDownload" | "onAttachmentDownload">> &
+    Partial<Pick<ZopbDesktopApi["agent"], "retryAttachmentImport" | "discardAttachmentImport">> &
+    Partial<Pick<ZopbDesktopApi["agent"], "testMcpServer">>;
   browser: Pick<
-    OpenBotDesktopApi["browser"],
+    ZopbDesktopApi["browser"],
     | "capturePreview"
     | "closePictureInPicture"
     | "closeWindow"
@@ -77,7 +77,7 @@ export interface ConversationRuntime {
     | "takeControl"
   >;
   voice: Pick<
-    OpenBotDesktopApi["voice"],
+    ZopbDesktopApi["voice"],
     | "getSettings"
     | "setSettings"
     | "getServer"
@@ -91,7 +91,7 @@ export interface ConversationRuntime {
     | "cancelStream"
     | "onStreamTranscript"
   >;
-  openUrl: OpenBotDesktopApi["openUrl"];
+  openUrl: ZopbDesktopApi["openUrl"];
   askSideQuestion?: ((input: AskSideQuestionInput) => Promise<string>) | undefined;
   sideQuestionThreads?: boolean | undefined;
   dictation?: boolean | undefined;
@@ -141,5 +141,5 @@ export interface AgentNotificationLevelCalls {
 }
 
 export function conversationRuntime(props: Pick<ConversationProps, "runtime">): ConversationRuntime {
-  return props.runtime ?? window.openbot;
+  return props.runtime ?? window.zopb;
 }

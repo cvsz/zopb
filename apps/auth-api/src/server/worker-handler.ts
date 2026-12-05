@@ -1,8 +1,8 @@
-import { ACCOUNT_LIVE_BROWSER_PATH, ACCOUNT_LIVE_PATH, hostLiveHostId } from "@openbot/contracts/account-live";
+import { ACCOUNT_LIVE_BROWSER_PATH, ACCOUNT_LIVE_PATH, hostLiveHostId } from "@zopb/contracts/account-live";
 import { Effect, Result } from "effect";
 import { routeRequest as routeHostedSiteRequest } from "../../../site-router/src/index";
 import { passkeyWalletHostResponse } from "../lib/near-sign-csp";
-import { OPENBOT_SECURITY_HEADERS, OPENBOT_SITE_URL } from "../lib/site-metadata";
+import { ZOPB_SECURITY_HEADERS, ZOPB_SITE_URL } from "../lib/site-metadata";
 import { checkAccessToken, isAccessToken } from "./access-tokens";
 import { sendAccountActivitySnapshots } from "./account-activity";
 import { createAccountAnalytics, createAccountEventDelivery } from "./account-analytics";
@@ -130,7 +130,7 @@ export function createWorkerHandler(
     context: WorkerExecutionContext | undefined,
   ): Promise<Response> {
     const bindings = workerBindings.DB ? { ...workerBindings, DB: observedD1(workerBindings.DB) } : workerBindings;
-    const hostRedirect = canonicalHostRedirect(request) ?? passkeyWalletHostResponse(request, OPENBOT_SITE_URL);
+    const hostRedirect = canonicalHostRedirect(request) ?? passkeyWalletHostResponse(request, ZOPB_SITE_URL);
     if (hostRedirect) return hostRedirect;
     if (isAccountLiveRequest(request)) {
       const { accountLiveResponse } = await import("./account-live-route");
@@ -331,7 +331,7 @@ const STRICT_TRANSPORT_SECURITY = "Strict-Transport-Security";
 function withStrictTransportSecurity(response: Response): Response {
   if (response.status === 101 || response.headers.has(STRICT_TRANSPORT_SECURITY)) return response;
   const copy = new Response(response.body, response);
-  copy.headers.set(STRICT_TRANSPORT_SECURITY, OPENBOT_SECURITY_HEADERS[STRICT_TRANSPORT_SECURITY]);
+  copy.headers.set(STRICT_TRANSPORT_SECURITY, ZOPB_SECURITY_HEADERS[STRICT_TRANSPORT_SECURITY]);
   return copy;
 }
 
@@ -621,7 +621,7 @@ function serveLocalHostedSite(
   if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/u.test(label)) return Effect.succeed(null);
   const hostedUrl = new URL(requestUrl);
   hostedUrl.protocol = "https:";
-  hostedUrl.hostname = `${label}.openbot.site`;
+  hostedUrl.hostname = `${label}.zopb.site`;
   hostedUrl.port = "";
   return routeHostedSiteRequest(
     new Request(hostedUrl, request),

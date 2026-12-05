@@ -5,25 +5,25 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { createServer as createNetServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { RemoteAuthEvent } from "@openbot/contracts/signal-protocol/auth-events";
+import type { RemoteAuthEvent } from "@zopb/contracts/signal-protocol/auth-events";
 import {
   REMOTE_TICKET_AUDIENCE,
   REMOTE_TICKET_PROTOCOL_VERSION,
   type RemoteRole,
-} from "@openbot/contracts/signal-protocol/ticket";
+} from "@zopb/contracts/signal-protocol/ticket";
 import {
   WEBHOOK_DELIVERY_ID_HEADER,
   WEBHOOK_EVENTS_PATH,
   WEBHOOK_ROUTE_AUDIENCE,
   WEBHOOK_SIGNATURE_HEADER,
   WEBHOOK_TIMESTAMP_HEADER,
-} from "@openbot/contracts/signal-protocol/webhook-route";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/signal-protocol/webhook-route";
+import { createZopbLogger } from "@zopb/logging";
 import { exportJWK, type JWTPayload, SignJWT } from "jose";
 import { WebSocketServer } from "ws";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/signal-handoff");
+const OUT = resolve(ROOT, ".zopb-build/signal-handoff");
 const WAIT_MS = 20_000;
 const DRAIN_SECONDS = 2;
 const SNAPSHOT_SECONDS = 1;
@@ -60,9 +60,9 @@ const HUNG_OLD_EXTRA_PAUSE_MS = 3_000;
 const SLOW_JOIN_ANSWER_MS = 8_000;
 const OLDER_PEER_REFUSED_PINGS = 4;
 const OLDER_PEER_ANSWERED_PINGS = 2;
-const HANDOFF_TOKEN_HEADER = "OpenBot-Handoff-Token";
-const TARGET_HEADER = "OpenBot-Handoff-Target";
-const HANDOFF_NOT_HELD_HEADER = "OpenBot-Handoff";
+const HANDOFF_TOKEN_HEADER = "Zopb-Handoff-Token";
+const TARGET_HEADER = "Zopb-Handoff-Target";
+const HANDOFF_NOT_HELD_HEADER = "Zopb-Handoff";
 const HANDOFF_NOT_HELD = "not-held";
 const SIGNAL_ID = "a";
 const HOSTS = 3;
@@ -72,7 +72,7 @@ const REVOKED_HOST_ID = "host-handoff-revoked";
 const DISCORD_APPLICATION_ID = "123456789012345678";
 const DISCORD_SESSION_ID = `discord-session-${randomBytes(6).toString("hex")}`;
 
-const logger = createOpenBotLogger("signal-handoff-e2e");
+const logger = createZopbLogger("signal-handoff-e2e");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const HANDOFF_TOKEN = randomBytes(32).toString("base64url");
@@ -81,7 +81,7 @@ const TURN_SECRET = randomBytes(32).toString("base64url");
 const DISCORD_BOT_TOKEN = [randomBytes(18), randomBytes(6), randomBytes(27)]
   .map((part) => part.toString("base64url"))
   .join(".");
-const STATE_DIR = mkdtempSync(join(tmpdir(), "openbot-signal-handoff-"));
+const STATE_DIR = mkdtempSync(join(tmpdir(), "zopb-signal-handoff-"));
 const SNAPSHOT_FILE = join(STATE_DIR, "signal-state.json");
 
 interface Check {
@@ -158,9 +158,9 @@ let authEventsAvailable = true;
 function startControlPlane(port: number): Promise<Server> {
   const server = createServer(async (request, response) => {
     const body = await readBody(request);
-    const timestamp = String(request.headers["openbot-timestamp"] ?? "");
+    const timestamp = String(request.headers["zopb-timestamp"] ?? "");
     const signed =
-      String(request.headers["openbot-signature"] ?? "") === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`);
+      String(request.headers["zopb-signature"] ?? "") === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`);
     const answer = (status: number, value?: unknown) => {
       response.writeHead(status, { "Content-Type": "application/json" });
       response.end(value === undefined ? "" : JSON.stringify(value));
@@ -247,7 +247,7 @@ function startDiscord(port: number): Promise<Server> {
           v: 10,
           session_id: DISCORD_SESSION_ID,
           resume_gateway_url: `ws://127.0.0.1:${port}`,
-          user: { id: "900000000000000001", username: "openbot", discriminator: "0", avatar: null },
+          user: { id: "900000000000000001", username: "zopb", discriminator: "0", avatar: null },
           guilds: [],
           application: { id: DISCORD_APPLICATION_ID, flags: 0 },
           shard: [0, 1],
@@ -704,7 +704,7 @@ function writeLargeSnapshot(size: StateSize) {
   const text = JSON.stringify(payload);
   writeFileSync(
     SNAPSHOT_FILE,
-    JSON.stringify({ payload: text, signature: hmac(SESSION_SECRET, `openbot-signal-state-v1.${text}`) }),
+    JSON.stringify({ payload: text, signature: hmac(SESSION_SECRET, `zopb-signal-state-v1.${text}`) }),
   );
 }
 
@@ -820,8 +820,8 @@ async function postAuthEvent(event: RemoteAuthEvent) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "OpenBot-Timestamp": timestamp,
-      "OpenBot-Signature": hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
+      "Zopb-Timestamp": timestamp,
+      "Zopb-Signature": hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
     },
     body,
   });
@@ -856,7 +856,7 @@ function resealSnapshot(change: (payload: SnapshotPayload) => void, signature?: 
   const payload: SnapshotPayload = JSON.parse(sealed.payload);
   change(payload);
   const text = JSON.stringify(payload);
-  const signed = hmac(SESSION_SECRET, `openbot-signal-state-v1.${text}`);
+  const signed = hmac(SESSION_SECRET, `zopb-signal-state-v1.${text}`);
   writeFileSync(SNAPSHOT_FILE, JSON.stringify({ payload: text, signature: signature ?? signed }));
 }
 
@@ -1399,7 +1399,7 @@ try {
     const envelope: { payload: string } = JSON.parse(sealed);
     const resealed = JSON.stringify({
       payload: envelope.payload,
-      signature: hmac(SESSION_SECRET, `openbot-signal-state-v1.${envelope.payload}`),
+      signature: hmac(SESSION_SECRET, `zopb-signal-state-v1.${envelope.payload}`),
     });
     counts.snapshotWrites = {
       ...PRODUCTION_STATE,

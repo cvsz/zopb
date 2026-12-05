@@ -1,11 +1,11 @@
-import { isUpdateActivePhase } from "@openbot/contracts/ipc";
-import { AGENT_TASKS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-tasks-v1";
-import { CRM_CAPABILITY } from "@openbot/contracts/team-protocol/crm-v1";
-import { creditsRailWallet } from "@openbot/ui/features/credits/credits-store";
-import { RailMoveCreditsDialog } from "@openbot/ui/features/credits/MoveCreditsDialog";
-import { ServerMenu } from "@openbot/ui/features/servers/ServerMenu";
-import { PageRail, type PageRailPage } from "@openbot/ui/features/window/PageRail";
-import { useText } from "@openbot/ui/text";
+import { isUpdateActivePhase } from "@zopb/contracts/ipc";
+import { AGENT_TASKS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-tasks-v1";
+import { CRM_CAPABILITY } from "@zopb/contracts/team-protocol/crm-v1";
+import { creditsRailWallet } from "@zopb/ui/features/credits/credits-store";
+import { RailMoveCreditsDialog } from "@zopb/ui/features/credits/MoveCreditsDialog";
+import { ServerMenu } from "@zopb/ui/features/servers/ServerMenu";
+import { PageRail, type PageRailPage } from "@zopb/ui/features/window/PageRail";
+import { useText } from "@zopb/ui/text";
 import { createMemo, createSignal, Show } from "solid-js";
 import { appPort } from "../../app-port";
 import { useLayout } from "../../layout";
@@ -114,10 +114,10 @@ export function WorkspacePageRail(props: { hidden: boolean }) {
   const creditAgents = createCreditAgentsRail({
     server: activeServer,
     shown: () => windowPage.creditsAvailable(),
-    calls: window.openbot.hostAdmin,
+    calls: window.zopb.hostAdmin,
     asks: {
-      readMuted: (serverId) => window.openbot.agent.readCreditsAskMuted(serverId),
-      setMuted: (muted, serverId) => window.openbot.agent.setCreditsAskMuted({ muted }, serverId),
+      readMuted: (serverId) => window.zopb.agent.readCreditsAskMuted(serverId),
+      setMuted: (muted, serverId) => window.zopb.agent.setCreditsAskMuted({ muted }, serverId),
     },
   });
   function crmConnectorsAction(): ((button: HTMLElement) => void) | undefined {

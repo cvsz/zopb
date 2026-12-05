@@ -13,11 +13,11 @@ struct LiveActivityAttributes: ActivityAttributes {
   }
 }
 
-private let voiceActivityLog = Logger(subsystem: "run.openbot.mobile", category: "VoiceIntent")
+private let voiceActivityLog = Logger(subsystem: "run.zopb.mobile", category: "VoiceIntent")
 
 enum ShortcutVoiceActivity {
   private static let activityName = "VoiceCall"
-  private static let callLink = "openbot://voice-call"
+  private static let callLink = "zopb://voice-call"
   private static let avatarPrefix = "voice-call-shortcut-"
   private static let avatarPixels: CGFloat = 132
   private static let staleAfter: TimeInterval = 60
@@ -135,7 +135,7 @@ enum ShortcutVoiceActivity {
   @MainActor
   static func keepAppRunning() {
     var task = UIBackgroundTaskIdentifier.invalid
-    task = UIApplication.shared.beginBackgroundTask(withName: "OpenBot voice launch") {
+    task = UIApplication.shared.beginBackgroundTask(withName: "Zopb voice launch") {
       UIApplication.shared.endBackgroundTask(task)
       task = .invalid
     }
@@ -169,7 +169,7 @@ enum ShortcutVoiceActivity {
 @available(iOS 26.0, *)
 final class ShortcutMicrophoneHold: @unchecked Sendable {
   static let shared = ShortcutMicrophoneHold()
-  static let captureWillOpen = Notification.Name("run.openbot.voice.captureWillOpen")
+  static let captureWillOpen = Notification.Name("run.zopb.voice.captureWillOpen")
   private static let holdLimit: TimeInterval = 45
 
   private let lock = NSLock()

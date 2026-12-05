@@ -1,4 +1,4 @@
-import { type EmailDesignPicture, renderEmailDesign, renderSignatureCardEmail } from "@openbot/brand/email-designs";
+import { type EmailDesignPicture, renderEmailDesign, renderSignatureCardEmail } from "@zopb/brand/email-designs";
 import {
   EMAIL_TEMPLATE_DEFAULT_COLOR,
   EMAIL_TEMPLATE_DESIGNS,
@@ -7,7 +7,7 @@ import {
   type EmailTemplateDesign,
   type EmailTemplatePicture,
   type EmailTemplateStyle,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   buttonVariants,
   ChevronDown,
@@ -19,8 +19,8 @@ import {
   PencilLine,
   Settings,
   Signature,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, Show, untrack } from "solid-js";
 import { MenuMark } from "./EmailParts";

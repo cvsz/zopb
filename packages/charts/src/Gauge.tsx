@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@zopb/ui/text";
 import { createMemo, For, Show } from "solid-js";
 import { formatValue as defaultFormatValue } from "./chart-format";
 import { createIntro, createSpring, type SpringPhysics } from "./chart-motion";
@@ -90,9 +90,9 @@ const FILL_DELAY = 120;
 const PERCENT = 100;
 const FILL_SPRING: SpringPhysics = { stiffness: 49, damping: 14 };
 const TONE_COLORS: Readonly<Record<GaugeTone, string>> = {
-  success: "var(--openbot-success)",
-  warning: "var(--openbot-warning)",
-  danger: "var(--openbot-danger)",
+  success: "var(--zopb-success)",
+  warning: "var(--zopb-warning)",
+  danger: "var(--zopb-danger)",
 };
 
 export function Gauge(props: GaugeProps) {
@@ -343,10 +343,10 @@ export function Gauge(props: GaugeProps) {
   ]);
 
   return (
-    <figure class="openbot-chart openbot-chart-radial" aria-busy={ariaFlag(props.loading === true)}>
+    <figure class="zopb-chart zopb-chart-radial" aria-busy={ariaFlag(props.loading === true)}>
       <div
         ref={measure}
-        class="openbot-chart-plot"
+        class="zopb-chart-plot"
         style={plotStyle({ height: props.height ?? DEFAULT_HEIGHT })}
         role="img"
         aria-label={`${props.title}: ${format(props.value)}`}
@@ -363,23 +363,23 @@ export function Gauge(props: GaugeProps) {
       >
         <Show when={props.loading !== true} fallback={<ChartSkeleton kind="arc" />}>
           <Show when={frame().inner > 0}>
-            <svg class="openbot-chart-svg" width={frame().width} height={frame().height} aria-hidden="true">
+            <svg class="zopb-chart-svg" width={frame().width} height={frame().height} aria-hidden="true">
               <g transform={`translate(${frame().cx},${frame().cy})`}>
                 <Show when={showBand()}>
                   <For each={bands()} keyed={false}>
-                    {(band) => <path class="openbot-chart-gauge-zone" d={band().d} fill={band().color} />}
+                    {(band) => <path class="zopb-chart-gauge-zone" d={band().d} fill={band().color} />}
                   </For>
                 </Show>
-                <g class={["openbot-chart-gauge-part", { "is-faded": hover.active() === USED_PART }]}>
+                <g class={["zopb-chart-gauge-part", { "is-faded": hover.active() === USED_PART }]}>
                   <For each={tracks()} keyed={false}>
-                    {(track) => <path class="openbot-chart-gauge-track" d={track()} />}
+                    {(track) => <path class="zopb-chart-gauge-track" d={track()} />}
                   </For>
                 </g>
-                <g class={["openbot-chart-gauge-part", { "is-faded": hover.active() === REMAINING_PART }]}>
+                <g class={["zopb-chart-gauge-part", { "is-faded": hover.active() === REMAINING_PART }]}>
                   <For each={fills()} keyed={false}>
                     {(fill) => (
                       <path
-                        class="openbot-chart-gauge-fill"
+                        class="zopb-chart-gauge-fill"
                         d={fill().d}
                         fill={fill().color}
                         opacity={fill().opacity}
@@ -389,7 +389,7 @@ export function Gauge(props: GaugeProps) {
                 </g>
               </g>
             </svg>
-            <div class="openbot-chart-labels" aria-hidden="true">
+            <div class="zopb-chart-labels" aria-hidden="true">
               <RadialCenter
                 x={frame().cx}
                 y={centerY()}
@@ -401,7 +401,7 @@ export function Gauge(props: GaugeProps) {
               <Show when={props.range !== false}>
                 <For each={rangeLabels()} keyed={false}>
                   {(label) => (
-                    <span class="openbot-chart-radial-label" style={{ transform: label().transform }}>
+                    <span class="zopb-chart-radial-label" style={{ transform: label().transform }}>
                       {label().text}
                     </span>
                   )}

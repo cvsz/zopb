@@ -4,17 +4,17 @@ import {
   DEFAULT_QUIT_GUARD,
   QUIT_GUARDS,
   type QuitGuard,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isOneOf } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord, isOneOf } from "@zopb/contracts/runtime-values";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { Effect, Result, Semaphore } from "effect";
 import { isMissingFileError } from "../backend/file-errors";
 import type { LoginItem, LoginItemFailure } from "./login-item";
 import { type PreferenceFileFailure, readPreferenceFile, writePreferenceFile } from "./preference-file";
 
-const logger = createOpenBotLogger("app-behavior");
+const logger = createZopbLogger("app-behavior");
 
-export const APP_BEHAVIOR_PREFERENCE_FILE = "openbot-app-behavior-preference-v1.json";
+export const APP_BEHAVIOR_PREFERENCE_FILE = "zopb-app-behavior-preference-v1.json";
 
 export function gpuTurnedOff(parsed: unknown): boolean {
   return isDynamicRecord(parsed) && parsed.version === 1 && parsed.useGpu === false;

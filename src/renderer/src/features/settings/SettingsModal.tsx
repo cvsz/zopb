@@ -1,4 +1,4 @@
-import type { CreditsState } from "@openbot/contracts/credits";
+import type { CreditsState } from "@zopb/contracts/credits";
 import type {
   AccountSession,
   AppInfo,
@@ -19,7 +19,7 @@ import type {
   ServerNotificationLevel,
   ServerSummary,
   UpdateStatus,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   Alert,
   AlertActions,
@@ -29,31 +29,31 @@ import {
   Button,
   Tabs,
   TriangleAlert,
-} from "@openbot/ui";
-import { BillingPanel } from "@openbot/ui/features/billing/BillingPanel";
-import { createBillingStore } from "@openbot/ui/features/billing/billing-store";
-import { LicenseSection } from "@openbot/ui/features/billing/LicenseSection";
-import { createLicenseStore } from "@openbot/ui/features/billing/license-store";
-import { CreditActivitySection } from "@openbot/ui/features/credits/CreditActivitySection";
-import { CreditsSection } from "@openbot/ui/features/credits/CreditsSection";
-import { createCreditsStore } from "@openbot/ui/features/credits/credits-store";
-import { ReferralPanel } from "@openbot/ui/features/referral/ReferralPanel";
-import { createReferralStore } from "@openbot/ui/features/referral/referral-store";
-import type { GeneralSettingsValue } from "@openbot/ui/features/settings/app-settings";
-import type { ExtensionSignInSnoozeCalls } from "@openbot/ui/features/settings/ExtensionSignInSnoozeRow";
+} from "@zopb/ui";
+import { BillingPanel } from "@zopb/ui/features/billing/BillingPanel";
+import { createBillingStore } from "@zopb/ui/features/billing/billing-store";
+import { LicenseSection } from "@zopb/ui/features/billing/LicenseSection";
+import { createLicenseStore } from "@zopb/ui/features/billing/license-store";
+import { CreditActivitySection } from "@zopb/ui/features/credits/CreditActivitySection";
+import { CreditsSection } from "@zopb/ui/features/credits/CreditsSection";
+import { createCreditsStore } from "@zopb/ui/features/credits/credits-store";
+import { ReferralPanel } from "@zopb/ui/features/referral/ReferralPanel";
+import { createReferralStore } from "@zopb/ui/features/referral/referral-store";
+import type { GeneralSettingsValue } from "@zopb/ui/features/settings/app-settings";
+import type { ExtensionSignInSnoozeCalls } from "@zopb/ui/features/settings/ExtensionSignInSnoozeRow";
 import {
   SettingsDialogShell,
   SettingsNavGroupLabel,
   type SettingsPagePlacement,
-} from "@openbot/ui/features/settings/SettingsDialogShell";
-import type { MobileInstallRequest } from "@openbot/ui/features/settings/SettingsMobileConnectTab";
-import { SettingsMobileConnectTab } from "@openbot/ui/features/settings/SettingsMobileConnectTab";
-import { SettingsProfileTab } from "@openbot/ui/features/settings/SettingsProfileTab";
-import { SettingsUpdatesTab } from "@openbot/ui/features/settings/SettingsUpdatesTab";
-import { createSettingsHostedServersStore } from "@openbot/ui/features/settings/stores/hosted-servers-store";
-import { createSettingsMobileConnectStore } from "@openbot/ui/features/settings/stores/mobile-connect-store";
-import { createSettingsProfileStore } from "@openbot/ui/features/settings/stores/profile-store";
-import { createSettingsUpdatesStore } from "@openbot/ui/features/settings/stores/updates-store";
+} from "@zopb/ui/features/settings/SettingsDialogShell";
+import type { MobileInstallRequest } from "@zopb/ui/features/settings/SettingsMobileConnectTab";
+import { SettingsMobileConnectTab } from "@zopb/ui/features/settings/SettingsMobileConnectTab";
+import { SettingsProfileTab } from "@zopb/ui/features/settings/SettingsProfileTab";
+import { SettingsUpdatesTab } from "@zopb/ui/features/settings/SettingsUpdatesTab";
+import { createSettingsHostedServersStore } from "@zopb/ui/features/settings/stores/hosted-servers-store";
+import { createSettingsMobileConnectStore } from "@zopb/ui/features/settings/stores/mobile-connect-store";
+import { createSettingsProfileStore } from "@zopb/ui/features/settings/stores/profile-store";
+import { createSettingsUpdatesStore } from "@zopb/ui/features/settings/stores/updates-store";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import { useI18n } from "../../i18n-context";
 import { ComputerUseSetup } from "../computer-use/ComputerUseSetup";

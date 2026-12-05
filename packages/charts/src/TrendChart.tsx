@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@zopb/ui/text";
 import { area, type CurveFactory, curveLinear, curveMonotoneX, curveStepAfter, line } from "d3-shape";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import { type BrushLine, ChartBrush } from "./chart-brush";
@@ -544,7 +544,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
   );
 
   return (
-    <figure class="openbot-chart" aria-busy={ariaFlag(props.loading === true)}>
+    <figure class="zopb-chart" aria-busy={ariaFlag(props.loading === true)}>
       <ChartHeader
         legend={legendShown()}
         series={series}
@@ -554,7 +554,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
       />
       <div
         ref={measure}
-        class="openbot-chart-plot"
+        class="zopb-chart-plot"
         style={plotStyle(props)}
         role="img"
         aria-label={props.title}
@@ -574,7 +574,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
       >
         <Show when={props.loading !== true} fallback={<ChartSkeleton kind="trend" />}>
           <Show when={layout().plotWidth > 0}>
-            <svg class="openbot-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
+            <svg class="zopb-chart-svg" width={layout().width} height={layout().height} aria-hidden="true">
               <defs>
                 <FadeMask
                   id={`${id}-grid`}
@@ -604,7 +604,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                 <For each={paths()} keyed={false}>
                   {(path, index) => (
                     <linearGradient id={`${id}-area-${index}`} x1="0" x2="0" y1="0" y2="1">
-                      <stop class="openbot-chart-area-top" offset="0" stop-color={path().color} />
+                      <stop class="zopb-chart-area-top" offset="0" stop-color={path().color} />
                       <stop offset="1" stop-color={path().color} stop-opacity="0" />
                     </linearGradient>
                   )}
@@ -625,7 +625,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                     y1={layout().top}
                     y2={zeroY()}
                   >
-                    <stop class="openbot-chart-area-top" offset="0" stop-color={POSITIVE_COLOR} />
+                    <stop class="zopb-chart-area-top" offset="0" stop-color={POSITIVE_COLOR} />
                     <stop offset="1" stop-color={POSITIVE_COLOR} stop-opacity="0" />
                   </linearGradient>
                   <linearGradient
@@ -636,7 +636,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                     y1={layout().bottom}
                     y2={zeroY()}
                   >
-                    <stop class="openbot-chart-area-top" offset="0" stop-color={NEGATIVE_COLOR} />
+                    <stop class="zopb-chart-area-top" offset="0" stop-color={NEGATIVE_COLOR} />
                     <stop offset="1" stop-color={NEGATIVE_COLOR} stop-opacity="0" />
                   </linearGradient>
                 </Show>
@@ -645,7 +645,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                 <For each={layout().yTicks} keyed={false}>
                   {(tick) => (
                     <line
-                      class="openbot-chart-grid-line"
+                      class="zopb-chart-grid-line"
                       x1={layout().left}
                       x2={layout().left + layout().plotWidth}
                       y1={tick().position}
@@ -657,7 +657,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
               </g>
               <g clip-path={`url(#${id}-clip)`}>
                 <g
-                  class={["openbot-chart-marks", { "openbot-chart-reveal": animated(), "is-hovering": isActive() }]}
+                  class={["zopb-chart-marks", { "zopb-chart-reveal": animated(), "is-hovering": isActive() }]}
                   mask={marksMask()}
                 >
                   <Show when={props.variant === "area"}>
@@ -665,7 +665,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                       {(fill) => (
                         <path
                           class={[
-                            "openbot-chart-area",
+                            "zopb-chart-area",
                             { "is-dimmed": isStrokeDimmed(fill()), "is-forecast": fill().forecast },
                           ]}
                           d={fill().d}
@@ -679,7 +679,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                     {(stroke) => (
                       <path
                         class={[
-                          "openbot-chart-line",
+                          "zopb-chart-line",
                           { "is-dimmed": isStrokeDimmed(stroke()), "is-forecast": stroke().forecast },
                         ]}
                         d={stroke().d}
@@ -688,12 +688,12 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                       />
                     )}
                   </For>
-                  <g class="openbot-chart-highlight" clip-path={`url(#${id}-highlight)`}>
+                  <g class="zopb-chart-highlight" clip-path={`url(#${id}-highlight)`}>
                     <For each={strokes()} keyed={false}>
                       {(stroke) => (
                         <path
                           class={[
-                            "openbot-chart-line",
+                            "zopb-chart-line",
                             { "is-dimmed": isStrokeDimmed(stroke()), "is-forecast": stroke().forecast },
                           ]}
                           d={stroke().d}
@@ -709,11 +709,11 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
               <Show when={hasMarkers()}>
                 <MarkerMarks glyphs={glyphs()} y={markerY()} bottom={layout().bottom} activeRow={activeIndex()} />
               </Show>
-              <g class={["openbot-chart-ends", { "openbot-chart-end-intro": animated() && intro() }]}>
+              <g class={["zopb-chart-ends", { "zopb-chart-end-intro": animated() && intro() }]}>
                 <For each={endMarkers()} keyed={false}>
                   {(marker) => (
                     <circle
-                      class={["openbot-chart-dot", { "is-dimmed": series.isDimmed(marker().key) }]}
+                      class={["zopb-chart-dot", { "is-dimmed": series.isDimmed(marker().key) }]}
                       cx={marker().x}
                       cy={marker().y}
                       r={DOT_RADIUS}
@@ -722,9 +722,9 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                   )}
                 </For>
               </g>
-              <g class={["openbot-chart-hover", { "is-visible": isActive() }]}>
+              <g class={["zopb-chart-hover", { "is-visible": isActive() }]}>
                 <line
-                  class="openbot-chart-crosshair"
+                  class="zopb-chart-crosshair"
                   x1={hoverX()}
                   x2={hoverX()}
                   y1={layout().top}
@@ -736,14 +736,14 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                     return (
                       <>
                         <circle
-                          class="openbot-chart-dot-halo"
+                          class="zopb-chart-dot-halo"
                           cx={hoverX()}
                           cy={dotY()}
                           r={HALO_RADIUS}
                           fill={point().color}
                         />
                         <circle
-                          class="openbot-chart-dot"
+                          class="zopb-chart-dot"
                           cx={hoverX()}
                           cy={dotY()}
                           r={DOT_RADIUS}
@@ -755,11 +755,11 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                 </For>
               </g>
             </svg>
-            <div class="openbot-chart-labels" aria-hidden="true">
+            <div class="zopb-chart-labels" aria-hidden="true">
               <For each={layout().yTicks} keyed={false}>
                 {(tick) => (
                   <span
-                    class="openbot-chart-tick openbot-chart-tick-y"
+                    class="zopb-chart-tick zopb-chart-tick-y"
                     style={{ left: `${layout().left - LABEL_GAP}px`, top: `${tick().position}px` }}
                   >
                     {tick().label}
@@ -769,7 +769,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
               <For each={layout().xTicks} keyed={false}>
                 {(tick) => (
                   <span
-                    class={["openbot-chart-tick", { "is-hidden": nearActive(tick().position, tick().label) }]}
+                    class={["zopb-chart-tick", { "is-hidden": nearActive(tick().position, tick().label) }]}
                     style={{
                       left: `${tick().position}px`,
                       top: `${layout().bottom + X_LABEL_OFFSET}px`,
@@ -789,9 +789,9 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                   {(marker) => (
                     <span
                       class={[
-                        "openbot-chart-end-label",
+                        "zopb-chart-end-label",
                         {
-                          "openbot-chart-end-intro": animated() && intro(),
+                          "zopb-chart-end-intro": animated() && intro(),
                           "is-dimmed": series.isDimmed(marker().key),
                         },
                       ]}
@@ -806,7 +806,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                 </For>
               </Show>
               <span
-                class={["openbot-chart-x-pill", { "is-visible": isActive() }]}
+                class={["zopb-chart-x-pill", { "is-visible": isActive() }]}
                 style={{
                   left: `${hoverX()}px`,
                   top: `${layout().bottom + X_LABEL_OFFSET}px`,

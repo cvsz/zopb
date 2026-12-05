@@ -1,8 +1,8 @@
-import type { AgentModelId, AgentProviderId, HostDefaultProvider, OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { AgentModelId, AgentProviderId, HostDefaultProvider, ZopbDesktopApi } from "@zopb/contracts/ipc";
 import { createEffect, createSignal, untrack } from "solid-js";
 
 type HostDefaultProviderCalls = Pick<
-  OpenBotDesktopApi["providerAdmin"],
+  ZopbDesktopApi["providerAdmin"],
   "hostDefaultProvider" | "setHostDefaultProvider"
 >;
 
@@ -21,7 +21,7 @@ export interface HostDefaultProviderSetting extends HostDefaultProvider {
 export function createHostDefaultProvider(
   source: () => HostDefaultProviderSource | undefined,
 ): () => HostDefaultProviderSetting | undefined {
-  const calls = (): HostDefaultProviderCalls => source()?.calls ?? window.openbot.providerAdmin;
+  const calls = (): HostDefaultProviderCalls => source()?.calls ?? window.zopb.providerAdmin;
   const [value, setValue] = createSignal<HostDefaultProvider | null>(null);
   let generation = 0;
 

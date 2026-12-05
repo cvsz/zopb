@@ -8,4 +8,4 @@
 - When you touch a picture in a chat, the app starts to download the full picture before the viewer
   opens.
 - While a picture downloads, the chat shows a blurred preview of it. The computer or server must also
-  be on the newest OpenBot version.
+  be on the newest Zopb version.

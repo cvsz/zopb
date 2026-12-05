@@ -1,38 +1,38 @@
-import type { AgentTask, DraftAttachment } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+import type { AgentTask, DraftAttachment } from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
 import {
   plainTaskTitle,
   TASKS_CLOSED_SHOWN,
   type TasksSectionId,
   taskSections,
   taskTone,
-} from "@openbot/team-client/agent-tasks";
-import { ArrowUp, Button, LoaderCircle, Mic, X } from "@openbot/ui";
-import { PanelResizer } from "@openbot/ui/components/PanelResizer";
-import type { AgentProfile } from "@openbot/ui/data";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { AgentSearchSelect, agentOf } from "@openbot/ui/features/agents/AgentSearchSelect";
-import { AgentTaskMark, type AgentTaskWait, agentTaskStatus } from "@openbot/ui/features/conversation/AgentTasks";
+} from "@zopb/team-client/agent-tasks";
+import { ArrowUp, Button, LoaderCircle, Mic, X } from "@zopb/ui";
+import { PanelResizer } from "@zopb/ui/components/PanelResizer";
+import type { AgentProfile } from "@zopb/ui/data";
+import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
+import { AgentSearchSelect, agentOf } from "@zopb/ui/features/agents/AgentSearchSelect";
+import { AgentTaskMark, type AgentTaskWait, agentTaskStatus } from "@zopb/ui/features/conversation/AgentTasks";
 import {
   ComposerAttachmentRow,
   type ComposerPendingImage,
-} from "@openbot/ui/features/conversation/ComposerAttachmentRow";
+} from "@zopb/ui/features/conversation/ComposerAttachmentRow";
 import {
   ComposerEditor,
   type ComposerPasteResult,
   type ComposerSelection,
-} from "@openbot/ui/features/conversation/ComposerEditor";
-import { ComposerNotice } from "@openbot/ui/features/conversation/ComposerNotice";
-import { ComposerStackCard } from "@openbot/ui/features/conversation/ComposerStackCard";
-import type { SendShortcut } from "@openbot/ui/features/conversation/send-shortcut";
+} from "@zopb/ui/features/conversation/ComposerEditor";
+import { ComposerNotice } from "@zopb/ui/features/conversation/ComposerNotice";
+import { ComposerStackCard } from "@zopb/ui/features/conversation/ComposerStackCard";
+import type { SendShortcut } from "@zopb/ui/features/conversation/send-shortcut";
 import {
   type VoicePhase,
   VoiceRecordingMorph,
   voiceButtonLabel,
-} from "@openbot/ui/features/conversation/VoiceRecordingMorph";
-import { PageHeader, type PageHeaderFrame } from "@openbot/ui/features/window/PageHeader";
-import { useText } from "@openbot/ui/text";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+} from "@zopb/ui/features/conversation/VoiceRecordingMorph";
+import { PageHeader, type PageHeaderFrame } from "@zopb/ui/features/window/PageHeader";
+import { useText } from "@zopb/ui/text";
+import { prefersReducedMotion } from "@zopb/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, createUniqueId, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { createComposerRowsResize } from "../conversation/createComposerRowsResize";

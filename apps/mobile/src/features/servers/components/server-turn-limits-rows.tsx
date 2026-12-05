@@ -6,8 +6,8 @@ import {
   type HostTurnLimit,
   type HostTurnLimits,
   type HostTurnLimitsInput,
-} from "@openbot/contracts/ipc";
-import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@openbot/contracts/team-protocol/large-agent-lists-v1";
+} from "@zopb/contracts/ipc";
+import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@zopb/contracts/team-protocol/large-agent-lists-v1";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Typography } from "heroui-native";
 import type { LucideIcon } from "lucide-react-native";

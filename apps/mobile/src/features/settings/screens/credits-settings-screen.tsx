@@ -1,4 +1,4 @@
-import { CREDIT_PACK_INDEXES, type CreditsState, creditStopAt, creditStopPrice } from "@openbot/contracts/credits";
+import { CREDIT_PACK_INDEXES, type CreditsState, creditStopAt, creditStopPrice } from "@zopb/contracts/credits";
 import { router, useFocusEffect } from "expo-router";
 import { Button, Typography } from "heroui-native";
 import ArrowLeftRight from "lucide-react-native/icons/arrow-left-right";
@@ -98,7 +98,7 @@ interface HighlightProps {
 
 function BalanceHero({ state, highlight, onHighlightDone }: { state: CreditsState } & HighlightProps) {
   const { t, format } = useText();
-  const [warningSoft, warning] = useCSSVariable(["--openbot-warning-soft", "--openbot-warning-text"]);
+  const [warningSoft, warning] = useCSSVariable(["--zopb-warning-soft", "--zopb-warning-text"]);
   const amount = format.number(state.balance);
   return (
     <View className="items-center gap-2 pt-2">

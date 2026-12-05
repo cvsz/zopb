@@ -2,12 +2,12 @@ import { spawn } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { readFcmServiceAccount } from "../apps/auth-api/src/server/android-notification-relay";
 import { bindBuiltMainToObjects, builtConfigPath, deployObjectsWorker, objectSecrets } from "./auth-api-objects-worker";
 import { assertServerModuleSize } from "./auth-api-server-size";
 
-const logger = createOpenBotLogger("deploy-auth-api");
+const logger = createZopbLogger("deploy-auth-api");
 
 const scriptsRoot = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(scriptsRoot, "..");
@@ -105,7 +105,7 @@ function assertLandingBeam(): void {
   const port = join(apiRoot, "src", "vendor", "laser-flow", "LandingLaserFlow.tsx");
   if (existsSync(port)) return;
   throw new Error(
-    "The home page beam is missing. Clone nightly-labs/openbot-laser-flow into apps/auth-api/src/vendor/laser-flow.",
+    "The home page beam is missing. Clone cvsz/zopb-laser-flow into apps/auth-api/src/vendor/laser-flow.",
   );
 }
 

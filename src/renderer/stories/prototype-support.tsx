@@ -2,17 +2,17 @@ import { type JSX, Portal } from "@solidjs/web";
 import { createStore, onSettled, Show, untrack } from "solid-js";
 import { App } from "../src/App";
 import { skipStartupSplash } from "../src/AppView";
-import { createMockOpenBot, type MockOpenBotControls, type MockOpenBotOptions } from "../src/preview/mock-openbot";
-import { OpenBotPlayground } from "../src/preview/OpenBotPlayground";
+import { createMockZopb, type MockZopbControls, type MockZopbOptions } from "../src/preview/mock-zopb";
+import { ZopbPlayground } from "../src/preview/ZopbPlayground";
 
-export function PrototypeApp(props: { options?: MockOpenBotOptions; setup?: (mock: MockOpenBotControls) => void }) {
+export function PrototypeApp(props: { options?: MockZopbOptions; setup?: (mock: MockZopbControls) => void }) {
   skipStartupSplash();
   return (
-    <OpenBotPlayground
+    <ZopbPlayground
       options={props.options}
       dependencies={{
         createMock: (options) => {
-          const mock = createMockOpenBot(options);
+          const mock = createMockZopb(options);
           untrack(() => props.setup)?.(mock);
           return mock;
         },

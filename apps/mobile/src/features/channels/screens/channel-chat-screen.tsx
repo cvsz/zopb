@@ -1,4 +1,4 @@
-import type { ChannelTaskWait, RespondToPromptInput } from "@openbot/contracts/ipc";
+import type { ChannelTaskWait, RespondToPromptInput } from "@zopb/contracts/ipc";
 import * as Crypto from "expo-crypto";
 import { router, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

@@ -1,6 +1,6 @@
-import type { MacAutomationTarget, McpServerConfig, McpTransport, SkillCategory } from "@openbot/contracts/ipc";
-import { mcpAccountFragment, withoutMcpAccountFragment } from "@openbot/contracts/mcp-accounts";
-import { isListingUrl, type McpAuth, mcpFlowFields } from "@openbot/contracts/mcp-connect-flows";
+import type { MacAutomationTarget, McpServerConfig, McpTransport, SkillCategory } from "@zopb/contracts/ipc";
+import { mcpAccountFragment, withoutMcpAccountFragment } from "@zopb/contracts/mcp-accounts";
+import { isListingUrl, type McpAuth, mcpFlowFields } from "@zopb/contracts/mcp-connect-flows";
 
 export interface MarketplacePluginPrompt {
   id: string;

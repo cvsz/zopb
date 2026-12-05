@@ -6,16 +6,16 @@ import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/p
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 import { plugin } from "bun";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-workspace-cache-e2e");
+const OUT = join(ROOT, ".zopb-build", "mobile-workspace-cache-e2e");
 const FILES = join(OUT, "cache-directory");
 const MOBILE_SRC = join(ROOT, "apps", "mobile", "src");
 const MODEL_DIR = join(MOBILE_SRC, "features", "workspace", "model");
 const CACHE_SOURCE = "apps/mobile/src/features/workspace/model/workspace-cache.ts";
-const SCOPE = "https://e2e.openbot.test:user-e2e";
+const SCOPE = "https://e2e.zopb.test:user-e2e";
 const SERVER_ID = "8f0c2c4e-6b1f-4f0e-9d55-cache0000001";
 const ROUNDS = 7;
 const AGENTS = 60;
@@ -32,7 +32,7 @@ const SIGNAL_HOME = {
 };
 const MAX_CACHE_JSON = 3 * 1024 * 1024;
 const require = createRequire(import.meta.url);
-const logger = createOpenBotLogger("mobile-workspace-cache-e2e");
+const logger = createZopbLogger("mobile-workspace-cache-e2e");
 
 const keychain = new Map<string, string>();
 

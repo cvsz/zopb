@@ -1,6 +1,6 @@
-import type { AgentEvent, TeamRealtimeEvent } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
+import type { AgentEvent, TeamRealtimeEvent } from "@zopb/contracts/ipc";
+import { isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
+import { decodeSignalServerMessage } from "@zopb/contracts/signal-protocol/decode";
 import {
   SIGNAL_DEFAULT_RECONNECT_GRACE_MS,
   SIGNAL_HOME_WATCH_CAPABILITY,
@@ -9,9 +9,9 @@ import {
   SIGNAL_TURN_REFRESH_INTERVAL_MS,
   type SignalClientMessage,
   type SignalServerMessage,
-} from "@openbot/contracts/signal-protocol/messages";
-import { ticketExpiresAtMs, ticketNamesSignalHome } from "@openbot/contracts/signal-protocol/ticket";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@zopb/contracts/signal-protocol/messages";
+import { ticketExpiresAtMs, ticketNamesSignalHome } from "@zopb/contracts/signal-protocol/ticket";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
 import {
   decodeTeamProtocolSupportExpanded,
   decodeTeamProtocolV2AuthFrame,
@@ -34,35 +34,35 @@ import {
   teamCapabilityLists,
   teamProtocolV2AuthenticationTranscript,
   teamWebRtcClientProtocol,
-} from "@openbot/contracts/team-protocol";
-import { addAttachmentDimensions } from "@openbot/contracts/team-protocol/attachment-dimensions-v1";
-import type { TeamClientKind } from "@openbot/contracts/team-protocol/client-kind-v1";
-import type { LiveVoiceEvent } from "@openbot/contracts/team-protocol/live-voice-v1";
-import { addNearPayments } from "@openbot/contracts/team-protocol/near-payment-v1";
-import { optionalTeamEvent, optionalTeamEventToCurrent } from "@openbot/contracts/team-protocol/optional-events";
-import { addPromptQuestionDetails } from "@openbot/contracts/team-protocol/prompt-detail-v1";
-import { teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
-import { addSkillSuggestionNames } from "@openbot/contracts/team-protocol/skill-learning-v1";
+} from "@zopb/contracts/team-protocol";
+import { addAttachmentDimensions } from "@zopb/contracts/team-protocol/attachment-dimensions-v1";
+import type { TeamClientKind } from "@zopb/contracts/team-protocol/client-kind-v1";
+import type { LiveVoiceEvent } from "@zopb/contracts/team-protocol/live-voice-v1";
+import { addNearPayments } from "@zopb/contracts/team-protocol/near-payment-v1";
+import { optionalTeamEvent, optionalTeamEventToCurrent } from "@zopb/contracts/team-protocol/optional-events";
+import { addPromptQuestionDetails } from "@zopb/contracts/team-protocol/prompt-detail-v1";
+import { teamSideRouteCodec } from "@zopb/contracts/team-protocol/side-routes";
+import { addSkillSuggestionNames } from "@zopb/contracts/team-protocol/skill-learning-v1";
 import {
   decodeSyncServerMessage,
   type SyncClientMessage,
   type SyncServerMessage,
-} from "@openbot/contracts/team-protocol/sync-v1";
-import { addUiBlockAutoAnswers } from "@openbot/contracts/team-protocol/ui-block-auto-answer-v1";
-import { addUiBlockLocationRequests } from "@openbot/contracts/team-protocol/ui-block-location-v1";
-import { addUiBlockVaultRequests } from "@openbot/contracts/team-protocol/ui-block-vault-v1";
+} from "@zopb/contracts/team-protocol/sync-v1";
+import { addUiBlockAutoAnswers } from "@zopb/contracts/team-protocol/ui-block-auto-answer-v1";
+import { addUiBlockLocationRequests } from "@zopb/contracts/team-protocol/ui-block-location-v1";
+import { addUiBlockVaultRequests } from "@zopb/contracts/team-protocol/ui-block-vault-v1";
 import {
   type TeamProtocolV1CurrentEventControl,
   toWireTeamProtocolV1ClientEvent,
-} from "@openbot/contracts/team-protocol/v1-adapter";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
+} from "@zopb/contracts/team-protocol/v1-adapter";
+import { TEAM_PROTOCOL_V9 } from "@zopb/contracts/team-protocol/v9";
 import {
   WORKFLOW_SPOT_CONTROL,
   type WorkflowSpotControl,
   type WorkflowSpotInput,
-} from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { errorReference, referenceFrom } from "@openbot/user-errors/reference";
+} from "@zopb/contracts/team-protocol/workflow-presence-v1";
+import { sourceText } from "@zopb/i18n/source";
+import { errorReference, referenceFrom } from "@zopb/user-errors/reference";
 import { Context, Deferred, Effect, Exit, Layer, ManagedRuntime, Result, Schema, Scope, Semaphore } from "effect";
 import { base64ToBytes, base64UrlToBytes, bytesToBase64Url } from "./base64";
 import { createEd25519Identity, type Ed25519Identity, signEd25519, verifyEd25519Pem } from "./ed25519";
@@ -491,7 +491,7 @@ class RemotePeerIO extends Context.Service<
     teamEvent(hostId: string, event: RemoteTeamEvent): Effect.Effect<void, RemotePeerError>;
     syncEvent(hostId: string, event: SyncServerMessage): Effect.Effect<void, RemotePeerError>;
   }
->()("@openbot/team-client/RemotePeerIO") {
+>()("@zopb/team-client/RemotePeerIO") {
   static layer(actions: ActionsRef) {
     return Layer.succeed(
       RemotePeerIO,
@@ -2688,7 +2688,7 @@ export function createRemoteTeamPeer(
   }
 
   function channelLabel(kind: ChannelKind): string {
-    if (kind === "desktop") return "openbot.remote-desktop.signal.v1";
+    if (kind === "desktop") return "zopb.remote-desktop.signal.v1";
     return TEAM_PROTOCOL_V2_CHANNELS[kind];
   }
 
@@ -2696,7 +2696,7 @@ export function createRemoteTeamPeer(
     if (label === TEAM_PROTOCOL_V2_CHANNELS.rpc) return "rpc";
     if (label === TEAM_PROTOCOL_V2_CHANNELS.events) return "events";
     if (label === TEAM_PROTOCOL_V2_CHANNELS.files) return "files";
-    if (label === "openbot.remote-desktop.signal.v1") return "desktop";
+    if (label === "zopb.remote-desktop.signal.v1") return "desktop";
     return null;
   }
 

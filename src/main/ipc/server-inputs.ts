@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type {
   ConfigureHostInput,
   CreateTeamInviteInput,
@@ -19,15 +19,15 @@ import type {
   SetTeamTypingInput,
   UpdateHostIdentityInput,
   UpdateTeamMemberInput,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   isRemoteControlAccess,
   type RemoteControlPolicy,
   SERVER_MUTE_DURATIONS_MS,
   SERVER_NOTIFICATION_LEVELS,
-} from "@openbot/contracts/ipc";
-import { isBoolean, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
-import { type ServerAppearance, serverAppearanceOrNull } from "@openbot/contracts/team-protocol/host-appearance-v1";
+} from "@zopb/contracts/ipc";
+import { isBoolean, isNumber, isOneOf, isString } from "@zopb/contracts/runtime-values";
+import { type ServerAppearance, serverAppearanceOrNull } from "@zopb/contracts/team-protocol/host-appearance-v1";
 import { parseAvatarImage } from "./avatar-inputs";
 import { isObject, requireString } from "./validation";
 

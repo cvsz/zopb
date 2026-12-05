@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { type AgentProviderId, type AgentSummary, DEFAULT_AGENT_DEFAULTS } from "@openbot/contracts/ipc";
+import { type AgentProviderId, type AgentSummary, DEFAULT_AGENT_DEFAULTS } from "@zopb/contracts/ipc";
 import { developerInstructions } from "../src/backend/agent/developer-instructions";
 import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
@@ -10,8 +10,8 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { CustomAgentStore } from "../src/main/custom-agent-store";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/custom-opencode-instructions-e2e");
-const EXECUTE_RULE = 'run each other tool as tools.openbot.tool_call({ name: "openbot.create_agent"';
+const OUT = resolve(import.meta.dirname, "../.zopb-build/custom-opencode-instructions-e2e");
+const EXECUTE_RULE = 'run each other tool as tools.zopb.tool_call({ name: "zopb.create_agent"';
 const OWN_TOOLS_RULE = "Call OpenCode's own tools, such as websearch and shell, directly, never inside execute.";
 
 interface LogEntry {
@@ -42,7 +42,7 @@ const AGENTS = [
 
 const report: Report = { passed: false, agents: {} };
 const clients: AgentClient[] = [];
-const root = await mkdtemp(join(tmpdir(), "openbot-custom-opencode-instructions-e2e-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-custom-opencode-instructions-e2e-"));
 
 function instructionsFor(provider: AgentProviderId, model: string, workspace: string, openCodeExecute: boolean) {
   const agent: AgentSummary = {
@@ -128,7 +128,7 @@ try {
       turnStatus: turn.status,
     };
     assert.equal(turn.error, null, `The turn of ${id} failed: ${turn.error}`);
-    assert.ok(sent, `${id} must get the OpenBot instructions with its first prompt.`);
+    assert.ok(sent, `${id} must get the Zopb instructions with its first prompt.`);
   }
 
   const builtIn = instructionsFor("opencode", "spark/agent-model", workspace, false);

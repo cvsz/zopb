@@ -1,11 +1,11 @@
 Pod::Spec.new do |s|
-  s.name           = 'OpenBotBackgroundRefresh'
+  s.name           = 'ZopbBackgroundRefresh'
   s.version        = '1.0.0'
-  s.summary        = 'Background App Refresh for OpenBot'
+  s.summary        = 'Background App Refresh for Zopb'
   s.description    = 'Schedules iOS app refresh tasks and gives each run to JavaScript, so the app reads its servers in the background.'
   s.license        = 'PolyForm-Noncommercial-1.0.0'
-  s.author         = 'OpenBot'
-  s.homepage       = 'https://openbot.run'
+  s.author         = 'Zopb'
+  s.homepage       = 'https://zopb.zeaz.dev'
   s.platforms      = { :ios => '16.4' }
   s.swift_version  = '5.9'
   s.source         = { git: '' }

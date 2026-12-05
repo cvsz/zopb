@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for an Zopb update request
+
+[Path]
+PathExists=/run/zopb/update-stage
+PathExists=/run/zopb/update-install
+
+[Install]
+WantedBy=paths.target

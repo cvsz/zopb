@@ -5,17 +5,17 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { resolve } from "node:path";
-import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/ticket";
+import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@zopb/contracts/signal-protocol/ticket";
 import {
   STANDARD_WEBHOOKS_FORMAT,
   WEBHOOK_EVENTS_PATH,
   WEBHOOK_ROUTE_AUDIENCE,
-} from "@openbot/contracts/signal-protocol/webhook-route";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/signal-protocol/webhook-route";
+import { createZopbLogger } from "@zopb/logging";
 import { exportJWK, type JWTPayload, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/signal-ingress-any-home");
+const OUT = resolve(ROOT, ".zopb-build/signal-ingress-any-home");
 const WAIT_MS = 20_000;
 const FALLBACK_LIMIT_MS = 5_000;
 const ENTRY_HOST = "signal.entry.test";
@@ -33,10 +33,10 @@ const WORKER_ID = "a-2";
 const DISCORD_APPLICATION_ID = "123456789012345678";
 const DISCORD_BOT_TOKEN = `${randomBytes(18).toString("base64url")}.${randomBytes(6).toString("base64url")}.${randomBytes(27).toString("base64url")}`;
 const HELD_ROUTES = [ROUTE_FORWARD, ROUTE_REPLAY, ROUTE_NO_HOME, ROUTE_DEAD_HOME, ROUTE_STOPPED_HOME];
-const FORWARD_KEY_DOMAIN = "openbot-signal-ingress-forward-key-v1";
-const FORWARD_SIGNATURE_DOMAIN = "openbot-signal-ingress-forward-v1";
+const FORWARD_KEY_DOMAIN = "zopb-signal-ingress-forward-key-v1";
+const FORWARD_SIGNATURE_DOMAIN = "zopb-signal-ingress-forward-v1";
 
-const logger = createOpenBotLogger("signal-ingress-any-home-e2e");
+const logger = createZopbLogger("signal-ingress-any-home-e2e");
 
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");
@@ -189,9 +189,9 @@ const routeWakes: Array<{ routeId: string; wake: boolean; home: IngressHomeAnswe
 function startControlPlane(port: number): Promise<Server> {
   const server = createServer(async (request, response) => {
     const body = await readBody(request);
-    const timestamp = String(request.headers["openbot-timestamp"] ?? "");
+    const timestamp = String(request.headers["zopb-timestamp"] ?? "");
     const signed =
-      String(request.headers["openbot-signature"] ?? "") === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`);
+      String(request.headers["zopb-signature"] ?? "") === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`);
     const path = request.url ?? "";
     const payload = body ? JSON.parse(body) : {};
     const answer = (status: number, value?: unknown) => {
@@ -295,10 +295,10 @@ function metric(text: string, name: string): number {
 async function forwardCounters(home: Home) {
   const text = await metrics(home);
   return {
-    forwarded: metric(text, 'openbot_remote_ingress_forwards_total{result="forwarded"}'),
-    failed: metric(text, 'openbot_remote_ingress_forwards_total{result="failed"}'),
-    received: metric(text, 'openbot_remote_ingress_forwards_received_total{result="accepted"}'),
-    refused: metric(text, 'openbot_remote_ingress_forwards_received_total{result="refused"}'),
+    forwarded: metric(text, 'zopb_remote_ingress_forwards_total{result="forwarded"}'),
+    failed: metric(text, 'zopb_remote_ingress_forwards_total{result="failed"}'),
+    received: metric(text, 'zopb_remote_ingress_forwards_received_total{result="accepted"}'),
+    refused: metric(text, 'zopb_remote_ingress_forwards_received_total{result="refused"}'),
   };
 }
 
@@ -307,7 +307,7 @@ async function waitForEntryState(home: Home, isEntry: boolean) {
     async () => {
       if (home.child.exitCode !== null) throw new Error(`Signal ${home.id} exited with code ${home.child.exitCode}.`);
       const text = await metrics(home).catch(() => "");
-      return metric(text, `openbot_remote_signal_entry{signal="${home.id}"}`) === (isEntry ? 1 : 0);
+      return metric(text, `zopb_remote_signal_entry{signal="${home.id}"}`) === (isEntry ? 1 : 0);
     },
     `Signal ${home.id} entry state ${isEntry}`,
     30_000,
@@ -414,10 +414,10 @@ function forwardHeaders(
     .update([FORWARD_SIGNATURE_DOMAIN, time, "POST", path, address, home, bodyHash].join("\n"))
     .digest("base64url");
   return {
-    "OpenBot-Signal-Forward-Time": time,
-    "OpenBot-Signal-Forward-Address": address,
-    "OpenBot-Signal-Forward-Home": home,
-    "OpenBot-Signal-Forward-Signature": signature,
+    "Zopb-Signal-Forward-Time": time,
+    "Zopb-Signal-Forward-Address": address,
+    "Zopb-Signal-Forward-Home": home,
+    "Zopb-Signal-Forward-Signature": signature,
   };
 }
 
@@ -432,7 +432,7 @@ async function post(home: Home, routeId: string, body: string, headers: Record<s
   await response.arrayBuffer();
   return {
     status: response.status,
-    refusedMarker: response.headers.get("OpenBot-Signal-Forward"),
+    refusedMarker: response.headers.get("Zopb-Signal-Forward"),
     milliseconds: Date.now() - started,
   };
 }
@@ -549,13 +549,13 @@ try {
   await check("A worker on the entry machine is never the entry", async () => {
     await waitForEntryState(workerHome, false);
     const text = await metrics(workerHome);
-    const entryA = metric(await metrics(homeA), 'openbot_remote_signal_entry{signal="a"}');
+    const entryA = metric(await metrics(homeA), 'zopb_remote_signal_entry{signal="a"}');
     expect(entryA === 1, `a entry ${entryA}`);
     expect(
       serviceOutput.some((line) => line.startsWith(`[${WORKER_ID}]`) && line.includes("never the entry")),
       "The worker did not log its role.",
     );
-    return `DNS names ${ENTRY_IPV4} for both; a entry 1, ${WORKER_ID} entry ${metric(text, `openbot_remote_signal_entry{signal="${WORKER_ID}"}`)}`;
+    return `DNS names ${ENTRY_IPV4} for both; a entry 1, ${WORKER_ID} entry ${metric(text, `zopb_remote_signal_entry{signal="${WORKER_ID}"}`)}`;
   });
 
   await check("A webhook to the entry reaches a host on a worker of the same machine", async () => {

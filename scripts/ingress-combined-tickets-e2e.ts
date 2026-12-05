@@ -5,22 +5,22 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
-import type { MessagingPlatform } from "@openbot/contracts/ipc";
-import { SLACK_EVENTS_PATH } from "@openbot/contracts/signal-protocol/slack-route";
-import { TELEGRAM_UPDATES_PATH } from "@openbot/contracts/signal-protocol/telegram-route";
+import type { MessagingPlatform } from "@zopb/contracts/ipc";
+import { SLACK_EVENTS_PATH } from "@zopb/contracts/signal-protocol/slack-route";
+import { TELEGRAM_UPDATES_PATH } from "@zopb/contracts/signal-protocol/telegram-route";
 import {
   WEBHOOK_DELIVERY_ID_HEADER,
   WEBHOOK_EVENTS_PATH,
   WEBHOOK_SIGNATURE_HEADER,
   WEBHOOK_TIMESTAMP_HEADER,
-} from "@openbot/contracts/signal-protocol/webhook-route";
+} from "@zopb/contracts/signal-protocol/webhook-route";
 import { Effect, Schema } from "effect";
 import { CentralAuthManager } from "../src/main/central-auth-manager";
 import { RemoteWorkflowError, toRemoteWorkflowError } from "../src/main/remote-service-effects";
 import { SignalIngress } from "../src/main/signal-ingress";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "ingress-combined-tickets-e2e");
+const OUT = join(ROOT, ".zopb-build", "ingress-combined-tickets-e2e");
 const BOT_ID = "777000222";
 const SLACK_APP_ID = "A0INGRESS1";
 const SLACK_SIGNING_SECRET = randomBytes(24).toString("base64url");

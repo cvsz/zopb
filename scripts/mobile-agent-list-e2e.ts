@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type { AgentEvent, ChannelSummary, TeamRealtimeEvent } from "@openbot/contracts/ipc";
-import { SIDEBAR_UNASSIGNED_SECTION_ID } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { AgentEvent, ChannelSummary, TeamRealtimeEvent } from "@zopb/contracts/ipc";
+import { SIDEBAR_UNASSIGNED_SECTION_ID } from "@zopb/contracts/ipc";
+import { createZopbLogger } from "@zopb/logging";
 import {
   type ChatListItem,
   type ChatListRow,
@@ -17,7 +17,7 @@ import { agentThreadWait, reduceThreadWaits } from "../apps/mobile/src/features/
 import { appendTurnStepLine } from "../apps/mobile/src/features/workspace/model/turn-step-lines";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-agent-list-e2e");
+const OUT = join(ROOT, ".zopb-build", "mobile-agent-list-e2e");
 const SERVER_ID = "server-1";
 const AGENT_COUNT = 200;
 const SECTION_COUNT = 8;
@@ -351,7 +351,7 @@ await mkdir(OUT, { recursive: true });
 const path = join(OUT, "report.json");
 await writeFile(path, `${JSON.stringify(report, null, 2)}\n`);
 const failed = checks.filter((item) => !item.passed);
-const logger = createOpenBotLogger("mobile-agent-list-e2e");
+const logger = createZopbLogger("mobile-agent-list-e2e");
 for (const item of checks) {
   if (item.passed) logger.info(`ok ${item.name}`);
   else logger.error(`FAIL ${item.name}`);

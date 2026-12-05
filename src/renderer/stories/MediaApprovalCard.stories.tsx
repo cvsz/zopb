@@ -1,7 +1,7 @@
-import type { CreditMediaGenerationKind, CreditMediaModel } from "@openbot/contracts/credit-media";
-import type { AgentApproval, MediaApprovalOffer } from "@openbot/contracts/ipc";
-import { ApprovalCard } from "@openbot/ui/features/conversation/ConversationPrompts";
-import type { MediaApprovalControls } from "@openbot/ui/features/conversation/MediaApprovalCard";
+import type { CreditMediaGenerationKind, CreditMediaModel } from "@zopb/contracts/credit-media";
+import type { AgentApproval, MediaApprovalOffer } from "@zopb/contracts/ipc";
+import { ApprovalCard } from "@zopb/ui/features/conversation/ConversationPrompts";
+import type { MediaApprovalControls } from "@zopb/ui/features/conversation/MediaApprovalCard";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

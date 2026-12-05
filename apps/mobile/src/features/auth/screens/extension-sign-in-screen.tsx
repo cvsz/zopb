@@ -3,8 +3,8 @@ import {
   type ExtensionSignInRequest,
   type ExtensionSignInSnooze,
   isExtensionSignInSnoozedForever,
-} from "@openbot/contracts/extension-sign-in";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@zopb/contracts/extension-sign-in";
+import type { MobileTextKey } from "@zopb/i18n/mobile";
 import { type SkImage, Skia } from "@shopify/react-native-skia";
 import { router, useLocalSearchParams } from "expo-router";
 import { Button, Spinner, Typography } from "heroui-native";
@@ -90,12 +90,12 @@ function isNeutral(step: Step): boolean {
 
 function OutcomeIcon({ step }: { step: Step }) {
   const [success, successSoft, danger, dangerSoft, muted, control] = useCSSVariable([
-    "--openbot-success-text",
-    "--openbot-success-soft",
-    "--openbot-danger-text",
-    "--openbot-danger-soft",
-    "--openbot-text-muted",
-    "--openbot-bg-control",
+    "--zopb-success-text",
+    "--zopb-success-soft",
+    "--zopb-danger-text",
+    "--zopb-danger-soft",
+    "--zopb-text-muted",
+    "--zopb-bg-control",
   ]);
   const neutral = isNeutral(step);
   const good = step === "approved";

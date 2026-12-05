@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { Option, Schema } from "effect";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "billing-object");
+const OUT = join(ROOT, ".zopb-build", "billing-object");
 const PROBE_MODULE = "billing-object-probe.js";
 const PROBE_PREFIX = "/__billing-object";
 const HOST_ID = "billing-object-host";
@@ -182,10 +182,10 @@ export class ProbeAccountLive extends AccountLive {
 }
 
 const ANSWER_CACHE = "truth-answers";
-const ANSWER_URL = "https://openbot.run/__openbot/truth-answers/v1/";
+const ANSWER_URL = "https://zopb.zeaz.dev/__zopb/truth-answers/v1/";
 
 async function answerRequest(key) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("openbot-truth-answer:v1:" + key));
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("zopb-truth-answer:v1:" + key));
   let text = "";
   for (const byte of new Uint8Array(digest)) text += String.fromCharCode(byte);
   return new Request(ANSWER_URL + btoa(text).replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/, ""));

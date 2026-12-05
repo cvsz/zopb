@@ -1,6 +1,6 @@
-import { attachmentMimeTypeForName } from "@openbot/contracts/attachment-files";
-import type { AttachmentSummary } from "@openbot/contracts/ipc";
-import { matchingSourceKeys } from "@openbot/i18n/source";
+import { attachmentMimeTypeForName } from "@zopb/contracts/attachment-files";
+import type { AttachmentSummary } from "@zopb/contracts/ipc";
+import { matchingSourceKeys } from "@zopb/i18n/source";
 import { createContext, useCallback, useContext, useRef, useState } from "react";
 import { showWarningAlert } from "@/features/analytics/failure-reports";
 import { useRemoteChatContent } from "@/features/servers/model/use-remote-chat-content";

@@ -1,6 +1,6 @@
-import type { NotificationMetadata } from "@openbot/telemetry";
-import { TOAST_DURATION, toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
+import type { NotificationMetadata } from "@zopb/telemetry";
+import { TOAST_DURATION, toast } from "@zopb/ui";
+import { currentText } from "@zopb/ui/text";
 import { For } from "solid-js";
 
 type McpStartFailureGroup = { id: string; lines: string[] };

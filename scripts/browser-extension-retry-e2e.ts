@@ -10,7 +10,7 @@ const NAME = "browser-extension-retry-e2e";
 const EXTENSION = resolve(import.meta.dirname, "../apps/browser-extension");
 const WAIT_MS = 30_000;
 const BURST = 12;
-const HOST_LIST_KEY = "openbot.host-list.v1";
+const HOST_LIST_KEY = "zopb.host-list.v1";
 const HOST_LIST_TTL_MS = 15 * 60_000;
 const CACHE_CYCLES = 6;
 const browserExecutable = argument("browser-executable");
@@ -115,12 +115,12 @@ const apiUrl = `http://127.0.0.1:${mock.port}`;
 
 const build = spawnSync("bun", ["run", "build", "--", "--mode", "development"], {
   cwd: EXTENSION,
-  env: { ...process.env, VITE_OPENBOT_API_URL: apiUrl, VITE_OPENBOT_X_RULES_URL: `${apiUrl}/x-rules` },
+  env: { ...process.env, VITE_ZOPB_API_URL: apiUrl, VITE_ZOPB_X_RULES_URL: `${apiUrl}/x-rules` },
   stdio: "inherit",
 });
 assert.equal(build.status, 0, "The extension build failed.");
 const dist = resolve(EXTENSION, "dist");
-const profile = mkdtempSync(resolve(tmpdir(), "openbot-extension-retry-"));
+const profile = mkdtempSync(resolve(tmpdir(), "zopb-extension-retry-"));
 const context = await chromium.launchPersistentContext(profile, {
   ...(browserExecutable ? { executablePath: browserExecutable } : { channel: "chromium" }),
   args: [`--disable-extensions-except=${dist}`, `--load-extension=${dist}`],
@@ -156,7 +156,7 @@ async function until<T>(label: string, read: () => Promise<T>, ready: (value: T)
 
 function signIn(worker: Worker, token: string): Promise<void> {
   const session = { token, user: { id: "retry-e2e-user", email: "retry-e2e@example.com" } };
-  return worker.evaluate(`chrome.storage.local.set({ "openbot.session.v1": ${JSON.stringify(session)} })`);
+  return worker.evaluate(`chrome.storage.local.set({ "zopb.session.v1": ${JSON.stringify(session)} })`);
 }
 
 function expireHostList(worker: Worker): Promise<boolean> {
@@ -178,19 +178,19 @@ async function sendCycles(worker: Worker): Promise<number> {
 
 function askStatus(worker: Worker): Promise<string> {
   return worker.evaluate<string>(
-    'chrome.runtime.sendMessage({ kind: "openbot-x-offscreen", action: "status" }).then((value) => String(value?.reason ?? ""))',
+    'chrome.runtime.sendMessage({ kind: "zopb-x-offscreen", action: "status" }).then((value) => String(value?.reason ?? ""))',
   );
 }
 
 const SEND_PAYLOAD = {
   message: "Reply to this post.",
-  pageUrl: "https://x.com/openbot/status/123456789012345678",
+  pageUrl: "https://x.com/zopb/status/123456789012345678",
   posts: [
     {
-      authorName: "OpenBot",
-      handle: "@openbot",
+      authorName: "Zopb",
+      handle: "@zopb",
       time: "2026-11-27T00:00:00.000Z",
-      url: "https://x.com/openbot/status/123456789012345678",
+      url: "https://x.com/zopb/status/123456789012345678",
       text: "A post.",
       article: "",
       media: [],
@@ -200,7 +200,7 @@ const SEND_PAYLOAD = {
 };
 
 function askSend(worker: Worker): Promise<boolean> {
-  const message = { kind: "openbot-x-offscreen", action: "send", payload: SEND_PAYLOAD, clientMessageId: "retry-e2e" };
+  const message = { kind: "zopb-x-offscreen", action: "send", payload: SEND_PAYLOAD, clientMessageId: "retry-e2e" };
   return worker.evaluate<boolean>(
     `chrome.runtime.sendMessage(${JSON.stringify(message)}).then((value) => value?.reached === true)`,
   );

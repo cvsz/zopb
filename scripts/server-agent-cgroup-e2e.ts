@@ -3,23 +3,23 @@ import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readlinkSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 import { Effect, Schema } from "effect";
 import { AGENT_PROCESS_VARIABLE, readCgroupRoot, readLinuxMemory, ServerMemory } from "../src/main/server-memory";
 
 const NAME = "server-agent-cgroup-e2e";
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", NAME);
+const OUT = join(ROOT, ".zopb-build", NAME);
 const SELF = join(ROOT, "scripts", `${NAME}.ts`);
-const LAUNCHER = join(ROOT, "scripts", "hosting", "openbot-hosted-server");
-const LAUNCHER_FUNCTIONS = ["service_openbot", "service_cgroup", "meminfo_bytes", "split_service_cgroup"];
-const UNIT = "openbot";
+const LAUNCHER = join(ROOT, "scripts", "hosting", "zopb-hosted-server");
+const LAUNCHER_FUNCTIONS = ["service_zopb", "service_cgroup", "meminfo_bytes", "split_service_cgroup"];
+const UNIT = "zopb";
 const UNIT_MEMORY_MAX = 2 * 1024 * 1024 * 1024;
 const DEADLINE_MS = 10_000;
 const HOG_DEADLINE_MS = 60_000;
 const HOG_LIMIT_BYTES = 3 * 1024 * 1024 * 1024;
 const POLL_MS = 50;
-const logger = createOpenBotLogger(NAME);
+const logger = createZopbLogger(NAME);
 
 const Probe = Schema.Struct({
   ownCgroup: Schema.String,
@@ -267,7 +267,7 @@ async function main(): Promise<void> {
   assert.equal(run.status, 0, `the unit failed: ${run.stderr}`);
   const serverProbe = readProbe(server);
   const unitCgroup = serverProbe.ownCgroup.replace(/\/main$/u, "");
-  assert.match(serverProbe.ownCgroup, /\/openbot\.service\/main$/u, "main is not in the main child cgroup");
+  assert.match(serverProbe.ownCgroup, /\/zopb\.service\/main$/u, "main is not in the main child cgroup");
   assert.equal(serverProbe.cgroupRoot, `/sys/fs/cgroup${unitCgroup}`, "the cgroup root is not the unit");
   assert.equal(serverProbe.memory.unit, "limited");
   assert.equal(serverProbe.memory.total, UNIT_MEMORY_MAX, "the memory guard does not read the unit limit");

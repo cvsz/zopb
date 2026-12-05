@@ -9,8 +9,8 @@ export const messages = {
   "error.voice.runtimeUnavailable": "التفريغ الصوتي المحلي غير متاح على هذا النظام.",
   "error.voice.modelUnavailable": "نموذج الصوت غير متاح.",
   "error.voice.transcriptionTimedOut": "انتهت مهلة التفريغ الصوتي.",
-  "error.voice.prepareRequired": "التفريغ الصوتي المحلي غير متاح. شغّل `bun run voice:prepare` وأعد تشغيل OpenBot.",
-  "error.voice.transcriptionFailed": "تعذّر على OpenBot تفريغ هذا التسجيل.",
+  "error.voice.prepareRequired": "التفريغ الصوتي المحلي غير متاح. شغّل `bun run voice:prepare` وأعد تشغيل Zopb.",
+  "error.voice.transcriptionFailed": "تعذّر على Zopb تفريغ هذا التسجيل.",
   "error.voice.videoModelMissing": "لم يتم إعداد نموذج للتعرّف على الكلام في التسجيلات في الإعدادات → الصوت.",
   "error.voice.videoModelMissingServer":
     "لم يتم إعداد نموذج للتعرّف على الكلام على هذا الخادم. يمكن للمالك أو المسؤول إعداد نموذج في إعدادات الخادم، في قسم التعرّف على الكلام.",
@@ -25,9 +25,9 @@ export const messages = {
   "error.voice.speech.runtimeUnavailable": "النطق المحلي غير متاح على هذا النظام.",
   "error.voice.speech.modelRequired": "نزّل نموذج النطق في الإعدادات → الصوت.",
   "error.voice.speech.timedOut": "انتهت مهلة قراءة الرد بصوت عالٍ.",
-  "error.voice.speech.failed": "تعذّر على OpenBot قراءة الرد بصوت عالٍ.",
+  "error.voice.speech.failed": "تعذّر على Zopb قراءة الرد بصوت عالٍ.",
   "error.voice.speech.providerRefused": "رفضت {provider} إنشاء الصوت: {reason}",
-  "error.voice.recordingNotKept": "تعذّر على OpenBot الاحتفاظ بالتسجيل الصوتي.",
+  "error.voice.recordingNotKept": "تعذّر على Zopb الاحتفاظ بالتسجيل الصوتي.",
   "error.voice.live.timedOut": "لم يبدأ صوت Codex المباشر في الوقت المحدد. حاول مرة أخرى.",
   "error.voice.live.failed": "توقف الصوت المباشر: {reason}",
   "error.voice.live.disconnected": "انقطع اتصال الصوت المباشر.",
@@ -35,7 +35,7 @@ export const messages = {
   "error.voice.live.startFailed":
     "تعذّر بدء الصوت المباشر. حاول مرة أخرى لاحقًا، أو أوقف الصوت المباشر من الإعدادات للتحدث بالصوت. السبب: {reason}",
   "error.voice.live.hostFailed":
-    "لم يتمكن الخادم من بدء الصوت المباشر. إذا كان يشغّل إصدارًا قديمًا من OpenBot، فاطلب من مالكه تحديث OpenBot على ذلك الكمبيوتر، ثم حاول مرة أخرى. أو أوقف الصوت المباشر من الإعدادات للتحدث بالصوت.",
+    "لم يتمكن الخادم من بدء الصوت المباشر. إذا كان يشغّل إصدارًا قديمًا من Zopb، فاطلب من مالكه تحديث Zopb على ذلك الكمبيوتر، ثم حاول مرة أخرى. أو أوقف الصوت المباشر من الإعدادات للتحدث بالصوت.",
   "error.voice.live.signIn": "سجّل الدخول إلى Codex بحساب ChatGPT لاستخدام الصوت المباشر.",
   "error.voice.live.chooseAccount":
     "لا يمكن لحساب ChatGPT هذا استخدام الصوت المباشر. في الإعدادات ← الصوت، اختر حسابًا تتضمن خطته الصوت.",
@@ -46,7 +46,7 @@ export const messages = {
   "error.voice.server.routeOff": "خادم الصوت غير مُعدّ لهذا. تحقّق من الإعدادات → الصوت.",
   "error.voice.server.keyRefused": "رفض {host} مفتاح API.",
   "error.voice.server.invalidAnswer": "لم يرسل {host} ردًا متوافقًا مع OpenAI.",
-  "error.voice.server.invalidAudio": "أرسل {host} صوتًا لا يمكن لـ OpenBot تشغيله. استخدم خادمًا يرسل WAV.",
+  "error.voice.server.invalidAudio": "أرسل {host} صوتًا لا يمكن لـ Zopb تشغيله. استخدم خادمًا يرسل WAV.",
   "error.voice.server.tooLarge": "الرد من {host} كبير جدًا.",
   "error.voice.server.modelUnsupported":
     "لا يستطيع {host} التفريغ النصي باستخدام {model}. في الإعدادات ← الصوت، اختر نموذج إملاء آخر لخادم الصوت.",

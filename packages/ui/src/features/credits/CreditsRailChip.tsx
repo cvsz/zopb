@@ -1,7 +1,7 @@
-import type { CreditMediaModel } from "@openbot/contracts/credit-media";
-import { ArrowLeftRight, Button, CircleQuestionMark, Gift, Popover, Switch } from "@openbot/ui";
-import { type MotionPlace, useMenuMotion } from "@openbot/ui/menu-motion";
-import { useText } from "@openbot/ui/text";
+import type { CreditMediaModel } from "@zopb/contracts/credit-media";
+import { ArrowLeftRight, Button, CircleQuestionMark, Gift, Popover, Switch } from "@zopb/ui";
+import { type MotionPlace, useMenuMotion } from "@zopb/ui/menu-motion";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, onCleanup, Show } from "solid-js";
 import { CreditIcon } from "./CreditIcon";

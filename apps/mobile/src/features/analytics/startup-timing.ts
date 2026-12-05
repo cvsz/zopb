@@ -1,4 +1,4 @@
-import { isNumber } from "@openbot/contracts/runtime-values";
+import { isNumber } from "@zopb/contracts/runtime-values";
 import { AppState } from "react-native";
 
 declare global {

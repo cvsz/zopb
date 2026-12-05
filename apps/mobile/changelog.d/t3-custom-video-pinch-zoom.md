@@ -5,4 +5,4 @@
 
 ### Changed
 
-- A video in a chat now opens in a new OpenBot player. It grows from the video in the chat and goes back to it when you close it, as a picture does. Its seek bar shows the frame while you drag it, and its controls hide while the video plays. Tap the video to show or hide them, and swipe down to close it.
+- A video in a chat now opens in a new Zopb player. It grows from the video in the chat and goes back to it when you close it, as a picture does. Its seek bar shows the frame while you drag it, and its controls hide while the video plays. Tap the video to show or hide them, and swipe down to close it.

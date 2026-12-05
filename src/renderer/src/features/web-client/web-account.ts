@@ -7,10 +7,10 @@ import {
   type ExtensionSignInDenial,
   type ExtensionSignInRequests,
   type ExtensionSignInSnooze,
-} from "@openbot/contracts/extension-sign-in";
-import type { AccountSession, AvatarColor, AvatarImageInput } from "@openbot/contracts/ipc";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/contracts/extension-sign-in";
+import type { AccountSession, AvatarColor, AvatarImageInput } from "@zopb/contracts/ipc";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
+import { currentText } from "@zopb/ui/text";
 
 export interface WebAccountCalls {
   updateName: (name: string) => Promise<void>;
@@ -45,7 +45,7 @@ export function createWebAccountCalls(
           ? {}
           : {
               "Content-Type": init.contentType ?? "application/json",
-              "X-OpenBot-Browser": "1",
+              "X-Zopb-Browser": "1",
             },
       ...(init.body === undefined ? {} : { body: init.body }),
     }).catch(() => {

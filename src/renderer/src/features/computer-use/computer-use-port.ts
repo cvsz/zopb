@@ -1,11 +1,11 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface ComputerUsePort {
-  computerUse: OpenBotDesktopApi["computerUse"];
-  remoteDesktop: Pick<OpenBotDesktopApi["remoteDesktop"], "checkSetup">;
-  update: Pick<OpenBotDesktopApi["update"], "getStatus" | "restartWhenIdle">;
+  computerUse: ZopbDesktopApi["computerUse"];
+  remoteDesktop: Pick<ZopbDesktopApi["remoteDesktop"], "checkSetup">;
+  update: Pick<ZopbDesktopApi["update"], "getStatus" | "restartWhenIdle">;
 }
 
 export function computerUsePort(): ComputerUsePort {
-  return window.openbot;
+  return window.zopb;
 }

@@ -39,17 +39,17 @@ export function startProcessLoad(): ProcessLoad {
 
 export function processLoadMetrics(load: ProcessLoad, peerAnswerMilliseconds: number | null): string[] {
   return [
-    "# TYPE openbot_remote_process_start_time_seconds gauge",
-    `openbot_remote_process_start_time_seconds ${load.startedAtSeconds}`,
-    "# TYPE openbot_remote_process_cpu_seconds_total counter",
-    `openbot_remote_process_cpu_seconds_total ${load.cpuSeconds().toFixed(3)}`,
-    "# TYPE openbot_remote_event_loop_lag_max_milliseconds gauge",
-    `openbot_remote_event_loop_lag_max_milliseconds ${load.eventLoopLagMaxMilliseconds()}`,
+    "# TYPE zopb_remote_process_start_time_seconds gauge",
+    `zopb_remote_process_start_time_seconds ${load.startedAtSeconds}`,
+    "# TYPE zopb_remote_process_cpu_seconds_total counter",
+    `zopb_remote_process_cpu_seconds_total ${load.cpuSeconds().toFixed(3)}`,
+    "# TYPE zopb_remote_event_loop_lag_max_milliseconds gauge",
+    `zopb_remote_event_loop_lag_max_milliseconds ${load.eventLoopLagMaxMilliseconds()}`,
     ...(peerAnswerMilliseconds === null
       ? []
       : [
-          "# TYPE openbot_remote_handoff_peer_answer_milliseconds gauge",
-          `openbot_remote_handoff_peer_answer_milliseconds ${peerAnswerMilliseconds}`,
+          "# TYPE zopb_remote_handoff_peer_answer_milliseconds gauge",
+          `zopb_remote_handoff_peer_answer_milliseconds ${peerAnswerMilliseconds}`,
         ]),
   ];
 }

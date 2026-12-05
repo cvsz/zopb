@@ -50,7 +50,7 @@ export default defineConfig({
       ...configDefaults.exclude,
       "apps/auth-api/**",
       "tests/visual/**",
-      ".openbot-build/**",
+      ".zopb-build/**",
       "**/.worktrees/**",
       "**/.claude/worktrees/**",
       "**/.codex/**",

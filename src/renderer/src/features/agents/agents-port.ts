@@ -1,8 +1,8 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface AgentsPort {
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    ZopbDesktopApi["agent"],
     | "createAgent"
     | "deleteAgent"
     | "duplicateAgent"
@@ -36,9 +36,9 @@ export interface AgentsPort {
     | "updateAgent"
     | "updateAgentAdminSettings"
   >;
-  providerAdmin: Pick<OpenBotDesktopApi["providerAdmin"], "accounts" | "accountUsage">;
+  providerAdmin: Pick<ZopbDesktopApi["providerAdmin"], "accounts" | "accountUsage">;
 }
 
 export function agentsPort(): AgentsPort {
-  return window.openbot;
+  return window.zopb;
 }

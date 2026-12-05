@@ -18,13 +18,13 @@ export const messages = {
   "status.provider.modelRetryOutOfMemory":
     "Serwerowi modelu zabrakło pamięci na ten czat. {provider} ponawia próbę: próba {attempt}. Nowy czat potrzebuje mniej pamięci.",
   "status.provider.endpointRetryNotFound":
-    "OpenBot nie może znaleźć {host}, adresu „{provider}”. Ponawia próbę: próba {attempt}.",
+    "Zopb nie może znaleźć {host}, adresu „{provider}”. Ponawia próbę: próba {attempt}.",
   "status.provider.endpointRetryRefused":
-    "„{provider}” pod adresem {host} nie przyjmuje połączenia. OpenBot ponawia próbę: próba {attempt}.",
+    "„{provider}” pod adresem {host} nie przyjmuje połączenia. Zopb ponawia próbę: próba {attempt}.",
   "status.provider.endpointRetryCertificate":
-    "Certyfikat bezpieczeństwa „{provider}” pod adresem {host} nie jest zaufany. OpenBot ponawia próbę: próba {attempt}.",
+    "Certyfikat bezpieczeństwa „{provider}” pod adresem {host} nie jest zaufany. Zopb ponawia próbę: próba {attempt}.",
   "status.provider.endpointRetryUnreachable":
-    "OpenBot nie może połączyć się z „{provider}” pod adresem {host}. Ponawia próbę: próba {attempt}.",
+    "Zopb nie może połączyć się z „{provider}” pod adresem {host}. Ponawia próbę: próba {attempt}.",
   "status.provider.modelRetryRecovered": "Dostawca modelu znowu odpowiada.",
   "status.provider.modelAttemptRetried": "Model zatrzymał się przed końcem. {provider} spróbował ponownie.",
   "status.provider.retryRecovered": "{provider} znów otrzymuje odpowiedzi ze swojego serwera.",
@@ -41,7 +41,7 @@ export const messages = {
   "status.provider.claudeFastModeUnavailable":
     "Claude odpowiedział ze standardową szybkością. Claude Code nie mógł użyć trybu szybkiego w tej turze.",
   "status.provider.claudeOwnApiKey":
-    "Claude Code jest ustawiony tak, aby używać klucza API Anthropic. Anthropic nalicza każde żądanie z kredytu API klucza, a nie z Twojego planu Claude. Aby używać planu, usuń klucz z ustawień Claude Code lub ze zmiennych środowiskowych, a następnie uruchom ponownie OpenBot.",
+    "Claude Code jest ustawiony tak, aby używać klucza API Anthropic. Anthropic nalicza każde żądanie z kredytu API klucza, a nie z Twojego planu Claude. Aby używać planu, usuń klucz z ustawień Claude Code lub ze zmiennych środowiskowych, a następnie uruchom ponownie Zopb.",
   "status.provider.accountRemovesAfterTurn":
-    "OpenBot usunie to konto, gdy skończą się trwające tury. Jego agenci użyją wtedy innych kont.",
+    "Zopb usunie to konto, gdy skończą się trwające tury. Jego agenci użyją wtedy innych kont.",
 } as const satisfies PartialTranslation<typeof source>;

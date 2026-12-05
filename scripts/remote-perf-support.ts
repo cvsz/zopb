@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { translateFor } from "@openbot/i18n";
-import type { RemoteRequestRecord } from "@openbot/team-client/sync-profile";
+import { translateFor } from "@zopb/i18n";
+import type { RemoteRequestRecord } from "@zopb/team-client/sync-profile";
 import type { BrowserContext, Page } from "playwright-core";
 import { WAIT_MS } from "./channel-e2e-support";
 
-export const DEV_HOST_EMAIL = "openbot-dev-host@example.com";
+export const DEV_HOST_EMAIL = "zopb-dev-host@example.com";
 const english = translateFor("en");
 
 declare global {
@@ -45,7 +45,7 @@ export async function instrumentRemotePeer(context: BrowserContext, latencyMs: n
   await context.addInitScript((halfTrip: number) => {
     const collected: NonNullable<Window["__syncPerfSink"]> = { records: [], open: 0 };
     window.__syncPerfSink = collected;
-    globalThis.__openbotSyncProfile = {
+    globalThis.__zopbSyncProfile = {
       started() {
         collected.open += 1;
       },
@@ -135,7 +135,7 @@ export async function readSyncSink(page: Page): Promise<{ records: RemoteRequest
 
 export const delay = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 
-export const MARK_PREFIX = "openbot:remote-";
+export const MARK_PREFIX = "zopb:remote-";
 const QUIET_MS = 1_500;
 
 export function pageNow(page: Page): Promise<number> {

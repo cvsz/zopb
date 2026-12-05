@@ -3,9 +3,9 @@ import type {
   HostUpdateEarlyAccess,
   HostUpdateSettingsChange,
   HostUpdateStatus,
-  OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
+  ZopbDesktopApi,
+} from "@zopb/contracts/ipc";
+import { classifyFailure } from "@zopb/telemetry";
 import {
   Alert,
   AlertActions,
@@ -27,20 +27,20 @@ import {
   SettingsSection,
   SwitchField,
   TriangleAlert,
-} from "@openbot/ui";
-import { restartReasonKey } from "@openbot/ui/features/updates/restart-reasons";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { restartReasonKey } from "@zopb/ui/features/updates/restart-reasons";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createSignal, onCleanup, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { openServerUpdate, serverUpdateStatus } from "./server-update-flow";
 
 export type HostUpdateCalls = Pick<
-  OpenBotDesktopApi["hostAdmin"],
+  ZopbDesktopApi["hostAdmin"],
   "getUpdateStatus" | "checkForUpdate" | "startUpdate" | "cancelUpdate" | "setUpdateSettings"
 > &
   Partial<
     Pick<
-      OpenBotDesktopApi["hostAdmin"],
+      ZopbDesktopApi["hostAdmin"],
       "getReleaseStatus" | "checkRelease" | "getUpdateEarlyAccess" | "setUpdateEarlyAccess"
     >
   >;
@@ -58,7 +58,7 @@ export function ServerUpdatePanel(
   props: ServerUpdateOptions & { serverId: string; hostName: string; actionsAvailable: boolean },
 ) {
   const { t, format, errorMessage } = useText();
-  const calls = (): HostUpdateCalls => props.calls ?? window.openbot.hostAdmin;
+  const calls = (): HostUpdateCalls => props.calls ?? window.zopb.hostAdmin;
   const [release, setRelease] = createSignal<HostReleaseStatus | null>(null);
   const [status, setStatus] = createSignal<HostUpdateStatus | null>(null);
   const [earlyAccess, setEarlyAccess] = createSignal<HostUpdateEarlyAccess | null>(null);

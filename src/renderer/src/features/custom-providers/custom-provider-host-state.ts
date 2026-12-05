@@ -3,15 +3,15 @@ import type {
   CustomProviderSummary,
   SaveCustomProviderInput,
   UpdateCustomProviderInput,
-} from "@openbot/contracts/ipc";
-import { customAgentRestartKey } from "@openbot/ui/features/custom-providers/CustomAgentSettings";
+} from "@zopb/contracts/ipc";
+import { customAgentRestartKey } from "@zopb/ui/features/custom-providers/CustomAgentSettings";
 import {
   type CustomProviderEndpoint,
   customProviderUpdate,
   type DiscoveredModel,
   type ModelDiscovery,
-} from "@openbot/ui/features/custom-providers/custom-provider-form";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/ui/features/custom-providers/custom-provider-form";
+import { currentText } from "@zopb/ui/text";
 import { createSignal, createStore } from "solid-js";
 import { customProviderRestartMessage } from "./custom-provider-restart";
 

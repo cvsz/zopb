@@ -10,22 +10,22 @@ import {
   type ConversationMessage,
   type ConversationPage,
   decodeChannelSummaries,
-} from "@openbot/contracts/ipc";
-import { isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { CHANNELS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
-import { AGENT_MESSAGES_SYNC_LOG } from "@openbot/contracts/team-protocol/sync-logs";
+} from "@zopb/contracts/ipc";
+import { isString } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
+import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
+import { CHANNELS_SYNC_COLLECTION } from "@zopb/contracts/team-protocol/sync-collections";
+import { AGENT_MESSAGES_SYNC_LOG } from "@zopb/contracts/team-protocol/sync-logs";
 import {
   decodeSyncServerMessage,
   isSyncClientMessage,
   type SyncServerMessage,
   syncName,
-} from "@openbot/contracts/team-protocol/sync-v1";
+} from "@zopb/contracts/team-protocol/sync-v1";
 import {
   decodeTeamProtocolV2EventFrame,
   type TeamProtocolV2EventFrame,
-} from "@openbot/contracts/team-protocol/webrtc-framing";
+} from "@zopb/contracts/team-protocol/webrtc-framing";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -33,11 +33,11 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/remote-server-sync-webrtc-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/remote-server-sync-webrtc-e2e");
 const APP_VERSION = "0.0.0-e2e";
 const STEP_DEADLINE_MS = 30_000;
 const OWNER = { username: "owner-user", password: "owner-password-123" };
@@ -403,7 +403,7 @@ function channelUpserts(messages: readonly SyncServerMessage[]): { keys: string[
   };
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-remote-sync-webrtc-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-remote-sync-webrtc-"));
 const userData = join(root, "user-data");
 const unused = () => Effect.die(new Error("Not used by this check."));
 const agentBrowser: AgentBrowserHost = {
@@ -462,11 +462,11 @@ const cipher = {
 };
 const centralAccount = { createTeamAuthTicket: unused, getEmail: () => "e2e@example.invalid" };
 
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
-const team = new TeamStore(join(userData, "openbot-team-server-v2.json"));
+const team = new TeamStore(join(userData, "zopb-team-server-v2.json"));
 let manager: Manager | undefined;
 let link: LoopbackLink | undefined;
 let agents: AgentService | undefined;

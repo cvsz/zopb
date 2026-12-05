@@ -6,16 +6,16 @@ import type {
   NotificationRules,
   NotificationScope,
   ServerSummary,
-} from "@openbot/contracts/ipc";
-import { NOTIFICATION_RULES_CAPABILITY } from "@openbot/contracts/team-protocol/notification-rules-v1";
-import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
+} from "@zopb/contracts/ipc";
+import { NOTIFICATION_RULES_CAPABILITY } from "@zopb/contracts/team-protocol/notification-rules-v1";
+import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@zopb/contracts/team-protocol/sync-collections";
 import {
   newestNotificationDefaults,
   putNotificationException,
   removeNotificationException,
   sameNotificationDefaults,
-} from "@openbot/team-client/notification-rules";
-import type { NotificationRulesServer } from "@openbot/ui/features/settings/NotificationRules";
+} from "@zopb/team-client/notification-rules";
+import type { NotificationRulesServer } from "@zopb/ui/features/settings/NotificationRules";
 import { createEffect, createMemo, createStore, onSettled } from "solid-js";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { settingsPort } from "./settings-port";

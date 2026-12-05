@@ -1,4 +1,4 @@
-import type { ServerSummary } from "@openbot/contracts/ipc";
+import type { ServerSummary } from "@zopb/contracts/ipc";
 import { type DesktopAnalyticsScope, desktopAnalytics } from "../../analytics";
 
 type OpenedContent = "saved" | "live";

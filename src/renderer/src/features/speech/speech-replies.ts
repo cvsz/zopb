@@ -8,11 +8,11 @@ import {
   latestTurnAnswer,
   type SpeechLanguage,
   type SpeechVoice,
-} from "@openbot/contracts/ipc";
-import { speechLanguageOf } from "@openbot/contracts/speech-language";
-import { speechTextFromMarkdown } from "@openbot/contracts/speech-text";
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/contracts/ipc";
+import { speechLanguageOf } from "@zopb/contracts/speech-language";
+import { speechTextFromMarkdown } from "@zopb/contracts/speech-text";
+import { toast } from "@zopb/ui";
+import { currentText } from "@zopb/ui/text";
 import { desktopAnalytics } from "../../analytics";
 import { followSpeechModel, speechModelFindsLanguage } from "./speech-model";
 import {

@@ -16,10 +16,10 @@ export const tokensByProvider: readonly ChartRow[] = [
 ];
 
 export const providerColors: Readonly<Record<string, string>> = {
-  Claude: "var(--openbot-chart-series-claude)",
-  Codex: "var(--openbot-chart-series-codex)",
-  Grok: "var(--openbot-chart-series-grok)",
-  Other: "var(--openbot-chart-series-other)",
+  Claude: "var(--zopb-chart-series-claude)",
+  Codex: "var(--zopb-chart-series-codex)",
+  Grok: "var(--zopb-chart-series-grok)",
+  Other: "var(--zopb-chart-series-other)",
 };
 
 export const toolCallsByTool: readonly ChartRow[] = [

@@ -1,5 +1,5 @@
-import type { AgentProviderRef } from "@openbot/contracts/agent-providers";
-import type { ConversationMessage, QueueDelivery } from "@openbot/contracts/ipc";
+import type { AgentProviderRef } from "@zopb/contracts/agent-providers";
+import type { ConversationMessage, QueueDelivery } from "@zopb/contracts/ipc";
 import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";

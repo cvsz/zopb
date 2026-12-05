@@ -2,16 +2,16 @@ import { randomBytes } from "node:crypto";
 import { EventEmitter } from "node:events";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import type { AgentEvent, AgentRuntimeSnapshot } from "@openbot/contracts/ipc";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { AgentEvent, AgentRuntimeSnapshot } from "@zopb/contracts/ipc";
+import type { LiveActivityRelayPush } from "@zopb/contracts/live-activity-relay";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { createZopbLogger } from "@zopb/logging";
 import {
   encodeLiveActivityBytes,
   LIVE_ACTIVITY_SECRET_BYTES,
   type LiveActivityKeys,
   liveActivityKeys,
-} from "@openbot/team-client/live-activity-seal";
+} from "@zopb/team-client/live-activity-seal";
 import { Effect } from "effect";
 import { openSealedLiveActivity } from "../apps/mobile/src/features/live-activity/model/live-activity-open";
 import {
@@ -24,7 +24,7 @@ import {
 import { LiveActivityPushService, LiveActivitySendFailure } from "../src/main/live-activity-push";
 
 const HARNESS = resolve(import.meta.dirname, "../apps/auth-api/scripts/live-activity-relay-harness.ts");
-const OUT = resolve(import.meta.dirname, "../.openbot-build/live-activity-send-window-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/live-activity-send-window-e2e");
 const CHANGE_WINDOW_MS = 30_000;
 const STEP_DEADLINE_MS = CHANGE_WINDOW_MS + 15_000;
 const RETRY_DEADLINE_MS = 30_000;
@@ -33,7 +33,7 @@ const BURST_CHANGES = 40;
 const BURST_GAP_MS = 50;
 const MEMBER = "fixture-member";
 const TIME = "2026-12-01T00:00:00.000Z";
-const logger = createOpenBotLogger("live-activity-send-window-e2e");
+const logger = createZopbLogger("live-activity-send-window-e2e");
 
 interface ShownProps {
   mode: string;

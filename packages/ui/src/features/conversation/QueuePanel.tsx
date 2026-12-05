@@ -1,9 +1,9 @@
-import { providerDisplayName } from "@openbot/contracts/agent-providers";
-import { expandAttachmentReferences } from "@openbot/contracts/attachment-references";
-import { expandChatTagReferences } from "@openbot/contracts/chat-tag-references";
-import type { QueueDelivery, QueueHold } from "@openbot/contracts/ipc";
-import { Button, ConfirmDialog, LabelTooltip, LabelTooltipTrigger, Plus } from "@openbot/ui";
-import { prefersReducedMotion } from "@openbot/ui/utils";
+import { providerDisplayName } from "@zopb/contracts/agent-providers";
+import { expandAttachmentReferences } from "@zopb/contracts/attachment-references";
+import { expandChatTagReferences } from "@zopb/contracts/chat-tag-references";
+import type { QueueDelivery, QueueHold } from "@zopb/contracts/ipc";
+import { Button, ConfirmDialog, LabelTooltip, LabelTooltipTrigger, Plus } from "@zopb/ui";
+import { prefersReducedMotion } from "@zopb/ui/utils";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { createVerticalDragPreview } from "../../components/createVerticalDragPreview";
 import type { ComposerAgent, ComposerSkill } from "../../data";

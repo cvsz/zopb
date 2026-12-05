@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { isReservedMcpServerName, type McpServerConfig } from "@openbot/contracts/ipc";
-import type { CatalogPlugin } from "@openbot/contracts/plugin-catalog";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isReservedMcpServerName, type McpServerConfig } from "@zopb/contracts/ipc";
+import type { CatalogPlugin } from "@zopb/contracts/plugin-catalog";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
 import { Effect } from "effect";
 import { analyticsIO, analyticsSync } from "./analytics-effects";
 
@@ -73,7 +73,7 @@ export function isReportedMcpServerName(configured: string, reported: string): b
   return (
     configured === reported ||
     form(configured) === form(reported) ||
-    (!isReservedMcpServerName(reported) && `openbot_${form(configured)}` === form(reported))
+    (!isReservedMcpServerName(reported) && `zopb_${form(configured)}` === form(reported))
   );
 }
 

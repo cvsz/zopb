@@ -3,15 +3,15 @@ import { connect } from "node:net";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { parseMobileConnectUrl } from "@openbot/contracts/mobile-connect";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger } from "@openbot/logging";
+import { parseMobileConnectUrl } from "@zopb/contracts/mobile-connect";
+import { isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
+import { createZopbLogger } from "@zopb/logging";
 import { connectToDevApp } from "./dev-automation/cdp-client";
 import { type DevInstanceRecord, readDevInstanceRecords, selectDevInstance } from "./dev-automation/instance-registry";
 import { isSameWorktree } from "./dev-automation/stack-registry";
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
-const MOBILE_BUNDLE_ID = "run.openbot.mobile";
+const MOBILE_BUNDLE_ID = "run.zopb.mobile";
 const DEFAULT_METRO_PORT = 8081;
 const DESKTOP_TIMEOUT_MS = 5 * 60_000;
 const METRO_TIMEOUT_MS = 20 * 60_000;
@@ -24,8 +24,8 @@ const POLL_INTERVAL_MS = 1_000;
 const MOBILE_BUILD = "bun mobile:ios";
 
 const writeLine = (line: string) => process.stderr.write(`${line}\n`);
-const logger = createOpenBotLogger("dev-mobile", writeLine, "info");
-const cdpLogger = createOpenBotLogger("dev-mobile", writeLine, "warn");
+const logger = createZopbLogger("dev-mobile", writeLine, "info");
+const cdpLogger = createZopbLogger("dev-mobile", writeLine, "warn");
 const runCommand = promisify(execFile);
 
 export interface DevMobileOptions {
@@ -188,7 +188,7 @@ function readPairingLink(ticket: unknown): string {
 
 async function createPairingLink(desktop: DevInstanceRecord): Promise<string> {
   return waitFor("a Mobile Connect ticket from the desktop", TICKET_TIMEOUT_MS, async () => {
-    return evaluateInDesktop(desktop, "window.openbot.auth.createMobileConnect()", readPairingLink);
+    return evaluateInDesktop(desktop, "window.zopb.auth.createMobileConnect()", readPairingLink);
   });
 }
 
@@ -203,9 +203,9 @@ async function selectSimulator(requested: string | null): Promise<string> {
     } catch {}
   }
   const [udid, ...extra] = withApp;
-  if (!udid) throw new Error("No booted simulator has OpenBot installed. Run without --pair-only to build it.");
+  if (!udid) throw new Error("No booted simulator has Zopb installed. Run without --pair-only to build it.");
   if (extra.length > 0) {
-    throw new Error(`Several booted simulators have OpenBot. Pass --simulator=<udid>: ${withApp.join(", ")}`);
+    throw new Error(`Several booted simulators have Zopb. Pass --simulator=<udid>: ${withApp.join(", ")}`);
   }
   return udid;
 }
@@ -226,7 +226,7 @@ async function pairSimulator(desktop: DevInstanceRecord, simulator: string, plan
     }
     try {
       await waitFor("the simulator to redeem the ticket", plan.confirmMs, async () =>
-        (await evaluateInDesktop(desktop, "window.openbot.auth.listMobileConnectedDevices('local')", (devices) =>
+        (await evaluateInDesktop(desktop, "window.zopb.auth.listMobileConnectedDevices('local')", (devices) =>
           hasNewIosDevice(devices, sentAt),
         ))
           ? true

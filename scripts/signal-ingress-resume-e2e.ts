@@ -5,24 +5,24 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
-import type { MessagingPlatform } from "@openbot/contracts/ipc";
-import type { RemoteAuthEvent } from "@openbot/contracts/signal-protocol/auth-events";
-import { INGRESS_RESUME_CAPABILITY } from "@openbot/contracts/signal-protocol/ingress-resume";
-import { SLACK_EVENTS_PATH } from "@openbot/contracts/signal-protocol/slack-route";
-import { TELEGRAM_UPDATES_PATH } from "@openbot/contracts/signal-protocol/telegram-route";
+import type { MessagingPlatform } from "@zopb/contracts/ipc";
+import type { RemoteAuthEvent } from "@zopb/contracts/signal-protocol/auth-events";
+import { INGRESS_RESUME_CAPABILITY } from "@zopb/contracts/signal-protocol/ingress-resume";
+import { SLACK_EVENTS_PATH } from "@zopb/contracts/signal-protocol/slack-route";
+import { TELEGRAM_UPDATES_PATH } from "@zopb/contracts/signal-protocol/telegram-route";
 import {
   WEBHOOK_DELIVERY_ID_HEADER,
   WEBHOOK_EVENTS_PATH,
   WEBHOOK_SIGNATURE_HEADER,
   WEBHOOK_TIMESTAMP_HEADER,
-} from "@openbot/contracts/signal-protocol/webhook-route";
+} from "@zopb/contracts/signal-protocol/webhook-route";
 import { Effect, Schema } from "effect";
 import { CentralAuthManager } from "../src/main/central-auth-manager";
 import { RemoteWorkflowError, toRemoteWorkflowError } from "../src/main/remote-service-effects";
 import { SignalIngress } from "../src/main/signal-ingress";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "signal-ingress-resume");
+const OUT = join(ROOT, ".zopb-build", "signal-ingress-resume");
 const BOT_ID = "777000333";
 const SLACK_APP_ID = "A0INGRESS1";
 const SLACK_SIGNING_SECRET = randomBytes(24).toString("base64url");
@@ -31,7 +31,7 @@ const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const HANDOFF_TOKEN = randomBytes(32).toString("base64url");
 const TURN_SECRET = randomBytes(32).toString("base64url");
-const HANDOFF_TOKEN_HEADER = "OpenBot-Handoff-Token";
+const HANDOFF_TOKEN_HEADER = "Zopb-Handoff-Token";
 const HANDOFF_CLOSE_CODE = 1012;
 const POLICY_VIOLATION_CLOSE_CODE = 1008;
 const WAIT_MS = 20_000;
@@ -271,7 +271,7 @@ function drain(signal: SignalProcess) {
 }
 
 function newStateDir() {
-  const dir = mkdtempSync(join(tmpdir(), "openbot-ingress-resume-"));
+  const dir = mkdtempSync(join(tmpdir(), "zopb-ingress-resume-"));
   stateDirs.push(dir);
   return dir;
 }
@@ -284,8 +284,8 @@ async function postAuthEvent(event: RemoteAuthEvent) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "OpenBot-Timestamp": timestamp,
-      "OpenBot-Signature": createHmac("sha256", AUTH_WEBHOOK_SECRET).update(`${timestamp}.${body}`).digest("base64url"),
+      "Zopb-Timestamp": timestamp,
+      "Zopb-Signature": createHmac("sha256", AUTH_WEBHOOK_SECRET).update(`${timestamp}.${body}`).digest("base64url"),
     },
     body,
   });

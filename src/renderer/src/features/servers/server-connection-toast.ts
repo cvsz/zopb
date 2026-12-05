@@ -1,5 +1,5 @@
-import { toast } from "@openbot/ui";
-import { currentText } from "@openbot/ui/text";
+import { toast } from "@zopb/ui";
+import { currentText } from "@zopb/ui/text";
 import { createEffect, onCleanup } from "solid-js";
 
 export function createServerConnectionToast(

@@ -17,8 +17,8 @@ import { connect } from "node:net";
 import { homedir, tmpdir } from "node:os";
 import { join, parse, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import type { CreditMediaModel } from "@openbot/contracts/credit-media";
-import { ATTACHMENT_LIMITS, INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import type { CreditMediaModel } from "@zopb/contracts/credit-media";
+import { ATTACHMENT_LIMITS, INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   type AccountUsageLimit,
   AGENT_PROVIDERS,
@@ -103,209 +103,209 @@ import {
   withWhatsAppReadOnly,
   withWhatsAppStatusReactions,
   withWhatsAppWorkingMessages,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES, WORKSPACE_FILE_EXACT_PATH_QUERY } from "@openbot/contracts/team-api-routes";
-import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@openbot/contracts/team-protocol";
+} from "@zopb/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES, WORKSPACE_FILE_EXACT_PATH_QUERY } from "@zopb/contracts/team-api-routes";
+import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@zopb/contracts/team-protocol";
 import {
   AGENT_ACTIVE_QUEUE_DELIVERY_LIMIT,
   AGENT_ACTIVE_QUEUES_CAPABILITY,
   AGENT_ACTIVE_QUEUES_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-active-queues-v1";
+} from "@zopb/contracts/team-protocol/agent-active-queues-v1";
 import {
   AGENT_ARCHIVED_THREADS_CAPABILITY,
   AGENT_ARCHIVED_THREADS_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-archived-threads-v1";
+} from "@zopb/contracts/team-protocol/agent-archived-threads-v1";
 import {
   AGENT_BACKUP_MODEL_EFFORT_CAPABILITY,
   AGENT_BACKUP_MODELS_CAPABILITY,
   AGENT_BACKUP_MODELS_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-backup-models-v1";
+} from "@zopb/contracts/team-protocol/agent-backup-models-v1";
 import {
   AGENT_BUILTIN_MEMORY_CAPABILITY,
   AGENT_BUILTIN_MEMORY_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-builtin-memory-v1";
-import { AGENT_COLORS_CAPABILITY, AGENT_COLORS_ROUTES } from "@openbot/contracts/team-protocol/agent-colors-v1";
-import { AGENT_DEFAULTS_CAPABILITY, AGENT_DEFAULTS_ROUTES } from "@openbot/contracts/team-protocol/agent-defaults-v1";
+} from "@zopb/contracts/team-protocol/agent-builtin-memory-v1";
+import { AGENT_COLORS_CAPABILITY, AGENT_COLORS_ROUTES } from "@zopb/contracts/team-protocol/agent-colors-v1";
+import { AGENT_DEFAULTS_CAPABILITY, AGENT_DEFAULTS_ROUTES } from "@zopb/contracts/team-protocol/agent-defaults-v1";
 import {
   AGENT_FAST_MODE_CAPABILITY,
   AGENT_FAST_MODE_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-fast-mode-v1";
-import { AGENT_FOLDERS_CAPABILITY, AGENT_FOLDERS_ROUTES } from "@openbot/contracts/team-protocol/agent-folders-v1";
-import { AGENT_HIDDEN_CAPABILITY, AGENT_HIDDEN_ROUTES } from "@openbot/contracts/team-protocol/agent-hidden-v1";
-import { AGENT_IMPORT_CAPABILITY, AGENT_IMPORT_ROUTES } from "@openbot/contracts/team-protocol/agent-import-v1";
+} from "@zopb/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_FOLDERS_CAPABILITY, AGENT_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/agent-folders-v1";
+import { AGENT_HIDDEN_CAPABILITY, AGENT_HIDDEN_ROUTES } from "@zopb/contracts/team-protocol/agent-hidden-v1";
+import { AGENT_IMPORT_CAPABILITY, AGENT_IMPORT_ROUTES } from "@zopb/contracts/team-protocol/agent-import-v1";
 import {
   AGENT_IMPORT_V2_CAPABILITY,
   AGENT_IMPORT_V2_CHUNK_BYTES,
   AGENT_IMPORT_V2_ROUTES,
   agentImportV2ChunkPath,
-} from "@openbot/contracts/team-protocol/agent-import-v2";
+} from "@zopb/contracts/team-protocol/agent-import-v2";
 import {
   AGENT_INSTRUCTIONS_CAPABILITY,
   AGENT_INSTRUCTIONS_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-instructions-v1";
+} from "@zopb/contracts/team-protocol/agent-instructions-v1";
 import {
   AGENT_MODEL_INPUTS_CAPABILITY,
   AGENT_MODEL_INPUTS_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-model-inputs-v1";
-import { AGENT_NEW_CHAT_CAPABILITY, AGENT_NEW_CHAT_ROUTES } from "@openbot/contracts/team-protocol/agent-new-chat-v1";
+} from "@zopb/contracts/team-protocol/agent-model-inputs-v1";
+import { AGENT_NEW_CHAT_CAPABILITY, AGENT_NEW_CHAT_ROUTES } from "@zopb/contracts/team-protocol/agent-new-chat-v1";
 import {
   AGENT_NOTIFICATION_LEVELS_CAPABILITY,
   AGENT_NOTIFICATION_LEVELS_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
+} from "@zopb/contracts/team-protocol/agent-notification-levels-v1";
 import {
   AGENT_PENDING_RUNTIME_CAPABILITY,
   AGENT_PENDING_RUNTIME_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-pending-runtime-v1";
+} from "@zopb/contracts/team-protocol/agent-pending-runtime-v1";
 import {
   AGENT_PLAN_CARD_CAPABILITY,
   AGENT_PLAN_CARD_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-plan-card-v1";
+} from "@zopb/contracts/team-protocol/agent-plan-card-v1";
 import {
   AGENT_QUEUE_TASK_CAPABILITY,
   AGENT_QUEUE_TASK_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-queue-task-v1";
-import { AGENT_SPEED_CAPABILITY, AGENT_SPEED_ROUTES } from "@openbot/contracts/team-protocol/agent-speed-v1";
+} from "@zopb/contracts/team-protocol/agent-queue-task-v1";
+import { AGENT_SPEED_CAPABILITY, AGENT_SPEED_ROUTES } from "@zopb/contracts/team-protocol/agent-speed-v1";
 import {
   AGENT_TASK_LIMIT_CAPABILITY,
   AGENT_TASK_LIMIT_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-task-limit-v1";
-import { AGENT_TASKS_CAPABILITY, AGENT_TASKS_ROUTES } from "@openbot/contracts/team-protocol/agent-tasks-v1";
+} from "@zopb/contracts/team-protocol/agent-task-limit-v1";
+import { AGENT_TASKS_CAPABILITY, AGENT_TASKS_ROUTES } from "@zopb/contracts/team-protocol/agent-tasks-v1";
 import {
   AGENT_THREAD_FILES_CAPABILITY,
   AGENT_THREAD_FILES_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-thread-files-v1";
+} from "@zopb/contracts/team-protocol/agent-thread-files-v1";
 import {
   AGENT_THREAD_PAGES_CAPABILITY,
   AGENT_THREAD_PAGES_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-thread-pages-v1";
+} from "@zopb/contracts/team-protocol/agent-thread-pages-v1";
 import {
   AGENT_THREAD_QUEUE_CAPABILITY,
   AGENT_THREAD_QUEUE_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-thread-queue-v1";
+} from "@zopb/contracts/team-protocol/agent-thread-queue-v1";
 import {
   AGENT_THREAD_REPLIES_CAPABILITY,
   AGENT_THREAD_REPLIES_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-thread-replies-v1";
+} from "@zopb/contracts/team-protocol/agent-thread-replies-v1";
 import {
   AGENT_THREAD_REQUESTS_CAPABILITY,
   AGENT_THREAD_REQUESTS_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-thread-requests-v1";
-import { AGENT_THREADS_CAPABILITY, AGENT_THREADS_ROUTES } from "@openbot/contracts/team-protocol/agent-threads-v1";
+} from "@zopb/contracts/team-protocol/agent-thread-requests-v1";
+import { AGENT_THREADS_CAPABILITY, AGENT_THREADS_ROUTES } from "@zopb/contracts/team-protocol/agent-threads-v1";
 import {
   AGENT_USAGE_LIMIT_CAPABILITY,
   AGENT_USAGE_LIMIT_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-usage-limit-v1";
-import { AGENT_VOICES_CAPABILITY, AGENT_VOICES_ROUTES } from "@openbot/contracts/team-protocol/agent-voices-v1";
+} from "@zopb/contracts/team-protocol/agent-usage-limit-v1";
+import { AGENT_VOICES_CAPABILITY, AGENT_VOICES_ROUTES } from "@zopb/contracts/team-protocol/agent-voices-v1";
 import {
   AGENT_WAITS_CAPABILITY,
   AGENT_WAITS_REQUEST_TEXT_LIMIT,
   AGENT_WAITS_ROUTES,
-} from "@openbot/contracts/team-protocol/agent-waits-v1";
-import { ANTIGRAVITY_CODE_SIGN_IN_CAPABILITY } from "@openbot/contracts/team-protocol/antigravity-code-sign-in-v1";
-import { ATTACHMENT_PREVIEW_CAPABILITY } from "@openbot/contracts/team-protocol/attachment-preview-v1";
+} from "@zopb/contracts/team-protocol/agent-waits-v1";
+import { ANTIGRAVITY_CODE_SIGN_IN_CAPABILITY } from "@zopb/contracts/team-protocol/antigravity-code-sign-in-v1";
+import { ATTACHMENT_PREVIEW_CAPABILITY } from "@zopb/contracts/team-protocol/attachment-preview-v1";
 import {
   ATTACHMENT_RANGE_MAX_BYTES,
   ATTACHMENT_RANGES_CAPABILITY,
   attachmentRangePath,
-} from "@openbot/contracts/team-protocol/attachment-ranges-v1";
+} from "@zopb/contracts/team-protocol/attachment-ranges-v1";
 import {
   ATTENTION_QUEUE_CAPABILITY,
   ATTENTION_QUEUE_ROUTES,
   decodeAttentionQueueResponse,
-} from "@openbot/contracts/team-protocol/attention-queue-v1";
+} from "@zopb/contracts/team-protocol/attention-queue-v1";
 import {
   BACKGROUND_PROCESS_COMMAND_LIMIT,
   BACKGROUND_PROCESSES_CAPABILITY,
   BACKGROUND_PROCESSES_ROUTES,
-} from "@openbot/contracts/team-protocol/background-processes-v1";
+} from "@zopb/contracts/team-protocol/background-processes-v1";
 import {
   BITWARDEN_CONNECTOR_CAPABILITY,
   BITWARDEN_CONNECTOR_ROUTES,
-} from "@openbot/contracts/team-protocol/bitwarden-connector-v1";
+} from "@zopb/contracts/team-protocol/bitwarden-connector-v1";
 import {
   BROWSER_ELEMENT_NOTES_CAPABILITY,
   BROWSER_ELEMENT_NOTES_ROUTES,
-} from "@openbot/contracts/team-protocol/browser-element-notes-v1";
+} from "@zopb/contracts/team-protocol/browser-element-notes-v1";
 import {
   BROWSER_HTTP_SIGN_IN_CAPABILITY,
   BROWSER_HTTP_SIGN_IN_ROUTES,
-} from "@openbot/contracts/team-protocol/browser-http-sign-in-v1";
+} from "@zopb/contracts/team-protocol/browser-http-sign-in-v1";
 import {
   BROWSER_PERMISSIONS_CAPABILITY,
   BROWSER_PERMISSIONS_ROUTES,
-} from "@openbot/contracts/team-protocol/browser-permissions-v1";
+} from "@zopb/contracts/team-protocol/browser-permissions-v1";
 import {
   BROWSER_PROFILES_CAPABILITY,
   BROWSER_PROFILES_ROUTES,
-} from "@openbot/contracts/team-protocol/browser-profiles-v1";
+} from "@zopb/contracts/team-protocol/browser-profiles-v1";
 import {
   BROWSER_SECRET_VAULT_CAPABILITY,
   BROWSER_SECRET_VAULT_ROUTES,
-} from "@openbot/contracts/team-protocol/browser-secret-vault-v1";
+} from "@zopb/contracts/team-protocol/browser-secret-vault-v1";
 import {
   BROWSER_SIGN_IN_STORAGE_CAPABILITY,
   BROWSER_SIGN_IN_STORAGE_ROUTES,
   decodeBrowserSignInStorageResult,
-} from "@openbot/contracts/team-protocol/browser-sign-in-storage-v1";
+} from "@zopb/contracts/team-protocol/browser-sign-in-storage-v1";
 import {
   BROWSER_TEACH_CAPABILITY,
   BROWSER_TEACH_ROUTES,
   decodeBrowserTeachSteps,
-} from "@openbot/contracts/team-protocol/browser-teach-v1";
+} from "@zopb/contracts/team-protocol/browser-teach-v1";
 import {
   BROWSING_MEMORY_CAPABILITY,
   BROWSING_MEMORY_ROUTES,
-} from "@openbot/contracts/team-protocol/browsing-memory-v1";
+} from "@zopb/contracts/team-protocol/browsing-memory-v1";
 import {
   CACHE_EXPIRY_COMPACTION_CAPABILITY,
   CACHE_EXPIRY_COMPACTION_CODECS,
   CACHE_EXPIRY_COMPACTION_ROUTES,
-} from "@openbot/contracts/team-protocol/cache-expiry-compaction-v1";
+} from "@zopb/contracts/team-protocol/cache-expiry-compaction-v1";
 import {
   CHANNEL_COMPACT_AVAILABILITY_CAPABILITY,
   CHANNEL_COMPACT_AVAILABILITY_ROUTE,
   decodeChannelCompactAvailability,
-} from "@openbot/contracts/team-protocol/channel-compact-availability-v1";
+} from "@zopb/contracts/team-protocol/channel-compact-availability-v1";
 import {
   CHANNEL_FOLDERS_CAPABILITY,
   CHANNEL_FOLDERS_ROUTES,
-} from "@openbot/contracts/team-protocol/channel-folders-v1";
+} from "@zopb/contracts/team-protocol/channel-folders-v1";
 import {
   CHANNEL_PICTURE_CAPABILITY,
   CHANNEL_PICTURE_ROUTES,
-} from "@openbot/contracts/team-protocol/channel-picture-v1";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { CHAT_COLORS_CAPABILITY, CHAT_COLORS_ROUTES } from "@openbot/contracts/team-protocol/chat-colors-v1";
-import { CHAT_HISTORY_CAPABILITY, CHAT_HISTORY_ROUTES } from "@openbot/contracts/team-protocol/chat-history-v1";
+} from "@zopb/contracts/team-protocol/channel-picture-v1";
+import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
+import { CHAT_COLORS_CAPABILITY, CHAT_COLORS_ROUTES } from "@zopb/contracts/team-protocol/chat-colors-v1";
+import { CHAT_HISTORY_CAPABILITY, CHAT_HISTORY_ROUTES } from "@zopb/contracts/team-protocol/chat-history-v1";
 import {
   CLAUDE_COMPACT_WINDOW_CAPABILITY,
   CLAUDE_COMPACT_WINDOW_CODECS,
   CLAUDE_COMPACT_WINDOW_ROUTES,
-} from "@openbot/contracts/team-protocol/claude-compact-window-v1";
+} from "@zopb/contracts/team-protocol/claude-compact-window-v1";
 import {
   CLAUDE_USER_SETUP_CAPABILITY,
   CLAUDE_USER_SETUP_CODECS,
   CLAUDE_USER_SETUP_ROUTES,
-} from "@openbot/contracts/team-protocol/claude-user-setup-v1";
+} from "@zopb/contracts/team-protocol/claude-user-setup-v1";
 import {
   CLIENT_BROWSER_CAPABILITY,
   CLIENT_BROWSER_ROUTES,
   type ClientBrowserCommandEvent,
   clientBrowserCommandEvent,
-} from "@openbot/contracts/team-protocol/client-browser-v1";
-import { TEAM_CLIENT_KIND_HEADER, type TeamClientUseKind } from "@openbot/contracts/team-protocol/client-kind-v1";
-import { CODEX_API_KEY_CAPABILITY } from "@openbot/contracts/team-protocol/codex-api-key-v1";
+} from "@zopb/contracts/team-protocol/client-browser-v1";
+import { TEAM_CLIENT_KIND_HEADER, type TeamClientUseKind } from "@zopb/contracts/team-protocol/client-kind-v1";
+import { CODEX_API_KEY_CAPABILITY } from "@zopb/contracts/team-protocol/codex-api-key-v1";
 import {
   CONTEXT_COMPACT_CAPABILITY,
   CONTEXT_COMPACT_ROUTES,
   ContextCompactRefusedError,
-} from "@openbot/contracts/team-protocol/context-compact-v1";
-import { ContextResetBusyError } from "@openbot/contracts/team-protocol/context-reset-v1";
+} from "@zopb/contracts/team-protocol/context-compact-v1";
+import { ContextResetBusyError } from "@zopb/contracts/team-protocol/context-reset-v1";
 import {
   CONVERSATION_UNREAD_FROM_CAPABILITY,
   CONVERSATION_UNREAD_FROM_ROUTE,
-} from "@openbot/contracts/team-protocol/conversation-unread-from-v1";
+} from "@zopb/contracts/team-protocol/conversation-unread-from-v1";
 import {
   AGENT_HIDDEN_WORK_CAPABILITY,
   CHANNEL_PAGE_TASKS_CAPABILITY,
@@ -317,29 +317,29 @@ import {
   TEAM_USAGE_READ_FAILED_CAPABILITY,
   teamCapabilitiesForProtocol,
   teamCapabilityHeaders,
-} from "@openbot/contracts/team-protocol/current";
+} from "@zopb/contracts/team-protocol/current";
 import {
   CUSTOM_AGENTS_CAPABILITY,
   CUSTOM_AGENTS_CODECS,
   CUSTOM_AGENTS_ROUTES,
-} from "@openbot/contracts/team-protocol/custom-agents-v1";
+} from "@zopb/contracts/team-protocol/custom-agents-v1";
 import {
   CUSTOM_PROVIDER_EDIT_CAPABILITY,
   CUSTOM_PROVIDER_EDIT_CODECS,
   CUSTOM_PROVIDER_EDIT_ROUTES,
-} from "@openbot/contracts/team-protocol/custom-provider-edit-v1";
+} from "@zopb/contracts/team-protocol/custom-provider-edit-v1";
 import {
   CUSTOM_PROVIDER_HARNESS_CHOICE_CAPABILITY,
   CUSTOM_PROVIDER_HARNESS_CHOICE_CODECS,
   CUSTOM_PROVIDER_HARNESS_CHOICE_ROUTES,
-} from "@openbot/contracts/team-protocol/custom-provider-harness-choice-v1";
+} from "@zopb/contracts/team-protocol/custom-provider-harness-choice-v1";
 import {
   CUSTOM_PROVIDER_HARNESS_CAPABILITY,
   CUSTOM_PROVIDER_HARNESS_CODECS,
   CUSTOM_PROVIDER_HARNESS_ROUTES,
-} from "@openbot/contracts/team-protocol/custom-provider-harness-v1";
-import { DASHBOARD_CAPABILITY, DASHBOARD_ROUTES } from "@openbot/contracts/team-protocol/dashboard-v1";
-import { EMAIL_DRAFTS_CAPABILITY, EMAIL_DRAFTS_ROUTES } from "@openbot/contracts/team-protocol/email-drafts-v1";
+} from "@zopb/contracts/team-protocol/custom-provider-harness-v1";
+import { DASHBOARD_CAPABILITY, DASHBOARD_ROUTES } from "@zopb/contracts/team-protocol/dashboard-v1";
+import { EMAIL_DRAFTS_CAPABILITY, EMAIL_DRAFTS_ROUTES } from "@zopb/contracts/team-protocol/email-drafts-v1";
 import {
   EMAIL_CAPABILITY,
   EMAIL_DOMAIN_RULES_CAPABILITY,
@@ -352,299 +352,299 @@ import {
   EMAIL_SYNC_CAPABILITY,
   EMAIL_TEMPLATE_ROUTES,
   EMAIL_TEMPLATES_CAPABILITY,
-} from "@openbot/contracts/team-protocol/email-v1";
+} from "@zopb/contracts/team-protocol/email-v1";
 import {
   decodeFeedbackWithdrawResult,
   FEEDBACK_WITHDRAW_CAPABILITY,
   FEEDBACK_WITHDRAW_ROUTES,
-} from "@openbot/contracts/team-protocol/feedback-withdraw-v1";
-import { GITHUB_SKILLS_CAPABILITY, GITHUB_SKILLS_ROUTES } from "@openbot/contracts/team-protocol/github-skills-v1";
-import { HERMES_IMPORT_CAPABILITY, HERMES_IMPORT_ROUTES } from "@openbot/contracts/team-protocol/hermes-import-v1";
+} from "@zopb/contracts/team-protocol/feedback-withdraw-v1";
+import { GITHUB_SKILLS_CAPABILITY, GITHUB_SKILLS_ROUTES } from "@zopb/contracts/team-protocol/github-skills-v1";
+import { HERMES_IMPORT_CAPABILITY, HERMES_IMPORT_ROUTES } from "@zopb/contracts/team-protocol/hermes-import-v1";
 import {
   HOST_AGENT_LIMIT_CAPABILITY,
   HOST_AGENT_LIMIT_ROUTES,
-} from "@openbot/contracts/team-protocol/host-agent-limit-v1";
+} from "@zopb/contracts/team-protocol/host-agent-limit-v1";
 import {
   HOST_APPEARANCE_CAPABILITY,
   HOST_APPEARANCE_EVENT,
   HOST_APPEARANCE_ROUTES,
   type ServerAppearance,
   serverAppearanceOrNull,
-} from "@openbot/contracts/team-protocol/host-appearance-v1";
+} from "@zopb/contracts/team-protocol/host-appearance-v1";
 import {
   HOST_KEY_ROTATION_CAPABILITY,
   HOST_KEY_ROTATION_ROUTES,
-} from "@openbot/contracts/team-protocol/host-key-rotation-v1";
-import { HOST_RESTART_CAPABILITY, HOST_RESTART_ROUTES } from "@openbot/contracts/team-protocol/host-restart-v1";
+} from "@zopb/contracts/team-protocol/host-key-rotation-v1";
+import { HOST_RESTART_CAPABILITY, HOST_RESTART_ROUTES } from "@zopb/contracts/team-protocol/host-restart-v1";
 import {
   HOST_SIGNAL_HOME_CAPABILITY,
   HOST_SIGNAL_HOME_ROUTES,
-} from "@openbot/contracts/team-protocol/host-signal-home-v1";
-import { HOST_TURN_LIMITS_EVENTS_CAPABILITY } from "@openbot/contracts/team-protocol/host-turn-limits-events-v1";
+} from "@zopb/contracts/team-protocol/host-signal-home-v1";
+import { HOST_TURN_LIMITS_EVENTS_CAPABILITY } from "@zopb/contracts/team-protocol/host-turn-limits-events-v1";
 import {
   HOST_TURN_LIMITS_CAPABILITY,
   HOST_TURN_LIMITS_ROUTES,
-} from "@openbot/contracts/team-protocol/host-turn-limits-v1";
+} from "@zopb/contracts/team-protocol/host-turn-limits-v1";
 import {
   HOST_VOICE_MODEL_CAPABILITY,
   HOST_VOICE_MODEL_ROUTES,
-} from "@openbot/contracts/team-protocol/host-voice-model-v1";
-import { teamHttpCodec } from "@openbot/contracts/team-protocol/http-codecs";
+} from "@zopb/contracts/team-protocol/host-voice-model-v1";
+import { teamHttpCodec } from "@zopb/contracts/team-protocol/http-codecs";
 import {
   INSTANCE_TRANSFER_CHUNK_BYTES,
   INSTANCE_TRANSFER_CHUNKS_CAPABILITY,
   INSTANCE_TRANSFER_CHUNKS_ROUTES,
-} from "@openbot/contracts/team-protocol/instance-transfer-chunks-v1";
+} from "@zopb/contracts/team-protocol/instance-transfer-chunks-v1";
 import {
   INSTANCE_TRANSFER_FULL_COPY_CAPABILITY,
   INSTANCE_TRANSFER_FULL_COPY_ROUTES,
-} from "@openbot/contracts/team-protocol/instance-transfer-full-copy-v1";
+} from "@zopb/contracts/team-protocol/instance-transfer-full-copy-v1";
 import {
   INSTANCE_TRANSFER_CAPABILITY,
   INSTANCE_TRANSFER_ROUTES,
-} from "@openbot/contracts/team-protocol/instance-transfer-v1";
-import { LARGE_AGENT_LISTS_CAPABILITY } from "@openbot/contracts/team-protocol/large-agent-lists-v1";
-import { LIBRARY_FOLDERS_EVENTS_CAPABILITY } from "@openbot/contracts/team-protocol/library-folders-events-v1";
+} from "@zopb/contracts/team-protocol/instance-transfer-v1";
+import { LARGE_AGENT_LISTS_CAPABILITY } from "@zopb/contracts/team-protocol/large-agent-lists-v1";
+import { LIBRARY_FOLDERS_EVENTS_CAPABILITY } from "@zopb/contracts/team-protocol/library-folders-events-v1";
 import {
   LIBRARY_FOLDERS_CAPABILITY,
   LIBRARY_FOLDERS_ROUTES,
-} from "@openbot/contracts/team-protocol/library-folders-v1";
+} from "@zopb/contracts/team-protocol/library-folders-v1";
 import {
   decodeLiveVoiceAccount,
   LIVE_VOICE_ACCOUNT_CAPABILITY,
   LIVE_VOICE_ACCOUNT_ROUTES,
-} from "@openbot/contracts/team-protocol/live-voice-account-v1";
+} from "@zopb/contracts/team-protocol/live-voice-account-v1";
 import {
   LIVE_VOICE_CAPABILITY,
   LIVE_VOICE_ROUTES,
   type LiveVoiceEvent,
   liveVoiceEvent,
-} from "@openbot/contracts/team-protocol/live-voice-v1";
-import { LOCAL_SERVERS_CAPABILITY, LOCAL_SERVERS_ROUTES } from "@openbot/contracts/team-protocol/local-servers-v1";
-import { MAC_APPS_LIMIT_CAPABILITY } from "@openbot/contracts/team-protocol/mac-apps-limit-v1";
+} from "@zopb/contracts/team-protocol/live-voice-v1";
+import { LOCAL_SERVERS_CAPABILITY, LOCAL_SERVERS_ROUTES } from "@zopb/contracts/team-protocol/local-servers-v1";
+import { MAC_APPS_LIMIT_CAPABILITY } from "@zopb/contracts/team-protocol/mac-apps-limit-v1";
 import {
   MACHINE_RESOURCES_CAPABILITY,
   MACHINE_RESOURCES_ROUTES,
   type MachineAlertEvent,
   machineAlertEvent,
-} from "@openbot/contracts/team-protocol/machine-resources-v1";
+} from "@zopb/contracts/team-protocol/machine-resources-v1";
 import {
   decodeCreditsHoldResponse,
   decodeMediaApprovalReadResponse,
   MEDIA_APPROVAL_CHOICE_CAPABILITY,
   MEDIA_APPROVAL_CHOICE_CODECS,
   MEDIA_APPROVAL_CHOICE_ROUTES,
-} from "@openbot/contracts/team-protocol/media-approval-choice-v1";
+} from "@zopb/contracts/team-protocol/media-approval-choice-v1";
 import {
   MEDIA_APPROVAL_CREDITS_CAPABILITY,
   MEDIA_APPROVAL_CREDITS_CODECS,
   MEDIA_APPROVAL_CREDITS_ROUTES,
-} from "@openbot/contracts/team-protocol/media-approval-credits-v1";
-import { MEMORY_REVIEW_CAPABILITY, MEMORY_REVIEW_ROUTES } from "@openbot/contracts/team-protocol/memory-review-v1";
-import { MESSAGE_DELETE_CAPABILITY, MESSAGE_DELETE_ROUTES } from "@openbot/contracts/team-protocol/message-delete-v1";
-import { MESSAGE_PINS_CAPABILITY, MESSAGE_PINS_ROUTES } from "@openbot/contracts/team-protocol/message-pins-v1";
-import { MISTRAL_CODE_SIGN_IN_CAPABILITY } from "@openbot/contracts/team-protocol/mistral-code-sign-in-v1";
-import { MODEL_STEERING_CAPABILITY, MODEL_STEERING_ROUTES } from "@openbot/contracts/team-protocol/model-steering-v1";
-import { MODEL_SWITCH_ERROR_CAPABILITY } from "@openbot/contracts/team-protocol/model-switch-error-v1";
+} from "@zopb/contracts/team-protocol/media-approval-credits-v1";
+import { MEMORY_REVIEW_CAPABILITY, MEMORY_REVIEW_ROUTES } from "@zopb/contracts/team-protocol/memory-review-v1";
+import { MESSAGE_DELETE_CAPABILITY, MESSAGE_DELETE_ROUTES } from "@zopb/contracts/team-protocol/message-delete-v1";
+import { MESSAGE_PINS_CAPABILITY, MESSAGE_PINS_ROUTES } from "@zopb/contracts/team-protocol/message-pins-v1";
+import { MISTRAL_CODE_SIGN_IN_CAPABILITY } from "@zopb/contracts/team-protocol/mistral-code-sign-in-v1";
+import { MODEL_STEERING_CAPABILITY, MODEL_STEERING_ROUTES } from "@zopb/contracts/team-protocol/model-steering-v1";
+import { MODEL_SWITCH_ERROR_CAPABILITY } from "@zopb/contracts/team-protocol/model-switch-error-v1";
 import {
   MODEL_VISIBILITY_KEPT_CAPABILITY,
   MODEL_VISIBILITY_KEPT_ROUTES,
-} from "@openbot/contracts/team-protocol/model-visibility-kept-v1";
+} from "@zopb/contracts/team-protocol/model-visibility-kept-v1";
 import {
   MODEL_VISIBILITY_CAPABILITY,
   MODEL_VISIBILITY_ROUTES,
-} from "@openbot/contracts/team-protocol/model-visibility-v1";
-import { NEAR_WALLET_CAPABILITY, NEAR_WALLET_ROUTES } from "@openbot/contracts/team-protocol/near-wallet-v1";
+} from "@zopb/contracts/team-protocol/model-visibility-v1";
+import { NEAR_WALLET_CAPABILITY, NEAR_WALLET_ROUTES } from "@zopb/contracts/team-protocol/near-wallet-v1";
 import {
   NOTIFICATION_RULES_CAPABILITY,
   NOTIFICATION_RULES_ROUTES,
-} from "@openbot/contracts/team-protocol/notification-rules-v1";
-import { OPENBOT_CREDITS_EVENTS_CAPABILITY } from "@openbot/contracts/team-protocol/openbot-credits-events-v1";
-import { optionalRouteCodec } from "@openbot/contracts/team-protocol/optional-routes";
+} from "@zopb/contracts/team-protocol/notification-rules-v1";
+import { ZOPB_CREDITS_EVENTS_CAPABILITY } from "@zopb/contracts/team-protocol/zopb-credits-events-v1";
+import { optionalRouteCodec } from "@zopb/contracts/team-protocol/optional-routes";
 import {
   PASSWORD_MANAGERS_CAPABILITY,
   PASSWORD_MANAGERS_CODECS,
   PASSWORD_MANAGERS_ROUTES,
-} from "@openbot/contracts/team-protocol/password-managers-v1";
+} from "@zopb/contracts/team-protocol/password-managers-v1";
 import {
   PENDING_APPROVAL_CAPABILITY,
   PENDING_APPROVAL_ROUTES,
-} from "@openbot/contracts/team-protocol/pending-approval-v1";
+} from "@zopb/contracts/team-protocol/pending-approval-v1";
 import {
   PENDING_PROMPTS_CAPABILITY,
   PENDING_PROMPTS_ROUTES,
-} from "@openbot/contracts/team-protocol/pending-prompts-v1";
-import { PHONE_FEEDBACK_CAPABILITY, PHONE_FEEDBACK_ROUTES } from "@openbot/contracts/team-protocol/phone-feedback-v1";
+} from "@zopb/contracts/team-protocol/pending-prompts-v1";
+import { PHONE_FEEDBACK_CAPABILITY, PHONE_FEEDBACK_ROUTES } from "@zopb/contracts/team-protocol/phone-feedback-v1";
 import {
   PROMPT_CACHE_TTL_CAPABILITY,
   PROMPT_CACHE_TTL_PI_CAPABILITY,
-} from "@openbot/contracts/team-protocol/prompt-cache-ttl-v1";
+} from "@zopb/contracts/team-protocol/prompt-cache-ttl-v1";
 import {
   addPromptQuestionDetails,
   TEAM_PROMPT_DETAIL_CAPABILITY,
   withPromptQuestionDetails,
-} from "@openbot/contracts/team-protocol/prompt-detail-v1";
+} from "@zopb/contracts/team-protocol/prompt-detail-v1";
 import {
   PROVIDER_ACCOUNT_CODE_CAPABILITY,
   PROVIDER_ACCOUNT_CODE_ROUTES,
-} from "@openbot/contracts/team-protocol/provider-account-code-v1";
+} from "@zopb/contracts/team-protocol/provider-account-code-v1";
 import {
   PROVIDER_ACCOUNT_API_KEYS_CAPABILITY,
   PROVIDER_ACCOUNT_KEYS_CAPABILITY,
   PROVIDER_ACCOUNT_KEYS_ROUTES,
-} from "@openbot/contracts/team-protocol/provider-account-keys-v1";
+} from "@zopb/contracts/team-protocol/provider-account-keys-v1";
 import {
   PROVIDER_ACCOUNT_MODELS_CAPABILITY,
   PROVIDER_ACCOUNT_MODELS_ROUTES,
-} from "@openbot/contracts/team-protocol/provider-account-models-v1";
+} from "@zopb/contracts/team-protocol/provider-account-models-v1";
 import {
   decodeProviderAccountPoolStrategies,
   PROVIDER_ACCOUNT_POOL_STRATEGY_CAPABILITY,
   PROVIDER_ACCOUNT_POOL_STRATEGY_ROUTES,
-} from "@openbot/contracts/team-protocol/provider-account-pool-strategy-v1";
+} from "@zopb/contracts/team-protocol/provider-account-pool-strategy-v1";
 import {
   PROVIDER_ACCOUNT_POOL_CAPABILITY,
   PROVIDER_ACCOUNT_POOL_ROUTES,
-} from "@openbot/contracts/team-protocol/provider-account-pool-v1";
+} from "@zopb/contracts/team-protocol/provider-account-pool-v1";
 import {
   PROVIDER_ACCOUNTS_CAPABILITY,
   PROVIDER_ACCOUNTS_CODECS,
   PROVIDER_ACCOUNTS_ROUTES,
-} from "@openbot/contracts/team-protocol/provider-accounts-v1";
+} from "@zopb/contracts/team-protocol/provider-accounts-v1";
 import {
   PROVIDER_DEFAULT_CAPABILITY,
   PROVIDER_DEFAULT_ROUTES,
-} from "@openbot/contracts/team-protocol/provider-default-v1";
+} from "@zopb/contracts/team-protocol/provider-default-v1";
 import {
   PROVIDER_DETECTION_CAPABILITY,
   PROVIDER_DETECTION_ROUTES,
-} from "@openbot/contracts/team-protocol/provider-detection-v1";
+} from "@zopb/contracts/team-protocol/provider-detection-v1";
 import {
   PROVIDER_ENVIRONMENT_CAPABILITY,
   PROVIDER_ENVIRONMENT_CODECS,
   PROVIDER_ENVIRONMENT_ROUTES,
-} from "@openbot/contracts/team-protocol/provider-environment-v1";
+} from "@zopb/contracts/team-protocol/provider-environment-v1";
 import {
   PROVIDER_MODEL_SOURCE_CAPABILITY,
   PROVIDER_MODEL_SOURCE_ROUTES,
-} from "@openbot/contracts/team-protocol/provider-model-source-v1";
+} from "@zopb/contracts/team-protocol/provider-model-source-v1";
 import {
   PROVIDER_USAGE_RESET_CAPABILITY,
   PROVIDER_USAGE_RESET_ROUTES,
-} from "@openbot/contracts/team-protocol/provider-usage-reset-v1";
+} from "@zopb/contracts/team-protocol/provider-usage-reset-v1";
 import {
   PROVIDER_USE_CAPABILITY,
   PROVIDER_USE_CODECS,
   PROVIDER_USE_ROUTES,
-} from "@openbot/contracts/team-protocol/provider-use-v1";
-import { PROVIDERS_ADMIN_CAPABILITY, PROVIDERS_ADMIN_ROUTES } from "@openbot/contracts/team-protocol/providers-v1";
-import { PROVIDERS_V5_CAPABILITY, PROVIDERS_V5_ROUTES } from "@openbot/contracts/team-protocol/providers-v5";
-import { PROVIDERS_V8_CAPABILITY, PROVIDERS_V8_ROUTES } from "@openbot/contracts/team-protocol/providers-v8";
-import { QueueEditRejectedError, TEAM_QUEUE_EDIT_CAPABILITY } from "@openbot/contracts/team-protocol/queue-edit-v1";
-import { QUEUE_HOLD_CAPABILITY, QUEUE_HOLD_SIGN_IN_CAPABILITY } from "@openbot/contracts/team-protocol/queue-hold-v1";
+} from "@zopb/contracts/team-protocol/provider-use-v1";
+import { PROVIDERS_ADMIN_CAPABILITY, PROVIDERS_ADMIN_ROUTES } from "@zopb/contracts/team-protocol/providers-v1";
+import { PROVIDERS_V5_CAPABILITY, PROVIDERS_V5_ROUTES } from "@zopb/contracts/team-protocol/providers-v5";
+import { PROVIDERS_V8_CAPABILITY, PROVIDERS_V8_ROUTES } from "@zopb/contracts/team-protocol/providers-v8";
+import { QueueEditRejectedError, TEAM_QUEUE_EDIT_CAPABILITY } from "@zopb/contracts/team-protocol/queue-edit-v1";
+import { QUEUE_HOLD_CAPABILITY, QUEUE_HOLD_SIGN_IN_CAPABILITY } from "@zopb/contracts/team-protocol/queue-hold-v1";
 import {
   REMOTE_CHAT_CONTENT_CAPABILITY,
   REMOTE_CHAT_CONTENT_EVENT,
   REMOTE_CHAT_CONTENT_ROUTES,
-} from "@openbot/contracts/team-protocol/remote-chat-content-v1";
+} from "@zopb/contracts/team-protocol/remote-chat-content-v1";
 import {
   ROUTINE_PAUSE_REASONS_CAPABILITY,
   ROUTINE_PAUSE_REASONS_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-pause-reasons-v1";
-import { ROUTINE_QUIET_ANSWERS_CAPABILITY } from "@openbot/contracts/team-protocol/routine-quiet-answers-v1";
+} from "@zopb/contracts/team-protocol/routine-pause-reasons-v1";
+import { ROUTINE_QUIET_ANSWERS_CAPABILITY } from "@zopb/contracts/team-protocol/routine-quiet-answers-v1";
 import {
   ROUTINE_RESULTS_CAPABILITY,
   ROUTINE_RESULTS_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-results-v1";
-import { ROUTINE_RESULTS_WHATSAPP_CAPABILITY } from "@openbot/contracts/team-protocol/routine-results-whatsapp-v1";
+} from "@zopb/contracts/team-protocol/routine-results-v1";
+import { ROUTINE_RESULTS_WHATSAPP_CAPABILITY } from "@zopb/contracts/team-protocol/routine-results-whatsapp-v1";
 import {
   decodeRoutineRunCommandResponse,
   ROUTINE_RUN_COMMAND_CAPABILITY,
   ROUTINE_RUN_COMMAND_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-run-command-v1";
+} from "@zopb/contracts/team-protocol/routine-run-command-v1";
 import {
   ROUTINE_RUN_PLACE_CAPABILITY,
   ROUTINE_RUN_PLACE_ROUTES,
-} from "@openbot/contracts/team-protocol/routine-run-place-v1";
-import { ROUTINES_ONCE_CAPABILITY, ROUTINES_ONCE_ROUTES } from "@openbot/contracts/team-protocol/routines-once-v1";
-import { SETTING_LINK_MARKERS_CAPABILITY } from "@openbot/contracts/team-protocol/setting-link-markers-v1";
+} from "@zopb/contracts/team-protocol/routine-run-place-v1";
+import { ROUTINES_ONCE_CAPABILITY, ROUTINES_ONCE_ROUTES } from "@zopb/contracts/team-protocol/routines-once-v1";
+import { SETTING_LINK_MARKERS_CAPABILITY } from "@zopb/contracts/team-protocol/setting-link-markers-v1";
 import {
   SIDE_QUESTION_CAPABILITY,
   SIDE_QUESTION_ROUTES,
   SIDE_QUESTION_THREADS_CAPABILITY,
-} from "@openbot/contracts/team-protocol/side-question-v1";
-import { teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
-import { SIDEBAR_PINS_CAPABILITY, SIDEBAR_PINS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
-import { SKILL_LEARNING_CAPABILITY, SKILL_LEARNING_ROUTES } from "@openbot/contracts/team-protocol/skill-learning-v1";
-import { SKILL_LIBRARY_CAPABILITY, SKILL_LIBRARY_ROUTES } from "@openbot/contracts/team-protocol/skill-library-v1";
-import { SKILL_PROBLEMS_CAPABILITY } from "@openbot/contracts/team-protocol/skill-problems-v1";
-import { SKILLS_ADMIN_CAPABILITY, SKILLS_ADMIN_ROUTES } from "@openbot/contracts/team-protocol/skills-admin-v1";
-import { STORAGE_DISK_CAPABILITY, STORAGE_DISK_ROUTES } from "@openbot/contracts/team-protocol/storage-disk-v1";
+} from "@zopb/contracts/team-protocol/side-question-v1";
+import { teamSideRouteCodec } from "@zopb/contracts/team-protocol/side-routes";
+import { SIDEBAR_PINS_CAPABILITY, SIDEBAR_PINS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-pins-v1";
+import { SKILL_LEARNING_CAPABILITY, SKILL_LEARNING_ROUTES } from "@zopb/contracts/team-protocol/skill-learning-v1";
+import { SKILL_LIBRARY_CAPABILITY, SKILL_LIBRARY_ROUTES } from "@zopb/contracts/team-protocol/skill-library-v1";
+import { SKILL_PROBLEMS_CAPABILITY } from "@zopb/contracts/team-protocol/skill-problems-v1";
+import { SKILLS_ADMIN_CAPABILITY, SKILLS_ADMIN_ROUTES } from "@zopb/contracts/team-protocol/skills-admin-v1";
+import { STORAGE_DISK_CAPABILITY, STORAGE_DISK_ROUTES } from "@zopb/contracts/team-protocol/storage-disk-v1";
 import {
   STORAGE_USER_FILES_CAPABILITY,
   STORAGE_USER_FILES_ROUTES,
-} from "@openbot/contracts/team-protocol/storage-user-files-v1";
-import { STORAGE_ROUTES } from "@openbot/contracts/team-protocol/storage-v1";
+} from "@zopb/contracts/team-protocol/storage-user-files-v1";
+import { STORAGE_ROUTES } from "@zopb/contracts/team-protocol/storage-v1";
 import {
   THREAD_MESSAGE_SEARCH_CAPABILITY,
   THREAD_MESSAGE_SEARCH_ROUTES,
-} from "@openbot/contracts/team-protocol/thread-message-search-v1";
-import { UI_BLOCK_PREVIEW_EDIT_CAPABILITY } from "@openbot/contracts/team-protocol/ui-block-preview-edit-v1";
-import { USAGE_CREDITS_CAPABILITY, USAGE_CREDITS_ROUTES } from "@openbot/contracts/team-protocol/usage-credits-v1";
+} from "@zopb/contracts/team-protocol/thread-message-search-v1";
+import { UI_BLOCK_PREVIEW_EDIT_CAPABILITY } from "@zopb/contracts/team-protocol/ui-block-preview-edit-v1";
+import { USAGE_CREDITS_CAPABILITY, USAGE_CREDITS_ROUTES } from "@zopb/contracts/team-protocol/usage-credits-v1";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol/v1";
-import { decodeTeamProtocolV8CurrentHttpResponse } from "@openbot/contracts/team-protocol/v8-adapter";
+} from "@zopb/contracts/team-protocol/v1";
+import { decodeTeamProtocolV8CurrentHttpResponse } from "@zopb/contracts/team-protocol/v8-adapter";
 import {
   decodeTeamProtocolV8BaseCurrentEvent,
   encodeTeamProtocolV8BaseCurrentEvent,
-} from "@openbot/contracts/team-protocol/v8-base-adapter";
-import { TEAM_LONG_CAPABILITY_LISTS_CAPABILITY, TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
-import { encodeTeamProtocolV9WebRtcHttpRequest } from "@openbot/contracts/team-protocol/v9-webrtc-adapter";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { VAULT_IMPORT_CAPABILITY, VAULT_IMPORT_ROUTES } from "@openbot/contracts/team-protocol/vault-import-v1";
-import { VAULT_MEMBER_SAVE_CAPABILITY } from "@openbot/contracts/team-protocol/vault-member-save-v1";
-import { VAULT_CAPABILITY, VAULT_ROUTES } from "@openbot/contracts/team-protocol/vault-v1";
-import { VAULT_V2_CAPABILITY, VAULT_V2_ROUTES } from "@openbot/contracts/team-protocol/vault-v2";
-import { VAULT_V3_CAPABILITY, VAULT_V3_ROUTES } from "@openbot/contracts/team-protocol/vault-v3";
-import { VAULT_V4_CAPABILITY, VAULT_V4_ROUTES } from "@openbot/contracts/team-protocol/vault-v4";
+} from "@zopb/contracts/team-protocol/v8-base-adapter";
+import { TEAM_LONG_CAPABILITY_LISTS_CAPABILITY, TEAM_PROTOCOL_V9 } from "@zopb/contracts/team-protocol/v9";
+import { encodeTeamProtocolV9WebRtcHttpRequest } from "@zopb/contracts/team-protocol/v9-webrtc-adapter";
+import { TEAM_PROTOCOL_V10 } from "@zopb/contracts/team-protocol/v10";
+import { VAULT_IMPORT_CAPABILITY, VAULT_IMPORT_ROUTES } from "@zopb/contracts/team-protocol/vault-import-v1";
+import { VAULT_MEMBER_SAVE_CAPABILITY } from "@zopb/contracts/team-protocol/vault-member-save-v1";
+import { VAULT_CAPABILITY, VAULT_ROUTES } from "@zopb/contracts/team-protocol/vault-v1";
+import { VAULT_V2_CAPABILITY, VAULT_V2_ROUTES } from "@zopb/contracts/team-protocol/vault-v2";
+import { VAULT_V3_CAPABILITY, VAULT_V3_ROUTES } from "@zopb/contracts/team-protocol/vault-v3";
+import { VAULT_V4_CAPABILITY, VAULT_V4_ROUTES } from "@zopb/contracts/team-protocol/vault-v4";
 import {
   VOICE_TRANSCRIPTION_CAPABILITY,
   VOICE_TRANSCRIPTION_ROUTES,
-} from "@openbot/contracts/team-protocol/voice-transcription-v1";
+} from "@zopb/contracts/team-protocol/voice-transcription-v1";
 import {
   WEBHOOK_AGENT_SECRET_CAPABILITY,
   WEBHOOK_AGENT_SECRET_ROUTES,
-} from "@openbot/contracts/team-protocol/webhook-agent-secret-v1";
+} from "@zopb/contracts/team-protocol/webhook-agent-secret-v1";
 import {
   WHATSAPP_CONNECTOR_CAPABILITY,
   WHATSAPP_CONNECTOR_CODECS,
   WHATSAPP_CONNECTOR_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-connector-v1";
+} from "@zopb/contracts/team-protocol/whatsapp-connector-v1";
 import {
   WHATSAPP_READ_ONLY_CAPABILITY,
   WHATSAPP_READ_ONLY_CODECS,
   WHATSAPP_READ_ONLY_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-read-only-v1";
+} from "@zopb/contracts/team-protocol/whatsapp-read-only-v1";
 import {
   WHATSAPP_STATUS_REACTIONS_CAPABILITY,
   WHATSAPP_STATUS_REACTIONS_CODECS,
   WHATSAPP_STATUS_REACTIONS_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-status-reactions-v1";
+} from "@zopb/contracts/team-protocol/whatsapp-status-reactions-v1";
 import {
   WHATSAPP_WORKING_MESSAGE_CAPABILITY,
   WHATSAPP_WORKING_MESSAGE_CODECS,
   WHATSAPP_WORKING_MESSAGE_ROUTES,
-} from "@openbot/contracts/team-protocol/whatsapp-working-message-v1";
-import { WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY } from "@openbot/contracts/team-protocol/workspace-only-process-limit-v1";
-import { parseTwoStepKey, twoStepCode } from "@openbot/contracts/two-step-code";
-import { UI_CONFIRM_PREVIEW_ANSWER_ID } from "@openbot/contracts/ui-blocks";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
-import { planLimitRows } from "@openbot/team-client/plan-limits";
-import { RoutineInputError } from "@openbot/team-client/routine-schedule";
+} from "@zopb/contracts/team-protocol/whatsapp-working-message-v1";
+import { WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY } from "@zopb/contracts/team-protocol/workspace-only-process-limit-v1";
+import { parseTwoStepKey, twoStepCode } from "@zopb/contracts/two-step-code";
+import { UI_CONFIRM_PREVIEW_ANSWER_ID } from "@zopb/contracts/ui-blocks";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger } from "@zopb/logging";
+import { planLimitRows } from "@zopb/team-client/plan-limits";
+import { RoutineInputError } from "@zopb/team-client/routine-schedule";
 import { Effect } from "effect";
 import { strToU8, unzipSync, zipSync } from "fflate";
 import { runClientBrowserTool, withClientTabs } from "../src/backend/agent/client-browser-tools";
@@ -668,7 +668,7 @@ import { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } from "../src/backend/librar
 import { MailboxStore } from "../src/backend/mailbox-store";
 import { MessageDeleteRefused } from "../src/backend/message-delete";
 import { MessagePinRefused } from "../src/backend/message-pins";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { canConfineProcesses } from "../src/backend/process-confinement";
 import { RoutineResultError } from "../src/backend/routine-results/routine-results";
 import type { OwnedRoutineRecord } from "../src/backend/routine-store";
@@ -774,7 +774,7 @@ import { VaultStore } from "../src/main/vault-store";
 import { VoiceOperationError } from "../src/main/voice-model-service";
 import { emptyInstanceTransferService } from "./instance-transfer-e2e-fixture";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/team-api-routes-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/team-api-routes-e2e");
 const APP_VERSION = "0.43.0";
 const PROMPT_DETAIL_E2E_TEXT = "Run:\n```sh\necho hello\n```";
 const MIB = 1024 * 1024;
@@ -817,7 +817,7 @@ interface RecordedCall {
 }
 
 mkdirSync(OUT, { recursive: true });
-const root = mkdtempSync(join(tmpdir(), "openbot-team-api-routes-"));
+const root = mkdtempSync(join(tmpdir(), "zopb-team-api-routes-"));
 const agentDefaultsPath = join(root, "agent-defaults.json");
 const agentDefaultsPreferences = createAgentDefaultsPreferenceStore(agentDefaultsPath);
 const busyMessageModePreferences = new BusyMessageModePreferenceStore(join(root, "busy-message-mode.json"));
@@ -2251,7 +2251,7 @@ const fakeAgentTasks: TeamApiAgentTasks = {
           kind: "file",
           mimeType: "text/plain",
           previewKind: "text",
-          previewUrl: "openbot-attachment://attachment-thread",
+          previewUrl: "zopb-attachment://attachment-thread",
         },
       ],
     };
@@ -2567,7 +2567,7 @@ const BW_SESSION_KEY = ["bw", "e2e", "session"].join("-");
 const BW_LOGIN_PASSWORD = ["bw", "e2e", "login", "password"].join("-");
 const BW_SECRETS = [BW_CLIENT_SECRET, BW_MASTER_PASSWORD, BW_SESSION_KEY, BW_LOGIN_PASSWORD];
 const bitwardenData = join(root, "bitwarden-host");
-const bitwardenFile = join(root, "openbot-bitwarden-connector-v1.json");
+const bitwardenFile = join(root, "zopb-bitwarden-connector-v1.json");
 const bitwardenCalls: { args: string[]; env: Record<string, string> }[] = [];
 let bitwardenUnlockGate: { started: () => void; released: Promise<void> } | null = null;
 let bitwardenServerRefusesBackfill = false;
@@ -2627,7 +2627,7 @@ const fakeBitwardenCli: BitwardenCliRunner = async (_executable, args, env) => {
   };
   if (command === "sync") return "Syncing complete.";
   if (command === "list" && target === "folders")
-    return JSON.stringify([{ id: "shared", name: "Shared with OpenBot" }]);
+    return JSON.stringify([{ id: "shared", name: "Shared with Zopb" }]);
   if (command === "list" && target === "items") return JSON.stringify([item]);
   if (command === "get" && target === "item") return JSON.stringify(item);
   throw new Error(`Unexpected bw call: ${command}`);
@@ -2675,7 +2675,7 @@ const protonPassDriver: PasswordManagerDriver = {
             state: "connected",
             step: null,
             signInUrl: null,
-            vaultNames: ["Shared with OpenBot"],
+            vaultNames: ["Shared with Zopb"],
             loginCount: 0,
           })
         : setProtonPass({ state: "signing-in", step: "browser", signInUrl: PROTON_PASS_SIGN_IN });
@@ -2831,7 +2831,7 @@ const connectors: TeamApiConnectors = {
   },
   messaging: whatsappMessaging,
 };
-const vaultFile = join(root, "openbot-vault-v1.json");
+const vaultFile = join(root, "zopb-vault-v1.json");
 const vault = new VaultService({ store: new VaultStore(vaultFile, fakeCipher), canPersist: () => true });
 
 const NEAR_E2E_NONCE = "near-e2e-nonce-0123456789";
@@ -2890,7 +2890,7 @@ const nearWallet: TeamApiNearWallet = {
   checkBackup: unused("nearWallet.checkBackup"),
   disconnect: unused("nearWallet.disconnect"),
   signingPage: (returnTo) =>
-    nearSession ? { url: `https://nearintents.openbot.run/near/sign#${returnTo}`, nonce: NEAR_E2E_NONCE } : null,
+    nearSession ? { url: `https://nearintents.zopb.zeaz.dev/near/sign#${returnTo}`, nonce: NEAR_E2E_NONCE } : null,
   receiveSignature: (nonce) => {
     const resolve = nearSession;
     if (!resolve || nonce !== NEAR_E2E_NONCE) return false;
@@ -2979,7 +2979,7 @@ const liveVoice: TeamApiLiveVoice = {
       return Effect.fail(
         new AgentLifecycleFailed({
           operation: "startLiveVoice",
-          cause: new Error("EACCES: permission denied, mkdir '/tmp/openbot-live-voice'"),
+          cause: new Error("EACCES: permission denied, mkdir '/tmp/zopb-live-voice'"),
         }),
       );
     liveVoiceStarts += 1;
@@ -3161,7 +3161,7 @@ const emailService = createEmailService({
   },
   drafts: { read: () => Effect.succeed(null), discard: () => Effect.void },
 });
-const database = new OpenBotDatabase(join(root, "user-data"));
+const database = new ZopbDatabase(join(root, "user-data"));
 let server: TeamApiServer | null = null;
 let channelHost: TeamApiServer | null = null;
 let channelService: ChannelService | null = null;
@@ -3254,7 +3254,7 @@ try {
   const agentFolders = createAgentFolders({
     service: {
       listAgents: () => agents,
-      sharedRoot: join(root, "OpenBot", "Shared"),
+      sharedRoot: join(root, "Zopb", "Shared"),
       updateAgent: (input) =>
         Effect.sync(() => {
           record("updateAgentFolders", input);
@@ -3270,7 +3270,7 @@ try {
   const channelFolders = createChannelFolders({
     service: {
       listAgents: () => agents,
-      sharedRoot: join(root, "OpenBot", "Shared"),
+      sharedRoot: join(root, "Zopb", "Shared"),
       channels: {
         store: {
           get: (channelId) => {
@@ -3555,7 +3555,7 @@ try {
           record("automationRunCommand", input);
           if (input.agentId !== "agent-ada") throw new Error(sourceText("error.agent.automationOff"));
           if (input.routineId !== "routine-ada") throw new Error(sourceText("error.backend.routineGone"));
-          return `openbot-run ${input.agentId} ${input.routineId}`;
+          return `zopb-run ${input.agentId} ${input.routineId}`;
         },
       },
       providers: {
@@ -3881,7 +3881,7 @@ try {
         return accountUsers[ticket] ?? null;
       }),
     now: () => clock,
-    logger: createOpenBotLogger("team-api-e2e", (line) => logged.push(line)),
+    logger: createZopbLogger("team-api-e2e", (line) => logged.push(line)),
   });
   const port = await Effect.runPromise(server.start());
   const base = `http://127.0.0.1:${port}`;
@@ -4979,7 +4979,7 @@ try {
     const openTurnLimitsSocket = async (capabilities: string[]) => {
       const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
         TEAM_PROTOCOL_V1_WEBSOCKET,
-        `openbot-token.${bobToken}`,
+        `zopb-token.${bobToken}`,
       ]);
       const state = {
         declared: false,
@@ -4995,7 +4995,7 @@ try {
         const value = JSON.parse(String(message.data));
         if (isDynamicRecord(value) && value.type === "chat-colors-changed") state.declared = true;
         if (isDynamicRecord(value) && value.type === "host-turn-limits-changed") state.changed++;
-        if (isDynamicRecord(value) && value.type === "openbot-credits-changed") state.credits++;
+        if (isDynamicRecord(value) && value.type === "zopb-credits-changed") state.credits++;
         if (isDynamicRecord(value) && value.type === "email-sync-changed") state.emailSync++;
         if (isDynamicRecord(value) && value.type === "email-changed") state.email++;
         if (isDynamicRecord(value) && value.type === "email-templates-changed") state.emailTemplates++;
@@ -5048,9 +5048,9 @@ try {
       listening.ready && older.ready && heard && olderMarked && older.state.changed === 0,
       JSON.stringify({ listening: listening.state, older: older.state }),
     );
-    const creditsListening = await openTurnLimitsSocket([OPENBOT_CREDITS_EVENTS_CAPABILITY]);
+    const creditsListening = await openTurnLimitsSocket([ZOPB_CREDITS_EVENTS_CAPABILITY]);
     const creditsOlder = await openTurnLimitsSocket([]);
-    for (const listener of agentEventListeners) listener({ type: "openbot-credits-changed" });
+    for (const listener of agentEventListeners) listener({ type: "zopb-credits-changed" });
     const creditsHeard = await creditsListening.until(() => creditsListening.state.credits === 1);
     for (const listener of agentEventListeners) listener({ type: "library-folders-changed" });
     const creditsOlderMarked = await creditsOlder.until(() => creditsOlder.state.marked);
@@ -5935,7 +5935,7 @@ try {
     const openAgentListSocket = async (capabilities: string[], token = bobToken) => {
       const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
         TEAM_PROTOCOL_V1_WEBSOCKET,
-        `openbot-token.${token}`,
+        `zopb-token.${token}`,
       ]);
       const state: { declared: boolean; closeCode: number | null; largestAgentList: number } = {
         declared: false,
@@ -6250,7 +6250,7 @@ try {
     mkdirSync(join(projects, "app", "build"), { recursive: true });
     mkdirSync(join(projects, ".hidden"), { recursive: true });
     mkdirSync(join(root, "workspaces", "agent-ada"), { recursive: true });
-    mkdirSync(join(root, "OpenBot", "Shared"), { recursive: true });
+    mkdirSync(join(root, "Zopb", "Shared"), { recursive: true });
     writeFileSync(join(projects, "notes.txt"), "not a folder\n");
     const app = realpathSync(join(projects, "app"));
     const build = realpathSync(join(projects, "app", "build"));
@@ -7484,7 +7484,7 @@ try {
 
     const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
       TEAM_PROTOCOL_V1_WEBSOCKET,
-      `openbot-token.${bobToken}`,
+      `zopb-token.${bobToken}`,
     ]);
     const events: unknown[] = [];
     const waiters = new Set<() => void>();
@@ -7646,7 +7646,7 @@ try {
 
     const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
       TEAM_PROTOCOL_V1_WEBSOCKET,
-      `openbot-token.${bobToken}`,
+      `zopb-token.${bobToken}`,
     ]);
     const events: unknown[] = [];
     const waiters = new Set<() => void>();
@@ -7936,7 +7936,7 @@ try {
       ...v10,
     });
     check(
-      "an admin reads that OpenBot memory is on for an agent with no own value",
+      "an admin reads that Zopb memory is on for an agent with no own value",
       adminRead.status === 200 && isDeepStrictEqual(adminRead.body, { memory: true }),
       summary(adminRead),
     );
@@ -7946,7 +7946,7 @@ try {
       protocol: TEAM_PROTOCOL_V10,
     });
     check(
-      "the OpenBot memory routes without the capability get 400 agentSettingsUnsupported",
+      "the Zopb memory routes without the capability get 400 agentSettingsUnsupported",
       errorIs(unsupported, 400, sourceText("error.team.agentSettingsUnsupported")),
       summary(unsupported),
     );
@@ -7961,7 +7961,7 @@ try {
       ...v10,
     });
     check(
-      "a member cannot read or set OpenBot memory",
+      "a member cannot read or set Zopb memory",
       errorIs(memberRead, 403, sourceText("error.team.adminRequired")) &&
         errorIs(memberSet, 403, sourceText("error.team.adminRequired")) &&
         callsOf("updateAgent").length === writes,
@@ -7973,7 +7973,7 @@ try {
       ...v10,
     });
     check(
-      "the host refuses an OpenBot memory value that is not a boolean, and writes nothing",
+      "the host refuses an Zopb memory value that is not a boolean, and writes nothing",
       notBoolean.status === 400 && callsOf("updateAgent").length === writes,
       summary(notBoolean),
     );
@@ -7988,7 +7988,7 @@ try {
       ...v10,
     });
     check(
-      "an admin turns off OpenBot memory through the agent writer and reads it back",
+      "an admin turns off Zopb memory through the agent writer and reads it back",
       adminOff.status === 200 &&
         isDeepStrictEqual(adminOff.body, { memory: false }) &&
         isDeepStrictEqual(readOff.body, { memory: false }) &&
@@ -8006,7 +8006,7 @@ try {
       ...v10,
     });
     check(
-      "an admin turns OpenBot memory on again, and an unknown agent gets 404",
+      "an admin turns Zopb memory on again, and an unknown agent gets 404",
       adminOn.status === 200 &&
         isDeepStrictEqual(adminOn.body, { memory: true }) &&
         errorIs(missing, 404, sourceText("error.team.agentNotFound")),
@@ -8019,7 +8019,7 @@ try {
       ...v10,
     });
     check(
-      "the agent profile update refuses OpenBot memory and writes nothing",
+      "the agent profile update refuses Zopb memory and writes nothing",
       profilePatch.status === 400 &&
         callsOf("updateAgent").length === writes + 2 &&
         callsOf("updateAgentColor").length === colorWrites,
@@ -10456,7 +10456,7 @@ try {
 
     const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
       TEAM_PROTOCOL_V1_WEBSOCKET,
-      `openbot-token.${bobToken}`,
+      `zopb-token.${bobToken}`,
     ]);
     const seen: boolean[] = [];
     const waiters = new Set<() => void>();
@@ -11142,7 +11142,7 @@ try {
     const openLevelsSocket = async (token: string) => {
       const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
         TEAM_PROTOCOL_V1_WEBSOCKET,
-        `openbot-token.${token}`,
+        `zopb-token.${token}`,
       ]);
       const events: unknown[] = [];
       const waiters = new Set<() => void>();
@@ -11412,7 +11412,7 @@ try {
     const openRulesSocket = async (token: string) => {
       const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
         TEAM_PROTOCOL_V1_WEBSOCKET,
-        `openbot-token.${token}`,
+        `zopb-token.${token}`,
       ]);
       const events: Json[] = [];
       const levelEvents: Json[] = [];
@@ -11626,7 +11626,7 @@ try {
     const openPinsSocket = async (token: string) => {
       const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
         TEAM_PROTOCOL_V1_WEBSOCKET,
-        `openbot-token.${token}`,
+        `zopb-token.${token}`,
       ]);
       const events: unknown[] = [];
       const waiters = new Set<() => void>();
@@ -11711,7 +11711,7 @@ try {
     const openInvalidationSocket = async (token: string) => {
       const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
         TEAM_PROTOCOL_V1_WEBSOCKET,
-        `openbot-token.${token}`,
+        `zopb-token.${token}`,
       ]);
       const revisions: number[] = [];
       const waiters = new Set<() => void>();
@@ -12052,7 +12052,7 @@ try {
       capabilities: diskCapabilities,
     });
     check(
-      "the disk route ignores a path in the body and reads the disk of the OpenBot data",
+      "the disk route ignores a path in the body and reads the disk of the Zopb data",
       withBody.status === 200 && isDeepStrictEqual(withBody.body, expected) && callsOf("disk").length === 3,
       summary(withBody),
     );
@@ -12179,7 +12179,7 @@ try {
     const first = await firstAlert;
     const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
       TEAM_PROTOCOL_V1_WEBSOCKET,
-      `openbot-token.${adaToken}`,
+      `zopb-token.${adaToken}`,
     ]);
     await new Promise<void>((resolveOpen, reject) => {
       socket.addEventListener("open", () => resolveOpen(), { once: true });
@@ -13108,7 +13108,7 @@ try {
       list(field(compatibility.body, "capabilities")).includes(ROUTINE_RUN_COMMAND_CAPABILITY) &&
         !list(field(older.body, "capabilities")).includes(ROUTINE_RUN_COMMAND_CAPABILITY) &&
         owner.status === 200 &&
-        decodeRoutineRunCommandResponse(owner.body) === "openbot-run agent-ada routine-ada" &&
+        decodeRoutineRunCommandResponse(owner.body) === "zopb-run agent-ada routine-ada" &&
         errorIs(gone, 409, sourceText("error.backend.routineGone")) &&
         errorIs(off, 409, sourceText("error.agent.automationOff")),
       [summary(owner), summary(gone), summary(off)],
@@ -13169,7 +13169,7 @@ try {
       browser,
       channels: pictures,
       now: () => clock,
-      logger: createOpenBotLogger("team-api-e2e-channels", (line) => logged.push(line)),
+      logger: createZopbLogger("team-api-e2e-channels", (line) => logged.push(line)),
     });
     const at = `http://127.0.0.1:${await Effect.runPromise(channelHost.start())}`;
     const channelId = "channel-pictures";
@@ -14889,7 +14889,7 @@ try {
     check(
       "an admin connects with an access key; the key reaches the driver and no answer carries it",
       connected.state === "connected" &&
-        isDeepStrictEqual(connected.vaultNames, ["Shared with OpenBot"]) &&
+        isDeepStrictEqual(connected.vaultNames, ["Shared with Zopb"]) &&
         isDeepStrictEqual(callsOf("protonpass.connect").at(-1), ["key", true]) &&
         !connect.text.includes(PROTON_PASS_KEY) &&
         !after.text.includes(PROTON_PASS_KEY) &&
@@ -15353,7 +15353,7 @@ try {
       "a second owner action is refused while a signature waits, the page has a web return, and only the right nonce counts",
       errorIs(busy, 409, sourceText("error.connector.nearSigningBusy")) &&
         isDeepStrictEqual(webPage.body, {
-          page: { url: "https://nearintents.openbot.run/near/sign#web", nonce: NEAR_E2E_NONCE },
+          page: { url: "https://nearintents.zopb.zeaz.dev/near/sign#web", nonce: NEAR_E2E_NONCE },
         }) &&
         badReturn.status === 400 &&
         errorIs(memberSignature, 403, sourceText("error.team.adminRequired")) &&
@@ -16966,7 +16966,7 @@ try {
     const openVoiceSocket = async (token: string) => {
       const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
         TEAM_PROTOCOL_V1_WEBSOCKET,
-        `openbot-token.${token}`,
+        `zopb-token.${token}`,
       ]);
       const events: LiveVoiceEvent[] = [];
       const waiters = new Set<() => void>();
@@ -17443,9 +17443,9 @@ try {
     const asMember = { token: bobToken, capabilities: importCapabilities, protocol: TEAM_PROTOCOL_V9 };
     const exported = zipSync(
       {
-        "grok-export/openbot-import.json": strToU8(
+        "grok-export/zopb-import.json": strToU8(
           JSON.stringify({
-            format: "openbot-agent-import",
+            format: "zopb-agent-import",
             version: 1,
             source: { app: "grok-bot", exportedAt: "2026-11-09T10:00:00Z" },
             agents: [
@@ -17555,11 +17555,11 @@ try {
       [summary(again), summary(discarded), summary(applyClosed)],
     );
     const manyAgentsExport = zipSync({
-      "many/openbot-import.json": strToU8(
+      "many/zopb-import.json": strToU8(
         JSON.stringify({
-          format: "openbot-agent-import",
+          format: "zopb-agent-import",
           version: 1,
-          source: { app: "openbot", exportedAt: "2026-11-30T10:00:00Z" },
+          source: { app: "zopb", exportedAt: "2026-11-30T10:00:00Z" },
           agents: Array.from({ length: 101 }, (_, index) => ({
             key: `agent-${index}`,
             name: `Agent ${index}`,
@@ -17981,7 +17981,7 @@ try {
   const openEventSocket = async (scope: readonly string[] | null) => {
     const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
       TEAM_PROTOCOL_V1_WEBSOCKET,
-      `openbot-token.${bobToken}`,
+      `zopb-token.${bobToken}`,
     ]);
     const events: DynamicRecord[] = [];
     const waiters = new Set<() => void>();
@@ -19269,7 +19269,7 @@ try {
     const openChromeSocket = async (token: string, capabilities: string[]) => {
       const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
         TEAM_PROTOCOL_V1_WEBSOCKET,
-        `openbot-token.${token}`,
+        `zopb-token.${token}`,
       ]);
       const events: ClientBrowserCommandEvent[] = [];
       const waiters = new Set<() => void>();
@@ -19789,7 +19789,7 @@ try {
 
     const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
       TEAM_PROTOCOL_V1_WEBSOCKET,
-      `openbot-token.${bobToken}`,
+      `zopb-token.${bobToken}`,
     ]);
     const looks: Array<ServerAppearance | null> = [];
     const waiters = new Set<() => void>();

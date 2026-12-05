@@ -1,4 +1,4 @@
-import type { BrowserElement, BrowserSnapshot } from "@openbot/contracts/ipc";
+import type { BrowserElement, BrowserSnapshot } from "@zopb/contracts/ipc";
 
 const TEXT_CONTEXT_WORDS = 6;
 const MAX_TEXT_EDITS = 600;

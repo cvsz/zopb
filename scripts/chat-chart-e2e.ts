@@ -6,16 +6,16 @@ import {
   type ChatChartType,
   isChatChartLanguage,
   parseChatChart,
-} from "@openbot/contracts/chat-chart";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/chat-chart";
+import type { ConversationMessage } from "@zopb/contracts/ipc";
+import { createZopbLogger } from "@zopb/logging";
 import { Schema } from "effect";
 import type { Tokens } from "marked";
 import type { Locator, Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/chat-chart-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/chat-chart-e2e");
 const SEED_FILE = join(OUT, "seed.json");
 const WAIT_MS = 30_000;
 const HEADING = "Chart block check.";
@@ -167,9 +167,9 @@ async function seed(): Promise<void> {
   assert.ok(profile && existsSync(profile), "Pass --profile=<userData of this worktree's dev profile>.");
   const { isDevelopmentProfileActive } = await import("./seed-dev-state");
   assert.equal(await isDevelopmentProfileActive(profile), false, "Stop the app first: bun run dev:stop");
-  const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+  const { ZopbDatabase } = await import("../src/backend/zopb-database");
   const { runCauseEffect } = await import("../src/backend/effect-boundary");
-  const database = new OpenBotDatabase(profile);
+  const database = new ZopbDatabase(profile);
   await runCauseEffect(database.initialize());
   try {
     const agent = database.listAgents()[0];
@@ -316,7 +316,7 @@ async function run(): Promise<void> {
     instanceNamed: true,
     target: instance.instanceId,
   });
-  const session = await connectToDevApp(instance.remoteDebuggingPort, createOpenBotLogger("chat-chart-e2e"), {
+  const session = await connectToDevApp(instance.remoteDebuggingPort, createZopbLogger("chat-chart-e2e"), {
     expectedRendererPort: instance.rendererPort,
     ownerPid: instance.pid,
   });

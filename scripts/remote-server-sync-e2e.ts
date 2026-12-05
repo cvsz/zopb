@@ -22,19 +22,19 @@ import {
   type Routine,
   type SidebarPinsSnapshot,
   type WorkflowSummary,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_V9,
   TEAM_PROTOCOL_VERSION_HEADER,
   teamCapabilitiesForProtocol,
-} from "@openbot/contracts/team-protocol";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { MESSAGE_DELETE_ROUTES } from "@openbot/contracts/team-protocol/message-delete-v1";
-import { SIDEBAR_PINS_ROUTES } from "@openbot/contracts/team-protocol/sidebar-pins-v1";
+} from "@zopb/contracts/team-protocol";
+import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
+import { MESSAGE_DELETE_ROUTES } from "@zopb/contracts/team-protocol/message-delete-v1";
+import { SIDEBAR_PINS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-pins-v1";
 import {
   AGENTS_SYNC_COLLECTION,
   CHANNELS_SYNC_COLLECTION,
@@ -42,17 +42,17 @@ import {
   ROUTINES_SYNC_COLLECTION,
   SIDEBAR_PINS_SYNC_COLLECTION,
   WORKFLOWS_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-collections";
+} from "@zopb/contracts/team-protocol/sync-collections";
 import {
   AGENT_MESSAGES_SYNC_LOG,
   CHANNEL_MESSAGES_SYNC_LOG,
   CHANNEL_PAGE_META_SYNC_COLLECTION,
   CONVERSATION_PAGE_META_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-logs";
-import { SYNC_CAPABILITY, type SyncServerMessage, syncName } from "@openbot/contracts/team-protocol/sync-v1";
-import { WORKFLOWS_ROUTES } from "@openbot/contracts/team-protocol/workflows-v1";
-import { createFormat, translateFor } from "@openbot/i18n";
-import { decodeRemoteWorkflowList } from "@openbot/team-client/workflow-decoding";
+} from "@zopb/contracts/team-protocol/sync-logs";
+import { SYNC_CAPABILITY, type SyncServerMessage, syncName } from "@zopb/contracts/team-protocol/sync-v1";
+import { WORKFLOWS_ROUTES } from "@zopb/contracts/team-protocol/workflows-v1";
+import { createFormat, translateFor } from "@zopb/i18n";
+import { decodeRemoteWorkflowList } from "@zopb/team-client/workflow-decoding";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -60,7 +60,7 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
@@ -78,7 +78,7 @@ import type { RemoteWorkflowError } from "../src/main/remote-service-effects";
 import { SidebarPinStore } from "../src/main/sidebar-pin-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/remote-server-sync-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/remote-server-sync-e2e");
 const APP_VERSION = "0.0.0-e2e";
 const STEP_DEADLINE_MS = 30_000;
 const OWNER = { username: "owner-user", password: "owner-password-123" };
@@ -115,7 +115,7 @@ plugin({
           readonly webContents = {
             isDestroyed: () => false,
             isLoadingMainFrame: () => false,
-            getURL: () => "app://openbot/index.html",
+            getURL: () => "app://zopb/index.html",
             mainFrame: { isDestroyed: () => false, detached: false },
             send: (channel: string, payload: unknown) => rendererSends.push({ channel, payload }),
           };
@@ -239,7 +239,7 @@ async function step<T>(
   }
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-remote-sync-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-remote-sync-"));
 const userData = join(root, "user-data");
 const unused = () => Effect.die(new Error("Not used by this check."));
 const agentBrowser: AgentBrowserHost = {
@@ -298,11 +298,11 @@ const cipher = {
 };
 const centralAccount = { createTeamAuthTicket: unused, getEmail: () => "e2e@example.invalid" };
 
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
-const team = new TeamStore(join(userData, "openbot-team-server-v2.json"));
+const team = new TeamStore(join(userData, "zopb-team-server-v2.json"));
 const pins = new SidebarPinStore(join(userData, "sidebar-pins.json"));
 const managers: Manager[] = [];
 let agents: AgentService | undefined;
@@ -1069,7 +1069,7 @@ try {
       assert.ok(!final.messages.some((message) => message.id === second.id), "The deleted message is still shown.");
       const previewUrl = final.messages.find((message) => message.id === question.id)?.attachments?.[0]?.previewUrl;
       assert.ok(
-        previewUrl?.startsWith(`openbot-remote-attachment://${serverId}/`),
+        previewUrl?.startsWith(`zopb-remote-attachment://${serverId}/`),
         `The synced attachment preview is ${previewUrl}.`,
       );
       return {

@@ -1,4 +1,4 @@
-import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@openbot/brand/app-logo-shape";
+import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@zopb/brand/app-logo-shape";
 import type { ContentImageMark } from "./content-images";
 import { RIVAL_MARK_SHAPES, type RivalMarkName } from "./src/components/compare/rival-mark-shapes";
 
@@ -13,7 +13,7 @@ export function drawMark(
   y: number,
   size: number,
 ): void {
-  if (mark === "openbot") drawOpenBotMark(context, x, y, size);
+  if (mark === "zopb") drawZopbMark(context, x, y, size);
   else drawRivalMark(context, mark, x, y, size);
 }
 
@@ -21,7 +21,7 @@ export function appLogoEyes(): number[][] {
   return [APP_LOGO_EYE_POINTS.left, APP_LOGO_EYE_POINTS.right].map((points) => points.split(/\s+/u).map(Number));
 }
 
-function drawOpenBotMark(context: CanvasRenderingContext2D, x: number, y: number, size: number): void {
+function drawZopbMark(context: CanvasRenderingContext2D, x: number, y: number, size: number): void {
   context.save();
   context.translate(x, y);
   context.scale(size / APP_LOGO_SIZE, size / APP_LOGO_SIZE);

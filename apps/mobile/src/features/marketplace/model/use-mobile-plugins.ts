@@ -1,4 +1,4 @@
-import { type CatalogPlugin, pluginsForHost, withBundledPlugins } from "@openbot/contracts/plugin-catalog";
+import { type CatalogPlugin, pluginsForHost, withBundledPlugins } from "@zopb/contracts/plugin-catalog";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useMobileSession } from "@/features/auth/context/mobile-session-context";

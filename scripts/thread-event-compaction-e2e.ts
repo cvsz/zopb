@@ -3,14 +3,14 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
+import type { ConversationMessage } from "@zopb/contracts/ipc";
+import type { DynamicRecord } from "@zopb/contracts/runtime-values";
 import { AgentStore } from "../src/backend/agent-store";
 import { databaseRows } from "../src/backend/database/database-rows";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/thread-event-compaction-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/thread-event-compaction-e2e");
 const UPDATED = "conversation.snapshot-updated";
 const RECONCILED = "conversation.mailbox-reconciled";
 const BASE = Date.parse("2026-05-06T12:00:00.000Z");
@@ -283,14 +283,14 @@ const cases: Case[] = [
 ];
 
 interface Side {
-  database: OpenBotDatabase;
+  database: ZopbDatabase;
   agentId: string;
   threadId: string;
   totals: { rewritten: number; deleted: number; bytesBefore: number; bytesAfter: number };
 }
 
 async function openSide(root: string): Promise<Side> {
-  const database = new OpenBotDatabase(join(root, "state"));
+  const database = new ZopbDatabase(join(root, "state"));
   const store = new AgentStore(join(root, "state"), join(root, "home"), database);
   await runCauseEffect(store.initialize());
   const agent = await runCauseEffect(
@@ -454,7 +454,7 @@ function otherKeysKept(fullSide: Side, full: EventRow[], compactedSide: Side, co
 }
 
 async function runCase(test: Case): Promise<CaseReport> {
-  const root = await mkdtemp(join(tmpdir(), "openbot-event-compaction-"));
+  const root = await mkdtemp(join(tmpdir(), "zopb-event-compaction-"));
   const full = await openSide(join(root, "full"));
   const compacted = await openSide(join(root, "compacted"));
   try {

@@ -1,11 +1,11 @@
-import type { BillingCurrency } from "@openbot/contracts/billing";
+import type { BillingCurrency } from "@zopb/contracts/billing";
 import {
   CREDIT_POPULAR_INDEX,
   CREDIT_STOP_COUNT,
   creditRegularPrice,
   creditStopAt,
   creditStopPrice,
-} from "@openbot/contracts/credits";
+} from "@zopb/contracts/credits";
 import { Typography } from "heroui-native";
 import { useMemo, useState } from "react";
 import { type LayoutChangeEvent, View } from "react-native";

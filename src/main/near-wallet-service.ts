@@ -32,10 +32,10 @@ import {
   type NearWalletCreateInput,
   type NearWalletState,
   type NearWalletStatus,
-} from "@openbot/contracts/ipc";
-import type { NearWalletSigningPage, NearWalletSigningReturn } from "@openbot/contracts/team-protocol/near-wallet-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText, registerSecretValue, toLogValue } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import type { NearWalletSigningPage, NearWalletSigningReturn } from "@zopb/contracts/team-protocol/near-wallet-v1";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, redactText, registerSecretValue, toLogValue } from "@zopb/logging";
 import { Context, Duration, Effect, Exit, Fiber, Result, Scope, Semaphore } from "effect";
 import {
   type NearPaymentPlan,
@@ -56,13 +56,13 @@ import {
 } from "./near-wallet-signing";
 import type { NearOwner, NearStoredPayment, NearWalletRecord, NearWalletStore } from "./near-wallet-store";
 
-const logger = createOpenBotLogger("near-wallet");
+const logger = createZopbLogger("near-wallet");
 
 export interface NearMemberSigning {
   opened: () => void;
 }
 
-export const NearMemberSigning = Context.Reference<NearMemberSigning | null>("openbot/NearMemberSigning", {
+export const NearMemberSigning = Context.Reference<NearMemberSigning | null>("zopb/NearMemberSigning", {
   defaultValue: () => null,
 });
 
@@ -80,8 +80,8 @@ const REPLAY_WINDOW_MS = 60 * 60_000;
 const SEND_ATTEMPTS = 3;
 const MAX_PREPARED = 32;
 const MAX_ACTIONS_PER_HOUR = 20;
-const AGENT_NAME = "OpenBot";
-const GATEWAY_API_KEY = "openbot-gateway";
+const AGENT_NAME = "Zopb";
+const GATEWAY_API_KEY = "zopb-gateway";
 
 const NEAR_ACCOUNT =
   /^(?=.{2,64}$)(([a-z\d]+[-_])*[a-z\d]+\.)*([a-z\d]+[-_])*[a-z\d]+$|^[0-9a-f]{64}$|^0x[0-9a-f]{40}$/u;
@@ -1388,7 +1388,7 @@ function mayHaveTakenEffect(error: AgentApiError): boolean {
 }
 
 function newKey(): string {
-  return `openbot-${randomUUID()}`;
+  return `zopb-${randomUUID()}`;
 }
 
 function apiDetail(error: AgentApiError): string {

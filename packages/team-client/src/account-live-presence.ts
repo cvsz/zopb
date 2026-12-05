@@ -1,4 +1,4 @@
-import type { AccountLivePresence } from "@openbot/contracts/account-live";
+import type { AccountLivePresence } from "@zopb/contracts/account-live";
 
 export const HOST_PRESENCE_ONLINE_SPREAD_MS = 1_000;
 export const HOST_PRESENCE_OFFLINE_RETRY_MS = 5 * 60_000;

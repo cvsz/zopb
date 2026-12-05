@@ -3,14 +3,14 @@ import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { EXPECTED_SCHEMA_FINGERPRINT } from "@muse-code/sdk";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
+import type { McpServerConfig } from "@zopb/contracts/ipc";
 import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { McpServerDrop } from "../src/backend/mcp-provider-shapes";
 import { MuseAgentClient } from "../src/backend/muse-client";
 import { readJsonl, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/muse-recursive-schema-app-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/muse-recursive-schema-app-e2e");
 
 const museFixture = `#!${process.execPath}
 const fs = require("node:fs");
@@ -107,7 +107,7 @@ interface Report {
 }
 
 const report: Report = { passed: false, sessions: [], drops: [], appStarts: [], firstStartMs: 0, secondStartMs: 0 };
-const root = await mkdtemp(join(tmpdir(), "openbot-muse-recursive-schema-e2e-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-muse-recursive-schema-e2e-"));
 const clients: AgentClient[] = [];
 
 try {

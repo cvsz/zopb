@@ -2,8 +2,8 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import { createHostGrantKeyPair } from "@openbot/contracts/host-grant";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { createHostGrantKeyPair } from "@zopb/contracts/host-grant";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import {
   openWatchRequest,
   sealWatchReply,
@@ -11,17 +11,17 @@ import {
   watchProofMessage,
   watchSealedDigest,
   watchTicketProofMessage,
-} from "@openbot/contracts/signal-protocol/watch-relay";
-import type { WatchCommand } from "@openbot/contracts/watch-protocol";
+} from "@zopb/contracts/signal-protocol/watch-relay";
+import type { WatchCommand } from "@zopb/contracts/watch-protocol";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "wear-crypto-interop-e2e");
+const OUT = join(ROOT, ".zopb-build", "wear-crypto-interop-e2e");
 const CLASSES = join(OUT, "classes");
 const SOURCES = [
-  join(ROOT, "apps/mobile/wear/src/main/java/run/openbot/mobile/wear/core/WatchCrypto.kt"),
+  join(ROOT, "apps/mobile/wear/src/main/java/run/zopb/mobile/wear/core/WatchCrypto.kt"),
   join(ROOT, "scripts/wear-crypto-interop/Main.kt"),
 ];
-const KOTLIN_VERSION = process.env.OPENBOT_WEAR_KOTLIN_VERSION ?? "2.2.10";
+const KOTLIN_VERSION = process.env.ZOPB_WEAR_KOTLIN_VERSION ?? "2.2.10";
 const GRADLE_CACHE = join(homedir(), ".gradle", "caches", "modules-2", "files-2.1");
 const COMPILER_ARTIFACTS = [
   ["org.jetbrains.kotlin", "kotlin-compiler-embeddable", KOTLIN_VERSION],
@@ -108,7 +108,7 @@ function compile(): string {
 }
 
 function kotlin<T>(classpath: string, mode: string, values: string[], decode: (value: unknown) => T): T {
-  const result = spawnSync("java", ["-cp", classpath, "run.openbot.mobile.wear.interop.MainKt", mode, ...values], {
+  const result = spawnSync("java", ["-cp", classpath, "run.zopb.mobile.wear.interop.MainKt", mode, ...values], {
     encoding: "utf8",
   });
   if (result.status !== 0) throw new Error(`Kotlin ${mode} failed: ${result.stderr}`);
@@ -267,7 +267,7 @@ async function main() {
 
   const secret = crypto.getRandomValues(new Uint8Array(32));
   const salt = crypto.getRandomValues(new Uint8Array(65));
-  const info = new TextEncoder().encode("openbot-watch-request-v1");
+  const info = new TextEncoder().encode("zopb-watch-request-v1");
   const okm = kotlin(
     classpath,
     "hkdf",

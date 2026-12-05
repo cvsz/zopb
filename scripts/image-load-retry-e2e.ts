@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 import type { Page } from "playwright-core";
 import { argument } from "./channel-e2e-support";
 import { type AutomationSession, assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
@@ -18,8 +18,8 @@ const ROOT = resolve(import.meta.dirname, "..");
 const agent = argument("agent") ?? "Chief";
 const label = argument("label") ?? "current";
 assert.match(label, /^\w[\w.-]*$/, "--label takes a folder name, not a path.");
-const OUT = resolve(ROOT, ".openbot-build", NAME, label);
-const logger = createOpenBotLogger(NAME);
+const OUT = resolve(ROOT, ".zopb-build", NAME, label);
+const logger = createZopbLogger(NAME);
 const SHORT_FAILURES = 3;
 const LASTING_FAILURES = 1_000;
 const SETTLE_MS = 60_000;
@@ -66,7 +66,7 @@ const FAILURE_RIG = `(() => {
   const rig = { armed: false, limit: 0, seen: new Set(), seenCount: 0, targets: new Set(), count: new Map(), failed: [] };
   window.__imageRetryRig = rig;
   const rewrite = (value) => {
-    if (typeof value !== "string" || !value.startsWith("openbot-remote-attachment://")) return value;
+    if (typeof value !== "string" || !value.startsWith("zopb-remote-attachment://")) return value;
     const url = new URL(value);
     const id = url.pathname.split("/").filter(Boolean)[0] ?? "";
     const targeted = rig.targets.has(id);

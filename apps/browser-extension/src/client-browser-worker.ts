@@ -1,4 +1,4 @@
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import {
   CLIENT_BROWSER_COMMAND_TIMEOUT_MS,
   CLIENT_BROWSER_LIMITS,
@@ -6,7 +6,7 @@ import {
   type ClientBrowserCommandEvent,
   type ClientBrowserPresence,
   type ClientTab,
-} from "@openbot/contracts/team-protocol/client-browser-v1";
+} from "@zopb/contracts/team-protocol/client-browser-v1";
 import { track } from "./analytics";
 import { BrowserCommandError, installExecutor, isWebUrl, runCommand } from "./client-browser-executor";
 import {
@@ -26,7 +26,7 @@ import {
   decodeSharingEnabled,
   decodeSharingGroupId,
   decodeSites,
-  OPENBOT_GROUP_TITLE,
+  ZOPB_GROUP_TITLE,
   SHARING_ENABLED_KEY,
   SHARING_KEY,
   SITES_KEY,
@@ -44,7 +44,7 @@ function lateAnswer(id: string): ClientBrowserAnswer {
 const KEEP_ALIVE_MS = 20_000;
 const GROUP_COLOR = "pink";
 const CHANGE_DELAY_MS = 400;
-const ASK_NOTIFICATION = "openbot-browser-ask-";
+const ASK_NOTIFICATION = "zopb-browser-ask-";
 const DOWNLOAD_GUARD_MS = 30_000;
 const DOWNLOAD_START_MS = 500;
 const DOWNLOAD_LINK_START_MS = 3_000;
@@ -92,7 +92,7 @@ async function findGroup(saved: number | null): Promise<number | null> {
     const group = await chrome.tabGroups.get(saved).catch(() => null);
     if (group) return group.id;
   }
-  return (await chrome.tabGroups.query({ title: OPENBOT_GROUP_TITLE }))[0]?.id ?? null;
+  return (await chrome.tabGroups.query({ title: ZOPB_GROUP_TITLE }))[0]?.id ?? null;
 }
 
 async function sharedGroupId(): Promise<number | null> {
@@ -135,11 +135,11 @@ async function presence(): Promise<ClientBrowserPresence> {
 async function addToGroup(tabId: number): Promise<number | null> {
   const tab = await chrome.tabs.get(tabId);
   if (tab.groupId !== chrome.tabGroups.TAB_GROUP_ID_NONE) return null;
-  const [inWindow] = await chrome.tabGroups.query({ title: OPENBOT_GROUP_TITLE, windowId: tab.windowId });
+  const [inWindow] = await chrome.tabGroups.query({ title: ZOPB_GROUP_TITLE, windowId: tab.windowId });
   const next = inWindow
     ? await chrome.tabs.group({ tabIds: [tabId], groupId: inWindow.id })
     : await chrome.tabs.group({ tabIds: [tabId], createProperties: { windowId: tab.windowId } });
-  await chrome.tabGroups.update(next, { title: OPENBOT_GROUP_TITLE, color: GROUP_COLOR });
+  await chrome.tabGroups.update(next, { title: ZOPB_GROUP_TITLE, color: GROUP_COLOR });
   await writeSharingGroupId(next);
   return next;
 }
@@ -367,7 +367,7 @@ export function startClientBrowser(options: Options): ClientBrowserWorker {
     });
     try {
       if (!(await readSharingEnabled())) {
-        return fail("not-shared", "Tab sharing is turned off in the OpenBot extension settings.");
+        return fail("not-shared", "Tab sharing is turned off in the Zopb extension settings.");
       }
       const result = await runCommand(event.command, {
         groupId: await sharedGroupId(),

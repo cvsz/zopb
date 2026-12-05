@@ -26,9 +26,9 @@ import {
   type VoiceModelInfo,
   WHISPER_LANGUAGES,
   XAI_SPEECH_VOICES,
-} from "@openbot/contracts/ipc";
-import { shortVoiceServerModel, voiceServerHost } from "@openbot/contracts/voice-server";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import { shortVoiceServerModel, voiceServerHost } from "@zopb/contracts/voice-server";
+import type { AppTextKey } from "@zopb/i18n";
 import {
   Button,
   Item,
@@ -46,9 +46,9 @@ import {
   SettingsSection,
   Square,
   SwitchField,
-} from "@openbot/ui";
-import { TalkKeyRecorder } from "@openbot/ui/features/settings/TalkKeyRecorder";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { TalkKeyRecorder } from "@zopb/ui/features/settings/TalkKeyRecorder";
+import { useText } from "@zopb/ui/text";
 import { createMemo, createStore, Show } from "solid-js";
 import { setVoiceTalkKey, useVoiceTalkKey } from "../conversation/voice-talk-key";
 import type { CodexLiveAccess } from "../speech/codex-live-access";

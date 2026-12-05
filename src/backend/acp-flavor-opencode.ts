@@ -1,8 +1,8 @@
 import { RequestError, type SessionUpdate } from "@agentclientprotocol/sdk";
-import { isFreeOpencodeModel } from "@openbot/contracts/ipc";
-import { type SourceMessages, sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
-import type { CauseCode } from "@openbot/telemetry";
+import { isFreeOpencodeModel } from "@zopb/contracts/ipc";
+import { type SourceMessages, sourceText } from "@zopb/i18n/source";
+import { createZopbLogger } from "@zopb/logging";
+import type { CauseCode } from "@zopb/telemetry";
 import {
   type AcpConnectionFailure,
   type AcpCustomEndpoint,
@@ -21,7 +21,7 @@ import {
 } from "./agent/provider-diagnostics";
 import { isRecord } from "./protocol";
 
-const logger = createOpenBotLogger("acp-client");
+const logger = createZopbLogger("acp-client");
 
 function isOpenCodeTimeoutRetry(update: SessionUpdate): boolean {
   if (update.sessionUpdate !== "session_info_update" || !isRecord(update._meta)) return false;

@@ -1,14 +1,14 @@
-import { type BitwardenHostConnectInput, decodeHostBitwardenConnectorStatus } from "@openbot/contracts/ipc";
+import { type BitwardenHostConnectInput, decodeHostBitwardenConnectorStatus } from "@zopb/contracts/ipc";
 import {
   BITWARDEN_CONNECTOR_CAPABILITY,
   BITWARDEN_CONNECTOR_KEY_LIMIT,
   BITWARDEN_CONNECTOR_PASSWORD_LIMIT,
   BITWARDEN_CONNECTOR_ROUTES,
   BITWARDEN_CONNECTOR_URL_LIMIT,
-} from "@openbot/contracts/team-protocol/bitwarden-connector-v1";
-import type { TeamCurrentCapability } from "@openbot/contracts/team-protocol/current";
-import { sourceText } from "@openbot/i18n/source";
-import { registerSecretValue } from "@openbot/logging";
+} from "@zopb/contracts/team-protocol/bitwarden-connector-v1";
+import type { TeamCurrentCapability } from "@zopb/contracts/team-protocol/current";
+import { sourceText } from "@zopb/i18n/source";
+import { registerSecretValue } from "@zopb/logging";
 import type { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { BitwardenConnectorService } from "../bitwarden-connector-service";

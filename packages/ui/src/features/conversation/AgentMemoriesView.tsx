@@ -1,13 +1,13 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { MemoryEntry } from "@openbot/contracts/ipc";
-import type { AppMessages, AppTextKey } from "@openbot/i18n";
-import { Button, Input, Plus, Search, Switch, Textarea } from "@openbot/ui";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
+import type { MemoryEntry } from "@zopb/contracts/ipc";
+import type { AppMessages, AppTextKey } from "@zopb/i18n";
+import { Button, Input, Plus, Search, Switch, Textarea } from "@zopb/ui";
 import {
   SettingsLinkGroup,
   SettingsLinkRow,
   SettingsPanelContent,
   SettingsPanelHeader,
-} from "@openbot/ui/components/SettingsPanel";
+} from "@zopb/ui/components/SettingsPanel";
 import { createMemo, createSignal, For, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { AgentMemoriesEmpty } from "./AgentMemoriesEmpty";

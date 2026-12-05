@@ -21,8 +21,8 @@ value in both modes.
 
 ## Method
 
-`scripts/session-truth-load-e2e.ts` drives the test Worker `openbot-auth-api-test` (D1
-`openbot-auth-test`). It makes synthetic accounts with the prefix `load-<run>-`, then deletes them.
+`scripts/session-truth-load-e2e.ts` drives the test Worker `zopb-auth-api-test` (D1
+`zopb-auth-test`). It makes synthetic accounts with the prefix `load-<run>-`, then deletes them.
 
 1. It sets `SESSION_TRUTH_MODE` on the test Worker only, first `compare`, then `read`. At the end it
    sets the mode back to the value before the run.
@@ -44,7 +44,7 @@ value in both modes.
 4. The warm run ramps the mix from 6k to 48k requests per minute with 300 users.
 5. The cold run (`--only-cold`) uses 3,000 users that each call `/v1/me` one time, with a session
    that was last used 2 days ago. This is the first check of a session in an isolate.
-6. The report goes to `.openbot-build/session-truth-load/report.json`.
+6. The report goes to `.zopb-build/session-truth-load/report.json`.
 
 Commands:
 

@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { text as readText } from "node:stream/consumers";
 import { fileURLToPath } from "node:url";
-import { redactText } from "@openbot/logging";
+import { redactText } from "@zopb/logging";
 import { Schema } from "effect";
 import { readScriptArguments } from "./script-arguments";
 
@@ -12,7 +12,7 @@ const USAGE = `Usage:
   bun scripts/openpanel-erase.ts --emails-file <path> [--apply] [options]
   bun scripts/openpanel-erase.ts --emails-file - [--apply] [options]   read the emails from stdin
 
-Removes the identity of the given people from OpenPanel project openbot. It deletes their profiles,
+Removes the identity of the given people from OpenPanel project zopb. It deletes their profiles,
 the backup copies of the profiles and the per-profile summaries, and makes their events and sessions
 anonymous (profile_id = device_id). Counts and charts stay the same. A table with profile_id in its
 sorting key (an old backup) cannot be changed, so it loses these rows. Without --apply it only counts.
@@ -27,12 +27,12 @@ Options:
   --no-d1                 find the profiles by email only, without the D1 account IDs
   --timeout-minutes <n>   how long to wait for the ClickHouse mutations (default 180)`;
 
-const PROJECT_ID = "openbot";
+const PROJECT_ID = "zopb";
 const DATABASE = "openpanel";
 const SSH_HOST = process.env.OPENPANEL_SSH_HOST || "sui-alexandria";
 const API_CONTAINER = "self-hosting-op-api-1";
 const REDIS_CONTAINER = "self-hosting-op-kv-1";
-const D1_DATABASE_NAME = "openbot-auth";
+const D1_DATABASE_NAME = "zopb-auth";
 const D1_CHUNK = 90;
 const REMOTE_TIMEOUT_MS = 300_000;
 const POLL_MS = 10_000;

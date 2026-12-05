@@ -2,8 +2,8 @@ import {
   REMOTE_CONTROL_ACCESS_LEVELS,
   type RemoteControlAccess,
   type RemoteControlPolicy,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
 import {
   Alert,
   AlertContent,
@@ -21,8 +21,8 @@ import {
   SelectTrigger,
   SelectValue,
   SwitchField,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { createStore, onSettled, Show } from "solid-js";
 import { serversPort } from "./servers-port";
 

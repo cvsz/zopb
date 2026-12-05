@@ -1,10 +1,10 @@
 import { createConnection } from "node:net";
 import { join } from "node:path";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { Effect, Option, Schema, Semaphore } from "effect";
 import type { BrowserWindow } from "electron";
 
-const logger = createOpenBotLogger("linux-hyprland-overlay");
+const logger = createZopbLogger("linux-hyprland-overlay");
 
 const REQUEST_TIMEOUT = "2 seconds";
 const SIZE_TOLERANCE = 2;

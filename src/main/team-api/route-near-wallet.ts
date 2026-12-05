@@ -7,14 +7,14 @@ import {
   parseNearDomainInput,
   parseNearRuleInput,
   parseNearWalletCreateInput,
-} from "@openbot/contracts/ipc";
-import { isOneOf } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { isOneOf } from "@zopb/contracts/runtime-values";
 import {
   NEAR_WALLET_CAPABILITY,
   NEAR_WALLET_ROUTES,
   NEAR_WALLET_SIGNING_RETURNS,
-} from "@openbot/contracts/team-protocol/near-wallet-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/team-protocol/near-wallet-v1";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { NearMemberSigning } from "../near-wallet-service";

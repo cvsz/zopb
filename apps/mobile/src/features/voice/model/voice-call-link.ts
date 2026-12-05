@@ -2,12 +2,12 @@ import { router } from "expo-router";
 import { whenUnlocked } from "@/features/app-lock/model/app-lock";
 import { useVoiceCall } from "./voice-call";
 
-export const VOICE_CALL_LINK = "openbot://voice-call";
+export const VOICE_CALL_LINK = "zopb://voice-call";
 
 export function isVoiceCallLink(path: string): boolean {
   try {
     const url = new URL(path);
-    return url.protocol === "openbot:" && url.host === "voice-call";
+    return url.protocol === "zopb:" && url.host === "voice-call";
   } catch {
     return false;
   }

@@ -1,7 +1,7 @@
-import type { ConversationNearPayment, NearPaymentState } from "@openbot/contracts/ipc";
-import type { UiBlockStatus } from "@openbot/contracts/ui-blocks";
-import type { AppMessages } from "@openbot/i18n";
-import { buttonVariants, CircleAlert, ExternalLink, LabelTooltip, LabelTooltipTrigger } from "@openbot/ui";
+import type { ConversationNearPayment, NearPaymentState } from "@zopb/contracts/ipc";
+import type { UiBlockStatus } from "@zopb/contracts/ui-blocks";
+import type { AppMessages } from "@zopb/i18n";
+import { buttonVariants, CircleAlert, ExternalLink, LabelTooltip, LabelTooltipTrigger } from "@zopb/ui";
 import { createEffect, createSignal, Show } from "solid-js";
 import { useText } from "../../text";
 import { ResultWave } from "../conversation/ResultWave";

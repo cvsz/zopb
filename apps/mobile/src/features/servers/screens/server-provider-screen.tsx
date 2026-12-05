@@ -1,4 +1,4 @@
-import { poolsProviderAccounts } from "@openbot/contracts/agent-providers";
+import { poolsProviderAccounts } from "@zopb/contracts/agent-providers";
 import {
   type AgentProviderId,
   type AgentProviderStatus,
@@ -14,8 +14,8 @@ import {
   type ProviderAccountPoolStrategy,
   type ProviderAccountStatus,
   type ProviderApiKeyStatus,
-} from "@openbot/contracts/ipc";
-import { CLAUDE_API_KEY_ACCOUNT_ID } from "@openbot/contracts/team-protocol/claude-api-key-v1";
+} from "@zopb/contracts/ipc";
+import { CLAUDE_API_KEY_ACCOUNT_ID } from "@zopb/contracts/team-protocol/claude-api-key-v1";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Chip, Typography } from "heroui-native";
 import type { LucideIcon } from "lucide-react-native";

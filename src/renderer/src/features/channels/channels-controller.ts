@@ -6,10 +6,10 @@ import {
   type ChannelSummary,
   closedChannelTaskSequences,
   mergeChannelTasks,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import type { AgentProfile } from "@openbot/ui/data";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
+import type { AgentProfile } from "@zopb/ui/data";
+import { currentText } from "@zopb/ui/text";
 import { createEffect, createStore, flush, onSettled, reconcile, snapshot, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";

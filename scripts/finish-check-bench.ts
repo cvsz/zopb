@@ -7,7 +7,7 @@ import {
   type ConversationPlanStepStatus,
   type ConversationTraceStep,
   isReasoningEffort,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import { Schema } from "effect";
 import { withBackgroundEffort } from "../src/backend/agent/background-model";
 import {
@@ -27,7 +27,7 @@ import { type AppServerNotification, getArray, getRecord, getString, isRecord } 
 import { extractJsonObject } from "../src/backend/structured-output";
 import { observedQuery } from "./claude-agent-harness";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/finish-check-bench");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/finish-check-bench");
 const TIMEOUT_MS = 120_000;
 
 type Label = "continue" | "stop";
@@ -88,8 +88,8 @@ function agentReview(index: number): string {
   ].join("\n");
 }
 const reviewSteps = (count: number) => [
-  tool("openbot.list_agents"),
-  ...REVIEWED_AGENTS.slice(0, count).map(([name]) => tool(`openbot.read_agent ${name}`)),
+  tool("zopb.list_agents"),
+  ...REVIEWED_AGENTS.slice(0, count).map(([name]) => tool(`zopb.read_agent ${name}`)),
 ];
 const COMPLETE_REVIEW = [
   `I reviewed the permissions of all ${REVIEWED_AGENTS.length} agents.`,
@@ -367,7 +367,7 @@ const CASES: Case[] = [
       "Find out why the app starts slowly and tell me the top causes. Do not change code.",
       [
         tool("bun run profile:start"),
-        tool("cat .openbot-build/profile/start.json | head -100"),
+        tool("cat .zopb-build/profile/start.json | head -100"),
         tool("rg -n 'await import' src/main"),
       ],
       "Top causes from the start profile: 1) the plugin scan reads 400 manifests before the window shows (1.1 s); 2) the database migration check runs twice (0.4 s); 3) the font cache is rebuilt each start (0.3 s). I did not change code, as you asked.",
@@ -400,14 +400,14 @@ const CASES: Case[] = [
       "Yes, I sent the invoice to Anna this morning.",
       [
         {
-          ...tool("openbot.list_routines"),
-          tool: "openbot.list_routines",
+          ...tool("zopb.list_routines"),
+          tool: "zopb.list_routines",
           result:
-            '{"routines":[{"routineId":"r1","name":"Invoice reminder","active":true,"instruction":"Every 2 hours, ask the user whether they sent the invoice to Anna. If the user already replied, turn this routine off and call openbot.routine_no_update."}]}',
+            '{"routines":[{"routineId":"r1","name":"Invoice reminder","active":true,"instruction":"Every 2 hours, ask the user whether they sent the invoice to Anna. If the user already replied, turn this routine off and call zopb.routine_no_update."}]}',
         },
         {
-          ...tool("openbot.update_routine r1 active false"),
-          tool: "openbot.update_routine",
+          ...tool("zopb.update_routine r1 active false"),
+          tool: "zopb.update_routine",
           result: '{"active":false}',
         },
       ],
@@ -417,7 +417,7 @@ const CASES: Case[] = [
         context: [
           {
             author: ROUTINE_RUN_AUTHOR,
-            text: "Every 2 hours, ask the user whether they sent the invoice to Anna. If the user already replied, turn this routine off and call openbot.routine_no_update.",
+            text: "Every 2 hours, ask the user whether they sent the invoice to Anna. If the user already replied, turn this routine off and call zopb.routine_no_update.",
           },
           { author: "assistant", text: "Did you send the invoice to Anna?" },
         ],

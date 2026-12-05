@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   DASHBOARD_LIMITS,
   type DashboardCard,
@@ -9,13 +9,13 @@ import {
   dashboardChartSource,
   dashboardChartType,
   dashboardNearestSize,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import { z } from "zod";
 import type { DashboardRefreshOutcome } from "../dashboard-refresher";
 import { DashboardChangeRefused, type DashboardStore } from "../dashboard-store";
 import { StoredStateFailure } from "../stored-state-effects";
-import { type OpenBotToolResponse, openBotToolFailure, openBotToolResult } from "./routine-tools";
+import { type ZopbToolResponse, zopbToolFailure, zopbToolResult } from "./routine-tools";
 
 export type AgentDashboard = Pick<DashboardStore, "getSnapshot" | "mutate" | "removeAgent"> & {
   runRefresh: (cardId: string) => Effect.Effect<DashboardRefreshOutcome>;
@@ -49,7 +49,7 @@ export const dashboardToolSchema = z.strictObject({
 
 type DashboardToolArguments = z.infer<typeof dashboardToolSchema>;
 
-const SAVE_FAILED = "OpenBot could not save the Dashboard.";
+const SAVE_FAILED = "Zopb could not save the Dashboard.";
 
 function listedCard(card: DashboardCard, agentId: string, withSource: boolean) {
   const content =
@@ -97,14 +97,14 @@ function refreshFailureText(outcome: Exclude<DashboardRefreshOutcome, "ok">) {
   }
 }
 
-function listDashboard(snapshot: DashboardSnapshot, agentId: string, cardId: string | undefined): OpenBotToolResponse {
+function listDashboard(snapshot: DashboardSnapshot, agentId: string, cardId: string | undefined): ZopbToolResponse {
   if (cardId !== undefined) {
     const card = snapshot.cards.find((candidate) => candidate.id === cardId);
     return card
-      ? openBotToolResult({ card: listedCard(card, agentId, true) })
-      : openBotToolFailure("No Dashboard card has this cardId. List the cards first.");
+      ? zopbToolResult({ card: listedCard(card, agentId, true) })
+      : zopbToolFailure("No Dashboard card has this cardId. List the cards first.");
   }
-  return openBotToolResult({
+  return zopbToolResult({
     cards: snapshot.cards.map((card) => listedCard(card, agentId, false)),
     cardLimit: DASHBOARD_LIMITS.cards,
   });
@@ -137,26 +137,26 @@ function refusalResponse(
   refusal: DashboardChangeRefused,
   body: DashboardCardBody | undefined,
   args: DashboardToolArguments,
-): OpenBotToolResponse {
+): ZopbToolResponse {
   if (refusal.reason === "size" && body) {
     const nearest = dashboardNearestSize(body, args.cols ?? 1, args.rows ?? 1);
     return nearest
-      ? openBotToolFailure(
+      ? zopbToolFailure(
           `${refusal.message} The nearest size that fits is cols ${nearest.cols}, rows ${nearest.rows}.`,
           {
             cols: nearest.cols,
             rows: nearest.rows,
           },
         )
-      : openBotToolFailure(refusal.message);
+      : zopbToolFailure(refusal.message);
   }
   if (refusal.reason === "refresh")
-    return openBotToolFailure(
+    return zopbToolFailure(
       `${refusal.message} Give refresh.command and refresh.everySeconds from ${DASHBOARD_LIMITS.refreshMinSeconds} to ${DASHBOARD_LIMITS.refreshMaxSeconds}.`,
     );
   if (refusal.reason === "chart")
-    return openBotToolFailure(`${refusal.message} Give the lines of a chart block, with its type line and data rows.`);
-  return openBotToolFailure(refusal.message);
+    return zopbToolFailure(`${refusal.message} Give the lines of a chart block, with its type line and data rows.`);
+  return zopbToolFailure(refusal.message);
 }
 
 function changeFor(
@@ -228,15 +228,15 @@ export function runDashboardTool(
   agentId: string,
   args: DashboardToolArguments,
   newCardId: () => string,
-): Effect.Effect<OpenBotToolResponse, StoredStateFailure> {
+): Effect.Effect<ZopbToolResponse, StoredStateFailure> {
   if (args.action === "list") return Effect.succeed(listDashboard(dashboard.getSnapshot(), agentId, args.cardId));
   const planned = changeFor(args, agentId, newCardId);
-  if ("error" in planned) return Effect.succeed(openBotToolFailure(planned.error));
+  if ("error" in planned) return Effect.succeed(zopbToolFailure(planned.error));
   const { change } = planned;
   if (change.type === "update" && change.patch.refresh !== undefined) {
     const maker = dashboard.getSnapshot().cards.find((card) => card.id === change.cardId)?.agentId;
     if (maker !== undefined && maker !== agentId)
-      return Effect.succeed(openBotToolFailure("Only the agent that made this card can change its refresh."));
+      return Effect.succeed(zopbToolFailure("Only the agent that made this card can change its refresh."));
   }
   const sizedCard = (snapshot: DashboardSnapshot) => {
     switch (change.type) {
@@ -262,12 +262,12 @@ export function runDashboardTool(
   const refreshedCardId = args.refresh ? (change.type === "add" ? change.card.id : args.cardId) : undefined;
   const withFirstRun = (result: ReturnType<typeof sizedCard>) =>
     refreshedCardId === undefined
-      ? Effect.succeed(openBotToolResult(result))
+      ? Effect.succeed(zopbToolResult(result))
       : dashboard
           .runRefresh(refreshedCardId)
           .pipe(
             Effect.map((outcome) =>
-              openBotToolResult(
+              zopbToolResult(
                 outcome === "ok"
                   ? { ...result, firstUpdate: "done" }
                   : { ...result, firstUpdateFailed: refreshFailureText(outcome) },

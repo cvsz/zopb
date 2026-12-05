@@ -6,11 +6,11 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { TextDecoder as NodeTextDecoder } from "node:util";
-import type { AgentEvent, ClientAgentSummary } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { SIGNAL_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/messages";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { TEAM_PROTOCOL_V2_CHANNELS } from "@openbot/contracts/team-protocol/webrtc-framing";
+import type { AgentEvent, ClientAgentSummary } from "@zopb/contracts/ipc";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import { SIGNAL_PROTOCOL_VERSION } from "@zopb/contracts/signal-protocol/messages";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
+import { TEAM_PROTOCOL_V2_CHANNELS } from "@zopb/contracts/team-protocol/webrtc-framing";
 import { plugin, type ServerWebSocket } from "bun";
 import { Effect } from "effect";
 import { RTCPeerConnection as LibDataChannelPeerConnection } from "node-datachannel/polyfill";
@@ -23,7 +23,7 @@ import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "mobile-native-team-transport-e2e");
+const OUT = join(ROOT, ".zopb-build", "mobile-native-team-transport-e2e");
 const MOBILE = join(ROOT, "apps", "mobile", "src");
 const APP_VERSION = "0.0.0-e2e";
 const STEP_DEADLINE_MS = 30_000;
@@ -216,7 +216,7 @@ function channelKind(label: string): Channel | null {
   if (label === TEAM_PROTOCOL_V2_CHANNELS.rpc) return "rpc";
   if (label === TEAM_PROTOCOL_V2_CHANNELS.events) return "events";
   if (label === TEAM_PROTOCOL_V2_CHANNELS.files) return "files";
-  if (label === "openbot.remote-desktop.signal.v1") return "desktop";
+  if (label === "zopb.remote-desktop.signal.v1") return "desktop";
   return null;
 }
 
@@ -569,7 +569,7 @@ function decodeOutcome(decode: () => string): string {
   }
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-mobile-native-transport-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-mobile-native-transport-"));
 const userData = join(root, "user-data");
 const unused = () => Effect.die(new Error("Not used by this check."));
 const agentBrowser: AgentBrowserHost = {
@@ -623,12 +623,12 @@ const teamBrowser: TeamApiBrowser = {
   takeElementNotes: unused,
 };
 
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
-const database = new OpenBotDatabase(userData);
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
+const database = new ZopbDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
-const team = new TeamStore(join(userData, "openbot-team-server-v2.json"));
+const team = new TeamStore(join(userData, "zopb-team-server-v2.json"));
 let server: InstanceType<typeof TeamApiServer> | undefined;
 const opened: { phone: PhoneTransport | null } = { phone: null };
 

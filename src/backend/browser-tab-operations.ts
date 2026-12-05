@@ -1,4 +1,4 @@
-import type { BrowserDiagnosticEntry, BrowserSiteMemory, BrowserSnapshot, BrowserTarget } from "@openbot/contracts/ipc";
+import type { BrowserDiagnosticEntry, BrowserSiteMemory, BrowserSnapshot, BrowserTarget } from "@zopb/contracts/ipc";
 import { Context, Deferred, Effect, Fiber, Option, Result } from "effect";
 import type { WebContents } from "electron";
 import type { BrowserDialog, BrowserDialogOwner, BrowserPageStatus, SnapshotReadResult } from "./browser-cdp";
@@ -33,21 +33,21 @@ const paintNudgesInFlight = new WeakMap<WebContents, number>();
 const SILENT_PAGE_ADVICE =
   "The page does not answer because a script on it keeps running. Reload the tab with navigate direction=reload, which ends the stuck page first, or close the tab.";
 
-export const BrowserToolHold = Context.Reference<(tabId: string) => boolean>("openbot/BrowserToolHold", {
+export const BrowserToolHold = Context.Reference<(tabId: string) => boolean>("zopb/BrowserToolHold", {
   defaultValue: () => () => false,
 });
 
-export const BrowserToolQueueWait = Context.Reference<number | undefined>("openbot/BrowserToolQueueWait", {
+export const BrowserToolQueueWait = Context.Reference<number | undefined>("zopb/BrowserToolQueueWait", {
   defaultValue: () => undefined,
 });
 
-export const BrowserDialogTurn = Context.Reference<BrowserDialogOwner | undefined>("openbot/BrowserDialogTurn", {
+export const BrowserDialogTurn = Context.Reference<BrowserDialogOwner | undefined>("zopb/BrowserDialogTurn", {
   defaultValue: () => undefined,
 });
 
 export const BrowserSiteMemories = Context.Reference<
   { turnId: string; recall: (hostname: string) => BrowserSiteMemory[] } | undefined
->("openbot/BrowserSiteMemories", { defaultValue: () => undefined });
+>("zopb/BrowserSiteMemories", { defaultValue: () => undefined });
 
 export interface DialogTabResult {
   tabId: string;

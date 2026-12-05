@@ -3,10 +3,10 @@ import {
   decodeWorkflowFoldersSnapshot,
   type HostReleaseStatus,
   type WorkflowFoldersSnapshot,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 
-import { emptyDecoder } from "@openbot/contracts/ipc-decoding";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { emptyDecoder } from "@zopb/contracts/ipc-decoding";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 
 export type ResponseDecoder<T> = (value: unknown) => T;
 

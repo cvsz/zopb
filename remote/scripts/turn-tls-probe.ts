@@ -33,7 +33,7 @@ if (!relay || !address || !Number.isInteger(port) || !secret) {
   process.exit(2);
 }
 
-const username = `${Math.floor(Date.now() / 1_000) + 60}:openbot-tls-probe`;
+const username = `${Math.floor(Date.now() / 1_000) + 60}:zopb-tls-probe`;
 const password = createHmac("sha1", secret).update(username).digest("base64");
 const toPeer = randomBytes(16);
 const fromPeer = randomBytes(16);

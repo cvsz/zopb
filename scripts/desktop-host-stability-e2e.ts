@@ -6,11 +6,11 @@ import { Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { sourceText } from "@openbot/i18n/source";
-import { runTeamEffect } from "@openbot/team-client";
-import { createRemoteBrowserView } from "@openbot/team-client/browser-view";
-import { errorReference, referenceFrom } from "@openbot/user-errors/reference";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
+import { sourceText } from "@zopb/i18n/source";
+import { runTeamEffect } from "@zopb/team-client";
+import { createRemoteBrowserView } from "@zopb/team-client/browser-view";
+import { errorReference, referenceFrom } from "@zopb/user-errors/reference";
 import { Effect } from "effect";
 import { strFromU8, unzipSync } from "fflate";
 import { z } from "zod";
@@ -18,7 +18,7 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import {
   endProcessGroupOnExit,
   isProcessGroupLeader,
@@ -33,8 +33,8 @@ import { readBinary } from "../src/main/team-api/request-helpers";
 import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/desktop-host-stability-e2e");
-const root = mkdtempSync(join(tmpdir(), "openbot-desktop-host-stability-e2e-"));
+const OUT = resolve(import.meta.dirname, "../.zopb-build/desktop-host-stability-e2e");
+const root = mkdtempSync(join(tmpdir(), "zopb-desktop-host-stability-e2e-"));
 
 const unused = () => Effect.die(new Error("Not used by this check."));
 
@@ -169,7 +169,7 @@ try {
   const apiDir = join(root, "team-api");
   const userData = join(apiDir, "user-data");
   const home = join(apiDir, "home");
-  const database = new OpenBotDatabase(join(userData, "openbot.db"));
+  const database = new ZopbDatabase(join(userData, "zopb.db"));
   const agentStore = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
@@ -207,8 +207,8 @@ try {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "OpenBot-Protocol-Version": "10",
-          "OpenBot-App-Version": "1.0.0",
+          "Zopb-Protocol-Version": "10",
+          "Zopb-App-Version": "1.0.0",
           ...headers,
         },
         body: JSON.stringify(body),
@@ -288,30 +288,30 @@ try {
   checks.push({ name: "TeamApiServer rate limits, lockout preservation, and overflow", status: "pass" });
 
   const zipDir = join(root, "zip");
-  const source = join(zipDir, "OpenBot Backup");
+  const source = join(zipDir, "Zopb Backup");
   mkdirSync(join(source, "attachments"), { recursive: true });
-  writeFileSync(join(source, "openbot-data.json"), '{"schemaVersion":4}\n', "utf8");
+  writeFileSync(join(source, "zopb-data.json"), '{"schemaVersion":4}\n', "utf8");
   writeFileSync(join(source, "attachments", "note.txt"), "hello backup", "utf8");
   const archivePath = join(zipDir, "backup.zip");
-  await writeDirectoryZip(source, archivePath, "OpenBot Backup");
+  await writeDirectoryZip(source, archivePath, "Zopb Backup");
   const entries = unzipSync(new Uint8Array(readFileSync(archivePath)));
   assert.deepEqual(Object.keys(entries).sort(), [
-    "OpenBot Backup/attachments/note.txt",
-    "OpenBot Backup/openbot-data.json",
+    "Zopb Backup/attachments/note.txt",
+    "Zopb Backup/zopb-data.json",
   ]);
-  assert.equal(strFromU8(entries["OpenBot Backup/attachments/note.txt"] ?? new Uint8Array()), "hello backup");
+  assert.equal(strFromU8(entries["Zopb Backup/attachments/note.txt"] ?? new Uint8Array()), "hello backup");
   if (process.platform !== "win32") {
     assert.ok(execFileSync("unzip", ["-t", archivePath], { encoding: "utf8" }).includes("No errors detected"));
   }
   const limitPath = join(zipDir, "limit.zip");
-  await assert.rejects(writeDirectoryZip(source, limitPath, "OpenBot Backup", { maxEntries: 1 }), /ZIP32 entry limit/);
+  await assert.rejects(writeDirectoryZip(source, limitPath, "Zopb Backup", { maxEntries: 1 }), /ZIP32 entry limit/);
   assert.equal(existsSync(limitPath), false);
-  await assert.rejects(writeDirectoryZip(source, limitPath, "OpenBot Backup", { maxBytes: 5 }), /ZIP32 size limit/);
+  await assert.rejects(writeDirectoryZip(source, limitPath, "Zopb Backup", { maxBytes: 5 }), /ZIP32 size limit/);
   assert.equal(existsSync(limitPath), false);
   checks.push({ name: "portable zip creation and ZIP32 limit guards", status: "pass" });
 
   const dbDir = join(root, "db");
-  const stabilityDb = new OpenBotDatabase(dbDir);
+  const stabilityDb = new ZopbDatabase(dbDir);
   await Effect.runPromise(stabilityDb.initialize());
   stabilityDb.replaceAgents(
     "agents-1",

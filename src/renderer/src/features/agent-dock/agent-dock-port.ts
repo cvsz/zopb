@@ -1,10 +1,10 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface AgentDockPort {
-  agentDock: OpenBotDesktopApi["agentDock"];
-  agent: Pick<OpenBotDesktopApi["agent"], "respondToBrowserSecret">;
+  agentDock: ZopbDesktopApi["agentDock"];
+  agent: Pick<ZopbDesktopApi["agent"], "respondToBrowserSecret">;
 }
 
 export function agentDockPort(): AgentDockPort {
-  return window.openbot;
+  return window.zopb;
 }

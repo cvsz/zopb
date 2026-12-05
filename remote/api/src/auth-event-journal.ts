@@ -3,7 +3,7 @@ import { type FileHandle, mkdir, open, readdir, readFile, rm, stat } from "node:
 import { join } from "node:path";
 import { Effect, Schema } from "effect";
 
-const JOURNAL_SIGNATURE_CONTEXT = "openbot-signal-auth-event-v1.";
+const JOURNAL_SIGNATURE_CONTEXT = "zopb-signal-auth-event-v1.";
 const JOURNAL_BUCKET_MILLISECONDS = 5 * 60_000;
 const JOURNAL_KEEP_MILLISECONDS = 15 * 60_000;
 const JOURNAL_FILE_BYTES_LIMIT = 32 * 1024 * 1024;

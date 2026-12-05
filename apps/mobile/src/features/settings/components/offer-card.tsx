@@ -1,4 +1,4 @@
-import { type BillingPlanId, siteLimitForPlan } from "@openbot/contracts/billing";
+import { type BillingPlanId, siteLimitForPlan } from "@zopb/contracts/billing";
 import { GlassView } from "expo-glass-effect";
 import { Typography } from "heroui-native";
 import Check from "lucide-react-native/icons/check";
@@ -13,8 +13,8 @@ import { useLiquidGlass } from "@/shared/lib/use-liquid-glass";
 const OFFER_RADIUS = 16;
 
 function useOfferHighlight() {
-  const color = String(useCSSVariable("--openbot-credit-basic"));
-  const light = String(useCSSVariable("--openbot-credit-card-light"));
+  const color = String(useCSSVariable("--zopb-credit-basic"));
+  const light = String(useCSSVariable("--zopb-credit-card-light"));
   return useMemo(() => {
     const tiers: GlowTiers = [color, color, color];
     return { color, light, tiers };
@@ -30,7 +30,7 @@ export function OfferCard({
   const highlight = useOfferHighlight();
   const liquidGlass = useLiquidGlass();
   const glassSurface = glass === true && liquidGlass;
-  const surface = String(useCSSVariable("--openbot-bg-grouped"));
+  const surface = String(useCSSVariable("--zopb-bg-grouped"));
   const [size, setSize] = useState({ width: 0, height: 0 });
   const measure = (event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
@@ -112,7 +112,7 @@ export interface PlanFacts {
 
 export function PlanFactList({ facts }: { facts: PlanFacts }) {
   const { t } = useText();
-  const mark = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const mark = String(useCSSVariable("--zopb-text-grouped-secondary"));
   const lines = [
     t("mobile.server.hosted.members", { count: facts.memberLimit }),
     t("mobile.server.hosted.storage", { count: facts.storageGb }),

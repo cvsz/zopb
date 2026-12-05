@@ -3,7 +3,7 @@ import {
   decodeAccountLiveMessage,
   decodeAccountLivePresence,
   hostLiveHostId,
-} from "@openbot/contracts/account-live";
+} from "@zopb/contracts/account-live";
 import { accountLiveResponse } from "../src/server/account-live-route";
 import { ApnsProviderToken } from "../src/server/apns-provider-token-object";
 import { liveActivityLimitKey } from "../src/server/apns-relay-bindings";

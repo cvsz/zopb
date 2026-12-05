@@ -11,13 +11,13 @@ import {
   type ConversationMessage,
   defaultProviderModel,
   type QueueDelivery,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-empty-lead-turn-e2e");
-const root = await mkdtemp(join(tmpdir(), "openbot-codex-empty-lead-"));
+const OUT = resolve(import.meta.dirname, "../.zopb-build/codex-empty-lead-turn-e2e");
+const root = await mkdtemp(join(tmpdir(), "zopb-codex-empty-lead-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const fakeCodex = join(root, "codex");
@@ -39,14 +39,14 @@ const TEAMMATE_NO_ANSWER = sourceText("error.provider.teammateResultsNoAnswer", 
 
 process.env.HOME = home;
 process.env.CODEX_HOME = join(home, ".codex");
-process.env.OPENBOT_CODEX_PATH = fakeCodex;
+process.env.ZOPB_CODEX_PATH = fakeCodex;
 mkdirSync(home, { recursive: true });
 
 const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 
 interface FakeCall {
   tool: "send_message";
@@ -141,11 +141,11 @@ const callNext = (turn) => {
   write({
     id,
     method: "item/tool/call",
-    params: { threadId: turn.threadId, turnId: turn.turnId, callId: "call-" + id, namespace: "openbot", tool: call.tool, arguments: call.arguments || {} },
+    params: { threadId: turn.threadId, turnId: turn.turnId, callId: "call-" + id, namespace: "zopb", tool: call.tool, arguments: call.arguments || {} },
   });
 };
 const decide = (text, model) => {
-  const taskReport = /Task report from OpenBot[\\s\\S]*REPORT-SILENT mode:([a-z-]+)/.exec(text);
+  const taskReport = /Task report from Zopb[\\s\\S]*REPORT-SILENT mode:([a-z-]+)/.exec(text);
   if (taskReport) return { kind: "report", mode: taskReport[1], calls: [], empty: true, reply: "" };
   const result = /TEAM-RESULT mode:([a-z-]+)/.exec(text);
   if (result) {
@@ -311,7 +311,7 @@ async function check(name: string, run: () => Promise<unknown>) {
 }
 
 await writeFile(fakeCodex, FAKE_CODEX, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({
@@ -1362,8 +1362,8 @@ try {
     );
     assert.ok(outcome.errors.includes(NO_ANSWER), `The error still shows: ${JSON.stringify(outcome)}`);
     assert.ok(
-      outcome.rows.some((row) => row.author === "system" && row.text.includes("OpenBot note")),
-      `The waiting teammate gets the OpenBot note: ${JSON.stringify(outcome)}`,
+      outcome.rows.some((row) => row.author === "system" && row.text.includes("Zopb note")),
+      `The waiting teammate gets the Zopb note: ${JSON.stringify(outcome)}`,
     );
     return outcome;
   });

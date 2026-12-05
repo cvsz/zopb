@@ -1,8 +1,8 @@
 "use dom";
 
-import { OfficePreviewTooLargeError } from "@openbot/contracts/office-zip";
-import { parseSpreadsheet, type SpreadsheetData } from "@openbot/contracts/spreadsheet-workbook";
-import { base64ToBytes } from "@openbot/team-client/base64";
+import { OfficePreviewTooLargeError } from "@zopb/contracts/office-zip";
+import { parseSpreadsheet, type SpreadsheetData } from "@zopb/contracts/spreadsheet-workbook";
+import { base64ToBytes } from "@zopb/team-client/base64";
 import { useMemo, useState } from "react";
 
 interface SpreadsheetPreviewProps {

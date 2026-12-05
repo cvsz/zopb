@@ -1,5 +1,5 @@
-import { isAppLanguage } from "@openbot/contracts/app-language";
-import type { TranslatedLocale } from "@openbot/i18n";
+import { isAppLanguage } from "@zopb/contracts/app-language";
+import type { TranslatedLocale } from "@zopb/i18n";
 import { chosenSiteLocale, SITE_LOCALE_COOKIE } from "./site-paths";
 
 interface LanguageRange {

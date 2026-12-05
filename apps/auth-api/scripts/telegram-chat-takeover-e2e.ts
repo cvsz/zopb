@@ -3,13 +3,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 import { Cause, Effect, Exit } from "effect";
 import { RemoteControlPlane, RemoteControlPlaneError } from "../src/server/remote-control-plane";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = resolve(ROOT, ".openbot-build/telegram-chat-takeover");
+const OUT = resolve(ROOT, ".zopb-build/telegram-chat-takeover");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const BOT_ID = "7000000002";
 const DIRECT_CHAT_ID = "880101";
@@ -33,7 +33,7 @@ interface Check {
   evidence: string;
 }
 
-const logger = createOpenBotLogger("telegram-chat-takeover-e2e");
+const logger = createZopbLogger("telegram-chat-takeover-e2e");
 const checks: Check[] = [];
 
 async function check(name: string, run: () => Promise<string>) {
@@ -102,7 +102,7 @@ const plane = new RemoteControlPlane({
   DB: sqliteD1(database),
   ...(await signingKeys()),
   TELEGRAM_BOT_ID: BOT_ID,
-  TELEGRAM_BOT_USERNAME: "openbot_takeover_e2e_bot",
+  TELEGRAM_BOT_USERNAME: "zopb_takeover_e2e_bot",
 });
 
 async function link(account: Account, chatId: string) {

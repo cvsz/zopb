@@ -1,4 +1,4 @@
-import { runTeamEffect } from "@openbot/team-client";
+import { runTeamEffect } from "@zopb/team-client";
 import { router, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { Alert, View } from "react-native";

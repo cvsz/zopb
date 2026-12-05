@@ -4,8 +4,8 @@ import {
   NOTIFICATION_KINDS,
   type NotificationDevice,
   type NotificationRules,
-} from "@openbot/contracts/ipc";
-import { notificationAllowed } from "@openbot/team-client/notification-rules";
+} from "@zopb/contracts/ipc";
+import { notificationAllowed } from "@zopb/team-client/notification-rules";
 
 export const LONGEST_AWAY_MS = Math.max(...NOTIFICATION_AWAY_SECONDS) * 1_000;
 

@@ -1,35 +1,35 @@
 import { faqStructuredData, type LandingQuestion } from "./landing-faq";
-import { OPENBOT_ALTERNATE_DOWNLOAD_LINKS, OPENBOT_DOWNLOAD_LINKS, OPENBOT_LINKS } from "./landing-links";
+import { ZOPB_ALTERNATE_DOWNLOAD_LINKS, ZOPB_DOWNLOAD_LINKS, ZOPB_LINKS } from "./landing-links";
 
-export const OPENBOT_SITE_URL = "https://openbot.run/";
-export const OPENBOT_SITE_TITLE = "OpenBot: Run a team of AI agents on your computer";
-export const OPENBOT_SITE_DESCRIPTION =
+export const ZOPB_SITE_URL = "https://zopb.zeaz.dev/";
+export const ZOPB_SITE_TITLE = "Zopb: Run a team of AI agents on your computer";
+export const ZOPB_SITE_DESCRIPTION =
   "A free desktop app that runs AI agents as a team on your own computer, with the ChatGPT, Claude, Gemini or Grok plan you already pay for, or your own model.";
-export const OPENBOT_SOCIAL_IMAGE_URL = `${OPENBOT_SITE_URL}openbot-social.png`;
-export const OPENBOT_X_HANDLE = "@OpenBot_";
-const OPENBOT_X_URL = "https://x.com/OpenBot_";
-const OPENBOT_REPOSITORY_URL = "https://github.com/nightly-labs/openbot";
-const OPENBOT_PRODUCT_HUNT_URL = "https://www.producthunt.com/products/openbot-3";
-const OPENBOT_LICENSE_URL = "https://polyformproject.org/licenses/noncommercial/1.0.0/";
-const OPENBOT_ORGANIZATION_ID = `${OPENBOT_SITE_URL}#organization`;
-const OPENBOT_WEBSITE_ID = `${OPENBOT_SITE_URL}#website`;
-const OPENBOT_APPLICATION_ID = `${OPENBOT_SITE_URL}#app`;
-export const OPENBOT_LOGO_URL = `${OPENBOT_SITE_URL}icon-512x512.png`;
-export const OPENBOT_SOCIAL_IMAGE_ALT = "Meet OpenBot on a dark grid background";
+export const ZOPB_SOCIAL_IMAGE_URL = `${ZOPB_SITE_URL}zopb-social.png`;
+export const ZOPB_X_HANDLE = "@Zopb_";
+const ZOPB_X_URL = "https://x.com/Zopb_";
+const ZOPB_REPOSITORY_URL = "https://github.com/cvsz/zopb";
+const ZOPB_PRODUCT_HUNT_URL = "https://www.producthunt.com/products/zopb-3";
+const ZOPB_LICENSE_URL = "https://polyformproject.org/licenses/noncommercial/1.0.0/";
+const ZOPB_ORGANIZATION_ID = `${ZOPB_SITE_URL}#organization`;
+const ZOPB_WEBSITE_ID = `${ZOPB_SITE_URL}#website`;
+const ZOPB_APPLICATION_ID = `${ZOPB_SITE_URL}#app`;
+export const ZOPB_LOGO_URL = `${ZOPB_SITE_URL}icon-512x512.png`;
+export const ZOPB_SOCIAL_IMAGE_ALT = "Meet Zopb on a dark grid background";
 
-export const OPENBOT_SOCIAL_IMAGE_META = [
-  { property: "og:image", content: OPENBOT_SOCIAL_IMAGE_URL },
+export const ZOPB_SOCIAL_IMAGE_META = [
+  { property: "og:image", content: ZOPB_SOCIAL_IMAGE_URL },
   { property: "og:image:type", content: "image/png" },
   { property: "og:image:width", content: "1600" },
   { property: "og:image:height", content: "900" },
-  { property: "og:image:alt", content: OPENBOT_SOCIAL_IMAGE_ALT },
+  { property: "og:image:alt", content: ZOPB_SOCIAL_IMAGE_ALT },
 ] as const;
 
-export const OPENBOT_SOCIAL_IMAGE_TAGS = {
-  openGraph: OPENBOT_SOCIAL_IMAGE_META,
+export const ZOPB_SOCIAL_IMAGE_TAGS = {
+  openGraph: ZOPB_SOCIAL_IMAGE_META,
   twitter: [
-    { name: "twitter:image", content: OPENBOT_SOCIAL_IMAGE_URL },
-    { name: "twitter:image:alt", content: OPENBOT_SOCIAL_IMAGE_ALT },
+    { name: "twitter:image", content: ZOPB_SOCIAL_IMAGE_URL },
+    { name: "twitter:image:alt", content: ZOPB_SOCIAL_IMAGE_ALT },
   ],
 } as const;
 
@@ -38,9 +38,9 @@ export interface PageSocialImage {
   alt: string;
 }
 
-export const OPENBOT_LEGAL_SOCIAL_IMAGE: PageSocialImage = {
+export const ZOPB_LEGAL_SOCIAL_IMAGE: PageSocialImage = {
   path: "/social/legal.jpg",
-  alt: "Plain terms. No surprises. OpenBot agents beside a paper map",
+  alt: "Plain terms. No surprises. Zopb agents beside a paper map",
 };
 
 export function pageSocialImageMeta(image: PageSocialImage, siteUrl: string) {
@@ -60,26 +60,26 @@ export function pageSocialImageMeta(image: PageSocialImage, siteUrl: string) {
   } as const;
 }
 
-const OPENBOT_PRODUCTION_HOSTS = new Set(["openbot.run", "api.openbot.run"]);
+const ZOPB_PRODUCTION_HOSTS = new Set(["zopb.zeaz.dev", "api.zopb.zeaz.dev"]);
 
 export function siteUrlForPage(pageUrl: URL): string {
-  return OPENBOT_PRODUCTION_HOSTS.has(pageUrl.hostname) ? OPENBOT_SITE_URL : `${pageUrl.origin}/`;
+  return ZOPB_PRODUCTION_HOSTS.has(pageUrl.hostname) ? ZOPB_SITE_URL : `${pageUrl.origin}/`;
 }
 
-export interface OpenBotApplicationFacts {
+export interface ZopbApplicationFacts {
   version: string;
   screenshot: string;
 }
 
-export function openBotSoftwareApplication(facts: OpenBotApplicationFacts) {
+export function zopbSoftwareApplication(facts: ZopbApplicationFacts) {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "@id": OPENBOT_APPLICATION_ID,
-    name: "OpenBot",
-    url: OPENBOT_SITE_URL,
-    image: OPENBOT_SOCIAL_IMAGE_URL,
-    description: OPENBOT_SITE_DESCRIPTION,
+    "@id": ZOPB_APPLICATION_ID,
+    name: "Zopb",
+    url: ZOPB_SITE_URL,
+    image: ZOPB_SOCIAL_IMAGE_URL,
+    description: ZOPB_SITE_DESCRIPTION,
     applicationCategory: "DeveloperApplication",
     applicationSubCategory: "AI agent app",
     operatingSystem: [
@@ -88,12 +88,12 @@ export function openBotSoftwareApplication(facts: OpenBotApplicationFacts) {
       "Linux (x64 or arm64)",
     ],
     downloadUrl: [
-      OPENBOT_DOWNLOAD_LINKS.macos,
-      OPENBOT_ALTERNATE_DOWNLOAD_LINKS.macos,
-      OPENBOT_DOWNLOAD_LINKS.windows,
-      OPENBOT_DOWNLOAD_LINKS.linux,
-      OPENBOT_ALTERNATE_DOWNLOAD_LINKS.linux,
-    ].map((path) => new URL(path, OPENBOT_SITE_URL).toString()),
+      ZOPB_DOWNLOAD_LINKS.macos,
+      ZOPB_ALTERNATE_DOWNLOAD_LINKS.macos,
+      ZOPB_DOWNLOAD_LINKS.windows,
+      ZOPB_DOWNLOAD_LINKS.linux,
+      ZOPB_ALTERNATE_DOWNLOAD_LINKS.linux,
+    ].map((path) => new URL(path, ZOPB_SITE_URL).toString()),
     featureList: [
       "Runs Codex, Claude Code, Gemini (Antigravity), Grok and OpenCode agents",
       "Uses your ChatGPT, Claude, Google AI Pro or Ultra, or Grok plan",
@@ -111,44 +111,44 @@ export function openBotSoftwareApplication(facts: OpenBotApplicationFacts) {
     },
     softwareVersion: facts.version,
     screenshot: facts.screenshot,
-    license: OPENBOT_LICENSE_URL,
-    publisher: { "@id": OPENBOT_ORGANIZATION_ID },
-    sameAs: [OPENBOT_REPOSITORY_URL, OPENBOT_PRODUCT_HUNT_URL],
+    license: ZOPB_LICENSE_URL,
+    publisher: { "@id": ZOPB_ORGANIZATION_ID },
+    sameAs: [ZOPB_REPOSITORY_URL, ZOPB_PRODUCT_HUNT_URL],
   } as const;
 }
 
-export type OpenBotSoftwareApplication = ReturnType<typeof openBotSoftwareApplication>;
+export type ZopbSoftwareApplication = ReturnType<typeof zopbSoftwareApplication>;
 
-const OPENBOT_ORGANIZATION = {
+const ZOPB_ORGANIZATION = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": OPENBOT_ORGANIZATION_ID,
-  name: "OpenBot",
-  url: OPENBOT_SITE_URL,
-  logo: OPENBOT_LOGO_URL,
+  "@id": ZOPB_ORGANIZATION_ID,
+  name: "Zopb",
+  url: ZOPB_SITE_URL,
+  logo: ZOPB_LOGO_URL,
   sameAs: [
-    OPENBOT_REPOSITORY_URL,
-    OPENBOT_X_URL,
-    OPENBOT_LINKS.threads,
-    OPENBOT_LINKS.linkedin,
-    OPENBOT_LINKS.reddit,
-    OPENBOT_LINKS.instagram,
-    OPENBOT_LINKS.tiktok,
-    OPENBOT_LINKS.facebook,
-    OPENBOT_PRODUCT_HUNT_URL,
+    ZOPB_REPOSITORY_URL,
+    ZOPB_X_URL,
+    ZOPB_LINKS.threads,
+    ZOPB_LINKS.linkedin,
+    ZOPB_LINKS.reddit,
+    ZOPB_LINKS.instagram,
+    ZOPB_LINKS.tiktok,
+    ZOPB_LINKS.facebook,
+    ZOPB_PRODUCT_HUNT_URL,
   ],
 } as const;
 
-const OPENBOT_WEBSITE = {
+const ZOPB_WEBSITE = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": OPENBOT_WEBSITE_ID,
-  name: "OpenBot",
-  url: OPENBOT_SITE_URL,
-  publisher: { "@id": OPENBOT_ORGANIZATION_ID },
+  "@id": ZOPB_WEBSITE_ID,
+  name: "Zopb",
+  url: ZOPB_SITE_URL,
+  publisher: { "@id": ZOPB_ORGANIZATION_ID },
 } as const;
 
-export const OPENBOT_SECURITY_HEADERS = {
+export const ZOPB_SECURITY_HEADERS = {
   "Permissions-Policy": "camera=(), geolocation=(), microphone=(), payment=(), usb=()",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
@@ -156,14 +156,14 @@ export const OPENBOT_SECURITY_HEADERS = {
   "X-Frame-Options": "SAMEORIGIN",
 } as const;
 
-export function openBotRootHead(interLatinFont: string) {
+export function zopbRootHead(interLatinFont: string) {
   return {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: OPENBOT_SITE_TITLE },
-      { name: "description", content: OPENBOT_SITE_DESCRIPTION },
-      { name: "application-name", content: "OpenBot" },
+      { title: ZOPB_SITE_TITLE },
+      { name: "description", content: ZOPB_SITE_DESCRIPTION },
+      { name: "application-name", content: "Zopb" },
       { name: "color-scheme", content: "dark" },
       { name: "theme-color", content: "#1a1a1a" },
     ],
@@ -183,9 +183,9 @@ export function openBotRootHead(interLatinFont: string) {
   };
 }
 
-const OPENBOT_HOME_SOCIAL_IMAGE: PageSocialImage = {
+const ZOPB_HOME_SOCIAL_IMAGE: PageSocialImage = {
   path: "/social/home.jpg",
-  alt: "Models come and go. Your team stays. OpenBot agents on a paper planet",
+  alt: "Models come and go. Your team stays. Zopb agents on a paper planet",
 };
 
 export interface HomePageHead {
@@ -197,26 +197,26 @@ export interface HomePageHead {
   alternates: readonly { hreflang: string; path: string }[];
 }
 
-export function openBotHomeHead(application: OpenBotSoftwareApplication, siteUrl: string, page: HomePageHead) {
-  const image = pageSocialImageMeta(OPENBOT_HOME_SOCIAL_IMAGE, siteUrl);
-  const url = new URL(page.path, OPENBOT_SITE_URL).toString();
+export function zopbHomeHead(application: ZopbSoftwareApplication, siteUrl: string, page: HomePageHead) {
+  const image = pageSocialImageMeta(ZOPB_HOME_SOCIAL_IMAGE, siteUrl);
+  const url = new URL(page.path, ZOPB_SITE_URL).toString();
   const [fallback] = page.alternates;
   return {
     meta: [
       { title: page.title },
       { name: "description", content: page.description },
       { "script:ld+json": application },
-      { "script:ld+json": OPENBOT_ORGANIZATION },
-      { "script:ld+json": OPENBOT_WEBSITE },
+      { "script:ld+json": ZOPB_ORGANIZATION },
+      { "script:ld+json": ZOPB_WEBSITE },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "OpenBot" },
+      { property: "og:site_name", content: "Zopb" },
       { property: "og:locale", content: page.openGraphLocale },
       { property: "og:url", content: url },
       { property: "og:title", content: page.title },
       { property: "og:description", content: page.description },
       ...image.openGraph,
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: OPENBOT_X_HANDLE },
+      { name: "twitter:site", content: ZOPB_X_HANDLE },
       { name: "twitter:title", content: page.title },
       { name: "twitter:description", content: page.description },
       ...image.twitter,
@@ -227,10 +227,10 @@ export function openBotHomeHead(application: OpenBotSoftwareApplication, siteUrl
       ...page.alternates.map((alternate) => ({
         rel: "alternate",
         hreflang: alternate.hreflang,
-        href: new URL(alternate.path, OPENBOT_SITE_URL).toString(),
+        href: new URL(alternate.path, ZOPB_SITE_URL).toString(),
       })),
       ...(fallback
-        ? [{ rel: "alternate", hreflang: "x-default", href: new URL(fallback.path, OPENBOT_SITE_URL).toString() }]
+        ? [{ rel: "alternate", hreflang: "x-default", href: new URL(fallback.path, ZOPB_SITE_URL).toString() }]
         : []),
     ],
   };

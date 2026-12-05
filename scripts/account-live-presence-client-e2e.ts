@@ -10,14 +10,14 @@ import {
   ACCOUNT_LIVE_PRESENCE_CAP,
   type AccountLivePresence,
   encodeAccountLivePresence,
-} from "@openbot/contracts/account-live";
-import { sourceText } from "@openbot/i18n/source";
-import { ACCOUNT_LIVE_RECONNECT_SPREAD_MS, ACCOUNT_LIVE_RETRY_MIN_MS } from "@openbot/team-client/account-live";
+} from "@zopb/contracts/account-live";
+import { sourceText } from "@zopb/i18n/source";
+import { ACCOUNT_LIVE_RECONNECT_SPREAD_MS, ACCOUNT_LIVE_RETRY_MIN_MS } from "@zopb/team-client/account-live";
 import { plugin, type ServerWebSocket } from "bun";
 import { Effect } from "effect";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "account-live-presence-client");
+const OUT = join(ROOT, ".zopb-build", "account-live-presence-client");
 const SESSION_TOKEN = "s".repeat(48);
 const LIVE_BEARER = "account-live-presence-client-bearer";
 const HOST_ID = "00000000-0000-4000-8000-0000000000e1";
@@ -76,8 +76,8 @@ const { RemoteServerManager } = await import("../src/main/remote-server-manager"
 const { RemoteWorkflowError } = await import("../src/main/remote-service-effects");
 const { TeamWebRtcBridge } = await import("../src/main/team-webrtc-bridge");
 const { TeamWebRtcClientTransport } = await import("../src/main/team-webrtc-client-transport");
-const { createHostPresenceRouter } = await import("@openbot/team-client/account-live-presence");
-const { createRemoteConnectionRecovery } = await import("@openbot/team-client/remote-recovery");
+const { createHostPresenceRouter } = await import("@zopb/team-client/account-live-presence");
+const { createRemoteConnectionRecovery } = await import("@zopb/team-client/remote-recovery");
 
 const steps: { name: string; passed: boolean; detail?: unknown; error?: string }[] = [];
 const requests = new Map<string, number>();
@@ -224,7 +224,7 @@ async function step<T>(name: string, run: () => Promise<T>): Promise<T> {
   }
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-account-live-presence-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-account-live-presence-"));
 const storagePath = join(root, "session.bin");
 await writeFile(
   storagePath,

@@ -118,7 +118,7 @@ export const workspaceDisk: SunburstNode = {
     {
       name: "Database",
       children: [
-        { name: "openbot.db", value: 174 },
+        { name: "zopb.db", value: 174 },
         { name: "Write-ahead log", value: 22 },
       ],
     },

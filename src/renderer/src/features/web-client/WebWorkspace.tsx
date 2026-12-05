@@ -1,8 +1,8 @@
-import { isKnownAgentProvider, providerDisplayName } from "@openbot/contracts/agent-providers";
-import type { AppAppearance } from "@openbot/contracts/app-appearance";
-import type { AppLanguage } from "@openbot/contracts/app-language";
-import type { CreditMediaGenerationKind } from "@openbot/contracts/credit-media";
-import { HOSTED_SERVER_CONTACT_URL } from "@openbot/contracts/hosted-servers";
+import { isKnownAgentProvider, providerDisplayName } from "@zopb/contracts/agent-providers";
+import type { AppAppearance } from "@zopb/contracts/app-appearance";
+import type { AppLanguage } from "@zopb/contracts/app-language";
+import type { CreditMediaGenerationKind } from "@zopb/contracts/credit-media";
+import { HOSTED_SERVER_CONTACT_URL } from "@zopb/contracts/hosted-servers";
 import {
   type AddedAgent,
   type AgentModelChoice,
@@ -40,48 +40,48 @@ import {
   type ServerSummary,
   STORAGE_CAPABILITY,
   withAgentVoiceChange,
-} from "@openbot/contracts/ipc";
-import type { PricingOrder } from "@openbot/contracts/license";
-import type { MarketplaceListingLink } from "@openbot/contracts/marketplace-links";
-import { AGENT_ACCESS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-access-v1";
-import { AGENT_BACKUP_MODELS_ROUTES } from "@openbot/contracts/team-protocol/agent-backup-models-v1";
-import { AGENT_BUILTIN_MEMORY_ROUTES } from "@openbot/contracts/team-protocol/agent-builtin-memory-v1";
-import { AGENT_DEFAULTS_ROUTES } from "@openbot/contracts/team-protocol/agent-defaults-v1";
-import { AGENT_FAST_MODE_ROUTES } from "@openbot/contracts/team-protocol/agent-fast-mode-v1";
-import { AGENT_HOST_SETTINGS_ROUTES } from "@openbot/contracts/team-protocol/agent-host-settings-v1";
-import { AGENT_IMPORT_CAPABILITY } from "@openbot/contracts/team-protocol/agent-import-v1";
-import { AGENT_IMPORT_V2_CAPABILITY } from "@openbot/contracts/team-protocol/agent-import-v2";
-import { AGENT_NEW_CHAT_ROUTES } from "@openbot/contracts/team-protocol/agent-new-chat-v1";
-import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
-import { AGENT_PLAN_CARD_ROUTES } from "@openbot/contracts/team-protocol/agent-plan-card-v1";
-import { AGENT_SPEED_CAPABILITY, AGENT_SPEED_ROUTES } from "@openbot/contracts/team-protocol/agent-speed-v1";
-import { AGENT_TASKS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-tasks-v1";
-import { AGENT_THREAD_FILES_CAPABILITY } from "@openbot/contracts/team-protocol/agent-thread-files-v1";
-import { AGENT_USAGE_LIMIT_CAPABILITY } from "@openbot/contracts/team-protocol/agent-usage-limit-v1";
-import { AGENT_WAITS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-waits-v1";
-import { ATTACHMENT_PREVIEW_CAPABILITY } from "@openbot/contracts/team-protocol/attachment-preview-v1";
-import { BROWSER_PROFILES_CAPABILITY } from "@openbot/contracts/team-protocol/browser-profiles-v1";
-import { BROWSER_PROXIES_CAPABILITY } from "@openbot/contracts/team-protocol/browser-proxies-v1";
-import { TEAM_BROWSER_VIEW_CAPABILITY } from "@openbot/contracts/team-protocol/browser-view-v1";
-import { CHANNEL_BROWSER_CAPABILITY } from "@openbot/contracts/team-protocol/channel-browser-v1";
-import { CHANNEL_FOLDERS_CAPABILITY } from "@openbot/contracts/team-protocol/channel-folders-v1";
-import { CHANNEL_ISOLATION_CAPABILITY } from "@openbot/contracts/team-protocol/channel-isolation-v1";
-import { CHANNEL_PICTURE_CAPABILITY } from "@openbot/contracts/team-protocol/channel-picture-v1";
-import { CHAT_HISTORY_CAPABILITY } from "@openbot/contracts/team-protocol/chat-history-v1";
+} from "@zopb/contracts/ipc";
+import type { PricingOrder } from "@zopb/contracts/license";
+import type { MarketplaceListingLink } from "@zopb/contracts/marketplace-links";
+import { AGENT_ACCESS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-access-v1";
+import { AGENT_BACKUP_MODELS_ROUTES } from "@zopb/contracts/team-protocol/agent-backup-models-v1";
+import { AGENT_BUILTIN_MEMORY_ROUTES } from "@zopb/contracts/team-protocol/agent-builtin-memory-v1";
+import { AGENT_DEFAULTS_ROUTES } from "@zopb/contracts/team-protocol/agent-defaults-v1";
+import { AGENT_FAST_MODE_ROUTES } from "@zopb/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_HOST_SETTINGS_ROUTES } from "@zopb/contracts/team-protocol/agent-host-settings-v1";
+import { AGENT_IMPORT_CAPABILITY } from "@zopb/contracts/team-protocol/agent-import-v1";
+import { AGENT_IMPORT_V2_CAPABILITY } from "@zopb/contracts/team-protocol/agent-import-v2";
+import { AGENT_NEW_CHAT_ROUTES } from "@zopb/contracts/team-protocol/agent-new-chat-v1";
+import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-notification-levels-v1";
+import { AGENT_PLAN_CARD_ROUTES } from "@zopb/contracts/team-protocol/agent-plan-card-v1";
+import { AGENT_SPEED_CAPABILITY, AGENT_SPEED_ROUTES } from "@zopb/contracts/team-protocol/agent-speed-v1";
+import { AGENT_TASKS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-tasks-v1";
+import { AGENT_THREAD_FILES_CAPABILITY } from "@zopb/contracts/team-protocol/agent-thread-files-v1";
+import { AGENT_USAGE_LIMIT_CAPABILITY } from "@zopb/contracts/team-protocol/agent-usage-limit-v1";
+import { AGENT_WAITS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-waits-v1";
+import { ATTACHMENT_PREVIEW_CAPABILITY } from "@zopb/contracts/team-protocol/attachment-preview-v1";
+import { BROWSER_PROFILES_CAPABILITY } from "@zopb/contracts/team-protocol/browser-profiles-v1";
+import { BROWSER_PROXIES_CAPABILITY } from "@zopb/contracts/team-protocol/browser-proxies-v1";
+import { TEAM_BROWSER_VIEW_CAPABILITY } from "@zopb/contracts/team-protocol/browser-view-v1";
+import { CHANNEL_BROWSER_CAPABILITY } from "@zopb/contracts/team-protocol/channel-browser-v1";
+import { CHANNEL_FOLDERS_CAPABILITY } from "@zopb/contracts/team-protocol/channel-folders-v1";
+import { CHANNEL_ISOLATION_CAPABILITY } from "@zopb/contracts/team-protocol/channel-isolation-v1";
+import { CHANNEL_PICTURE_CAPABILITY } from "@zopb/contracts/team-protocol/channel-picture-v1";
+import { CHAT_HISTORY_CAPABILITY } from "@zopb/contracts/team-protocol/chat-history-v1";
 import {
   CLAUDE_USER_SETUP_ROUTES,
   decodeClaudeUserSetupResponse,
-} from "@openbot/contracts/team-protocol/claude-user-setup-v1";
-import { CONNECTORS_CAPABILITY } from "@openbot/contracts/team-protocol/connectors-v1";
-import { CONTEXT_COMPACT_CAPABILITY } from "@openbot/contracts/team-protocol/context-compact-v1";
-import { CONTEXT_RESET_CAPABILITY } from "@openbot/contracts/team-protocol/context-reset-v1";
-import { CONVERSATION_FILE_SEARCH_CAPABILITY } from "@openbot/contracts/team-protocol/conversation-file-search-v1";
-import { CONVERSATION_UNREAD_FROM_CAPABILITY } from "@openbot/contracts/team-protocol/conversation-unread-from-v1";
-import { CRM_CAPABILITY } from "@openbot/contracts/team-protocol/crm-v1";
-import { AGENT_HIDDEN_CAPABILITY, AGENT_HIDDEN_WORK_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { DASHBOARD_CAPABILITY } from "@openbot/contracts/team-protocol/dashboard-v1";
-import { DISCORD_ACCESS_CAPABILITY } from "@openbot/contracts/team-protocol/discord-access-v1";
-import { EMAIL_DRAFTS_CAPABILITY } from "@openbot/contracts/team-protocol/email-drafts-v1";
+} from "@zopb/contracts/team-protocol/claude-user-setup-v1";
+import { CONNECTORS_CAPABILITY } from "@zopb/contracts/team-protocol/connectors-v1";
+import { CONTEXT_COMPACT_CAPABILITY } from "@zopb/contracts/team-protocol/context-compact-v1";
+import { CONTEXT_RESET_CAPABILITY } from "@zopb/contracts/team-protocol/context-reset-v1";
+import { CONVERSATION_FILE_SEARCH_CAPABILITY } from "@zopb/contracts/team-protocol/conversation-file-search-v1";
+import { CONVERSATION_UNREAD_FROM_CAPABILITY } from "@zopb/contracts/team-protocol/conversation-unread-from-v1";
+import { CRM_CAPABILITY } from "@zopb/contracts/team-protocol/crm-v1";
+import { AGENT_HIDDEN_CAPABILITY, AGENT_HIDDEN_WORK_CAPABILITY } from "@zopb/contracts/team-protocol/current";
+import { DASHBOARD_CAPABILITY } from "@zopb/contracts/team-protocol/dashboard-v1";
+import { DISCORD_ACCESS_CAPABILITY } from "@zopb/contracts/team-protocol/discord-access-v1";
+import { EMAIL_DRAFTS_CAPABILITY } from "@zopb/contracts/team-protocol/email-drafts-v1";
 import {
   EMAIL_CAPABILITY,
   EMAIL_DOMAIN_RULES_CAPABILITY,
@@ -90,48 +90,48 @@ import {
   EMAIL_SIGNATURE_CARDS_CAPABILITY,
   EMAIL_SUGGEST_CAPABILITY,
   EMAIL_TEMPLATES_CAPABILITY,
-} from "@openbot/contracts/team-protocol/email-v1";
-import { EVENTS_CAPABILITY } from "@openbot/contracts/team-protocol/events-v1";
-import { HOST_AGENT_LIMIT_ROUTES } from "@openbot/contracts/team-protocol/host-agent-limit-v1";
-import { HOST_PERSONALITY_CAPABILITY } from "@openbot/contracts/team-protocol/host-personality-v1";
-import { HOST_RELEASE_CAPABILITY } from "@openbot/contracts/team-protocol/host-release-v1";
-import { HOST_SIGNAL_HOME_ROUTES } from "@openbot/contracts/team-protocol/host-signal-home-v1";
-import { HOST_TURN_LIMITS_ROUTES } from "@openbot/contracts/team-protocol/host-turn-limits-v1";
-import { HOST_UPDATE_EARLY_ACCESS_CAPABILITY } from "@openbot/contracts/team-protocol/host-update-early-access-v1";
-import { HOST_VOICE_MODEL_ROUTES } from "@openbot/contracts/team-protocol/host-voice-model-v1";
-import { HOSTED_SITES_CAPABILITY } from "@openbot/contracts/team-protocol/hosted-sites-v1";
-import { INSTANCE_TRANSFER_CHUNKS_CAPABILITY } from "@openbot/contracts/team-protocol/instance-transfer-chunks-v1";
-import { INSTANCE_TRANSFER_FULL_COPY_CAPABILITY } from "@openbot/contracts/team-protocol/instance-transfer-full-copy-v1";
-import { INSTANCE_TRANSFER_CAPABILITY } from "@openbot/contracts/team-protocol/instance-transfer-v1";
-import { MCP_SIGN_IN_CAPABILITY } from "@openbot/contracts/team-protocol/mcp-sign-in-v1";
-import { MESSAGE_DELETE_CAPABILITY } from "@openbot/contracts/team-protocol/message-delete-v1";
-import { MESSAGE_PINS_CAPABILITY } from "@openbot/contracts/team-protocol/message-pins-v1";
-import { NEAR_WALLET_CAPABILITY } from "@openbot/contracts/team-protocol/near-wallet-v1";
-import { OWNER_TRANSFER_CAPABILITY } from "@openbot/contracts/team-protocol/owner-transfer-v1";
-import { PROVIDER_ACCOUNTS_CAPABILITY } from "@openbot/contracts/team-protocol/provider-accounts-v1";
-import { REMOTE_CHAT_CONTENT_CAPABILITY } from "@openbot/contracts/team-protocol/remote-chat-content-v1";
-import { ROUTINE_RECOVERY_CAPABILITY } from "@openbot/contracts/team-protocol/routine-recovery-v1";
-import { ROUTINE_RUN_PLACE_CAPABILITY } from "@openbot/contracts/team-protocol/routine-run-place-v1";
-import { ROUTINES_ONCE_CAPABILITY } from "@openbot/contracts/team-protocol/routines-once-v1";
-import { SIDE_QUESTION_CAPABILITY } from "@openbot/contracts/team-protocol/side-question-v1";
-import { SIGN_IN_RELAY_CAPABILITY } from "@openbot/contracts/team-protocol/sign-in-relay-v1";
-import { SKILL_LEARNING_CAPABILITY } from "@openbot/contracts/team-protocol/skill-learning-v1";
-import { STORAGE_CHANNEL_CAPABILITY } from "@openbot/contracts/team-protocol/storage-channel-v1";
-import { THREAD_MESSAGE_SEARCH_CAPABILITY } from "@openbot/contracts/team-protocol/thread-message-search-v1";
-import { VAULT_IMPORT_CAPABILITY } from "@openbot/contracts/team-protocol/vault-import-v1";
-import { VAULT_CAPABILITY } from "@openbot/contracts/team-protocol/vault-v1";
-import { VAULT_V2_CAPABILITY } from "@openbot/contracts/team-protocol/vault-v2";
-import { VAULT_V3_CAPABILITY } from "@openbot/contracts/team-protocol/vault-v3";
-import { VAULT_V4_CAPABILITY } from "@openbot/contracts/team-protocol/vault-v4";
-import { VOICE_TRANSCRIPTION_CAPABILITY } from "@openbot/contracts/team-protocol/voice-transcription-v1";
-import { WEBHOOK_AGENT_SECRET_CAPABILITY } from "@openbot/contracts/team-protocol/webhook-agent-secret-v1";
-import { WEBHOOK_SENDER_SECRET_CAPABILITY } from "@openbot/contracts/team-protocol/webhook-sender-secret-v1";
-import { WEBHOOK_TESTS_CAPABILITY } from "@openbot/contracts/team-protocol/webhook-tests-v1";
-import { WHATSAPP_CONNECTOR_CAPABILITY } from "@openbot/contracts/team-protocol/whatsapp-connector-v1";
-import { WORKFLOWS_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-v1";
-import { runTeamEffect } from "@openbot/team-client";
-import { channelForThread } from "@openbot/team-client/channel-notifications";
-import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@openbot/team-client/remote-directory";
+} from "@zopb/contracts/team-protocol/email-v1";
+import { EVENTS_CAPABILITY } from "@zopb/contracts/team-protocol/events-v1";
+import { HOST_AGENT_LIMIT_ROUTES } from "@zopb/contracts/team-protocol/host-agent-limit-v1";
+import { HOST_PERSONALITY_CAPABILITY } from "@zopb/contracts/team-protocol/host-personality-v1";
+import { HOST_RELEASE_CAPABILITY } from "@zopb/contracts/team-protocol/host-release-v1";
+import { HOST_SIGNAL_HOME_ROUTES } from "@zopb/contracts/team-protocol/host-signal-home-v1";
+import { HOST_TURN_LIMITS_ROUTES } from "@zopb/contracts/team-protocol/host-turn-limits-v1";
+import { HOST_UPDATE_EARLY_ACCESS_CAPABILITY } from "@zopb/contracts/team-protocol/host-update-early-access-v1";
+import { HOST_VOICE_MODEL_ROUTES } from "@zopb/contracts/team-protocol/host-voice-model-v1";
+import { HOSTED_SITES_CAPABILITY } from "@zopb/contracts/team-protocol/hosted-sites-v1";
+import { INSTANCE_TRANSFER_CHUNKS_CAPABILITY } from "@zopb/contracts/team-protocol/instance-transfer-chunks-v1";
+import { INSTANCE_TRANSFER_FULL_COPY_CAPABILITY } from "@zopb/contracts/team-protocol/instance-transfer-full-copy-v1";
+import { INSTANCE_TRANSFER_CAPABILITY } from "@zopb/contracts/team-protocol/instance-transfer-v1";
+import { MCP_SIGN_IN_CAPABILITY } from "@zopb/contracts/team-protocol/mcp-sign-in-v1";
+import { MESSAGE_DELETE_CAPABILITY } from "@zopb/contracts/team-protocol/message-delete-v1";
+import { MESSAGE_PINS_CAPABILITY } from "@zopb/contracts/team-protocol/message-pins-v1";
+import { NEAR_WALLET_CAPABILITY } from "@zopb/contracts/team-protocol/near-wallet-v1";
+import { OWNER_TRANSFER_CAPABILITY } from "@zopb/contracts/team-protocol/owner-transfer-v1";
+import { PROVIDER_ACCOUNTS_CAPABILITY } from "@zopb/contracts/team-protocol/provider-accounts-v1";
+import { REMOTE_CHAT_CONTENT_CAPABILITY } from "@zopb/contracts/team-protocol/remote-chat-content-v1";
+import { ROUTINE_RECOVERY_CAPABILITY } from "@zopb/contracts/team-protocol/routine-recovery-v1";
+import { ROUTINE_RUN_PLACE_CAPABILITY } from "@zopb/contracts/team-protocol/routine-run-place-v1";
+import { ROUTINES_ONCE_CAPABILITY } from "@zopb/contracts/team-protocol/routines-once-v1";
+import { SIDE_QUESTION_CAPABILITY } from "@zopb/contracts/team-protocol/side-question-v1";
+import { SIGN_IN_RELAY_CAPABILITY } from "@zopb/contracts/team-protocol/sign-in-relay-v1";
+import { SKILL_LEARNING_CAPABILITY } from "@zopb/contracts/team-protocol/skill-learning-v1";
+import { STORAGE_CHANNEL_CAPABILITY } from "@zopb/contracts/team-protocol/storage-channel-v1";
+import { THREAD_MESSAGE_SEARCH_CAPABILITY } from "@zopb/contracts/team-protocol/thread-message-search-v1";
+import { VAULT_IMPORT_CAPABILITY } from "@zopb/contracts/team-protocol/vault-import-v1";
+import { VAULT_CAPABILITY } from "@zopb/contracts/team-protocol/vault-v1";
+import { VAULT_V2_CAPABILITY } from "@zopb/contracts/team-protocol/vault-v2";
+import { VAULT_V3_CAPABILITY } from "@zopb/contracts/team-protocol/vault-v3";
+import { VAULT_V4_CAPABILITY } from "@zopb/contracts/team-protocol/vault-v4";
+import { VOICE_TRANSCRIPTION_CAPABILITY } from "@zopb/contracts/team-protocol/voice-transcription-v1";
+import { WEBHOOK_AGENT_SECRET_CAPABILITY } from "@zopb/contracts/team-protocol/webhook-agent-secret-v1";
+import { WEBHOOK_SENDER_SECRET_CAPABILITY } from "@zopb/contracts/team-protocol/webhook-sender-secret-v1";
+import { WEBHOOK_TESTS_CAPABILITY } from "@zopb/contracts/team-protocol/webhook-tests-v1";
+import { WHATSAPP_CONNECTOR_CAPABILITY } from "@zopb/contracts/team-protocol/whatsapp-connector-v1";
+import { WORKFLOWS_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-v1";
+import { runTeamEffect } from "@zopb/team-client";
+import { channelForThread } from "@zopb/team-client/channel-notifications";
+import { REMOTE_ACCOUNT_CHECK_INTERVAL_MS } from "@zopb/team-client/remote-directory";
 import {
   cancelHostUpdate,
   checkHostForUpdate,
@@ -181,57 +181,57 @@ import {
   startHostUpdate,
   stopHostBackgroundProcess,
   updateAgentAdminSettings,
-} from "@openbot/team-client/team-admin-requests";
-import { clearAgentContext, type TeamApiRequest } from "@openbot/team-client/team-api-requests";
-import { classifyFailure } from "@openbot/telemetry";
-import { toast } from "@openbot/ui";
-import type { GlobalSearchRoutine } from "@openbot/ui/components/GlobalSearch";
-import type { AgentMessage, ComposerThreadMessageMatch } from "@openbot/ui/data";
-import { accountUsageProviderRows } from "@openbot/ui/features/account/account-usage-view";
-import { computeAgentAvatarMoods } from "@openbot/ui/features/agents/agent-avatar-mood";
-import { createFirstAgentDraft, type FirstAgentDraft } from "@openbot/ui/features/agents/FirstAgentSetup";
-import { BillingDialog } from "@openbot/ui/features/billing/BillingDialog";
-import { createBillingStore } from "@openbot/ui/features/billing/billing-store";
-import { LicenseSection } from "@openbot/ui/features/billing/LicenseSection";
-import { createLicenseStore } from "@openbot/ui/features/billing/license-store";
-import { unloadedHistory } from "@openbot/ui/features/conversation/ChatScrollRail";
-import type { MediaApprovalControls } from "@openbot/ui/features/conversation/MediaApprovalCard";
-import { MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
-import { BuyCreditsPage } from "@openbot/ui/features/credits/BuyCreditsPage";
-import { CreditActivitySection } from "@openbot/ui/features/credits/CreditActivitySection";
-import { CreditsSection } from "@openbot/ui/features/credits/CreditsSection";
+} from "@zopb/team-client/team-admin-requests";
+import { clearAgentContext, type TeamApiRequest } from "@zopb/team-client/team-api-requests";
+import { classifyFailure } from "@zopb/telemetry";
+import { toast } from "@zopb/ui";
+import type { GlobalSearchRoutine } from "@zopb/ui/components/GlobalSearch";
+import type { AgentMessage, ComposerThreadMessageMatch } from "@zopb/ui/data";
+import { accountUsageProviderRows } from "@zopb/ui/features/account/account-usage-view";
+import { computeAgentAvatarMoods } from "@zopb/ui/features/agents/agent-avatar-mood";
+import { createFirstAgentDraft, type FirstAgentDraft } from "@zopb/ui/features/agents/FirstAgentSetup";
+import { BillingDialog } from "@zopb/ui/features/billing/BillingDialog";
+import { createBillingStore } from "@zopb/ui/features/billing/billing-store";
+import { LicenseSection } from "@zopb/ui/features/billing/LicenseSection";
+import { createLicenseStore } from "@zopb/ui/features/billing/license-store";
+import { unloadedHistory } from "@zopb/ui/features/conversation/ChatScrollRail";
+import type { MediaApprovalControls } from "@zopb/ui/features/conversation/MediaApprovalCard";
+import { MAIN_THREAD_ID } from "@zopb/ui/features/conversation/threads/thread-types";
+import { BuyCreditsPage } from "@zopb/ui/features/credits/BuyCreditsPage";
+import { CreditActivitySection } from "@zopb/ui/features/credits/CreditActivitySection";
+import { CreditsSection } from "@zopb/ui/features/credits/CreditsSection";
 import {
   type CreditsMenu,
   createCreditsStore,
   createCreditsSummary,
   creditsRailWallet,
-} from "@openbot/ui/features/credits/credits-store";
-import { RailMoveCreditsDialog } from "@openbot/ui/features/credits/MoveCreditsDialog";
-import { LeaveServerDialog } from "@openbot/ui/features/servers/LeaveServerDialog";
-import { RestartServerDialog } from "@openbot/ui/features/servers/RestartServerDialog";
-import type { ServerActionCallbacks } from "@openbot/ui/features/servers/ServerActionItems";
+} from "@zopb/ui/features/credits/credits-store";
+import { RailMoveCreditsDialog } from "@zopb/ui/features/credits/MoveCreditsDialog";
+import { LeaveServerDialog } from "@zopb/ui/features/servers/LeaveServerDialog";
+import { RestartServerDialog } from "@zopb/ui/features/servers/RestartServerDialog";
+import type { ServerActionCallbacks } from "@zopb/ui/features/servers/ServerActionItems";
 import {
   ConversationLoadNotice,
   ServerConnectionNotice,
   ServerPanelLoadNotice,
   serverWorkspacePhase,
-} from "@openbot/ui/features/servers/ServerConnectionNotice";
-import { ServerMenu } from "@openbot/ui/features/servers/ServerMenu";
-import { createServerPaywall } from "@openbot/ui/features/servers/ServerPaywall";
-import { serverPlanBlocks, serverPlanScreenShown } from "@openbot/ui/features/servers/ServerPlanEnd";
-import { type HiddenServer, ServerRail } from "@openbot/ui/features/servers/ServerRail";
-import type { SettingsPagePlacement } from "@openbot/ui/features/settings/SettingsDialogShell";
-import { createSettingsHostedServersStore } from "@openbot/ui/features/settings/stores/hosted-servers-store";
-import { Sidebar } from "@openbot/ui/features/sidebar/Sidebar";
-import { SidebarCommunityCard } from "@openbot/ui/features/sidebar/SidebarCommunityCard";
-import { sidebarAgentOrder } from "@openbot/ui/features/sidebar/sidebar-agent-order";
+} from "@zopb/ui/features/servers/ServerConnectionNotice";
+import { ServerMenu } from "@zopb/ui/features/servers/ServerMenu";
+import { createServerPaywall } from "@zopb/ui/features/servers/ServerPaywall";
+import { serverPlanBlocks, serverPlanScreenShown } from "@zopb/ui/features/servers/ServerPlanEnd";
+import { type HiddenServer, ServerRail } from "@zopb/ui/features/servers/ServerRail";
+import type { SettingsPagePlacement } from "@zopb/ui/features/settings/SettingsDialogShell";
+import { createSettingsHostedServersStore } from "@zopb/ui/features/settings/stores/hosted-servers-store";
+import { Sidebar } from "@zopb/ui/features/sidebar/Sidebar";
+import { SidebarCommunityCard } from "@zopb/ui/features/sidebar/SidebarCommunityCard";
+import { sidebarAgentOrder } from "@zopb/ui/features/sidebar/sidebar-agent-order";
 import {
   computeSidebarAgentStates,
   sidebarAgentWaits,
   sidebarChannelWaits,
-} from "@openbot/ui/features/sidebar/sidebar-agent-states";
-import { PageRail, type PageRailPage } from "@openbot/ui/features/window/PageRail";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui/features/sidebar/sidebar-agent-states";
+import { PageRail, type PageRailPage } from "@zopb/ui/features/window/PageRail";
+import { useText } from "@zopb/ui/text";
 import { Effect } from "effect";
 import {
   createEffect,
@@ -252,7 +252,7 @@ import { queuedDeliveriesInOrder } from "../../queue-reconciliation";
 import { backgroundWorkKey } from "../conversation/background-work-key";
 import "katex/contrib/copy-tex";
 import "../../selection-copy";
-import type { CreationPreference } from "@openbot/ui/features/agents/agent-creation-model";
+import type { CreationPreference } from "@zopb/ui/features/agents/agent-creation-model";
 import { actionToast } from "../../action-toast";
 import { desktopAnalytics } from "../../analytics";
 import { collectThreadMessageMatches, formatMessageTime, toAgentMessage } from "../../app-message-projection";
@@ -474,9 +474,9 @@ const CONNECTING_STATUS: AgentStatus = {
   message: null,
   fullAccess: true,
 };
-const WEB_APP_INFO: AppInfo = { name: "OpenBot", version: "web", platform: "darwin", variant: "production" };
+const WEB_APP_INFO: AppInfo = { name: "Zopb", version: "web", platform: "darwin", variant: "production" };
 const PHONE_QUERY = "(max-width: 720px)";
-const QUEUE_EDIT_ACCOUNT_KEY = "openbot.web.queue-edit-account";
+const QUEUE_EDIT_ACCOUNT_KEY = "zopb.web.queue-edit-account";
 const SEARCH_ROUTINE_REQUESTS = 4;
 const SIDEBAR_WAIT_MS = 5000;
 const EXTENSION_SIGN_IN_FOCUS_RELOAD_MS = 60_000;
@@ -1679,7 +1679,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
   );
   onCleanup(
     workspace.onHostEvent((event) => {
-      if (event.type !== "openbot-credits-changed") return;
+      if (event.type !== "zopb-credits-changed") return;
       creditsSummary.refresh();
       if (billingOpen() || creditsOpen() !== null) void credits.load();
     }),
@@ -3379,7 +3379,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                 <>
                   <ServerMenu
                     rail
-                    serverName={workspace.state.host?.name ?? "OpenBot"}
+                    serverName={workspace.state.host?.name ?? "Zopb"}
                     servers={shownServers()}
                     hiddenServers={hiddenServers()}
                     view={layout.serverView()}
@@ -3768,7 +3768,7 @@ function WebWorkspaceFrame(props: WebWorkspaceProps) {
                             !pausedAgentIds().has(agent.id) && (workspace.state.reads[agent.id]?.unreadCount ?? 0) > 0,
                         ) || channels.hasUnread()
                       }
-                      serverName={workspace.state.host?.name ?? "OpenBot"}
+                      serverName={workspace.state.host?.name ?? "Zopb"}
                       serverUpdate={(() => {
                         const id = server()?.id;
                         const badge = id ? serverUpdateBadge(id) : null;

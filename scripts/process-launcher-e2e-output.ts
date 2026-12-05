@@ -3,14 +3,14 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
 import { Effect, Result } from "effect";
 import { forgetWindowsLookups, resolvePiCli, windowsLauncherScriptTarget } from "../src/backend/cli";
 import type { ProcessLaunch } from "../src/backend/process-launch";
 import { launchedProcessOutput } from "../src/backend/process-launch-output";
 
 const execFileAsync = promisify(execFile);
-const MISSING_PROGRAM = "/openbot-missing/program";
+const MISSING_PROGRAM = "/zopb-missing/program";
 const TIMEOUT_MS = 500;
 const MAX_BUFFER_BYTES = 1000;
 const LAUNCHER_SCRIPT_VERSION = "4.5.6";
@@ -170,7 +170,7 @@ async function runLauncherScriptCases(
   fallbackLaunch: ProcessLaunch,
 ): Promise<LauncherScriptReport | null> {
   if (process.platform !== "win32") return null;
-  const folder = await mkdtemp(join(tmpdir(), "openbot launcher script "));
+  const folder = await mkdtemp(join(tmpdir(), "zopb launcher script "));
   const script = join(folder, "pi.cmd");
   try {
     await writeFile(script, `@echo off\r\necho pi ${LAUNCHER_SCRIPT_VERSION} %*\r\n`);

@@ -5,12 +5,12 @@ import {
   type NotificationRules,
   type ServerNotificationLevel,
   type ServerSummary,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import type {
   NotificationMatrixAgents,
   NotificationMatrixServer,
-} from "@openbot/ui/features/settings/NotificationMatrix";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/ui/features/settings/NotificationMatrix";
+import { currentText } from "@zopb/ui/text";
 import { createEffect, createMemo, createStore } from "solid-js";
 import { createNotificationRulesModel } from "../settings/notification-rules-store";
 import { isHostAgentPicture, shownAgentPicture } from "./web-agent-pictures";

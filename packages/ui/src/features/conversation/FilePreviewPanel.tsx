@@ -1,11 +1,11 @@
-import type { ChatVisualKey } from "@openbot/contracts/chat-visual";
-import { ATTACHMENT_LIMITS } from "@openbot/contracts/input-limits";
+import type { ChatVisualKey } from "@zopb/contracts/chat-visual";
+import { ATTACHMENT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   type FilePreview,
   filePreviewKindForFile,
   type WorkspaceDirectory,
   type WorkspaceDirectoryEntry,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   ArrowLeft,
   Button,
@@ -20,19 +20,19 @@ import {
   LabelTooltipTrigger,
   WrapText,
   X,
-} from "@openbot/ui";
-import { createScrollFades } from "@openbot/ui/components/createScrollFades";
-import { PanelResizer } from "@openbot/ui/components/PanelResizer";
-import { SETTINGS_PANEL_DEFAULT } from "@openbot/ui/components/SettingsPanel";
-import type { AgentProfile } from "@openbot/ui/data";
-import { ChatVisual } from "@openbot/ui/features/conversation/ChatVisual";
-import { type CodeToken, fileCodeLanguage, highlightedCodeLines } from "@openbot/ui/features/conversation/CodeBlock";
-import { MarkdownFilePreview } from "@openbot/ui/features/conversation/MarkdownFilePreview";
-import type { QuoteShortcutModifier } from "@openbot/ui/features/conversation/SelectionActions";
-import { SpreadsheetFilePreview } from "@openbot/ui/features/conversation/SpreadsheetFilePreview";
-import { WordFilePreview } from "@openbot/ui/features/conversation/WordFilePreview";
-import { useText } from "@openbot/ui/text";
-import { holdFlag } from "@openbot/ui/utils";
+} from "@zopb/ui";
+import { createScrollFades } from "@zopb/ui/components/createScrollFades";
+import { PanelResizer } from "@zopb/ui/components/PanelResizer";
+import { SETTINGS_PANEL_DEFAULT } from "@zopb/ui/components/SettingsPanel";
+import type { AgentProfile } from "@zopb/ui/data";
+import { ChatVisual } from "@zopb/ui/features/conversation/ChatVisual";
+import { type CodeToken, fileCodeLanguage, highlightedCodeLines } from "@zopb/ui/features/conversation/CodeBlock";
+import { MarkdownFilePreview } from "@zopb/ui/features/conversation/MarkdownFilePreview";
+import type { QuoteShortcutModifier } from "@zopb/ui/features/conversation/SelectionActions";
+import { SpreadsheetFilePreview } from "@zopb/ui/features/conversation/SpreadsheetFilePreview";
+import { WordFilePreview } from "@zopb/ui/features/conversation/WordFilePreview";
+import { useText } from "@zopb/ui/text";
+import { holdFlag } from "@zopb/ui/utils";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 

@@ -1,6 +1,6 @@
-import { readEmailDesignMarker } from "@openbot/brand/email-designs";
-import type { EmailAttachment, EmailMessage, EmailMessageRef, EmailOwner, EmailPerson } from "@openbot/contracts/ipc";
-import { canSendFromEmailAddress, EMAIL_LIMITS, ownsEmailAddress } from "@openbot/contracts/ipc";
+import { readEmailDesignMarker } from "@zopb/brand/email-designs";
+import type { EmailAttachment, EmailMessage, EmailMessageRef, EmailOwner, EmailPerson } from "@zopb/contracts/ipc";
+import { canSendFromEmailAddress, EMAIL_LIMITS, ownsEmailAddress } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import type { FetchMessageObject, MessageStructureObject, SearchObject } from "imapflow";
 import PostalMime, { type Address, type Attachment, type Email } from "postal-mime";

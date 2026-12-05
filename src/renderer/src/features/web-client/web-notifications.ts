@@ -3,18 +3,18 @@ import type {
   AgentRuntimeSnapshot,
   ClientAgentSummary,
   ServerNotificationLevel,
-} from "@openbot/contracts/ipc";
-import type { AppTranslate } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import type { AppTranslate } from "@zopb/i18n";
 import {
   type AgentNotificationChannel,
   notificationForAgentEvent,
   notificationRequestKey,
   settledRequestKeys,
-} from "@openbot/team-client/agent-notifications";
-import type { ChannelNotificationContent } from "@openbot/team-client/channel-notifications";
+} from "@zopb/team-client/agent-notifications";
+import type { ChannelNotificationContent } from "@zopb/team-client/channel-notifications";
 
-const PERMISSION_ASKED_KEY = "openbot.web.notification-permission-asked";
-const FOCUSED_TAB_KEY = "openbot.web.focused-tab";
+const PERMISSION_ASKED_KEY = "zopb.web.notification-permission-asked";
+const FOCUSED_TAB_KEY = "zopb.web.focused-tab";
 const TAB_ID = crypto.randomUUID();
 
 export function requestWebNotificationPermission(again = false): void {

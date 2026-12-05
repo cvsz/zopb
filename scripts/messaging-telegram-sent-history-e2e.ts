@@ -3,12 +3,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-values";
 import type {
   TelegramCallMethod,
   TelegramCallParams,
   TelegramCallResult,
-} from "@openbot/contracts/signal-protocol/telegram-route";
+} from "@zopb/contracts/signal-protocol/telegram-route";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
@@ -23,16 +23,16 @@ import {
   TelegramCallError,
 } from "../src/backend/messaging/messaging-types";
 import { telegramDriver } from "../src/backend/messaging/telegram/telegram-driver";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/messaging-place-history-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/messaging-place-history-e2e");
 const REPORT = join(OUT, "telegram-sent-history.json");
-const root = await mkdtemp(join(tmpdir(), "openbot-telegram-sent-history-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-telegram-sent-history-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const BOT = "7000000001";
-const BOT_USERNAME = "openbot_e2e_bot";
+const BOT_USERNAME = "zopb_e2e_bot";
 const CHAT = "-1001234567890";
 const AGENT = "agent-telegram-sent-history-e2e";
 const ROUTINE_TURN = { threadId: "thread-routine-e2e", turnId: "turn-routine-e2e" };
@@ -135,7 +135,7 @@ const credentials: MessagingCredentials = {
 };
 
 async function boot<T>(use: (threads: MessagingThreads) => Promise<T>): Promise<T> {
-  const database = new OpenBotDatabase(userData);
+  const database = new ZopbDatabase(userData);
   const store = new AgentStore(userData, home, database);
   const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
   const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
@@ -240,7 +240,7 @@ try {
       const own = messages.find((message) => message.id === reportId);
       assert.ok(own, `The sent post is missing from the history: ${JSON.stringify(messages)}`);
       assert.equal(own.text, "Daily report: 3 tasks done.");
-      assert.equal(own.author, "OpenBot");
+      assert.equal(own.author, "Zopb");
       return { messages };
     });
 

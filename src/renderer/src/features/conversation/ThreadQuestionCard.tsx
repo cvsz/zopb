@@ -1,4 +1,4 @@
-import type { AgentMessage, AgentProfile } from "@openbot/ui/data";
+import type { AgentMessage, AgentProfile } from "@zopb/ui/data";
 import type { JSX } from "@solidjs/web";
 import { QuestionPromptBubble, UiBlockPrompt } from "./conversation-cards";
 

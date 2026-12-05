@@ -10,7 +10,7 @@
 - Lock Screen widgets on iPhone for "Needs you", "Agents" and the next routine.
 - On iPhone, you can choose the agent of the small "Agents" widget: touch and hold the widget, then
   tap Edit Widget.
-- When the app lock is on, the widgets show that OpenBot is locked and no agent data. A locked
+- When the app lock is on, the widgets show that Zopb is locked and no agent data. A locked
   iPhone hides the reply and request text in the widgets.
 - On Android, the widgets update when a reply or an agent change arrives while the app is in the
   background.

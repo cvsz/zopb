@@ -3,13 +3,13 @@ import AppIntents
 import Foundation
 import os
 
-private let voiceIntentLog = Logger(subsystem: "run.openbot.mobile", category: "VoiceIntent")
+private let voiceIntentLog = Logger(subsystem: "run.zopb.mobile", category: "VoiceIntent")
 
-#if canImport(OpenBotShortcuts)
-  internal import OpenBotShortcuts
+#if canImport(ZopbShortcuts)
+  internal import ZopbShortcuts
 #endif
 
-// The shortcuts of OpenBot: List Agents, Send Message, Open Agent and Talk to Agent.
+// The shortcuts of Zopb: List Agents, Send Message, Open Agent and Talk to Agent.
 //
 // They run without the JavaScript of the app. iOS runs a shortcut in the background, also when the
 // app is not in memory, and there the app has no window and React Native does not run. List Agents
@@ -18,7 +18,7 @@ private let voiceIntentLog = Logger(subsystem: "run.openbot.mobile", category: "
 // The snippets that show the cards need iOS 26 (`SnippetIntent`), so an older iOS has no shortcuts.
 //
 // iOS reads the names and the phrases of the shortcuts when the app is built, so they are English
-// here and not from the `@openbot/i18n` catalog. The text of the cards is from the catalog: the app
+// here and not from the `@zopb/i18n` catalog. The text of the cards is from the catalog: the app
 // writes it to `shortcuts.json`.
 
 /// Why a shortcut cannot run now. The card names the reason and has one button.
@@ -41,7 +41,7 @@ enum ShortcutNotice: String {
 struct ListAgentsIntent: AppIntent {
   static let title: LocalizedStringResource = "List Agents"
   static let description = IntentDescription(
-    "Shows your OpenBot agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open."
+    "Shows your Zopb agents. A tap on an agent opens its chat. The message button sends a message, and the app does not open."
   )
   static let supportedModes: IntentModes = .background
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
@@ -61,7 +61,7 @@ struct ListAgentsIntent: AppIntent {
 struct SendMessageIntent: AppIntent {
   static let title: LocalizedStringResource = "Send Message"
   static let description = IntentDescription(
-    "Sends a message to the agent that you chose in OpenBot Settings > Shortcuts. The app does not open."
+    "Sends a message to the agent that you chose in Zopb Settings > Shortcuts. The app does not open."
   )
   static let supportedModes: IntentModes = .background
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
@@ -144,7 +144,7 @@ struct MessageAgentIntent: AppIntent {
 struct OpenAgentIntent: AppIntent {
   static let title: LocalizedStringResource = "Open Agent"
   static let description = IntentDescription(
-    "Opens the chat of the agent that you chose in OpenBot Settings > Shortcuts."
+    "Opens the chat of the agent that you chose in Zopb Settings > Shortcuts."
   )
   static let supportedModes: IntentModes = .foreground(.immediate)
 
@@ -230,7 +230,7 @@ extension VoiceStartingIntent {
 struct TalkToAgentIntent: VoiceStartingIntent {
   static let title: LocalizedStringResource = "Talk to Agent"
   static let description = IntentDescription(
-    "Starts a voice conversation with the agent that you chose in OpenBot Settings > Shortcuts."
+    "Starts a voice conversation with the agent that you chose in Zopb Settings > Shortcuts."
   )
   static let supportedModes: IntentModes = [.background, .foreground(.dynamic)]
 
@@ -269,8 +269,8 @@ struct TalkWithListedAgentIntent: VoiceStartingIntent {
 /// Opens the app: the chat of an agent, or Settings > Shortcuts. JavaScript takes the request when
 /// its screens show, so it also waits for an app that starts now.
 @available(iOS 26.0, *)
-struct OpenOpenBotIntent: AppIntent {
-  static let title: LocalizedStringResource = "Open OpenBot"
+struct OpenZopbIntent: AppIntent {
+  static let title: LocalizedStringResource = "Open Zopb"
   static let isDiscoverable = false
   static let supportedModes: IntentModes = .foreground(.immediate)
 
@@ -316,7 +316,7 @@ struct OpenOpenBotIntent: AppIntent {
 }
 
 @available(iOS 26.0, *)
-struct OpenBotAppShortcuts: AppShortcutsProvider {
+struct ZopbAppShortcuts: AppShortcutsProvider {
   static let shortcutTileColor: ShortcutTileColor = .grape
 
   static var appShortcuts: [AppShortcut] {

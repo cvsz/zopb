@@ -2,13 +2,13 @@ import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 import electronPath from "electron";
 
 const NAME = "main-stall-stack-e2e";
-const logger = createOpenBotLogger(NAME);
+const logger = createZopbLogger(NAME);
 const ROOT = join(import.meta.dirname, "..");
-const BUILD_DIRECTORY = join(ROOT, ".openbot-build", NAME);
+const BUILD_DIRECTORY = join(ROOT, ".zopb-build", NAME);
 const BUNDLE_DIRECTORY = join(BUILD_DIRECTORY, "bundle");
 const SCENARIOS = ["stall", "memory", "quiet"] as const;
 const MAX_PAUSE_COST_MS = 2_000;
@@ -105,7 +105,7 @@ async function runChecks(bundles: { process: string; worker: string }): Promise<
   for (const scenario of SCENARIOS) {
     const logsDirectory = join(BUILD_DIRECTORY, scenario, "logs");
     await rm(join(BUILD_DIRECTORY, scenario), { recursive: true, force: true });
-    const marker = `openbot-e2e-marker-${randomUUID()}`;
+    const marker = `zopb-e2e-marker-${randomUUID()}`;
     const result = await runScenario(bundles, scenario, logsDirectory, marker);
     const { text, records } = await readRecords(logsDirectory);
     const record = records[0];

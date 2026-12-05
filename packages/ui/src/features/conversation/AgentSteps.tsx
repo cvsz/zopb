@@ -1,6 +1,6 @@
-import type { ConversationMemoryChange } from "@openbot/contracts/ipc";
-import { countConversationMemoryChanges } from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
+import type { ConversationMemoryChange } from "@zopb/contracts/ipc";
+import { countConversationMemoryChanges } from "@zopb/contracts/ipc";
+import { markdownPreviewText } from "@zopb/contracts/markdown-preview-text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { Badge } from "../../badge";

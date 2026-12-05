@@ -4,9 +4,9 @@ import type {
   AgentStatus,
   ClientAgentSummary,
   HostProviderAccounts,
-} from "@openbot/contracts/ipc";
-import type { ProviderAccountsReload } from "@openbot/contracts/team-protocol/provider-accounts-events-v1";
-import type { AgentProfile } from "@openbot/ui/data";
+} from "@zopb/contracts/ipc";
+import type { ProviderAccountsReload } from "@zopb/contracts/team-protocol/provider-accounts-events-v1";
+import type { AgentProfile } from "@zopb/ui/data";
 import { type Accessor, createEffect, createSignal, onCleanup, untrack } from "solid-js";
 import { createScopeGuard } from "../../scope-lifetime";
 import { createAccountReloads } from "./host-account-reloads";

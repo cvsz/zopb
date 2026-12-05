@@ -4,8 +4,8 @@ import {
   type ChannelPage,
   type ConversationMessage,
   type ConversationPage,
-} from "@openbot/contracts/ipc";
-import { SYNC_SNAPSHOT_KEY } from "@openbot/contracts/team-protocol/sync-collections";
+} from "@zopb/contracts/ipc";
+import { SYNC_SNAPSHOT_KEY } from "@zopb/contracts/team-protocol/sync-collections";
 import {
   AGENT_MESSAGES_SYNC_LOG,
   CHANNEL_MESSAGES_SYNC_LOG,
@@ -13,9 +13,9 @@ import {
   type ChannelPageMeta,
   CONVERSATION_PAGE_META_SYNC_COLLECTION,
   type ConversationPageMeta,
-} from "@openbot/contracts/team-protocol/sync-logs";
-import type { SyncCollection, SyncLog } from "@openbot/team-client/sync-client";
-import { channelPageFromSync, conversationPageFromSync } from "@openbot/team-client/sync-pages";
+} from "@zopb/contracts/team-protocol/sync-logs";
+import type { SyncCollection, SyncLog } from "@zopb/team-client/sync-client";
+import { channelPageFromSync, conversationPageFromSync } from "@zopb/team-client/sync-pages";
 import type { MobileServerSync, SyncBinding } from "./server-sync";
 
 const CONVERSATION_SYNC_LOG_LIMIT = 50;

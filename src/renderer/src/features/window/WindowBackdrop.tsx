@@ -1,7 +1,7 @@
-import { type ChatBackdropBubbles, chatBackdropBubbles } from "@openbot/contracts/chat-visual";
-import { ChatBackdrop } from "@openbot/ui/features/conversation/ChatBackdrop";
-import { CustomBackdrop, type CustomBackdropSource } from "@openbot/ui/features/conversation/CustomBackdrop";
-import { customBackdropId, isChatBackdropScene } from "@openbot/ui/features/conversation/chat-backdrop";
+import { type ChatBackdropBubbles, chatBackdropBubbles } from "@zopb/contracts/chat-visual";
+import { ChatBackdrop } from "@zopb/ui/features/conversation/ChatBackdrop";
+import { CustomBackdrop, type CustomBackdropSource } from "@zopb/ui/features/conversation/CustomBackdrop";
+import { customBackdropId, isChatBackdropScene } from "@zopb/ui/features/conversation/chat-backdrop";
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
 import { useChatBackdrop } from "../../chat-backdrop-preference";
 import { hideChatBackgroundForBackdrop } from "../../chat-background";

@@ -1,9 +1,9 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
 import { type Href, router, unstable_enablePerformanceIntegration, unstable_PerformanceObserver } from "expo-router";
 import { Platform } from "react-native";
 import type { MobileWorkspaceContextValue } from "@/features/workspace/model/workspace-types";
 
-const PROBE_GLOBAL = "__openbotScreenOpen";
+const PROBE_GLOBAL = "__zopbScreenOpen";
 const PAGE_FOCUSED = "expo-router:page-focused";
 const PAINT_FRAMES = 2;
 const SETTLE_FRAMES = 30;
@@ -123,6 +123,6 @@ function createScreenOpenProbe() {
   };
 }
 
-const screenMetricsEnabled = __DEV__ || process.env.EXPO_PUBLIC_OPENBOT_SCREEN_METRICS === "1";
+const screenMetricsEnabled = __DEV__ || process.env.EXPO_PUBLIC_ZOPB_SCREEN_METRICS === "1";
 
 export const screenOpenProbe = screenMetricsEnabled ? createScreenOpenProbe() : null;

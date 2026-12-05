@@ -1,7 +1,7 @@
-import type { EmailAccount } from "@openbot/contracts/ipc";
-import { EMAIL_LIMITS, emailDomainOf, isEmailAddress } from "@openbot/contracts/ipc";
-import { AtSign, Button, ConfirmDialog, IconButton, Input, SwitchField, X } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import type { EmailAccount } from "@zopb/contracts/ipc";
+import { EMAIL_LIMITS, emailDomainOf, isEmailAddress } from "@zopb/contracts/ipc";
+import { AtSign, Button, ConfirmDialog, IconButton, Input, SwitchField, X } from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { createSignal, For, Show, untrack } from "solid-js";
 import type { EmailModel } from "./email-model";
 

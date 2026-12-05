@@ -116,7 +116,7 @@ export const HOSTED_SERVER_START_STEPS = [
   "restore",
   "move_save",
   "move_copy",
-  "openbot",
+  "zopb",
   "provider_limit",
 ] as const;
 

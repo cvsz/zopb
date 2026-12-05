@@ -21,11 +21,11 @@ function commitTransaction(db: DatabaseSync): void {
 
 export function withTransaction<T>(db: DatabaseSync, work: () => T): T {
   const nested = db.isTransaction;
-  if (nested) db.exec("SAVEPOINT openbot_savepoint");
+  if (nested) db.exec("SAVEPOINT zopb_savepoint");
   else beginTransaction(db);
   try {
     const result = work();
-    if (nested) db.exec("RELEASE openbot_savepoint");
+    if (nested) db.exec("RELEASE zopb_savepoint");
     else commitTransaction(db);
     return result;
   } catch (error) {
@@ -48,5 +48,5 @@ export async function withTransactionAsync<T>(db: DatabaseSync, work: () => Prom
 
 function rollback(db: DatabaseSync, nested: boolean): void {
   if (!db.isTransaction) return;
-  db.exec(nested ? "ROLLBACK TO openbot_savepoint; RELEASE openbot_savepoint" : "ROLLBACK");
+  db.exec(nested ? "ROLLBACK TO zopb_savepoint; RELEASE zopb_savepoint" : "ROLLBACK");
 }

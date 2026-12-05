@@ -9,19 +9,19 @@ export const CHAT_VISUAL_MIN_HEIGHT = 80;
 export const CHAT_VISUAL_MAX_HEIGHT = 2000;
 export const CHAT_VISUAL_DEFAULT_HEIGHT = 240;
 
-export const CHAT_VISUAL_THEME_FRAGMENT = "openbot-theme=";
+export const CHAT_VISUAL_THEME_FRAGMENT = "zopb-theme=";
 
 export const CHAT_VISUAL_SIZE_CHANGED = "ui/notifications/size-changed";
 export const CHAT_VISUAL_HOST_CONTEXT_CHANGED = "ui/notifications/host-context-changed";
 export const CHAT_VISUAL_OPEN_LINK = "ui/open-link";
-export const CHAT_VISUAL_OPEN_FILE = "openbot/open-file";
+export const CHAT_VISUAL_OPEN_FILE = "zopb/open-file";
 export const CHAT_VISUAL_REQUEST_DISPLAY_MODE = "ui/request-display-mode";
 export const CHAT_VISUAL_MESSAGE = "ui/message";
 export const CHAT_VISUAL_UPDATE_MODEL_CONTEXT = "ui/update-model-context";
-export const CHAT_VISUAL_OPEN_IMAGE = "openbot/notifications/open-image";
-export const CHAT_VISUAL_KEY_DOWN = "openbot/notifications/keydown";
-export const CHAT_VISUAL_SELECTION_CHANGED = "openbot/notifications/selection-changed";
-export const CHAT_VISUAL_FOCUSED = "openbot/notifications/focused";
+export const CHAT_VISUAL_OPEN_IMAGE = "zopb/notifications/open-image";
+export const CHAT_VISUAL_KEY_DOWN = "zopb/notifications/keydown";
+export const CHAT_VISUAL_SELECTION_CHANGED = "zopb/notifications/selection-changed";
+export const CHAT_VISUAL_FOCUSED = "zopb/notifications/focused";
 
 export type ChatVisualDisplayMode = "inline" | "fullscreen";
 const DISPLAY_MODES: readonly ChatVisualDisplayMode[] = ["inline", "fullscreen"];
@@ -75,8 +75,8 @@ export interface ChatBackdropBubbles {
   agents?: AvatarColor;
 }
 
-const BUBBLES_META_NAME = "openbot-bubbles";
-const BUBBLES_META_PATTERN = /<meta\b[^>]*\bname\s*=\s*["']openbot-bubbles["'][^>]*>/iu;
+const BUBBLES_META_NAME = "zopb-bubbles";
+const BUBBLES_META_PATTERN = /<meta\b[^>]*\bname\s*=\s*["']zopb-bubbles["'][^>]*>/iu;
 const META_CONTENT_PATTERN = /\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)')/iu;
 const DOCTYPE_PATTERN = /^\s*<!doctype\b[^>]*>/iu;
 
@@ -110,8 +110,8 @@ function withLeadingMeta(page: string, tag: string): string {
   return doctype === undefined ? `${tag}${page}` : `${doctype}${tag}${page.slice(doctype.length)}`;
 }
 
-const REQUESTERS_META_NAME = "openbot-backdrop-for";
-const REQUESTERS_META_SOURCE = String.raw`<meta\b[^>]*\bname\s*=\s*["']openbot-backdrop-for["'][^>]*>`;
+const REQUESTERS_META_NAME = "zopb-backdrop-for";
+const REQUESTERS_META_SOURCE = String.raw`<meta\b[^>]*\bname\s*=\s*["']zopb-backdrop-for["'][^>]*>`;
 const REQUESTER_ID_PATTERN = /^[\w.:@-]+$/u;
 
 function isRequesterId(value: string): boolean {
@@ -395,7 +395,7 @@ getOwnPropertyDescriptor:(target,key)=>own(key)&&items.has(key)?{value:items.get
 try{Object.defineProperty(window,name,{configurable:true,enumerable:true,get:()=>storage});}catch{}
 }
 const parentWindow=window.parent,root=document.documentElement,marker="#${CHAT_VISUAL_THEME_FRAGMENT}";
-const baseSheet=document.getElementById("openbot-visual-base")?.sheet;
+const baseSheet=document.getElementById("zopb-visual-base")?.sheet;
 let themeRule;
 const themeDeclarations=()=>{if(!themeRule&&baseSheet){try{themeRule=baseSheet.cssRules[baseSheet.insertRule(":root{}",baseSheet.cssRules.length)];}catch{}}return themeRule&&themeRule.style;};
 const apply=(theme)=>{if(!theme||typeof theme!=="object")return;const declarations=themeDeclarations();if(!declarations)return;for(const [name,value] of Object.entries(theme)){if(name.startsWith("--")&&typeof value==="string")declarations.setProperty(name,value);}};
@@ -422,7 +422,7 @@ pending.delete(data.id);
 if(data.error)waiting.reject(new Error(String(data.error.message||"Refused")));else waiting.resolve(data.result);
 });
 const text=(value)=>value===undefined||value===null||value===""?[]:[{type:"text",text:String(value)}];
-window.openbotPage=Object.freeze({
+window.zopbPage=Object.freeze({
 sendMessage:(value)=>request("${CHAT_VISUAL_MESSAGE}",{role:"user",content:text(value)}),
 setContext:(value)=>request("${CHAT_VISUAL_UPDATE_MODEL_CONTEXT}",{content:text(value)}),
 requestFullscreen:()=>request("${CHAT_VISUAL_REQUEST_DISPLAY_MODE}",{mode:"fullscreen"}),
@@ -552,9 +552,9 @@ function preamble(options: ChatVisualDocumentOptions): string {
   return [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    `<style id="openbot-visual-base">${BASE_STYLE}${themeStyle(options)}</style>`,
+    `<style id="zopb-visual-base">${BASE_STYLE}${themeStyle(options)}</style>`,
     options.head ?? "",
-    options.bootstrap === false ? "" : `<script id="openbot-visual-bootstrap">${BOOTSTRAP}</script>`,
+    options.bootstrap === false ? "" : `<script id="zopb-visual-bootstrap">${BOOTSTRAP}</script>`,
   ].join("");
 }
 

@@ -1,11 +1,11 @@
-import type { CodexLiveVoice } from "@openbot/contracts/ipc";
+import type { CodexLiveVoice } from "@zopb/contracts/ipc";
 import {
   isLiveVoiceName,
   type LiveVoiceEvent,
   type LiveVoiceSessionResponse,
   type LiveVoiceStartRequest,
-} from "@openbot/contracts/team-protocol/live-voice-v1";
-import { matchingSourceKeys } from "@openbot/i18n/source";
+} from "@zopb/contracts/team-protocol/live-voice-v1";
+import { matchingSourceKeys } from "@zopb/i18n/source";
 import { useEffect, useRef, useState } from "react";
 import { Alert } from "react-native";
 import { type SharedValue, useSharedValue, withTiming } from "react-native-reanimated";

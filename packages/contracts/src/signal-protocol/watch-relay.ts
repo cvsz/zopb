@@ -3,7 +3,7 @@ import { isDynamicRecord, isNumber, isString } from "../runtime-values";
 import { decodeWatchCommand, type WatchCommand } from "../watch-protocol";
 import type { RemoteMemberRole } from "./ticket";
 
-export const WATCH_TICKET_AUDIENCE = "openbot-watch";
+export const WATCH_TICKET_AUDIENCE = "zopb-watch";
 
 export const WATCH_TICKET_TTL_SECONDS = 10 * 60;
 
@@ -27,10 +27,10 @@ export const WATCH_RELAY_PENDING_PER_HOST = 8;
 
 export const WATCH_RELAY_CAPABILITY = "watch-relay";
 
-export const WATCH_REQUEST_KIND: HostGrantKind = { version: 1, info: "openbot-watch-request-v1" };
+export const WATCH_REQUEST_KIND: HostGrantKind = { version: 1, info: "zopb-watch-request-v1" };
 
-const PROOF_LABEL = "openbot-watch-request-v1";
-const TICKET_PROOF_LABEL = "openbot-watch-ticket-v1";
+const PROOF_LABEL = "zopb-watch-request-v1";
+const TICKET_PROOF_LABEL = "zopb-watch-ticket-v1";
 const RESPONSE_KEY_BYTES = 32;
 const REPLY_IV_BYTES = 12;
 const ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/u;

@@ -1,1 +1,1 @@
-export { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "@openbot/team-client";
+export { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "@zopb/team-client";

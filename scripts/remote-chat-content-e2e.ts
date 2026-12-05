@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { join, resolve } from "node:path";
-import type { ConversationMessage } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import type { ConversationMessage } from "@zopb/contracts/ipc";
+import { createZopbLogger } from "@zopb/logging";
 import { Schema } from "effect";
 import type { Locator, Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { readDevInstanceRecords } from "./dev-automation/instance-registry";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/remote-chat-content-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/remote-chat-content-e2e");
 const SEED_FILE = join(OUT, "seed.json");
 const CONTENT_PORT = 47821;
 const LINK_PORTS = { off: 47822, on: 47823 } as const;
@@ -87,9 +87,9 @@ async function seed(): Promise<void> {
   assert.ok(profile && existsSync(profile), "Pass --profile=<userData of this worktree's dev profile>.");
   const { isDevelopmentProfileActive } = await import("./seed-dev-state");
   assert.equal(await isDevelopmentProfileActive(profile), false, "Stop the app first: bun run dev:stop");
-  const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+  const { ZopbDatabase } = await import("../src/backend/zopb-database");
   const { runCauseEffect } = await import("../src/backend/effect-boundary");
-  const database = new OpenBotDatabase(profile);
+  const database = new ZopbDatabase(profile);
   await runCauseEffect(database.initialize());
   try {
     const agent = database.listAgents()[0];
@@ -207,7 +207,7 @@ async function run(): Promise<void> {
   });
   const log = startLoggingServer();
   await log.ready;
-  const session = await connectToDevApp(instance.remoteDebuggingPort, createOpenBotLogger("remote-chat-content-e2e"), {
+  const session = await connectToDevApp(instance.remoteDebuggingPort, createZopbLogger("remote-chat-content-e2e"), {
     expectedRendererPort: instance.rendererPort,
     ownerPid: instance.pid,
   });
@@ -225,7 +225,7 @@ async function run(): Promise<void> {
     screenshots.push(path);
   };
   const setRemote = (enabled: boolean) =>
-    page.evaluate((value) => window.openbot.hostAdmin.setRemoteChatContent(value, "local"), enabled);
+    page.evaluate((value) => window.zopb.hostAdmin.setRemoteChatContent(value, "local"), enabled);
   const article = (phase: Phase) =>
     page
       .getByRole("main", { name: "Conversation" })
@@ -248,7 +248,7 @@ async function run(): Promise<void> {
   };
   const contentRequests = (phase: Phase) => log.requests.filter((entry) => entry.path.endsWith(`tag=${phase}`));
   const linkIcons = (phase: Phase) => log.matching(LINK_PORTS[phase], "/favicon.ico");
-  const first = await page.evaluate(() => window.openbot.hostAdmin.getRemoteChatContent("local"));
+  const first = await page.evaluate(() => window.zopb.hostAdmin.getRemoteChatContent("local"));
 
   try {
     const initial = await setRemote(false);

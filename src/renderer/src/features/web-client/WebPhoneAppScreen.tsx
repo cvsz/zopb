@@ -1,14 +1,14 @@
-import { AppLogo, type MobilePlatformLogoVariant, PlatformLogo } from "@openbot/brand";
-import type { AppVariant } from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
-import { Button } from "@openbot/ui";
-import { ANDROID_PLAY_STORE_URL } from "@openbot/ui/features/mobile-app/android-play-store";
-import { IOS_APP_STORE_URL } from "@openbot/ui/features/mobile-app/ios-app-store";
-import { useText } from "@openbot/ui/text";
+import { AppLogo, type MobilePlatformLogoVariant, PlatformLogo } from "@zopb/brand";
+import type { AppVariant } from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
+import { Button } from "@zopb/ui";
+import { ANDROID_PLAY_STORE_URL } from "@zopb/ui/features/mobile-app/android-play-store";
+import { IOS_APP_STORE_URL } from "@zopb/ui/features/mobile-app/ios-app-store";
+import { useText } from "@zopb/ui/text";
 import { For } from "solid-js";
 
-const PRODUCT_NAME = "OpenBot";
-const STORAGE_KEY = "openbot.web.phoneBrowser";
+const PRODUCT_NAME = "Zopb";
+const STORAGE_KEY = "zopb.web.phoneBrowser";
 const PHONE_QUERY = "(pointer: coarse) and (max-width: 720px), (pointer: coarse) and (max-height: 500px)";
 
 interface StoreLink {

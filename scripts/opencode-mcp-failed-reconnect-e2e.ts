@@ -6,8 +6,8 @@ import { createServer as createTcpServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import type { McpServerConfig } from "@openbot/contracts/ipc";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
+import type { McpServerConfig } from "@zopb/contracts/ipc";
+import type { DynamicRecord } from "@zopb/contracts/runtime-values";
 import type { AgentClient } from "../src/backend/agent-client";
 import { resolveOpencodeCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
@@ -17,7 +17,7 @@ import { getArray, getRecord, getString, isRecord } from "../src/backend/protoco
 import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { runTurn, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/opencode-mcp-failed-reconnect");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/opencode-mcp-failed-reconnect");
 const ENDPOINT = "spark";
 const MODEL = "agent-model";
 const SERVER = "savantlook";
@@ -167,7 +167,7 @@ async function startThread(client: AgentClient, cwd: string): Promise<string> {
   const response = await runCauseEffect(
     client.request(
       "thread/start",
-      { cwd, model: `${ENDPOINT}/${MODEL}`, openbotAgentId: "agent-e2e" },
+      { cwd, model: `${ENDPOINT}/${MODEL}`, zopbAgentId: "agent-e2e" },
       (value) => value,
     ),
   );
@@ -184,7 +184,7 @@ async function callServerTool(client: AgentClient, cwd: string): Promise<string 
   return toolResults[before] ?? null;
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-opencode-mcp-failed-reconnect-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-opencode-mcp-failed-reconnect-"));
 const clients: AgentClient[] = [];
 const upstream = mcpServer();
 let cliPath: string | null = null;

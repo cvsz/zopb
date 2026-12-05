@@ -3,10 +3,10 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 import type { Unstable_RawConfig } from "wrangler";
 
-const logger = createOpenBotLogger("auth-api-objects-worker");
+const logger = createZopbLogger("auth-api-objects-worker");
 
 const TRANSFERRED_CLASSES = ["HostState", "AccountLive", "ApnsProviderToken"] as const;
 
@@ -126,7 +126,7 @@ export async function deployObjectsWorker(
   deployArgs: string[],
 ): Promise<void> {
   const built: Unstable_RawConfig = JSON.parse(readFileSync(builtConfigPath(apiRoot), "utf8"));
-  const work = mkdtempSync(join(tmpdir(), "openbot-objects-"));
+  const work = mkdtempSync(join(tmpdir(), "zopb-objects-"));
   try {
     const config = join(work, "wrangler.json");
     writeFileSync(config, JSON.stringify(objectsWorkerConfig(built, apiRoot)));

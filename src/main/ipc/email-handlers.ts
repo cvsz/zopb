@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { basename } from "node:path";
-import { type EmailAttachmentInput, type EmailInlinePicture, emailInlinePictureType } from "@openbot/contracts/ipc";
-import { EMAIL_DRAFTS_CAPABILITY, EMAIL_DRAFTS_ROUTES } from "@openbot/contracts/team-protocol/email-drafts-v1";
+import { type EmailAttachmentInput, type EmailInlinePicture, emailInlinePictureType } from "@zopb/contracts/ipc";
+import { EMAIL_DRAFTS_CAPABILITY, EMAIL_DRAFTS_ROUTES } from "@zopb/contracts/team-protocol/email-drafts-v1";
 import {
   EMAIL_CAPABILITY,
   EMAIL_DOMAIN_RULES_CAPABILITY,
@@ -12,9 +12,9 @@ import {
   EMAIL_SUGGEST_CAPABILITY,
   EMAIL_TEMPLATE_ROUTES,
   EMAIL_TEMPLATES_CAPABILITY,
-} from "@openbot/contracts/team-protocol/email-v1";
-import type { AppTranslate } from "@openbot/i18n";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/team-protocol/email-v1";
+import type { AppTranslate } from "@zopb/i18n";
+import { sourceText } from "@zopb/i18n/source";
 import {
   decodeRemoteEmailAccountResult,
   decodeRemoteEmailApplyResult,
@@ -34,7 +34,7 @@ import {
   decodeRemoteEmailTemplateLibrary,
   decodeRemoteEmailTemplateResult,
   decodeRemoteEmailThread,
-} from "@openbot/team-client/email-decoding";
+} from "@zopb/team-client/email-decoding";
 import { Effect } from "effect";
 import type { BrowserWindow } from "electron";
 import { runCauseEffect } from "../../backend/effect-boundary";

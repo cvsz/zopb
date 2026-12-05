@@ -25,8 +25,8 @@ import {
   type UpdateAgentPlanCardInput,
   type UpdateAgentSpeedInput,
   type UpdateAgentTaskLimitInput,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect, Schema } from "effect";
 import type { AgentService } from "../backend/agent-service";
 import { causeHelpers } from "../backend/effect-boundary";

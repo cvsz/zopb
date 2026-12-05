@@ -24,7 +24,7 @@ import {
   Spinner,
   Text,
   UserRound,
-} from "@openbot/ui";
+} from "@zopb/ui";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
 const meta = {

@@ -1,4 +1,4 @@
-import { isStorageGb } from "@openbot/contracts/billing";
+import { isStorageGb } from "@zopb/contracts/billing";
 import {
   type AvatarColor,
   type ChannelPage,
@@ -9,10 +9,10 @@ import {
   isAvatarColor,
   ROUTINE_QUIET_ANSWER_ITEM_TYPE,
   type SidebarLayoutSnapshot,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { optionalServerAppearanceField } from "@openbot/contracts/team-protocol/host-appearance-v1";
-import type { RemoteTeamHost } from "@openbot/team-client";
+} from "@zopb/contracts/ipc";
+import { type DynamicRecord, isBoolean, isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
+import { optionalServerAppearanceField } from "@zopb/contracts/team-protocol/host-appearance-v1";
+import type { RemoteTeamHost } from "@zopb/team-client";
 import * as Crypto from "expo-crypto";
 import * as FileSystem from "expo-file-system/legacy";
 import * as LockedKeychain from "@/shared/lib/locked-keychain";
@@ -65,7 +65,7 @@ export interface WorkspaceCache {
 const FORMAT = 1;
 const SPLIT_FORMAT = 2;
 const ROOT = "workspace-cache-v1/";
-const KEY_NAME = "openbot.mobile.workspace-cache-key.v1";
+const KEY_NAME = "zopb.mobile.workspace-cache-key.v1";
 const HOSTS_NAME = "~hosts";
 const WORKSPACE_PART = "workspace";
 const PAGES_PART = "pages";

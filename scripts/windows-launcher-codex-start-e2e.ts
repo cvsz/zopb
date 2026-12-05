@@ -2,10 +2,10 @@ import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 
-const logger = createOpenBotLogger("windows-launcher-codex-start-e2e");
-const OUTPUT = resolve(".openbot-build/windows-launcher-codex-start-e2e");
+const logger = createZopbLogger("windows-launcher-codex-start-e2e");
+const OUTPUT = resolve(".zopb-build/windows-launcher-codex-start-e2e");
 const BUNDLE = join(OUTPUT, "bundle");
 const WORK = join(OUTPUT, "work");
 const REPORT = join(OUTPUT, "report.json");

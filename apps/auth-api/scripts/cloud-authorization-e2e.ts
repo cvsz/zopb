@@ -10,7 +10,7 @@ import type { AuthUser } from "../src/server/types";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "cloud-authorization-e2e");
+const OUT = join(ROOT, ".zopb-build", "cloud-authorization-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const HOST_ID = "host-1";
 
@@ -522,7 +522,7 @@ async function aCheckoutReturnStaysOnTheAccountSite() {
 }
 
 async function aSiteServesOnlyItsOwnFiles() {
-  const hostname = "demo.openbot.site";
+  const hostname = "demo.zopb.site";
   const prefix = "sites/site-1/deployments/deployment-1/";
   const manifest = {
     version: 1,
@@ -588,7 +588,7 @@ async function aRateLimitIgnoresForwardedFor() {
     },
   };
   const send = (headers: Record<string, string>) =>
-    Effect.runPromise(enforceMarketplaceIngress(new Request("https://openbot.run/v1/skills", { headers }), bindings));
+    Effect.runPromise(enforceMarketplaceIngress(new Request("https://zopb.zeaz.dev/v1/skills", { headers }), bindings));
   await send({ "CF-Connecting-IP": "203.0.113.7", "X-Forwarded-For": "198.51.100.1" });
   await send({ "CF-Connecting-IP": "203.0.113.7", "X-Forwarded-For": "198.51.100.2" });
   await send({ "X-Forwarded-For": "198.51.100.3" });

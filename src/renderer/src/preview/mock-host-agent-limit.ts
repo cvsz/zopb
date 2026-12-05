@@ -3,7 +3,7 @@ import {
   type HostAdminDesktopApi,
   type HostAgentLimit,
   parseHostAgentLimitInput,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 
 export function createMockHostAgentLimit(
   agentCount: () => number,

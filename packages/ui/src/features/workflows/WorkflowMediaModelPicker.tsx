@@ -1,11 +1,11 @@
-import { ProviderLogo } from "@openbot/brand";
-import { creditModelMakerNamed } from "@openbot/contracts/credits";
+import { ProviderLogo } from "@zopb/brand";
+import { creditModelMakerNamed } from "@zopb/contracts/credits";
 import {
   DEFAULT_PROVIDER_ACCOUNT_ID,
   type WorkflowMediaKind,
   workflowMediaResolutions,
   workflowVideoDurations,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   buttonVariants,
   ChevronDown,
@@ -18,7 +18,7 @@ import {
   Popover,
   Search,
   Tabs,
-} from "@openbot/ui";
+} from "@zopb/ui";
 import { createSignal, For, Show } from "solid-js";
 import { isApiKeyAccount, providerAccountName } from "../../components/provider-accounts";
 import { useText } from "../../text";
@@ -43,7 +43,7 @@ const rowValue = (entry: string, model: string) => `${entry}|${model}`;
 function ModelLogo(props: { model: WorkflowImageModel }) {
   return (
     <Show
-      when={props.model.provider === "openbot" && creditModelMakerNamed(props.model.maker)}
+      when={props.model.provider === "zopb" && creditModelMakerNamed(props.model.maker)}
       fallback={<ProviderLogo provider={props.model.provider} class="wfn-model-logo" />}
     >
       {(maker) => <MakerLogo maker={maker()} mono />}

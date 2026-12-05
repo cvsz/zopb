@@ -1,8 +1,8 @@
-import { ATTACHMENT_LIMITS } from "@openbot/contracts/input-limits";
+import { ATTACHMENT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   type AgentAccessLevels,
   MESSAGING_LIMITS,
-  type OpenBotDesktopApi,
+  type ZopbDesktopApi,
   type ServerSummary,
   STORAGE_CAPABILITY,
   type StorageUsage,
@@ -14,33 +14,33 @@ import {
   type WorkflowFoldersSnapshot,
   workflowAssetClipMedia,
   workflowAssetType,
-} from "@openbot/contracts/ipc";
-import { ATTACHMENT_PREVIEW_CAPABILITY } from "@openbot/contracts/team-protocol/attachment-preview-v1";
-import { WORKFLOWS_SYNC_COLLECTION } from "@openbot/contracts/team-protocol/sync-collections";
-import { WORKFLOW_FOLDERS_CAPABILITY } from "@openbot/contracts/team-protocol/workflow-folders-v1";
+} from "@zopb/contracts/ipc";
+import { ATTACHMENT_PREVIEW_CAPABILITY } from "@zopb/contracts/team-protocol/attachment-preview-v1";
+import { WORKFLOWS_SYNC_COLLECTION } from "@zopb/contracts/team-protocol/sync-collections";
+import { WORKFLOW_FOLDERS_CAPABILITY } from "@zopb/contracts/team-protocol/workflow-folders-v1";
 import {
   WORKFLOW_PRESENCE_CAPABILITY,
   WORKFLOW_SPOT_EVENT,
   type WorkflowSpotEvent,
   type WorkflowSpotInput,
-} from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import { WORKFLOWS_AGENT_FILES_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-agent-files-v1";
-import { WORKFLOWS_ANSWERS_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-answers-v1";
-import { WORKFLOWS_MEDIA_ACCOUNT_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-media-account-v1";
-import { WORKFLOWS_MEDIA_CLIPS_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-media-clips-v1";
-import { WORKFLOWS_MEDIA_SIZE_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-media-size-v1";
-import { WORKFLOWS_MEDIA_TRANSPARENT_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-media-transparent-v1";
-import { WORKFLOWS_PAUSE_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-pause-v1";
-import { WORKFLOWS_PORTABLE_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-portable-v1";
-import { WORKFLOWS_STEP_SETTINGS_CAPABILITY } from "@openbot/contracts/team-protocol/workflows-step-settings-v1";
+} from "@zopb/contracts/team-protocol/workflow-presence-v1";
+import { WORKFLOWS_AGENT_FILES_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-agent-files-v1";
+import { WORKFLOWS_ANSWERS_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-answers-v1";
+import { WORKFLOWS_MEDIA_ACCOUNT_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-media-account-v1";
+import { WORKFLOWS_MEDIA_CLIPS_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-media-clips-v1";
+import { WORKFLOWS_MEDIA_SIZE_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-media-size-v1";
+import { WORKFLOWS_MEDIA_TRANSPARENT_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-media-transparent-v1";
+import { WORKFLOWS_PAUSE_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-pause-v1";
+import { WORKFLOWS_PORTABLE_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-portable-v1";
+import { WORKFLOWS_STEP_SETTINGS_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-step-settings-v1";
 import type {
   WorkflowChannel,
   WorkflowDiscordServer,
   WorkflowPlace,
   WorkflowSlackWorkspace,
   WorkflowTelegramChat,
-} from "@openbot/ui/features/workflows/workflow-model";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/ui/features/workflows/workflow-model";
+import { currentText } from "@zopb/ui/text";
 import {
   type GitHubConnectorPort,
   githubConnectorPort,
@@ -48,7 +48,7 @@ import {
 } from "../connectors/github-connector-port";
 import { serverCanAdminister, serverRoleCanAdminister, serverSupportsCapability } from "../servers/server-capabilities";
 
-type WorkflowsApi = OpenBotDesktopApi["workflows"];
+type WorkflowsApi = ZopbDesktopApi["workflows"];
 type NoInputMethod = "list" | "githubCatalog" | "mediaProviders" | "mediaCredits" | "mediaCatalog" | "folders";
 type BoundWorkflowsApi = {
   [Name in Exclude<keyof WorkflowsApi, NoInputMethod>]: (
@@ -130,31 +130,31 @@ export function keptPicture(fileId: string, file: File, mimeType: string, previe
 }
 
 export function desktopMediaCredits(serverId: string) {
-  return window.openbot.workflows.mediaCredits(serverId);
+  return window.zopb.workflows.mediaCredits(serverId);
 }
 
 export function desktopWorkflowList(serverId: string) {
-  return window.openbot.workflows.list(serverId);
+  return window.zopb.workflows.list(serverId);
 }
 
 export function onDesktopWorkflowsChanged(
   changed: (serverId: string, workflowId: string, agentId: string | undefined) => void,
 ): () => void {
-  return window.openbot.agent.onScopedEvent((scoped) => {
+  return window.zopb.agent.onScopedEvent((scoped) => {
     if (scoped.event.type === "workflows-changed")
       changed(scoped.serverId, scoped.event.workflowId, scoped.event.agentId);
   });
 }
 
 export function desktopWorkflowHost(serverId: string, server: () => ServerSummary | undefined): WorkflowHost {
-  const api = () => window.openbot.workflows;
+  const api = () => window.zopb.workflows;
   const local = () => server()?.kind !== "remote";
   const placesSupported = () => local() || serverCanAdminister(server(), "routine-results-v1");
   const chatsSupported = () => local() || (placesSupported() && serverCanAdminister(server(), "workflows-chats-v1"));
   const channelsSupported = () => local() || serverCanAdminister(server(), "workflows-channels-v1");
-  let optionsCall: ReturnType<OpenBotDesktopApi["routineResults"]["options"]> | undefined;
+  let optionsCall: ReturnType<ZopbDesktopApi["routineResults"]["options"]> | undefined;
   const options = () => {
-    optionsCall ??= window.openbot.routineResults.options(serverId).finally(() => {
+    optionsCall ??= window.zopb.routineResults.options(serverId).finally(() => {
       optionsCall = undefined;
     });
     return optionsCall;
@@ -173,8 +173,8 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
   const hostGitHub = hostGitHubConnectorPort(() => (githubSupported() ? serverId : undefined));
   const mediaUrl = (attachmentId: string) =>
     local()
-      ? `openbot-attachment://file/${encodeURIComponent(attachmentId)}`
-      : `openbot-remote-attachment://${encodeURIComponent(serverId)}/${encodeURIComponent(attachmentId)}`;
+      ? `zopb-attachment://file/${encodeURIComponent(attachmentId)}`
+      : `zopb-remote-attachment://${encodeURIComponent(serverId)}/${encodeURIComponent(attachmentId)}`;
   const clipsSupported = () =>
     mediaSupported() && (local() || serverSupportsCapability(server(), WORKFLOWS_MEDIA_CLIPS_CAPABILITY));
   const mediaPreviewUrl = (attachmentId: string) =>
@@ -218,16 +218,16 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
       setSpot: (input) => api().setSpot(input, serverId),
     },
     onChanged(changed) {
-      const unsubscribe = window.openbot.agent.onScopedEvent((scoped) => {
+      const unsubscribe = window.zopb.agent.onScopedEvent((scoped) => {
         if (scoped.serverId !== serverId) return;
         if (scoped.event.type === "workflows-changed") changed(scoped.event.workflowId, scoped.event.agentId);
         else if (scoped.event.type === "agent-access-changed") changed(null);
       });
-      const synced = window.openbot.agent.onSyncChanged((change) => {
+      const synced = window.zopb.agent.onSyncChanged((change) => {
         if (change.serverId === serverId && change.name === WORKFLOWS_SYNC_COLLECTION.name) changed(null);
       });
       let online = true;
-      const reconnect = window.openbot.servers.onEvent((servers) => {
+      const reconnect = window.zopb.servers.onEvent((servers) => {
         const now = servers.some((server) => server.id === serverId && server.state === "online");
         if (now && !online) changed(null);
         online = now;
@@ -242,7 +242,7 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
     folders: () => api().folders(serverId),
     folderAction: (action) => api().folderAction(action, serverId),
     onFoldersChanged: (changed) =>
-      window.openbot.agent.onScopedEvent((scoped) => {
+      window.zopb.agent.onScopedEvent((scoped) => {
         if (scoped.serverId === serverId && scoped.event.type === "workflow-folders-changed") changed();
       }),
     presenceSupported,
@@ -253,7 +253,7 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
           .catch(() => undefined);
     },
     onSpot: (changed) =>
-      window.openbot.agent.onScopedEvent((scoped) => {
+      window.zopb.agent.onScopedEvent((scoped) => {
         if (scoped.serverId === serverId && scoped.event.type === WORKFLOW_SPOT_EVENT) changed(scoped.event);
       }),
     async places() {
@@ -272,12 +272,12 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
     },
     async channels() {
       if (!channelsSupported()) return [];
-      const channels = await window.openbot.agent.listChannels(serverId);
+      const channels = await window.zopb.agent.listChannels(serverId);
       return channels.filter((channel) => !channel.archived).map((channel) => ({ id: channel.id, name: channel.name }));
     },
     async discordServers() {
       if (!local()) return [];
-      const [connections, overview] = await Promise.all([options(), window.openbot.messaging.getDiscordOverview()]);
+      const [connections, overview] = await Promise.all([options(), window.zopb.messaging.getDiscordOverview()]);
       const discord = connections.filter((option) => option.platform === "discord");
       return Promise.all(
         discord.map(async (option) => {
@@ -286,7 +286,7 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
           );
           const guild = guilds.length === 1 ? guilds[0] : undefined;
           const roles = guild
-            ? await window.openbot.messaging.listDiscordRoles({ workspaceId: guild.workspaceId }).then(
+            ? await window.zopb.messaging.listDiscordRoles({ workspaceId: guild.workspaceId }).then(
                 (list) => list.roles,
                 () => [],
               )
@@ -318,27 +318,27 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
     },
     async agentLevels() {
       if (local() || serverRoleCanAdminister(server())) return null;
-      return (await window.openbot.hostAdmin.getAgentAccess(serverId)).mine;
+      return (await window.zopb.hostAdmin.getAgentAccess(serverId)).mine;
     },
     async pictures() {
       if (!mediaSupported() || !(local() || serverSupportsCapability(server(), STORAGE_CAPABILITY))) return [];
-      return libraryPictures(await window.openbot.storage.getUsage({ scope: "host" }, serverId), clipsSupported());
+      return libraryPictures(await window.zopb.storage.getUsage({ scope: "host" }, serverId), clipsSupported());
     },
     async uploadPicture(file) {
       const mimeType = checkPicture(file, ATTACHMENT_LIMITS.fileBytes, clipsSupported());
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const [draft] = await window.openbot.agent.importAttachmentData([{ name: file.name, mimeType, bytes }], serverId);
+      const [draft] = await window.zopb.agent.importAttachmentData([{ name: file.name, mimeType, bytes }], serverId);
       if (!draft) throw new Error(currentText().t("error.workflow.pictureMissing"));
       const fileId = await api()
         .keepPicture(draft.id, serverId)
         .catch(async (error: unknown) => {
-          await window.openbot.agent.discardDraftAttachment(draft.id, serverId).catch(() => undefined);
+          await window.zopb.agent.discardDraftAttachment(draft.id, serverId).catch(() => undefined);
           throw error;
         });
       return keptPicture(fileId, file, mimeType, mediaUrl(fileId));
     },
     downloadMedia: (attachmentId) =>
-      window.openbot.agent.openAttachment({ attachmentId, action: "download" }, serverId),
+      window.zopb.agent.openAttachment({ attachmentId, action: "download" }, serverId),
     githubSupported,
     mediaSupported,
     clipsSupported,
@@ -357,6 +357,6 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
     },
     hostName: () => (local() ? undefined : server()?.name),
     remote: () => !local(),
-    openUrl: (url) => window.openbot.openUrl(url),
+    openUrl: (url) => window.zopb.openUrl(url),
   };
 }

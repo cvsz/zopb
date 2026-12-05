@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { ConversationSearchPage } from "@openbot/contracts/ipc";
+import type { ConversationSearchPage } from "@zopb/contracts/ipc";
 import {
   AGENT_WELCOME_ITEM_TYPE,
   CHANNEL_RESUME_ITEM_TYPE,
@@ -10,8 +10,8 @@ import {
   ROUTINE_RUN_EVENT_ITEM_TYPE_PREFIX,
   SETTING_LINK_ITEM_TYPE_PREFIX,
   SKILL_EVENT_ITEM_TYPE_PREFIX,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord, isNumber } from "@zopb/contracts/runtime-values";
 import {
   databaseRows,
   decodeConversationMessageJson,
@@ -35,7 +35,7 @@ export function emptySearchPage(): ConversationSearchPage {
   return { results: [], total: 0, nextCursor: null };
 }
 
-export const SEARCH_LIVE_FUNCTION = "openbot_search_live";
+export const SEARCH_LIVE_FUNCTION = "zopb_search_live";
 
 const SEARCH_LIVE_CHECK_EVERY_ROWS = 256;
 

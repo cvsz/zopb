@@ -3,15 +3,15 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { type AgentEvent, isAgentEvent } from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@openbot/contracts/team-protocol";
-import { TEAM_CURRENT_CAPABILITIES, teamCapabilitiesForProtocol } from "@openbot/contracts/team-protocol/current";
-import { optionalTeamEvent, optionalTeamEventToCurrent } from "@openbot/contracts/team-protocol/optional-events";
-import { USER_ANSWER_TURN_CAPABILITY } from "@openbot/contracts/team-protocol/user-answer-turn-v1";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
-import { teammateTurnCompleted } from "@openbot/team-client/agent-notifications";
+import { type AgentEvent, isAgentEvent } from "@zopb/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
+import { TEAM_PROTOCOL_V1_WEBSOCKET } from "@zopb/contracts/team-protocol";
+import { TEAM_CURRENT_CAPABILITIES, teamCapabilitiesForProtocol } from "@zopb/contracts/team-protocol/current";
+import { optionalTeamEvent, optionalTeamEventToCurrent } from "@zopb/contracts/team-protocol/optional-events";
+import { USER_ANSWER_TURN_CAPABILITY } from "@zopb/contracts/team-protocol/user-answer-turn-v1";
+import { TEAM_PROTOCOL_V9 } from "@zopb/contracts/team-protocol/v9";
+import { teammateTurnCompleted } from "@zopb/team-client/agent-notifications";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -19,10 +19,10 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/user-answer-turn-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/user-answer-turn-e2e");
 const HOST_VERSION = "0.0.0-e2e";
 const OWNER = { username: "owner-user", password: "owner-password-123" };
 const EVENT_DEADLINE_MS = 20_000;
@@ -315,7 +315,7 @@ interface EventSocket {
 async function openEvents(port: number, token: string, capabilities: readonly string[]): Promise<EventSocket> {
   const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
     TEAM_PROTOCOL_V1_WEBSOCKET,
-    `openbot-token.${token}`,
+    `zopb-token.${token}`,
   ]);
   const events: EventSocket = { socket, received: [], wake: null };
   socket.addEventListener("message", (message) => {
@@ -365,10 +365,10 @@ async function checkHostEvents(root: string): Promise<void> {
   const { TeamApiServer } = await import("../src/main/team-api-server");
   const { TeamStore } = await import("../src/main/team-store");
   const userData = join(root, "host");
-  const database = new OpenBotDatabase(userData);
+  const database = new ZopbDatabase(userData);
   const agentStore = new AgentStore(userData, join(root, "home"), database);
   const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
-  const team = new TeamStore(join(userData, "openbot-team-server-v2.json"));
+  const team = new TeamStore(join(userData, "zopb-team-server-v2.json"));
   await runCauseEffect(agentStore.initialize());
   await runCauseEffect(mailbox.initialize());
   await runCauseEffect(team.initialize());
@@ -435,9 +435,9 @@ async function checkHostEvents(root: string): Promise<void> {
   );
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-user-answer-turn-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-user-answer-turn-"));
 const path = join(root, "profile");
-const database = new OpenBotDatabase(path);
+const database = new ZopbDatabase(path);
 try {
   const mailbox = new MailboxStore(path, join(root, "shared"), database);
   await runCauseEffect(mailbox.initialize());

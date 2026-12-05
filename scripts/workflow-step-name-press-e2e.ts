@@ -1,25 +1,25 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { WORKFLOW_STEP_NAME_FIELD } from "@openbot/contracts/ipc";
-import { createOpenBotLogger } from "@openbot/logging";
+import { WORKFLOW_STEP_NAME_FIELD } from "@zopb/contracts/ipc";
+import { createZopbLogger } from "@zopb/logging";
 import type { Page } from "playwright-core";
 import { assertMutationAllowed, connectToDevApp } from "./dev-automation/cdp-client";
 import { type DevInstanceRecord, readDevInstanceRecords } from "./dev-automation/instance-registry";
 
 const NAME = "workflow-step-name-press";
 const ROOT = resolve(import.meta.dirname, "..");
-const HOST_NAME = "OpenBot Local Dev Host";
+const HOST_NAME = "Zopb Local Dev Host";
 const TYPED = "Promo";
 const TYPED_ID = "video-typed";
 const DRAGGED_ID = "video-dragged";
 const DRAG_PX = 120;
 const PRESS_HEIGHTS = [0.2, 0.5, 0.8];
 const WAIT_MS = 60_000;
-const logger = createOpenBotLogger(NAME);
+const logger = createZopbLogger(NAME);
 
 const allowMutations = process.argv.includes("--allow-mutations");
-const outDir = join(ROOT, ".openbot-build", NAME);
+const outDir = join(ROOT, ".zopb-build", NAME);
 
 interface SavedNode {
   at: { x: number; y: number };
@@ -57,7 +57,7 @@ async function seedWorkflow(page: Page, title: string): Promise<string> {
     at: { x, y: 0 },
     fields: { media: "video", prompt: "A wool-felt robot waves at the camera", aspect: "16:9", duration: 5 },
   });
-  const created = await page.evaluate((input) => window.openbot.workflows.create(input), {
+  const created = await page.evaluate((input) => window.zopb.workflows.create(input), {
     title,
     graph: { nodes: [video(TYPED_ID, 0), video(DRAGGED_ID, 520)], edges: [], strokes: [] },
   });
@@ -132,7 +132,7 @@ async function savedGraph(page: Page, workflowId: string, expected?: Expected) {
     async ({ workflowId, field, wait, expected, typedId, draggedId }) => {
       const deadline = Date.now() + wait;
       const read = async () => {
-        const detail = await window.openbot.workflows.get(workflowId);
+        const detail = await window.zopb.workflows.get(workflowId);
         const nodes: Record<string, SavedNode> = Object.fromEntries(
           detail.graph.nodes.map((node) => [
             node.id,
@@ -237,7 +237,7 @@ try {
   assert.deepEqual(shortcut, { pen: "draw", back: "select" }, "The tool shortcuts stopped working.");
 } finally {
   try {
-    if (workflowId) await session.page.evaluate((id) => window.openbot.workflows.delete(id), workflowId);
+    if (workflowId) await session.page.evaluate((id) => window.zopb.workflows.delete(id), workflowId);
   } finally {
     await session.close();
   }

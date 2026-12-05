@@ -11,7 +11,7 @@ export const ATTACHMENT_PREVIEW_SOURCE_PIXELS = 40_000_000;
 export const ATTACHMENT_PREVIEW_SOURCE_TYPES: ReadonlySet<string> = new Set(["image/jpeg", "image/png"]);
 
 export function isAttachmentPreviewRoute(path: string): boolean {
-  return /^\/v1\/attachments\/[^/]+\/preview$/u.test(new URL(path, "http://openbot.invalid").pathname);
+  return /^\/v1\/attachments\/[^/]+\/preview$/u.test(new URL(path, "http://zopb.invalid").pathname);
 }
 
 const noBody: AdminDecoder = (value) => {

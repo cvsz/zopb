@@ -4,11 +4,11 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { formatCreditCode } from "@openbot/contracts/credits";
+import { formatCreditCode } from "@zopb/contracts/credits";
 import { Schema } from "effect";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "billing-d1-split");
+const OUT = join(ROOT, ".zopb-build", "billing-d1-split");
 const KEY_ID = "billing-split-1";
 const HOST_ID = "billing-split-host";
 const OWNER_EMAIL = "billing-split-owner@example.test";
@@ -305,13 +305,13 @@ async function prepareConfigs(app: string, vars: Record<string, string>) {
         migrations_dir: resolve(server, database.migrations_dir),
       })),
       vars: { ...built.vars, ...vars },
-      services: [{ binding: "MEDIA_GATEWAY", service: "openbot-media-gateway" }],
+      services: [{ binding: "MEDIA_GATEWAY", service: "zopb-media-gateway" }],
       secrets: { ...built.secrets, required: required.filter((name) => !(name in vars)) },
     }),
   );
   await writeFile(
     gatewayConfig,
-    JSON.stringify({ name: "openbot-media-gateway", main: gateway, compatibility_date: built.compatibility_date }),
+    JSON.stringify({ name: "zopb-media-gateway", main: gateway, compatibility_date: built.compatibility_date }),
   );
   return {
     config,
@@ -690,7 +690,7 @@ async function scenario(build: Build) {
 
 async function prepareBefore(commit: string): Promise<{ build: Build; cleanup: () => Promise<void> }> {
   const sha = (await run("git", ["rev-parse", "--verify", `${commit}^{commit}`], ROOT)).trim();
-  const directory = await mkdtemp(join(tmpdir(), "openbot-billing-split-"));
+  const directory = await mkdtemp(join(tmpdir(), "zopb-billing-split-"));
   const checkout = join(directory, "checkout");
   await run("git", ["worktree", "add", "--detach", checkout, sha], ROOT);
   const cleanup = async () => {

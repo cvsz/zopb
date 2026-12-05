@@ -5,11 +5,11 @@ import type {
   WhatsAppGroupList,
   WhatsAppLinkState,
   WhatsAppSender,
-} from "@openbot/contracts/ipc";
-import { MESSAGING_LIMITS } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { newStoreKey } from "@openbot/whatsapp/auth-store";
-import { isJidGroup } from "@openbot/whatsapp/baileys";
+} from "@zopb/contracts/ipc";
+import { MESSAGING_LIMITS } from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
+import { newStoreKey } from "@zopb/whatsapp/auth-store";
+import { isJidGroup } from "@zopb/whatsapp/baileys";
 import { Effect, Schema } from "effect";
 import type { MessagingHistoryStore } from "../messaging-history-store";
 import type { MessagingCredentials, MessagingOperationFailed } from "../messaging-service";

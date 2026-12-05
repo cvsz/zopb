@@ -6,16 +6,16 @@ import {
   type BillingInterval,
   type BillingPlanId,
   isBillingAmount,
-} from "@openbot/contracts/billing";
+} from "@zopb/contracts/billing";
 import {
   CREDIT_MEDIA_KINDS,
   CREDIT_MEDIA_WALLETS,
   type CreditMediaGenerationKind,
   type CreditMediaWallet,
   isCreditMediaModelId,
-} from "@openbot/contracts/credit-media";
-import type { CreditTransferDirection } from "@openbot/contracts/credits";
-import { FIRST_TOUCH_CAMPAIGN_FIELDS, type FirstTouch, parseFirstTouch } from "@openbot/contracts/first-touch";
+} from "@zopb/contracts/credit-media";
+import type { CreditTransferDirection } from "@zopb/contracts/credits";
+import { FIRST_TOUCH_CAMPAIGN_FIELDS, type FirstTouch, parseFirstTouch } from "@zopb/contracts/first-touch";
 import {
   HOSTED_SERVER_ENTRY_POINTS,
   HOSTED_SERVER_ERRORS,
@@ -23,10 +23,10 @@ import {
   type HostedServerEntryPoint,
   type HostedServerError,
   type HostedServerSize,
-} from "@openbot/contracts/hosted-servers";
-import { isOneOf } from "@openbot/contracts/runtime-values";
-import { TEAM_CLIENT_KINDS, type TeamClientUseKind } from "@openbot/contracts/team-protocol/client-kind-v1";
-import { normalizeEmailAddress } from "@openbot/contracts/validation";
+} from "@zopb/contracts/hosted-servers";
+import { isOneOf } from "@zopb/contracts/runtime-values";
+import { TEAM_CLIENT_KINDS, type TeamClientUseKind } from "@zopb/contracts/team-protocol/client-kind-v1";
+import { normalizeEmailAddress } from "@zopb/contracts/validation";
 import { Effect, Schema } from "effect";
 import { ACCOUNT_ACTIVITY_TIME_ZONE } from "./account-activity";
 import {
@@ -38,7 +38,7 @@ import {
 } from "./credit-codes";
 import type { HostedPoolGroup } from "./hosted-pool-snapshot";
 
-const OPENPANEL_API_URL = "https://analytics.openbot.run/api";
+const OPENPANEL_API_URL = "https://analytics.zopb.zeaz.dev/api";
 export const ACCOUNT_ANALYTICS_SCHEMA_VERSION = 26;
 const SEND_TIMEOUT_MS = 5_000;
 const ACCOUNT_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/u;

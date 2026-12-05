@@ -1,18 +1,18 @@
-import type { CentralAuthUser } from "@openbot/contracts/ipc";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import type { HostListCache } from "@openbot/team-client/remote-directory";
+import type { CentralAuthUser } from "@zopb/contracts/ipc";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
+import type { HostListCache } from "@zopb/team-client/remote-directory";
 import { decodeSharingEnabled, PRESENCE_KEY, type PresenceAck, SHARING_ENABLED_KEY } from "./client-browser-messages";
 import { isStoredValue } from "./x-messages";
 
-export const SESSION_KEY = "openbot.session.v1";
-const DEVICE_KEY = "openbot.device.v1";
-const SERVER_KEY = "openbot.server.v1";
-const HOST_KEY_PREFIX = "openbot.host-key.v1:";
-const HOST_PROTOCOL_PREFIX = "openbot.host-protocol.v1:";
-const OPEN_CHAT_KEY = "openbot.open-chat.v1";
-const X_CHATS_KEY = "openbot.x-chats.v1";
+export const SESSION_KEY = "zopb.session.v1";
+const DEVICE_KEY = "zopb.device.v1";
+const SERVER_KEY = "zopb.server.v1";
+const HOST_KEY_PREFIX = "zopb.host-key.v1:";
+const HOST_PROTOCOL_PREFIX = "zopb.host-protocol.v1:";
+const OPEN_CHAT_KEY = "zopb.open-chat.v1";
+const X_CHATS_KEY = "zopb.x-chats.v1";
 const X_CHATS_KEPT = 20;
-const HOST_LIST_KEY = "openbot.host-list.v1";
+const HOST_LIST_KEY = "zopb.host-list.v1";
 const HOST_LIST_TTL_MS = 15 * 60_000;
 
 let area: chrome.storage.StorageArea | null = null;

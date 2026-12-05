@@ -15,7 +15,7 @@ const APP = join(ROOT, "apps", "auth-api");
 const PROBE_WORKER = join(APP, "scripts", "host-live-worker.ts");
 const MIGRATIONS = join(APP, "migrations");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
-const OUT = join(ROOT, ".openbot-build", "host-live");
+const OUT = join(ROOT, ".zopb-build", "host-live");
 const FAR_FUTURE = 4_102_444_800_000;
 const MESSAGE_LIMIT_MS = 10_000;
 const OFFLINE_LIMIT_MS = 5_000;
@@ -155,7 +155,7 @@ async function apnsVars(): Promise<Record<string, string>> {
     APNS_PRIVATE_KEY: await exportPKCS8(privateKey),
     APNS_KEY_ID: "HOSTLIVE01",
     APNS_TEAM_ID: "HOSTLIVETM",
-    APNS_TOPIC: "run.openbot.test",
+    APNS_TOPIC: "run.zopb.test",
     APNS_ORIGIN: `http://127.0.0.1:${apnsPort}/__dev/apns`,
   };
 }
@@ -175,7 +175,7 @@ async function startProbe(): Promise<Unstable_DevWorker> {
       compatibility_flags: ["nodejs_compat"],
       define: { "import.meta.env.PROD": "false", "import.meta.env.DEV": "true", "import.meta.env.SSR": "true" },
       d1_databases: [
-        { binding: "DB", database_name: "openbot-auth", database_id: "host-live-e2e", migrations_dir: MIGRATIONS },
+        { binding: "DB", database_name: "zopb-auth", database_id: "host-live-e2e", migrations_dir: MIGRATIONS },
       ],
       durable_objects: {
         bindings: [
@@ -221,10 +221,10 @@ async function startProbe(): Promise<Unstable_DevWorker> {
   );
   const env = { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" };
   const wrangler = (args: string[]) => run(WRANGLER, args, { cwd: work, env, maxBuffer: 64 * 1024 * 1024 });
-  await wrangler(["d1", "migrations", "apply", "openbot-auth", "--local", "--persist-to", state, "-c", config]);
+  await wrangler(["d1", "migrations", "apply", "zopb-auth", "--local", "--persist-to", state, "-c", config]);
   const seed = join(work, "seed.sql");
   await writeFile(seed, seedSql());
-  await wrangler(["d1", "execute", "openbot-auth", "--local", "--persist-to", state, "-c", config, "--file", seed]);
+  await wrangler(["d1", "execute", "zopb-auth", "--local", "--persist-to", state, "-c", config, "--file", seed]);
   return unstable_dev(PROBE_WORKER, {
     config,
     persistTo: state,

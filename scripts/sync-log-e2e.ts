@@ -5,38 +5,38 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { createInviteUrl, parseInviteUrl } from "@openbot/contracts/invite-links";
+import { createInviteUrl, parseInviteUrl } from "@zopb/contracts/invite-links";
 import {
   CHANNEL_CHATS_CAPABILITY,
   CHANNEL_DELETE_CAPABILITY,
   type ChannelMessage,
   type ConversationMessage,
   decodeChannelPage,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
+} from "@zopb/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_CAPABILITIES_HEADER,
   TEAM_PROTOCOL_V1_WEBSOCKET,
   TEAM_PROTOCOL_VERSION_HEADER,
-} from "@openbot/contracts/team-protocol";
-import { AGENT_HIDDEN_CAPABILITY } from "@openbot/contracts/team-protocol/agent-hidden-v1";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
+} from "@zopb/contracts/team-protocol";
+import { AGENT_HIDDEN_CAPABILITY } from "@zopb/contracts/team-protocol/agent-hidden-v1";
+import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
 import {
   encodeTeamCapabilitiesV10,
   TEAM_CONVERSATION_UNREAD_CAPABILITY,
   TEAM_HISTORY_EXTENT_CAPABILITY,
-} from "@openbot/contracts/team-protocol/current";
-import { teamHttpCodec } from "@openbot/contracts/team-protocol/http-codecs";
-import { MESSAGE_DELETE_CAPABILITY, MESSAGE_DELETE_ROUTES } from "@openbot/contracts/team-protocol/message-delete-v1";
-import { SYNC_SNAPSHOT_KEY, type SyncLogSpec } from "@openbot/contracts/team-protocol/sync-collections";
+} from "@zopb/contracts/team-protocol/current";
+import { teamHttpCodec } from "@zopb/contracts/team-protocol/http-codecs";
+import { MESSAGE_DELETE_CAPABILITY, MESSAGE_DELETE_ROUTES } from "@zopb/contracts/team-protocol/message-delete-v1";
+import { SYNC_SNAPSHOT_KEY, type SyncLogSpec } from "@zopb/contracts/team-protocol/sync-collections";
 import {
   AGENT_MESSAGES_SYNC_LOG,
   CHANNEL_MESSAGES_SYNC_LOG,
   CHANNEL_PAGE_META_SYNC_COLLECTION,
   CONVERSATION_PAGE_META_SYNC_COLLECTION,
-} from "@openbot/contracts/team-protocol/sync-logs";
+} from "@zopb/contracts/team-protocol/sync-logs";
 import {
   decodeSyncServerMessage,
   SYNC_CAPABILITY,
@@ -44,25 +44,25 @@ import {
   type SyncLogRow,
   type SyncServerMessage,
   syncName,
-} from "@openbot/contracts/team-protocol/sync-v1";
-import { TEAM_OPEN_PROVIDERS_CAPABILITY } from "@openbot/contracts/team-protocol/v8";
-import { TEAM_ABSENT_CAPABILITIES_HEADER, TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { createSyncClient, type SyncClient, type SyncLog } from "@openbot/team-client/sync-client";
-import { channelPageFromSync, conversationPageFromSync } from "@openbot/team-client/sync-pages";
+} from "@zopb/contracts/team-protocol/sync-v1";
+import { TEAM_OPEN_PROVIDERS_CAPABILITY } from "@zopb/contracts/team-protocol/v8";
+import { TEAM_ABSENT_CAPABILITIES_HEADER, TEAM_PROTOCOL_V10 } from "@zopb/contracts/team-protocol/v10";
+import { createSyncClient, type SyncClient, type SyncLog } from "@zopb/team-client/sync-client";
+import { channelPageFromSync, conversationPageFromSync } from "@zopb/team-client/sync-pages";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import type { AgentAccessState } from "../src/main/agent-access-store";
 import type { TeamApiAgentAccess, TeamApiBrowser, TeamApiOptions } from "../src/main/team-api/dependencies";
 import { TeamApiServer } from "../src/main/team-api-server";
 import { TeamStore } from "../src/main/team-store";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/sync");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/sync");
 const HOST_VERSION = "0.0.0-e2e";
 const OWNER = { username: "owner-user", password: "owner-password-123" };
 const MEMBER = { username: "member-user", password: "member-password-123" };
@@ -192,13 +192,13 @@ const agentAccess: TeamApiAgentAccess = {
   copyAgent: () => Effect.die(new Error("Not used by this check.")),
 };
 
-const root = await mkdtemp(join(tmpdir(), "openbot-sync-log-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-sync-log-"));
 const userData = join(root, "user-data");
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
-const team = new TeamStore(join(userData, "openbot-team-server-v2.json"));
+const team = new TeamStore(join(userData, "zopb-team-server-v2.json"));
 const sockets: WebSocket[] = [];
 let server: TeamApiServer | null = null;
 let agents: AgentService | null = null;
@@ -229,7 +229,7 @@ interface LogWindow {
 async function openSync(token: string, onSync?: (message: SyncServerMessage) => void): Promise<LogSocket> {
   const socket = new WebSocket(`ws://127.0.0.1:${port}${TEAM_API_ROUTES.events}`, [
     TEAM_PROTOCOL_V1_WEBSOCKET,
-    `openbot-token.${token}`,
+    `zopb-token.${token}`,
   ]);
   sockets.push(socket);
   const queue: SyncServerMessage[] = [];

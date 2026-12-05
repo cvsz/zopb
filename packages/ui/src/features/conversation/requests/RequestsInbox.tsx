@@ -1,4 +1,4 @@
-import { Button, ChevronDown } from "@openbot/ui";
+import { Button, ChevronDown } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createUniqueId, Show, untrack } from "solid-js";
 import { useText } from "../../../text";

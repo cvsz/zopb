@@ -1,5 +1,5 @@
-import { cloudSpeechModel, SPEECH_LANGUAGES } from "@openbot/contracts/ipc";
-import type { MobileTextKey, MobileTranslate } from "@openbot/i18n/mobile";
+import { cloudSpeechModel, SPEECH_LANGUAGES } from "@zopb/contracts/ipc";
+import type { MobileTextKey, MobileTranslate } from "@zopb/i18n/mobile";
 import { phoneLanguages } from "@/shared/lib/phone-languages";
 import type { ModelDownload } from "./model-download";
 import { isLocalRecognition, localModelOf, localRecognitionInBinary } from "./recognition-models";

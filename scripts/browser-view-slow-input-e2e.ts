@@ -6,7 +6,7 @@ import { Deferred, Effect } from "effect";
 import type { BrowserScreencastFrame, BrowserViewportInput } from "../src/backend/browser-cdp";
 import { BrowserViewGateway } from "../src/main/browser-view-gateway";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/browser-view-slow-input-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/browser-view-slow-input-e2e");
 const FRAME_SPACING_MS = 2;
 const FRAMES_WHILE_INPUT_WAITS = 300;
 const FRAMES_WHILE_INPUT_HANGS = 5_000;
@@ -60,7 +60,7 @@ async function runView(options: { ack: boolean; holdFirstInput: boolean; frames?
   const address = server.address();
   assert.ok(address !== null && typeof address === "object", "The test server listens on a port.");
   const client = new WebSocket(`ws://127.0.0.1:${address.port}${view.streamPath}?frameAck=1`, [
-    "openbot-token.member-token",
+    "zopb-token.member-token",
   ]);
   client.binaryType = "arraybuffer";
   const run: ViewRun = { framesSent: 0, framesReceived: 0, closed: null, dispatched };

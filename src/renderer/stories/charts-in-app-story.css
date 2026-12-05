@@ -1,5 +1,5 @@
 .charts-in-app-figure {
   width: 100%;
   min-width: min(520px, 45vw);
-  margin-block: var(--openbot-space-2) var(--openbot-space-1);
+  margin-block: var(--zopb-space-2) var(--zopb-space-1);
 }

@@ -1,14 +1,14 @@
-import { BarChart } from "@openbot/charts/bar-chart";
-import { LineChart } from "@openbot/charts/line-chart";
-import type { ChartRow } from "@openbot/charts/types";
-import type { ConversationMessage, ConversationSnapshot } from "@openbot/contracts/ipc";
+import { BarChart } from "@zopb/charts/bar-chart";
+import { LineChart } from "@zopb/charts/line-chart";
+import type { ChartRow } from "@zopb/charts/types";
+import type { ConversationMessage, ConversationSnapshot } from "@zopb/contracts/ipc";
 import type { JSX } from "@solidjs/web";
 import { render } from "@solidjs/web";
 import { onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { App } from "../src/App";
 import { LEFT_PANEL_COLLAPSED_STORAGE_KEY } from "../src/layout-constants";
-import { OpenBotPlayground } from "../src/preview/OpenBotPlayground";
+import { ZopbPlayground } from "../src/preview/ZopbPlayground";
 import { STORY_SNAPSHOTS } from "./fixtures";
 import "./charts-in-app-story.css";
 
@@ -154,7 +154,7 @@ function ChartsInAppPlayground() {
     else window.localStorage.setItem(LEFT_PANEL_COLLAPSED_STORAGE_KEY, previous);
   });
   useChartsInReplies();
-  return <OpenBotPlayground options={{ snapshots: chartSnapshots() }} />;
+  return <ZopbPlayground options={{ snapshots: chartSnapshots() }} />;
 }
 
 const meta = {

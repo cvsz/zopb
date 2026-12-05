@@ -1,10 +1,10 @@
 import type { WidgetPropsSet } from "./model/widget-props";
 
 export const WIDGET_NAMES = {
-  needsYou: "OpenBotNeedsYou",
-  favoriteAgents: "OpenBotFavoriteAgents",
-  recentChats: "OpenBotRecentChats",
-  routines: "OpenBotRoutines",
+  needsYou: "ZopbNeedsYou",
+  favoriteAgents: "ZopbFavoriteAgents",
+  recentChats: "ZopbRecentChats",
+  routines: "ZopbRoutines",
 } as const;
 
 export interface WidgetKitConfiguration {

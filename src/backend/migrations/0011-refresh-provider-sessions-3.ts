@@ -1,7 +1,7 @@
 import { refreshProviderSessionsForDynamicTools } from "./0009-refresh-provider-sessions-1";
-import type { OpenBotMigration } from "./migration";
+import type { ZopbMigration } from "./migration";
 
-export const migration: OpenBotMigration = {
+export const migration: ZopbMigration = {
   version: 11,
   name: "refresh-provider-sessions-3",
   up: refreshProviderSessionsForDynamicTools,

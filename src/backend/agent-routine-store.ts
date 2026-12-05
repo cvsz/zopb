@@ -4,8 +4,8 @@ import type {
   RoutineRun,
   RoutineRunStatus,
   UpdateRoutineInput,
-} from "@openbot/contracts/ipc";
-import type { OpenBotDatabase } from "./openbot-database";
+} from "@zopb/contracts/ipc";
+import type { ZopbDatabase } from "./zopb-database";
 import {
   type DueRoutine,
   type ImportedRoutineRun,
@@ -29,7 +29,7 @@ export interface DueRoutineTrigger {
 }
 
 export class AgentRoutineStore extends RoutineStore {
-  constructor(database: OpenBotDatabase) {
+  constructor(database: ZopbDatabase) {
     super(database, ROUTINE_TABLES.agent);
   }
 

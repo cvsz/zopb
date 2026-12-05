@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 
-const ACCESS_PROTECTED_HOST = "api.openbot.run";
-const ACCESS_APPLICATION_URL = "https://api.openbot.run/v2/admin/";
+const ACCESS_PROTECTED_HOST = "api.zopb.zeaz.dev";
+const ACCESS_APPLICATION_URL = "https://api.zopb.zeaz.dev/v2/admin/";
 
 export function cloudflareAccessHeaders(
   target: string | URL,

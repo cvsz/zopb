@@ -7,7 +7,7 @@ const DEFAULT_ACCESS_TOKEN_LIFETIME_MINUTES = 10;
 const MAX_ACCESS_TOKEN_LIFETIME_MINUTES = 30;
 export const DEFAULT_ACCESS_TOKEN_LIFETIME_MS = DEFAULT_ACCESS_TOKEN_LIFETIME_MINUTES * MINUTE_MS;
 export const ACCESS_TOKEN_ROUTE = "/v1/auth/access-token";
-const ACCESS_TOKEN_KEY_LABEL = "openbot/auth-access-token/v1";
+const ACCESS_TOKEN_KEY_LABEL = "zopb/auth-access-token/v1";
 const ACCESS_TOKEN_MAX_LENGTH = 512;
 
 const AccessTokenPayload = Schema.Struct({

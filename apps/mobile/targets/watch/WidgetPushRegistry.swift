@@ -4,10 +4,10 @@ enum WidgetPushRegistry {
   static let renewal: TimeInterval = 15 * 60
   static let failureRetry: TimeInterval = 60
 
-  private static let tokenKey = "openbot.watch.widget.push.token"
-  private static let environmentKey = "openbot.watch.widget.push.environment"
-  private static let answeredKey = "openbot.watch.widget.push.registered"
-  private static let failedKey = "openbot.watch.widget.push.failed"
+  private static let tokenKey = "zopb.watch.widget.push.token"
+  private static let environmentKey = "zopb.watch.widget.push.environment"
+  private static let answeredKey = "zopb.watch.widget.push.registered"
+  private static let failedKey = "zopb.watch.widget.push.failed"
   private static let profileEnvironment = Data("<key>aps-environment</key>".utf8)
   private static let development = Data("<string>development</string>".utf8)
 

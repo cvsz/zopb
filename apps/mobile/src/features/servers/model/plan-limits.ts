@@ -4,8 +4,8 @@ import {
   agentProviderName,
   decodeHostProviderAccounts,
   isAccountUsage,
-} from "@openbot/contracts/ipc";
-import { CLAUDE_API_KEY_ACCOUNT_ID } from "@openbot/contracts/team-protocol/claude-api-key-v1";
+} from "@zopb/contracts/ipc";
+import { CLAUDE_API_KEY_ACCOUNT_ID } from "@zopb/contracts/team-protocol/claude-api-key-v1";
 import {
   type PlanLimitListedWindow,
   type PlanLimitRow,
@@ -13,7 +13,7 @@ import {
   type PlanLimitWindow,
   planLimitRows,
   planLimitWindowKind,
-} from "@openbot/team-client/plan-limits";
+} from "@zopb/team-client/plan-limits";
 import { useQuery } from "@tanstack/react-query";
 import { File, Paths } from "expo-file-system";
 import { useEffect, useMemo } from "react";

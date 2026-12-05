@@ -12,8 +12,8 @@ import {
   type ExtensionSignInSnooze,
   type ExtensionSignInStart,
   isExtensionSignInRequestId,
-} from "@openbot/contracts/extension-sign-in";
-import { normalizeEmailAddress } from "@openbot/contracts/validation";
+} from "@zopb/contracts/extension-sign-in";
+import { normalizeEmailAddress } from "@zopb/contracts/validation";
 import { Effect, Schema } from "effect";
 import { randomToken, sha256 } from "./crypto";
 import { allowEverySourceIp, SOURCE_IP_RETRY_AFTER_SECONDS, type SourceIpAllowance } from "./source-ip-rate-limit";
@@ -260,7 +260,7 @@ export class ExtensionSignInService {
       return yield* new ExtensionSignInError({
         status: 403,
         code: "browser_extension_not_allowed",
-        message: "This browser extension cannot sign in to OpenBot.",
+        message: "This browser extension cannot sign in to Zopb.",
       });
     }
     if (!TOKEN_PATTERN.test(input.clientChallenge)) return yield* invalid("The sign-in request is invalid.");

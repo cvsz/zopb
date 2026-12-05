@@ -3,15 +3,15 @@ import { readdirSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import { ACCOUNT_BOOKMARK_HEADER } from "@openbot/contracts/account-bookmark";
+import { ACCOUNT_BOOKMARK_HEADER } from "@zopb/contracts/account-bookmark";
 import { plugin } from "bun";
 import { Schema } from "effect";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", process.env.WORKER_ISOLATE_REUSE_REPORT ?? "worker-isolate-reuse-e2e");
+const OUT = join(ROOT, ".zopb-build", process.env.WORKER_ISOLATE_REUSE_REPORT ?? "worker-isolate-reuse-e2e");
 const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
-const API = "https://account.openbot.test";
+const API = "https://account.zopb.test";
 const NOW = Date.now();
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TOKEN = "account-session-token-0001";
@@ -19,7 +19,7 @@ const MACHINE_TOKEN = "host-machine-token-0001";
 const SESSION = "remote-session-1";
 const WRITE_SQL = /^\s*(INSERT|UPDATE|DELETE|REPLACE)\b/iu;
 const AUTH_SQL = /\b(auth_sessions|auth_session_changes|users)\b/u;
-const AUTH_WEBHOOK_URL = "https://signal.openbot.test/v1/auth-events";
+const AUTH_WEBHOOK_URL = "https://signal.zopb.test/v1/auth-events";
 const SECOND_SESSION = "remote-session-2";
 
 const checks: { name: string; passed: boolean; detail?: unknown }[] = [];
@@ -191,8 +191,8 @@ const env = {
   GITHUB_TOKEN_RATE_LIMITER: limiter,
   AUTH_EXPOSE_DEVELOPMENT_CODE: "true",
   STRIPE_SECRET_KEY: "sk_test_isolate_reuse",
-  REMOTE_SIGNAL_URL: "wss://signal.openbot.test",
-  REMOTE_SIGNAL_HOMES: "eu=wss://eu.signal.openbot.test,us=wss://us.signal.openbot.test",
+  REMOTE_SIGNAL_URL: "wss://signal.zopb.test",
+  REMOTE_SIGNAL_HOMES: "eu=wss://eu.signal.zopb.test,us=wss://us.signal.zopb.test",
   REMOTE_TICKET_KEY_ID: "ticket-1",
   REMOTE_TICKET_PRIVATE_JWK: privateJwk,
   REMOTE_TICKET_PUBLIC_JWKS: publicJwks,
@@ -286,7 +286,7 @@ Object.defineProperty(requireWorkerBindings(env), "TELEGRAM_BOT_USERNAME", {
   get: () => {
     controlPlaneBuilds += 1;
     isolateControlPlaneBuilds += 1;
-    return "openbot_test_bot";
+    return "zopb_test_bot";
   },
 });
 
@@ -457,7 +457,7 @@ function hostRouteRequest(kind: "slack" | "discord") {
 }
 
 function browserRequest(path: string) {
-  return send(`/api/browser/${path}`, { headers: { Cookie: `__Host-openbot-web=${accountToken}` } });
+  return send(`/api/browser/${path}`, { headers: { Cookie: `__Host-zopb-web=${accountToken}` } });
 }
 
 interface Seed {
@@ -787,9 +787,9 @@ function endSessionRequest(sessionId: string): Promise<Response> {
     new Request(new URL(`/api/browser/v2/remote/sessions/${encodeURIComponent(sessionId)}/end`, API), {
       method: "POST",
       headers: {
-        Cookie: `__Host-openbot-web=${accountToken}`,
+        Cookie: `__Host-zopb-web=${accountToken}`,
         Origin: API,
-        "X-OpenBot-Browser": "1",
+        "X-Zopb-Browser": "1",
         "Content-Type": "application/json",
       },
       body: "{}",

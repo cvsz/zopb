@@ -1,7 +1,7 @@
-import type { AppLanguage } from "@openbot/contracts/app-language";
-import type { AppVariant } from "@openbot/contracts/ipc";
-import { formatLocale, resolveLocale, type TranslatedLocale } from "@openbot/i18n";
-import { LanguageWheel } from "@openbot/ui/features/account/LanguageWheel";
+import type { AppLanguage } from "@zopb/contracts/app-language";
+import type { AppVariant } from "@zopb/contracts/ipc";
+import { formatLocale, resolveLocale, type TranslatedLocale } from "@zopb/i18n";
+import { LanguageWheel } from "@zopb/ui/features/account/LanguageWheel";
 import { createSignal } from "solid-js";
 import { StaticI18nProvider } from "../../i18n-context";
 

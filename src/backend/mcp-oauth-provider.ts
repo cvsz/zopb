@@ -30,10 +30,10 @@ import {
 } from "@modelcontextprotocol/sdk/shared/auth.js";
 import { checkResourceAllowed, resourceUrlFromServerUrl } from "@modelcontextprotocol/sdk/shared/auth-utils.js";
 import type { FetchLike } from "@modelcontextprotocol/sdk/shared/transport.js";
-import { MCP_SIGN_IN_TIMEOUT_MS, relayCallbackQuery } from "@openbot/contracts/ipc";
-import { mcpAccountFragment } from "@openbot/contracts/mcp-accounts";
-import { sourceText } from "@openbot/i18n/source";
-import type { Logger } from "@openbot/logging";
+import { MCP_SIGN_IN_TIMEOUT_MS, relayCallbackQuery } from "@zopb/contracts/ipc";
+import { mcpAccountFragment } from "@zopb/contracts/mcp-accounts";
+import { sourceText } from "@zopb/i18n/source";
+import type { Logger } from "@zopb/logging";
 import { Deferred, Effect, Exit, Fiber, Result, Scope } from "effect";
 import { getDomain } from "tldts";
 import { z } from "zod";
@@ -49,11 +49,11 @@ import {
 } from "./network-address";
 import { withTimeout } from "./with-timeout";
 
-const MCP_CLIENT_METADATA_URL = "https://openbot.run/oauth/mcp-client.json";
+const MCP_CLIENT_METADATA_URL = "https://zopb.zeaz.dev/oauth/mcp-client.json";
 
-const MCP_CLIENT_NAME = "OpenBot";
+const MCP_CLIENT_NAME = "Zopb";
 
-export const MCP_OAUTH_RELAY_URL = "https://openbot.run/oauth/mcp-callback";
+export const MCP_OAUTH_RELAY_URL = "https://zopb.zeaz.dev/oauth/mcp-callback";
 
 interface BuiltInMcpClient {
   resource: string;
@@ -882,8 +882,8 @@ class McpOAuthClientProvider implements OAuthClientProvider {
     const methods = this.#discoveryState?.authorizationServerMetadata?.token_endpoint_auth_methods_supported;
     return {
       client_name: MCP_CLIENT_NAME,
-      client_uri: "https://openbot.run",
-      logo_uri: "https://openbot.run/icon-512x512.png",
+      client_uri: "https://zopb.zeaz.dev",
+      logo_uri: "https://zopb.zeaz.dev/icon-512x512.png",
       redirect_uris: [this.#retryRedirectUrl ?? this.#options.firstRedirectUrl],
       application_type: "native",
       grant_types: ["authorization_code", "refresh_token"],

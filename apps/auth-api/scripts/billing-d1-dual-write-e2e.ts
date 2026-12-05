@@ -4,13 +4,13 @@ import { createWriteStream, existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { join, resolve } from "node:path";
-import { CREDIT_METADATA, CREDIT_METADATA_KIND, creditStopAt, formatCreditCode } from "@openbot/contracts/credits";
+import { CREDIT_METADATA, CREDIT_METADATA_KIND, creditStopAt, formatCreditCode } from "@zopb/contracts/credits";
 import { Schema } from "effect";
 import { BILLING_D1_TABLES } from "../src/server/billing-d1-tables";
 import { checkBillingD1 } from "./billing-d1-check";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "billing-d1-dual-write");
+const OUT = join(ROOT, ".zopb-build", "billing-d1-dual-write");
 const KEY_ID = "billing-dual-1";
 const HOST_ID = "billing-dual-host";
 const OWNER_EMAIL = "billing-dual-owner@example.test";
@@ -482,7 +482,7 @@ async function prepareConfigs(app: string, vars: Record<string, string>) {
           migrations_dir: resolve(server, database.migrations_dir),
         })),
         vars: { ...built.vars, ...modeVars },
-        services: [{ binding: "MEDIA_GATEWAY", service: "openbot-media-gateway" }],
+        services: [{ binding: "MEDIA_GATEWAY", service: "zopb-media-gateway" }],
         secrets: { ...built.secrets, required: required.filter((name) => !(name in modeVars)) },
       }),
     );
@@ -490,7 +490,7 @@ async function prepareConfigs(app: string, vars: Record<string, string>) {
   }
   await writeFile(
     gatewayConfig,
-    JSON.stringify({ name: "openbot-media-gateway", main: gateway, compatibility_date: built.compatibility_date }),
+    JSON.stringify({ name: "zopb-media-gateway", main: gateway, compatibility_date: built.compatibility_date }),
   );
   return {
     config: (workerConfig: WorkerConfig) => configs.get(workerConfig) ?? "",

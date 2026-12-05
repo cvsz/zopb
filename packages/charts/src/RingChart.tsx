@@ -1,4 +1,4 @@
-import { useText } from "@openbot/ui/text";
+import { useText } from "@zopb/ui/text";
 import { createMemo, For, Show } from "solid-js";
 import { formatValue as defaultFormatValue } from "./chart-format";
 import { ChartLegendList, type LegendListItem } from "./chart-legend-list";
@@ -217,11 +217,11 @@ export function RingChart(props: RingChartProps) {
   };
 
   return (
-    <figure class="openbot-chart openbot-chart-radial" aria-busy={ariaFlag(props.loading === true)}>
-      <div class="openbot-chart-radial-body">
+    <figure class="zopb-chart zopb-chart-radial" aria-busy={ariaFlag(props.loading === true)}>
+      <div class="zopb-chart-radial-body">
         <div
           ref={measure}
-          class="openbot-chart-plot"
+          class="zopb-chart-plot"
           style={plotStyle({ height: props.height ?? DEFAULT_HEIGHT })}
           role="img"
           aria-label={props.title}
@@ -238,7 +238,7 @@ export function RingChart(props: RingChartProps) {
         >
           <Show when={props.loading !== true} fallback={<ChartSkeleton kind="ring" />}>
             <Show when={frame().base > 0}>
-              <svg class="openbot-chart-svg" width={frame().width} height={frame().height} aria-hidden="true">
+              <svg class="zopb-chart-svg" width={frame().width} height={frame().height} aria-hidden="true">
                 <g transform={`translate(${frame().cx},${frame().cy})`}>
                   <For each={rings()} keyed={false}>
                     {(ring, index) => (
@@ -257,7 +257,7 @@ export function RingChart(props: RingChartProps) {
                 </g>
               </svg>
               <Show when={centerSize() >= MIN_CENTER}>
-                <div class="openbot-chart-labels" aria-hidden="true">
+                <div class="zopb-chart-labels" aria-hidden="true">
                   <RadialCenter
                     x={frame().cx}
                     y={frame().cy}
@@ -319,10 +319,10 @@ function RingMark(props: {
   };
   return (
     <g
-      class={["openbot-chart-ring", { "is-faded": props.active !== null && props.active !== props.ring.index }]}
+      class={["zopb-chart-ring", { "is-faded": props.active !== null && props.active !== props.ring.index }]}
       transform={`scale(${scale()})`}
     >
-      <path class="openbot-chart-ring-track" d={track()} transform={`scale(${props.growth})`} />
+      <path class="zopb-chart-ring-track" d={track()} transform={`scale(${props.growth})`} />
       <path d={progress()} fill={props.ring.color} />
     </g>
   );

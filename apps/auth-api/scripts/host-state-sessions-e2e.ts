@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { isAccountBookmark } from "@openbot/contracts/account-bookmark";
+import { isAccountBookmark } from "@zopb/contracts/account-bookmark";
 import type { Effect } from "effect";
 import { type Unstable_DevWorker, unstable_dev } from "wrangler";
 import type { RemoteControlPlane, RemoteResumeClaims } from "../src/server/remote-control-plane";
@@ -81,7 +81,7 @@ async function startProbe(input: { out: string; name: string; vars: Record<strin
       d1_databases: [
         {
           binding: "DB",
-          database_name: "openbot-auth",
+          database_name: "zopb-auth",
           database_id: `host-state-${input.name}`,
           migrations_dir: MIGRATIONS,
         },
@@ -98,10 +98,10 @@ async function startProbe(input: { out: string; name: string; vars: Record<strin
   );
   const env = { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" };
   const wrangler = (args: string[]) => run(WRANGLER, args, { cwd: work, env, maxBuffer: 64 * 1024 * 1024 });
-  await wrangler(["d1", "migrations", "apply", "openbot-auth", "--local", "--persist-to", state, "-c", config]);
+  await wrangler(["d1", "migrations", "apply", "zopb-auth", "--local", "--persist-to", state, "-c", config]);
   const seed = join(work, "seed.sql");
   await writeFile(seed, input.seed);
-  await wrangler(["d1", "execute", "openbot-auth", "--local", "--persist-to", state, "-c", config, "--file", seed]);
+  await wrangler(["d1", "execute", "zopb-auth", "--local", "--persist-to", state, "-c", config, "--file", seed]);
   return unstable_dev(PROBE_WORKER, {
     config,
     persistTo: state,
@@ -132,7 +132,7 @@ function caller(worker: Unstable_DevWorker, clock: { now: number }) {
   };
 }
 
-const OUT = join(ROOT, ".openbot-build", "host-state-sessions-e2e");
+const OUT = join(ROOT, ".zopb-build", "host-state-sessions-e2e");
 const MINUTE = 60_000;
 const SIGN_IN_LIMIT_MS = MINUTE;
 const FAR_FUTURE = 4_102_444_800_000;

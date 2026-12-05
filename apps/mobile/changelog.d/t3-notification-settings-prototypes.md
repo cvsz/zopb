@@ -6,7 +6,7 @@
   agent, a server or a channel can have its own kinds, its own devices (computer, phone)
   and a mute for a time. Mute does not stop questions and approvals. "Between devices" sends
   notifications to your phone only while you are away from your computer. A server must also be on
-  the new version of OpenBot to show the new settings. A server with an older version keeps the
+  the new version of Zopb to show the new settings. A server with an older version keeps the
   settings that it had before.
 - Agent info > Notifications opens the exception of that agent when its server is on the new
   version.

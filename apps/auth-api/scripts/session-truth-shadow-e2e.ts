@@ -3,11 +3,11 @@ import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { join, resolve } from "node:path";
-import { watchTicketProofMessage } from "@openbot/contracts/signal-protocol/watch-relay";
+import { watchTicketProofMessage } from "@zopb/contracts/signal-protocol/watch-relay";
 import { Schema } from "effect";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "session-truth-shadow");
+const OUT = join(ROOT, ".zopb-build", "session-truth-shadow");
 const KEY_ID = "session-truth-1";
 const PROBE_MODULE = "session-truth-probe.js";
 const PROBE_PREFIX = "/__session-truth";
@@ -221,7 +221,7 @@ export class ProbeAccountLive extends AccountLive {
   }
 }
 
-const CACHE_ORIGIN = "https://openbot.run";
+const CACHE_ORIGIN = "https://zopb.zeaz.dev";
 
 function base64Url(bytes) {
   let text = "";
@@ -230,8 +230,8 @@ function base64Url(bytes) {
 }
 
 async function entryRequest(key) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("openbot-auth-session-cache:v1:" + key));
-  return new Request(CACHE_ORIGIN + "/__openbot/auth-session/v1/" + base64Url(new Uint8Array(digest)));
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("zopb-auth-session-cache:v1:" + key));
+  return new Request(CACHE_ORIGIN + "/__zopb/auth-session/v1/" + base64Url(new Uint8Array(digest)));
 }
 
 async function ageEntry(key, ms) {
@@ -253,7 +253,7 @@ async function ageEntry(key, ms) {
 async function breakChanges(on) {
   failChanges = on;
   const cache = await caches.open("auth-sessions");
-  await cache.delete(new Request(CACHE_ORIGIN + "/__openbot/auth-session-changes/v2"));
+  await cache.delete(new Request(CACHE_ORIGIN + "/__zopb/auth-session-changes/v2"));
 }
 
 function objectOf(env, userId) {

@@ -1,31 +1,31 @@
 import { createHash, randomBytes } from "node:crypto";
-import type { DiscordDelivery } from "@openbot/contracts/signal-protocol/discord-api";
-import { DISCORD_ROUTE_GUILDS_LIMIT, type DiscordRouteGuild } from "@openbot/contracts/signal-protocol/discord-route";
+import type { DiscordDelivery } from "@zopb/contracts/signal-protocol/discord-api";
+import { DISCORD_ROUTE_GUILDS_LIMIT, type DiscordRouteGuild } from "@zopb/contracts/signal-protocol/discord-route";
 import {
   GITHUB_ROUTE_REPOSITORIES_LIMIT,
   type GitHubRouteRepository,
-} from "@openbot/contracts/signal-protocol/github-route";
+} from "@zopb/contracts/signal-protocol/github-route";
 import {
   INGRESS_QUEUE_CAPABILITY,
   type IngressRoute,
   isIngressQueueKey,
   type QueuedSignalMessage,
-} from "@openbot/contracts/signal-protocol/ingress-queue";
+} from "@zopb/contracts/signal-protocol/ingress-queue";
 import {
   INGRESS_RESUME_CAPABILITY,
   INGRESS_RESUME_ROUTE_KINDS,
   INGRESS_RESUME_TOKEN_LENGTH_LIMIT,
   type IngressResumeRouteKind,
   type IngressResumeRoutes,
-} from "@openbot/contracts/signal-protocol/ingress-resume";
+} from "@zopb/contracts/signal-protocol/ingress-resume";
 import {
   INGRESS_ROUTES_CAPABILITY,
   SIGNAL_GO_AWAY_CAPABILITY,
   SIGNAL_GO_AWAY_WITHIN_MS_LIMIT,
   SIGNAL_HOME_WATCH_CAPABILITY,
   SIGNAL_RESUME_FROM_CAPABILITY,
-} from "@openbot/contracts/signal-protocol/messages";
-import { SLACK_ROUTE_TEAMS_LIMIT, type SlackRouteTeam } from "@openbot/contracts/signal-protocol/slack-route";
+} from "@zopb/contracts/signal-protocol/messages";
+import { SLACK_ROUTE_TEAMS_LIMIT, type SlackRouteTeam } from "@zopb/contracts/signal-protocol/slack-route";
 import {
   TELEGRAM_CAPABILITY,
   TELEGRAM_ROUTE_CHATS_LIMIT,
@@ -33,7 +33,7 @@ import {
   type TelegramCallResult,
   type TelegramRouteChat,
   telegramRouteChatKey,
-} from "@openbot/contracts/signal-protocol/telegram-route";
+} from "@zopb/contracts/signal-protocol/telegram-route";
 import {
   verifyWatchProof,
   WATCH_RELAY_CAPABILITY,
@@ -46,13 +46,13 @@ import {
   watchClockAccepts,
   watchProofMessage,
   watchSealedDigest,
-} from "@openbot/contracts/signal-protocol/watch-relay";
+} from "@zopb/contracts/signal-protocol/watch-relay";
 import {
   WEBHOOK_ROUTES_LIMIT,
   type WebhookRoute,
   type WebhookSignatureFormat,
-} from "@openbot/contracts/signal-protocol/webhook-route";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/signal-protocol/webhook-route";
+import { sourceText } from "@zopb/i18n/source";
 import { Context, Deferred, Effect, Fiber, Layer, Result, Schema } from "effect";
 import {
   type HandedOverQueue,
@@ -152,7 +152,7 @@ export interface RemoteTokenProvider {
 }
 
 export class SignalTokens extends Context.Service<SignalTokens, RemoteTokenProvider>()(
-  "@openbot/remote-api/SignalTokens",
+  "@zopb/remote-api/SignalTokens",
 ) {
   static layer(provider: RemoteTokenProvider) {
     return Layer.succeed(SignalTokens, provider);

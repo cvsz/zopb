@@ -1,10 +1,10 @@
 import {
   SIGNAL_GO_AWAY_WITHIN_MS_LIMIT,
   SIGNAL_NO_READY_CLOSE_CODE,
-} from "@openbot/contracts/signal-protocol/messages";
-import { ticketNamesSignalHome, ticketSignalHome } from "@openbot/contracts/signal-protocol/ticket";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/signal-protocol/messages";
+import { ticketNamesSignalHome, ticketSignalHome } from "@zopb/contracts/signal-protocol/ticket";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger } from "@zopb/logging";
 import { Context, Deferred, Effect, Exit, Fiber, Layer, ManagedRuntime, Scope } from "effect";
 import { RemoteWorkflowError } from "./remote-service-effects";
 import type { TeamWebRtcBridge } from "./team-webrtc-bridge";
@@ -23,7 +23,7 @@ interface TeamWebRtcHostGatewayOptions extends TeamWebRtcHostPeerOptions {
   signalHomeAnswers?: (home: string) => Effect.Effect<boolean>;
 }
 
-const logger = createOpenBotLogger("team-webrtc-host");
+const logger = createZopbLogger("team-webrtc-host");
 
 const SIGNAL_MOVE_AFTER_MS = 20_000;
 const SIGNAL_MOVE_LIMIT_MS = 10 * 60_000;
@@ -38,7 +38,7 @@ class HostSignal extends Context.Service<
     move(peerId: string, signalUrl: string, token: string): Effect.Effect<void, RemoteWorkflowError>;
     disconnect(peerId: string): Effect.Effect<void, RemoteWorkflowError>;
   }
->()("openbot/main/HostSignal") {
+>()("zopb/main/HostSignal") {
   static layer(
     bridge: TeamWebRtcBridge,
     scope: Scope.Scope,

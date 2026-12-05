@@ -1,10 +1,10 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
-import { TEAM_WEB_CLIENT_PROTOCOL } from "@openbot/contracts/team-protocol/current";
-import type { SyncServerMessage } from "@openbot/contracts/team-protocol/sync-v1";
-import type { TeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
-import { sourceText } from "@openbot/i18n/source";
-import { runTeamEffect } from "@openbot/team-client";
-import type { RemoteTeamDirectoryClient } from "@openbot/team-client/remote-directory";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
+import { TEAM_WEB_CLIENT_PROTOCOL } from "@zopb/contracts/team-protocol/current";
+import type { SyncServerMessage } from "@zopb/contracts/team-protocol/sync-v1";
+import type { TeamProtocolV2Json } from "@zopb/contracts/team-protocol/v2";
+import { sourceText } from "@zopb/i18n/source";
+import { runTeamEffect } from "@zopb/team-client";
+import type { RemoteTeamDirectoryClient } from "@zopb/team-client/remote-directory";
 import {
   createRemoteTeamPeer,
   type RemoteTeamCommandResult,
@@ -12,8 +12,8 @@ import {
   type RemoteTeamDiagnostic,
   type RemoteTeamEvent,
   type RemoteTeamPeerActions,
-} from "@openbot/team-client/remote-peer";
-import { createTeamRequestId } from "@openbot/team-client/request-id";
+} from "@zopb/team-client/remote-peer";
+import { createTeamRequestId } from "@zopb/team-client/request-id";
 import * as Crypto from "expo-crypto";
 import * as Network from "expo-network";
 import type { ConnectPhase } from "@/features/analytics/connection";

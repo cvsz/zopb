@@ -17,17 +17,17 @@ import {
   type NotificationException,
   type NotificationOpenedEvent,
   type NotificationRules,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import {
   TEAM_APP_VERSION_HEADER,
   TEAM_PROTOCOL_V8,
   TEAM_PROTOCOL_V9,
   TEAM_PROTOCOL_VERSION_HEADER,
   teamCapabilitiesForProtocol,
-} from "@openbot/contracts/team-protocol";
-import { CHANNEL_ROUTES, channelResponse } from "@openbot/contracts/team-protocol/channels-v1";
-import { CHAT_HISTORY_CAPABILITY, CHAT_HISTORY_ROUTES } from "@openbot/contracts/team-protocol/chat-history-v1";
+} from "@zopb/contracts/team-protocol";
+import { CHANNEL_ROUTES, channelResponse } from "@zopb/contracts/team-protocol/channels-v1";
+import { CHAT_HISTORY_CAPABILITY, CHAT_HISTORY_ROUTES } from "@zopb/contracts/team-protocol/chat-history-v1";
 import {
   CHANNEL_BROWSER_CAPABILITY,
   CHANNEL_ISOLATION_CAPABILITY,
@@ -35,15 +35,15 @@ import {
   CHANNEL_TASK_WAITS_CAPABILITY,
   TEAM_CHANNEL_ATTENTION_CAPABILITY,
   teamCapabilityHeaders,
-} from "@openbot/contracts/team-protocol/current";
-import { teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
+} from "@zopb/contracts/team-protocol/current";
+import { teamSideRouteCodec } from "@zopb/contracts/team-protocol/side-routes";
 import {
   STORAGE_CHANNEL_CAPABILITY,
   STORAGE_CHANNEL_ROUTES,
-} from "@openbot/contracts/team-protocol/storage-channel-v1";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { createFormat, translateFor } from "@openbot/i18n";
-import { defaultNotificationDefaults, notificationException } from "@openbot/team-client/notification-rules";
+} from "@zopb/contracts/team-protocol/storage-channel-v1";
+import { TEAM_PROTOCOL_V10 } from "@zopb/contracts/team-protocol/v10";
+import { createFormat, translateFor } from "@zopb/i18n";
+import { defaultNotificationDefaults, notificationException } from "@zopb/team-client/notification-rules";
 import { plugin } from "bun";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
@@ -52,12 +52,12 @@ import { AgentStore } from "../src/backend/agent-store";
 import type { ChannelAssignment } from "../src/backend/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { StorageUsageScanner, StorageUsageService } from "../src/backend/storage-usage";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/channel-notifications-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/channel-notifications-e2e");
 const APP_VERSION = "0.0.0-e2e";
 const STEP_DEADLINE_MS = 30_000;
 const OWNER = { username: "owner-user", password: "owner-password-123" };
@@ -124,7 +124,7 @@ plugin({
           readonly webContents = {
             isDestroyed: () => false,
             isLoadingMainFrame: () => false,
-            getURL: () => "app://openbot/index.html",
+            getURL: () => "app://zopb/index.html",
             mainFrame: { isDestroyed: () => false, detached: false },
             send: (channel: string, payload: unknown) => {
               if (channel !== IPC_ENDPOINTS.notifications.opened.channel) return;
@@ -222,7 +222,7 @@ function lastOpened(): NotificationOpenedEvent {
   return event;
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-channel-notifications-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-channel-notifications-"));
 const userData = join(root, "user-data");
 const unused = () => Effect.die(new Error("Not used by this check."));
 const agentBrowser: AgentBrowserHost = {
@@ -281,11 +281,11 @@ const cipher = {
 };
 const centralAccount = { createTeamAuthTicket: unused, getEmail: () => "e2e@example.invalid" };
 
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const agentStore = new AgentStore(userData, join(root, "home"), database);
 const mailbox = new MailboxStore(userData, agentStore.sharedRoot, agentStore.database);
 const sidebar = new SidebarLayoutStore(join(userData, "sidebar-layout.json"));
-const team = new TeamStore(join(userData, "openbot-team-server-v2.json"));
+const team = new TeamStore(join(userData, "zopb-team-server-v2.json"));
 const manager = new RemoteServerManager(join(userData, "remote-servers.json"), cipher, centralAccount, {
   appVersion: APP_VERSION,
 });
@@ -293,7 +293,7 @@ let agents: AgentService | undefined;
 let server: InstanceType<typeof TeamApiServer> | undefined;
 const storageSources = {
   roots: {
-    database: join(userData, "openbot.db"),
+    database: join(userData, "zopb.db"),
     downloads: join(root, "downloads"),
     caches: [join(userData, "remote-attachments")],
     logs: [join(userData, "logs")],
@@ -582,7 +582,7 @@ try {
 
   await step("A prompt on the agent's own thread does not name a channel", async () => {
     const notified = nextNotification();
-    forwarders.forwardAgentEvent(LOCAL_SERVER_ID, prompt(2, agent.threadId ?? "openbot-thread-own-chat"));
+    forwarders.forwardAgentEvent(LOCAL_SERVER_ID, prompt(2, agent.threadId ?? "zopb-thread-own-chat"));
     const notification = await notified;
     assert.equal(notification.title, agent.name);
     notification.click();
@@ -1181,7 +1181,7 @@ try {
     });
     const after = waitsOf(await read(V9_PEER_CAPABILITIES));
 
-    const folder = join(tmpdir(), "openbot-wait-e2e", "launch-notes");
+    const folder = join(tmpdir(), "zopb-wait-e2e", "launch-notes");
     const folderTask: ChannelTask = { ...queued(helper.id), resources: [`workspace:${join(folder, "drafts")}`] };
     const holderTask: ChannelTask = {
       ...queued(agent.id, other.id),

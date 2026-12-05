@@ -33,13 +33,13 @@ export const messages = {
   "prompt.inbox.hint.keys": "1–9 wählen · Leertaste markieren · Enter senden · Esc zurück",
   "prompt.inbox.count": { one: "{count} Anfrage", other: "{count} Anfragen" },
   "prompt.approval.cut":
-    "Diese Karte zeigt nur den Anfang der Anfrage und bietet daher nur Ablehnen an. Wenn Erlauben nicht bald erscheint, aktualisiere OpenBot auf dem Server.",
+    "Diese Karte zeigt nur den Anfang der Anfrage und bietet daher nur Ablehnen an. Wenn Erlauben nicht bald erscheint, aktualisiere Zopb auf dem Server.",
   "prompt.approval.report.bugHeadline": "Einen Fehler gefunden? Lass ihn uns beheben.",
   "prompt.approval.report.ideaHeadline": "Eine Idee? Lass sie uns umsetzen.",
   "prompt.approval.report.dontSend": "Nicht jetzt",
-  "prompt.approval.report.send": "An das OpenBot-Team senden",
+  "prompt.approval.report.send": "An das Zopb-Team senden",
   "prompt.approval.report.phoneOnly":
-    "Öffne diesen Chat in der OpenBot-Telefon-App und sende den Bericht dort. Das Telefon fügt seine Version, sein System und sein Supportprotokoll hinzu. Wenn sich das Telefon nicht verbinden kann, öffne in der Telefon-App Einstellungen > Support und melde das Problem auf GitHub.",
+    "Öffne diesen Chat in der Zopb-Telefon-App und sende den Bericht dort. Das Telefon fügt seine Version, sein System und sein Supportprotokoll hinzu. Wenn sich das Telefon nicht verbinden kann, öffne in der Telefon-App Einstellungen > Support und melde das Problem auf GitHub.",
   "prompt.approval.title.command": "Befehl ausführen",
   "prompt.approval.title.fileChange": "Dateien ändern",
   "prompt.approval.title.permissions": "Berechtigungen erteilen",
@@ -56,7 +56,7 @@ export const messages = {
   "prompt.browser.title.pending": "Schließe den Schritt auf {host} ab",
   "prompt.browser.cancelled": "Abgebrochen",
   "prompt.browser.reload":
-    "OpenBot konnte das Passwort oder den Code nicht vollständig eingeben. Die Felder können wieder leer sein. Gib alle Werte erneut ein und schließe jede Prüfung auf der Seite ab. Schließe die Anmeldung ab und lade die Browserseite neu, bevor du „Fertig“ wählst. Die Seitenprüfung bleibt gesperrt, bis die Seite neu geladen wurde.",
+    "Zopb konnte das Passwort oder den Code nicht vollständig eingeben. Die Felder können wieder leer sein. Gib alle Werte erneut ein und schließe jede Prüfung auf der Seite ab. Schließe die Anmeldung ab und lade die Browserseite neu, bevor du „Fertig“ wählst. Die Seitenprüfung bleibt gesperrt, bis die Seite neu geladen wurde.",
   "prompt.browser.continuing": "{name} fährt fort.",
   "prompt.browser.cancelledBody": "Der Browserschritt wurde abgebrochen.",
   "prompt.browser.pendingBody":
@@ -69,9 +69,9 @@ export const messages = {
   "prompt.browser.signInBlocked.title": "{host} hat die Anmeldung von {server} blockiert",
   "prompt.browser.signInBlocked.cancelledTitle": "Anmeldung bei {host} abgebrochen",
   "prompt.browser.signInBlocked.body":
-    "Melde dich auf diesem Computer an. OpenBot sendet nur die Anmeldung für {host} an {server}, und {name} fährt fort.",
+    "Melde dich auf diesem Computer an. Zopb sendet nur die Anmeldung für {host} an {server}, und {name} fährt fort.",
   "prompt.browser.signInBlocked.desktopBody":
-    "{host} akzeptiert keine Anmeldung vom Server. Öffne diesen Chat in der OpenBot-Desktop-App auf deinem Computer und melde dich dort an. Dann fährt {name} fort.",
+    "{host} akzeptiert keine Anmeldung vom Server. Öffne diesen Chat in der Zopb-Desktop-App auf deinem Computer und melde dich dort an. Dann fährt {name} fort.",
   "prompt.browser.signInBlocked.cancelledBody": "Die Anmeldung wurde abgebrochen.",
   "prompt.browser.signInBlocked.waiting": "Warten auf die Anmeldung",
   "prompt.browser.signInBlocked.waitingButton": "Warten auf die Anmeldung…",

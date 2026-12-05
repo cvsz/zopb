@@ -4,11 +4,11 @@ import {
   type ExtensionSignInDenyInput,
   isExtensionSignInChoice,
   isExtensionSignInRequestId,
-} from "@openbot/contracts/extension-sign-in";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { LOCAL_SERVER_ID, type TestCompanySignInInput } from "@openbot/contracts/ipc";
-import { isOneOf } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/extension-sign-in";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
+import { LOCAL_SERVER_ID, type TestCompanySignInInput } from "@zopb/contracts/ipc";
+import { isOneOf } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { CentralAuthManager } from "../central-auth-manager";
 import type { HostService } from "../host-service";

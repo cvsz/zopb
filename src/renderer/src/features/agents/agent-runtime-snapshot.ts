@@ -1,10 +1,10 @@
-import type { AgentApproval, AgentEvent, AgentRuntimePrompt, AgentRuntimeSnapshot } from "@openbot/contracts/ipc";
+import type { AgentApproval, AgentEvent, AgentRuntimePrompt, AgentRuntimeSnapshot } from "@zopb/contracts/ipc";
 import {
   isSamePromptRequest,
   keepWholeApprovals,
   reconcilePendingRequests,
   withWholePromptText,
-} from "@openbot/team-client/runtime-attention";
+} from "@zopb/team-client/runtime-attention";
 import { promptRequestKey } from "../conversation/conversation-keys";
 
 type PromptEvent = Extract<AgentEvent, { type: "prompt" }>;

@@ -1,15 +1,15 @@
-import type { ChannelPage, ChannelTaskWait } from "@openbot/contracts/ipc";
-import { Button, buttonVariants, DropdownMenu, ErrorReference, Hourglass } from "@openbot/ui";
-import { SettingsPanel, SettingsPanelContent, SettingsPanelHeader } from "@openbot/ui/components/SettingsPanel";
-import { ChannelAvatar } from "@openbot/ui/features/channels/ChannelAvatar";
+import type { ChannelPage, ChannelTaskWait } from "@zopb/contracts/ipc";
+import { Button, buttonVariants, DropdownMenu, ErrorReference, Hourglass } from "@zopb/ui";
+import { SettingsPanel, SettingsPanelContent, SettingsPanelHeader } from "@zopb/ui/components/SettingsPanel";
+import { ChannelAvatar } from "@zopb/ui/features/channels/ChannelAvatar";
 import {
   type ChannelFolderCalls,
   ChannelFoldersPage,
   createChannelFolders,
-} from "@openbot/ui/features/channels/ChannelFolders";
-import { ChannelStoppedTasks } from "@openbot/ui/features/channels/ChannelStoppedTasks";
-import { type HostFolderPick, HostFolderPicker } from "@openbot/ui/features/conversation/HostFolderPicker";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui/features/channels/ChannelFolders";
+import { ChannelStoppedTasks } from "@zopb/ui/features/channels/ChannelStoppedTasks";
+import { type HostFolderPick, HostFolderPicker } from "@zopb/ui/features/conversation/HostFolderPicker";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createMemo, createSignal, createStore, For, Show, untrack } from "solid-js";
 import { createSidePanelWidth, readSidePanelWidth, saveSidePanelWidth } from "../../components/side-panel-width";
 import { AgentMemoriesSettings } from "../conversation/AgentMemoriesSettings";

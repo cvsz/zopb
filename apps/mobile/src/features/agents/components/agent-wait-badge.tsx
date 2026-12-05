@@ -1,4 +1,4 @@
-import type { MobileTextKey, MobileTranslate } from "@openbot/i18n/mobile";
+import type { MobileTextKey, MobileTranslate } from "@zopb/i18n/mobile";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
 import type { LucideIcon } from "lucide-react-native";
@@ -47,7 +47,7 @@ export function agentListStateLabel(
 
 export function AgentWaitBadge({ reason, size = 20 }: { reason: MobileAgentWaitReason; size?: number }) {
   const [background] = useThemeColor(["background"]);
-  const [warning, cream] = useCSSVariable(["--openbot-felt-amber-bottom", "--openbot-felt-cream"]);
+  const [warning, cream] = useCSSVariable(["--zopb-felt-amber-bottom", "--zopb-felt-cream"]);
   const Icon = WAIT_ICON[reason];
   const reportHole = useAvatarHole();
   return (
@@ -75,7 +75,7 @@ export function AgentWaitBadge({ reason, size = 20 }: { reason: MobileAgentWaitR
 
 export function AgentWaitChip({ reason }: { reason: MobileAgentWaitReason }) {
   const { t } = useText();
-  const [warningSoft, warning] = useCSSVariable(["--openbot-warning-soft", "--openbot-warning"]);
+  const [warningSoft, warning] = useCSSVariable(["--zopb-warning-soft", "--zopb-warning"]);
   const Icon = WAIT_ICON[reason];
   return (
     <View

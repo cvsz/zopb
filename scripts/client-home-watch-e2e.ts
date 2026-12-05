@@ -9,13 +9,13 @@ import {
   decodeTeamProtocolV2RpcFrame,
   encodeTeamProtocolV2Frame,
   teamProtocolV2AuthenticationTranscript,
-} from "@openbot/contracts/team-protocol/webrtc-framing";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/team-protocol/webrtc-framing";
+import { sourceText } from "@zopb/i18n/source";
 import { plugin } from "bun";
 import { Effect, Result } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/client-home-watch");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/client-home-watch");
 const APP_VERSION = "0.0.0-e2e";
 const MINUTE = 60_000;
 const TICKET_TTL_MS = 180_000;
@@ -336,7 +336,7 @@ const cipher = {
   decrypt: (value: Buffer) => value.toString("utf8"),
 };
 const centralAccount = { createTeamAuthTicket: unused, getEmail: () => "e2e@example.invalid" };
-const root = await mkdtemp(join(tmpdir(), "openbot-client-home-watch-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-client-home-watch-"));
 
 async function makeClient(name: string, homeWatch: boolean) {
   mkdirSync(join(root, name), { recursive: true });

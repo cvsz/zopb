@@ -1,5 +1,5 @@
-import type { AvatarHue } from "@openbot/contracts/ipc";
-import { buttonVariants, Check, DropdownMenu } from "@openbot/ui";
+import type { AvatarHue } from "@zopb/contracts/ipc";
+import { buttonVariants, Check, DropdownMenu } from "@zopb/ui";
 import { For, Show } from "solid-js";
 import { AVATAR_HUE_CHOICES, avatarHueSwatch } from "../../bloub-avatar";
 import { useText } from "../../text";

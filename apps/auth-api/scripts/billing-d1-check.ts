@@ -12,7 +12,7 @@ import { isReadOnlySql } from "../src/server/observed-d1";
 
 const APP = resolve(import.meta.dirname, "..");
 const ROOT = resolve(APP, "../..");
-const OUT = join(ROOT, ".openbot-build", "billing-d1-check");
+const OUT = join(ROOT, ".zopb-build", "billing-d1-check");
 
 const MAIN_STATE_SQL = `SELECT enabled, epoch, closed, bypass, copy_failures, last_failure, last_failure_at,
        (SELECT count(*) FROM billing_d1_changes) AS changes

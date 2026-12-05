@@ -5,7 +5,7 @@ import {
   type CreditActivityKind,
   type CreditActivityStatus,
   creditsFromTenths,
-} from "@openbot/contracts/credits";
+} from "@zopb/contracts/credits";
 import { Effect } from "effect";
 import { type BillingError, type BillingOperationError, billingCall } from "./billing-errors";
 import { LICENSE_GRANT_PREFIX } from "./credit-grants";
@@ -99,11 +99,11 @@ const ACTIVITY_SQL = `
    ORDER BY e.at DESC, e.id DESC
    LIMIT ?2`;
 
-const OPENBOT_KINDS: readonly CreditActivityKind[] = ["free", "expired", "refund"];
+const ZOPB_KINDS: readonly CreditActivityKind[] = ["free", "expired", "refund"];
 
 function activityActor(row: ActivityRow, kind: CreditActivityKind, userId: string): CreditActivityEntry["actor"] {
   if (row.actor_id === userId) return "you";
-  if (row.actor_id === null && OPENBOT_KINDS.includes(kind)) return "openbot";
+  if (row.actor_id === null && ZOPB_KINDS.includes(kind)) return "zopb";
   return "member";
 }
 

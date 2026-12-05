@@ -1,9 +1,9 @@
-import { analyticsTokens, type ConversationTurnTrace } from "@openbot/contracts/ipc";
-import { markdownPreviewText } from "@openbot/contracts/markdown-preview-text";
-import type { AgentMessage } from "@openbot/ui/data";
-import type { AgentStep, AgentStepsFacts } from "@openbot/ui/features/conversation/AgentSteps";
-import { silentAgentAnswer } from "@openbot/ui/features/conversation/new-message-tally";
-import type { TraceSpan } from "@openbot/ui/features/conversation/TraceWaterfall";
+import { analyticsTokens, type ConversationTurnTrace } from "@zopb/contracts/ipc";
+import { markdownPreviewText } from "@zopb/contracts/markdown-preview-text";
+import type { AgentMessage } from "@zopb/ui/data";
+import type { AgentStep, AgentStepsFacts } from "@zopb/ui/features/conversation/AgentSteps";
+import { silentAgentAnswer } from "@zopb/ui/features/conversation/new-message-tally";
+import type { TraceSpan } from "@zopb/ui/features/conversation/TraceWaterfall";
 import { createMemo } from "solid-js";
 import type { TurnStepLines } from "./turn-step-lines";
 

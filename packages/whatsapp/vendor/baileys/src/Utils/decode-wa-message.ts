@@ -163,7 +163,7 @@ export function decodeMessageNode(stanza: BinaryNode, meId: string, meLid: strin
 	const isMeLid = (jid: string) => areJidsSameUser(jid, meLid)
 
 	if (isPnUser(from) || isLidUser(from) || isHostedLidUser(from) || isHostedPnUser(from)) {
-		// OPENBOT PATCH: our own copy of a message sent to a bot (Meta AI, a business AI) belongs to the bot chat, not the self-chat.
+		// ZOPB PATCH: our own copy of a message sent to a bot (Meta AI, a business AI) belongs to the bot chat, not the self-chat.
 		if (recipient && (!isJidMetaAI(recipient) || isMe(from) || isMeLid(from))) {
 			if (!isMe(from) && !isMeLid(from)) {
 				throw new Boom('receipient present, but msg not from me', { data: stanza })
@@ -230,7 +230,7 @@ export function decodeMessageNode(stanza: BinaryNode, meId: string, meLid: strin
 
 	const key: WAMessageKey = {
 		remoteJid: chatId,
-		// OPENBOT PATCH: a bot chat has no PN or LID alternate, so our own alternate is not copied onto it.
+		// ZOPB PATCH: a bot chat has no PN or LID alternate, so our own alternate is not copied onto it.
 		remoteJidAlt: !isJidGroup(chatId) && !isJidMetaAI(chatId) ? addressingContext.senderAlt : undefined,
 		remoteJidUsername: !isJidGroup(chatId)
 			? stanza.attrs.peer_recipient_username || stanza.attrs.recipient_username

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { parseIngressHomeRequest, parseIngressTicketRoutes } from "@openbot/contracts/remote-control-plane";
+import { parseIngressHomeRequest, parseIngressTicketRoutes } from "@zopb/contracts/remote-control-plane";
 import { Cause, Effect, Exit, Schema } from "effect";
 import { RemoteControlPlane, RemoteControlPlaneError } from "../src/server/remote-control-plane";
 import { sqliteD1 } from "./sqlite-d1";
@@ -182,7 +182,7 @@ const buildPlanes = () => ({
     DB,
     REMOTE_SIGNAL_URL: signalUrl,
     TELEGRAM_BOT_ID: telegramBotId,
-    TELEGRAM_BOT_USERNAME: "openbot_ingress_e2e_bot",
+    TELEGRAM_BOT_USERNAME: "zopb_ingress_e2e_bot",
     ...signalHomes,
     ...keys.bindings,
   }),

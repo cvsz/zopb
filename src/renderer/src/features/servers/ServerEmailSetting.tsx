@@ -1,5 +1,5 @@
-import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle, Switch } from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle, Switch } from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { Show } from "solid-js";
 import { createEmailEnabled } from "../email/email-enabled";
 import type { EmailHost } from "../email/email-port";

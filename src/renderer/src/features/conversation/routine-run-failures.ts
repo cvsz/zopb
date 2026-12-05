@@ -1,6 +1,6 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { ListRoutineRunsInput, RoutineRun } from "@openbot/contracts/ipc";
-import type { AgentMessage } from "@openbot/ui/data";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
+import type { ListRoutineRunsInput, RoutineRun } from "@zopb/contracts/ipc";
+import type { AgentMessage } from "@zopb/ui/data";
 import { createEffect, createMemo, createSignal } from "solid-js";
 
 export interface RoutineRunFailureSource {

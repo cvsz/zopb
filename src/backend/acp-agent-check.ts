@@ -3,13 +3,13 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { ClientSideConnection, type InitializeResponse, ndJsonStream } from "@agentclientprotocol/sdk";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import { CUSTOM_AGENT_LIMITS, type CustomAgentCheckResult } from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger, redactText, toLogValue } from "@openbot/logging";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
+import { CUSTOM_AGENT_LIMITS, type CustomAgentCheckResult } from "@zopb/contracts/ipc";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger, redactText, toLogValue } from "@zopb/logging";
 import { Deferred, Effect } from "effect";
-import { OPENBOT_ACP_CLIENT_CAPABILITIES, OPENBOT_ACP_CLIENT_INFO } from "./acp-client";
+import { ZOPB_ACP_CLIENT_CAPABILITIES, ZOPB_ACP_CLIENT_INFO } from "./acp-client";
 import { type AcpModel, modelsFromSessionSetup } from "./acp-configuration";
 import { cliSpawnTarget } from "./cli";
 import {
@@ -22,7 +22,7 @@ import { shortenDiagnostic } from "./stderr-diagnostics";
 import { stopWindowsProcessTree } from "./windows-process-tree";
 import { TimeoutError } from "./with-timeout";
 
-const logger = createOpenBotLogger("acp-agent-check");
+const logger = createZopbLogger("acp-agent-check");
 
 const AGENT_CHECK_TIMEOUT_MS = 20_000;
 const MODEL_LIST_TIMEOUT_MS = 10_000;
@@ -30,7 +30,7 @@ const STOP_GRACE_MS = 2_000;
 const DETAIL_LIMIT = 300;
 const STDERR_LINE_LIMIT = 8_192;
 const UNREADABLE_CHARACTER = String.fromCharCode(0xfffd);
-const OPENBOT_ACP_PROTOCOL_VERSION = 1;
+const ZOPB_ACP_PROTOCOL_VERSION = 1;
 
 export interface AgentCheckTarget {
   executable: string;
@@ -43,7 +43,7 @@ export interface AgentCheckTarget {
 
 export const checkAcpAgent = Effect.fn("AcpAgent.check")((target: AgentCheckTarget) =>
   Effect.acquireUseRelease(
-    providerCall(() => mkdtemp(join(tmpdir(), "openbot-agent-check-"))),
+    providerCall(() => mkdtemp(join(tmpdir(), "zopb-agent-check-"))),
     (folder) =>
       Effect.gen(function* () {
         const secrets = Object.values(target.env).filter((value) => value.length >= 4);
@@ -92,9 +92,9 @@ export const checkAcpAgent = Effect.fn("AcpAgent.check")((target: AgentCheckTarg
           );
           const initialization = yield* providerCall(() =>
             connection.initialize({
-              protocolVersion: OPENBOT_ACP_PROTOCOL_VERSION,
-              clientCapabilities: OPENBOT_ACP_CLIENT_CAPABILITIES,
-              clientInfo: OPENBOT_ACP_CLIENT_INFO,
+              protocolVersion: ZOPB_ACP_PROTOCOL_VERSION,
+              clientCapabilities: ZOPB_ACP_CLIENT_CAPABILITIES,
+              clientInfo: ZOPB_ACP_CLIENT_INFO,
             }),
           ).pipe(
             Effect.raceFirst(Deferred.await(ended)),
@@ -104,7 +104,7 @@ export const checkAcpAgent = Effect.fn("AcpAgent.check")((target: AgentCheckTarg
                 Effect.fail(providerFailure(new TimeoutError(sourceText("error.provider.customAgentCheckTimedOut")))),
             }),
           );
-          if (initialization.protocolVersion !== OPENBOT_ACP_PROTOCOL_VERSION) {
+          if (initialization.protocolVersion !== ZOPB_ACP_PROTOCOL_VERSION) {
             return yield* providerFailure(
               new CheckFailure(
                 sourceText("error.provider.customAgentProtocolVersion", {

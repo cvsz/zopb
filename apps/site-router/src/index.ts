@@ -4,7 +4,7 @@ import {
   type HostedSiteRouteManifest,
   hostedSiteBlockKey,
   hostedSiteRouteKey,
-} from "@openbot/contracts/hosted-sites";
+} from "@zopb/contracts/hosted-sites";
 import { Context, Effect, Layer, Schema } from "effect";
 
 const SITE_METADATA_CACHE_TTL_SECONDS = 20;
@@ -61,7 +61,7 @@ class SiteStorage extends Context.Service<
   {
     get(key: string, options?: R2GetOptions): Effect.Effect<R2ObjectBody | R2Object | null, SiteStorageError>;
   }
->()("@openbot/site-router/SiteStorage") {
+>()("@zopb/site-router/SiteStorage") {
   static layer(bucket: SiteBucket) {
     return Layer.succeed(
       SiteStorage,
@@ -75,7 +75,7 @@ class SiteStorage extends Context.Service<
 }
 
 const openAssetCache = Effect.fn("SiteRouter.openAssetCache")(() =>
-  storageCall(() => caches.open("openbot-site-assets-v1")).pipe(
+  storageCall(() => caches.open("zopb-site-assets-v1")).pipe(
     Effect.catch((error) => {
       console.error(JSON.stringify({ event: "site_asset_cache_open_error", message: error.message }));
       return Effect.succeed(undefined);
@@ -96,7 +96,7 @@ export const routeRequest = Effect.fn("SiteRouter.routeRequest")(
     const url = new URL(request.url);
     const hostname = url.hostname.toLowerCase();
     if (!isHostedSiteHostname(hostname)) return errorResponse(request, env, "siteNotFound");
-    if (url.pathname === "/_openbot/report" || url.pathname === "/_openbot/report/") {
+    if (url.pathname === "/_zopb/report" || url.pathname === "/_zopb/report/") {
       const report = accountUrl(env, "/report-site");
       if (!report) return errorResponse(request, env, "reportUnavailable");
       report.searchParams.set("hostname", hostname);
@@ -186,20 +186,20 @@ type RouteLookup =
   | { readonly kind: "invalid" };
 
 function blockCacheRequest(hostname: string): Request {
-  return new Request(`https://${hostname}/_openbot/meta-cache/block/${encodeURIComponent(hostname)}`, {
+  return new Request(`https://${hostname}/_zopb/meta-cache/block/${encodeURIComponent(hostname)}`, {
     method: "GET",
   });
 }
 
 function routeCacheRequest(hostname: string): Request {
-  return new Request(`https://${hostname}/_openbot/meta-cache/route/${encodeURIComponent(hostname)}`, {
+  return new Request(`https://${hostname}/_zopb/meta-cache/route/${encodeURIComponent(hostname)}`, {
     method: "GET",
   });
 }
 
 function isFreshMetadataCache(response: Response, now: number): boolean {
   if (response.status !== 200) return false;
-  const cachedAt = Number(response.headers.get("X-OpenBot-Cached-At"));
+  const cachedAt = Number(response.headers.get("X-Zopb-Cached-At"));
   return Number.isFinite(cachedAt) && now - cachedAt < SITE_METADATA_CACHE_TTL_MS;
 }
 
@@ -208,7 +208,7 @@ const readCachedBlockStatus = Effect.fn("SiteRouter.readCachedBlockStatus")(
     storageCall(() => cache.match(blockCacheRequest(hostname))).pipe(
       Effect.map((cached) => {
         if (!cached || !isFreshMetadataCache(cached, now)) return undefined;
-        const marker = cached.headers.get("X-OpenBot-Block");
+        const marker = cached.headers.get("X-Zopb-Block");
         if (marker === "blocked") return true;
         if (marker === "clear") return false;
         return undefined;
@@ -252,8 +252,8 @@ const readBlockStatus = Effect.fn("SiteRouter.readBlockStatus")(function* (
       status: 200,
       headers: {
         "Cache-Control": `public, max-age=${SITE_METADATA_CACHE_TTL_SECONDS}`,
-        "X-OpenBot-Block": blocked ? "blocked" : "clear",
-        "X-OpenBot-Cached-At": String(now),
+        "X-Zopb-Block": blocked ? "blocked" : "clear",
+        "X-Zopb-Cached-At": String(now),
       },
     });
     putMetadataCache(runtime, blockCacheRequest(hostname), response, "site_block_cache_write_error");
@@ -266,7 +266,7 @@ const readCachedRoute = Effect.fn("SiteRouter.readCachedRoute")(
     storageCall(() => cache.match(routeCacheRequest(hostname))).pipe(
       Effect.flatMap((cached): Effect.Effect<RouteLookup | undefined, SiteStorageError> => {
         if (!cached || !isFreshMetadataCache(cached, now)) return Effect.succeed(undefined);
-        const state = cached.headers.get("X-OpenBot-Route");
+        const state = cached.headers.get("X-Zopb-Route");
         if (state === "missing") return Effect.succeed({ kind: "missing" });
         if (state !== "ok") return Effect.succeed(undefined);
         return storageCall(() => cached.json()).pipe(
@@ -303,8 +303,8 @@ const readRouteLookup = Effect.fn("SiteRouter.readRouteLookup")(function* (
         status: 200,
         headers: {
           "Cache-Control": `public, max-age=${SITE_METADATA_CACHE_TTL_SECONDS}`,
-          "X-OpenBot-Route": "missing",
-          "X-OpenBot-Cached-At": String(now),
+          "X-Zopb-Route": "missing",
+          "X-Zopb-Cached-At": String(now),
         },
       });
       putMetadataCache(runtime, routeCacheRequest(hostname), response, "site_route_cache_write_error");
@@ -320,8 +320,8 @@ const readRouteLookup = Effect.fn("SiteRouter.readRouteLookup")(function* (
       headers: {
         "Content-Type": "application/json",
         "Cache-Control": `public, max-age=${SITE_METADATA_CACHE_TTL_SECONDS}`,
-        "X-OpenBot-Route": "ok",
-        "X-OpenBot-Cached-At": String(now),
+        "X-Zopb-Route": "ok",
+        "X-Zopb-Cached-At": String(now),
       },
     });
     putMetadataCache(runtime, routeCacheRequest(hostname), response, "site_route_cache_write_error");
@@ -346,7 +346,7 @@ const readCachedAsset = Effect.fn("SiteRouter.readCachedAsset")(
 
 function assetCacheRequest(request: Request, file: HostedSiteRouteFile): Request {
   const url = new URL(request.url);
-  url.pathname = `/_openbot/asset-cache/${encodeURIComponent(file.key)}`;
+  url.pathname = `/_zopb/asset-cache/${encodeURIComponent(file.key)}`;
   url.search = "";
   return new Request(url, { method: "GET" });
 }
@@ -392,7 +392,7 @@ function hasBody(object: R2Object | R2ObjectBody): object is R2ObjectBody {
 }
 
 function isHostedSiteHostname(hostname: string): boolean {
-  return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.openbot\.site$/u.test(hostname);
+  return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.zopb\.site$/u.test(hostname);
 }
 
 function requestPath(pathname: string): string | null {
@@ -444,25 +444,25 @@ const siteErrors = {
     status: 503,
     text: "Site hosting is temporarily unavailable",
     title: "Site hosting is paused",
-    detail: "OpenBot sites are temporarily unavailable. Try again later.",
+    detail: "Zopb sites are temporarily unavailable. Try again later.",
   },
   siteNotFound: {
     status: 404,
     text: "Site not found",
     title: "Site not found",
-    detail: "No OpenBot site uses this address. Make sure that the address is correct.",
+    detail: "No Zopb site uses this address. Make sure that the address is correct.",
   },
   siteBlocked: {
     status: 451,
     text: "Site unavailable",
     title: "Site unavailable",
-    detail: "OpenBot blocked this site. You cannot open it.",
+    detail: "Zopb blocked this site. You cannot open it.",
   },
   siteFailed: {
     status: 500,
     text: "Site unavailable",
     title: "Site unavailable",
-    detail: "OpenBot could not load this site. Try again in a few minutes.",
+    detail: "Zopb could not load this site. Try again in a few minutes.",
   },
   siteGone: {
     status: 410,
@@ -536,7 +536,7 @@ function errorPage(request: Request, env: SiteRouterEnv, error: SiteError, nonce
   const home = accountUrl(env, "/");
   const links = [
     error === "pageNotFound" ? `<a href="/">Open the site home page</a>` : "",
-    home ? `<a href="${escapeHtml(home.toString())}">Go to OpenBot</a>` : "",
+    home ? `<a href="${escapeHtml(home.toString())}">Go to Zopb</a>` : "",
   ].join("");
   return `<!doctype html>
 <html lang="en">
@@ -544,12 +544,12 @@ function errorPage(request: Request, env: SiteRouterEnv, error: SiteError, nonce
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>${escapeHtml(title)} - OpenBot</title>
+<title>${escapeHtml(title)} - Zopb</title>
 <style nonce="${nonce}">${errorPageStyle}</style>
 </head>
 <body>
 <main>
-<p class="brand">OpenBot</p>
+<p class="brand">Zopb</p>
 <p class="meta">Error ${status} - ${escapeHtml(hostname)}</p>
 <h1>${escapeHtml(title)}</h1>
 <p>${escapeHtml(detail)}</p>

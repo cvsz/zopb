@@ -36,11 +36,11 @@ export interface ComposerContextMeter {
 
 export const ComposerContextRing = memo(function ComposerContextRing({ meter }: { meter: ComposerContextMeter }) {
   const [dim, secondary, warning, danger, accent] = useCSSVariable([
-    "--openbot-text-dim",
-    "--openbot-text-secondary",
-    "--openbot-warning",
-    "--openbot-danger",
-    "--openbot-accent",
+    "--zopb-text-dim",
+    "--zopb-text-secondary",
+    "--zopb-warning",
+    "--zopb-danger",
+    "--zopb-accent",
   ]);
   const reducedMotion = useReducedMotion();
   const color = meter.compacting

@@ -1,15 +1,15 @@
-import type { AgentProviderRef } from "@openbot/contracts/agent-providers";
-import { chatVisualReply } from "@openbot/contracts/chat-visual";
+import type { AgentProviderRef } from "@zopb/contracts/agent-providers";
+import { chatVisualReply } from "@zopb/contracts/chat-visual";
 import {
   isNarrationItemId,
   isProgressBubbleItemId,
   narrationKey,
   showsNarration,
-} from "@openbot/contracts/conversation-narration";
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
-import { itemTypeCountsAsUnread } from "@openbot/contracts/conversation-read";
-import { coordinatorText } from "@openbot/contracts/coordinator-text";
-import { feedbackSentIssue } from "@openbot/contracts/feedback";
+} from "@zopb/contracts/conversation-narration";
+import { sortConversationMessages } from "@zopb/contracts/conversation-order";
+import { itemTypeCountsAsUnread } from "@zopb/contracts/conversation-read";
+import { coordinatorText } from "@zopb/contracts/coordinator-text";
+import { feedbackSentIssue } from "@zopb/contracts/feedback";
 import type {
   AgentExchangeSummary,
   AttachmentSummary,
@@ -30,7 +30,7 @@ import type {
   SkillConversationEvent,
   TurnRetryOffer,
   VideoGenerationInfo,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   AGENT_INSTRUCTIONS_CHANGE_ITEM_TYPE,
   CONVERSATION_MEMORY_CHANGES_ITEM_TYPE,
@@ -57,9 +57,9 @@ import {
   SETTING_LINK_ITEM_TYPE_PREFIX,
   signInFailureProvider,
   skillConversationEvent,
-} from "@openbot/contracts/ipc";
-import type { ConversationUiBlock } from "@openbot/contracts/ui-blocks";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+} from "@zopb/contracts/ipc";
+import type { ConversationUiBlock } from "@zopb/contracts/ui-blocks";
+import type { MobileTextKey } from "@zopb/i18n/mobile";
 import { MOBILE_PLUGINS } from "../../marketplace/model/plugin-catalog.generated";
 import { isMobileConnectorId } from "../../servers/model/connectors";
 import { thinkingRowId } from "./turn-thinking";

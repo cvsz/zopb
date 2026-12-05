@@ -1,4 +1,4 @@
-import type { TeamMemberSummary } from "@openbot/contracts/ipc";
+import type { TeamMemberSummary } from "@zopb/contracts/ipc";
 
 const SHARED_MAIL_NAMES = new Set([
   "126",

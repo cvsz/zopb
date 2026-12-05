@@ -8,12 +8,12 @@ import {
   TERMINAL_SCROLLBACK_LIMIT,
   type TerminalExit,
   type TerminalOutput,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import { AgentTerminals, type TerminalAgent } from "../src/main/agent-terminals";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/agent-terminal-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/agent-terminal-e2e");
 const WAIT_MS = 20_000;
 const SIZE = { cols: 80, rows: 24 };
 const BIG_OUTPUT_BYTES = 3_000_000;
@@ -30,7 +30,7 @@ const report: { passed: boolean; platform: string; steps: Step[]; error?: string
   steps: [],
 };
 
-const root = await mkdtemp(join(tmpdir(), "openbot-agent-terminal-e2e-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-agent-terminal-e2e-"));
 const home = join(root, "home");
 const workspace = join(root, "workspace");
 let agents: TerminalAgent[] = [
@@ -73,7 +73,7 @@ const terminals = new AgentTerminals({
     LANG: "C",
     TMUX: "/tmp/tmux-socket",
     ELECTRON_RUN_AS_NODE: "1",
-    OPENBOT_DEV_INSTANCE: "dev",
+    ZOPB_DEV_INSTANCE: "dev",
     PORT: "5173",
   },
   sendOutput: (output) => {
@@ -138,10 +138,10 @@ try {
   await step("the shell environment drops host and dev variables", async () => {
     const [line] = await run(
       "agent-main",
-      "echo ENV-$((40+2)):$TMUX:$ELECTRON_RUN_AS_NODE:$OPENBOT_DEV_INSTANCE:$PORT:$TERM:$TERM_PROGRAM:END",
+      "echo ENV-$((40+2)):$TMUX:$ELECTRON_RUN_AS_NODE:$ZOPB_DEV_INSTANCE:$PORT:$TERM:$TERM_PROGRAM:END",
       /ENV-42:[^\r\n]*:END/,
     );
-    assert.equal(line, "ENV-42:::::xterm-256color:OpenBot:END");
+    assert.equal(line, "ENV-42:::::xterm-256color:Zopb:END");
     return { line };
   });
 

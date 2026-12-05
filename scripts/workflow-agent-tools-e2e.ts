@@ -7,7 +7,7 @@ import { Effect } from "effect";
 import { z } from "zod";
 import { deferredCallArgumentsError, discoverTools, resolveDeferredTool } from "../src/backend/agent/tool-catalog";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { OpenBotDatabase } from "../src/backend/openbot-database";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import type { DynamicToolCallParams } from "../src/backend/protocol";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
@@ -16,7 +16,7 @@ import { handleWorkflowTool } from "../src/backend/workflows/workflow-tools";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/workflow-agent-tools-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/workflow-agent-tools-e2e");
 const WAIT_MS = 5_000;
 const AGENTS = new Set(["agent-research"]);
 const TITLE_ANSWER = "A red bicycle at dawn";
@@ -97,13 +97,13 @@ const params = (tool: string, args: unknown): DynamicToolCallParams => ({
   threadId: "thread-e2e",
   turnId: "turn-e2e",
   callId: crypto.randomUUID(),
-  namespace: "openbot",
+  namespace: "zopb",
   tool,
   arguments: args,
 });
 
-const directory = await mkdtemp(join(tmpdir(), "openbot-workflow-agent-tools-"));
-const database = new OpenBotDatabase(directory);
+const directory = await mkdtemp(join(tmpdir(), "zopb-workflow-agent-tools-"));
+const database = new ZopbDatabase(directory);
 let workflows: WorkflowsHandle | null = null;
 
 const handoffs: string[] = [];
@@ -151,8 +151,8 @@ async function call(
   callKey = `call-${++calls}`,
 ): Promise<{ ok: boolean; value: unknown }> {
   assert.ok(workflows);
-  const resolved = resolveDeferredTool(params("tool_call", { name: `openbot.${name}`, arguments: args }), "codex");
-  assert.ok(resolved, `tool_call refused openbot.${name}`);
+  const resolved = resolveDeferredTool(params("tool_call", { name: `zopb.${name}`, arguments: args }), "codex");
+  assert.ok(resolved, `tool_call refused zopb.${name}`);
   const response = await runCauseEffect(
     handleWorkflowTool(
       resolved.tool,
@@ -231,15 +231,15 @@ try {
   );
   check(
     "a canvas search keeps the browser and routine schemas that it finds",
-    ["openbot_browser.click", "openbot.connect_routine_agents", "openbot.edit_workflow"].every((name) =>
+    ["zopb_browser.click", "zopb.connect_routine_agents", "zopb.edit_workflow"].every((name) =>
       otherReady.includes(name),
     ),
     otherReady,
   );
-  const mixed = discoverTools(params("tool_search", { queries: ["workflow", "openbot_browser.snapshot"] }), "codex");
+  const mixed = discoverTools(params("tool_search", { queries: ["workflow", "zopb_browser.snapshot"] }), "codex");
   check(
     "a workflow search keeps the schema of a tool that another query names exactly",
-    mixed.tools.some((tool) => tool.name === "openbot_browser.snapshot" && "inputSchema" in tool),
+    mixed.tools.some((tool) => tool.name === "zopb_browser.snapshot" && "inputSchema" in tool),
     mixed.tools.map((tool) => tool.name),
   );
   check(
@@ -247,9 +247,9 @@ try {
     search.call?.includes("tool_call") === true && !("note" in search),
     search,
   );
-  const alias = resolveDeferredTool(params("tool_call", { tool: "openbot.list_workflows", arguments: {} }), "codex");
+  const alias = resolveDeferredTool(params("tool_call", { tool: "zopb.list_workflows", arguments: {} }), "codex");
   check("tool_call accepts the qualified name as tool", alias?.tool === "list_workflows", alias);
-  const mcpName = resolveDeferredTool(params("tool_call", { name: "mcp__openbot__list_workflows" }), "acp");
+  const mcpName = resolveDeferredTool(params("tool_call", { name: "mcp__zopb__list_workflows" }), "acp");
   check(
     "tool_call accepts an MCP tool name and no arguments",
     mcpName?.tool === "list_workflows" && JSON.stringify(mcpName.arguments) === "{}",
@@ -259,10 +259,10 @@ try {
   const bareError = resolveDeferredTool(bareName, "acp") ? null : deferredCallArgumentsError(bareName, "acp");
   check(
     "tool_call names the catalog tool for a name without its namespace",
-    bareError?.includes("openbot.list_workflows") === true,
+    bareError?.includes("zopb.list_workflows") === true,
     bareError,
   );
-  const runsName = "openbot.read_workflow_runs";
+  const runsName = "zopb.read_workflow_runs";
   const nested = resolveDeferredTool(
     params("tool_call", { name: runsName, arguments: { name: runsName, arguments: { workflowId: "w1", limit: "2" } } }),
     "antigravity",
@@ -275,7 +275,7 @@ try {
   const nestedText = resolveDeferredTool(
     params("tool_call", {
       name: runsName,
-      arguments: JSON.stringify({ tool: "mcp__openbot__read_workflow_runs", arguments: '{"workflowId":"w1"}' }),
+      arguments: JSON.stringify({ tool: "mcp__zopb__read_workflow_runs", arguments: '{"workflowId":"w1"}' }),
     }),
     "antigravity",
   );
@@ -284,7 +284,7 @@ try {
     JSON.stringify(nestedText?.arguments) === '{"workflowId":"w1"}',
     nestedText,
   );
-  const otherInner = { name: "openbot.list_workflows", arguments: { workflowId: "w1" } };
+  const otherInner = { name: "zopb.list_workflows", arguments: { workflowId: "w1" } };
   const otherName = resolveDeferredTool(params("tool_call", { name: runsName, arguments: otherInner }), "antigravity");
   check(
     "tool_call keeps an inner envelope with a different tool name as the arguments",
@@ -341,7 +341,7 @@ try {
   );
   const typed = resolveDeferredTool(
     params("tool_call", {
-      name: "openbot.read_workflow_runs",
+      name: "zopb.read_workflow_runs",
       arguments: { workflowId: "12", runId: "true", limit: "1" },
     }),
     "codex",
@@ -352,7 +352,7 @@ try {
     typed?.arguments,
   );
   const untyped = resolveDeferredTool(
-    params("tool_call", { name: "openbot.read_workflow_runs", arguments: { workflowId, limit: "1.5", x: "2" } }),
+    params("tool_call", { name: "zopb.read_workflow_runs", arguments: { workflowId, limit: "1.5", x: "2" } }),
     "codex",
   );
   check(

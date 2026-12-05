@@ -5,7 +5,7 @@ import { Effect, Option, Schema, Struct } from "effect";
 
 const SNAPSHOT_MAXIMUM_AGE_MILLISECONDS = 10 * 60_000;
 const SNAPSHOT_FUTURE_SKEW_MILLISECONDS = 30_000;
-const SNAPSHOT_SIGNATURE_CONTEXT = "openbot-signal-state-v1.";
+const SNAPSHOT_SIGNATURE_CONTEXT = "zopb-signal-state-v1.";
 const SNAPSHOT_FILE = "signal-state.json";
 const SNAPSHOT_BYTES_LIMIT = 64 * 1024 * 1024;
 

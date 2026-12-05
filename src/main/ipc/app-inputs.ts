@@ -1,4 +1,4 @@
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type {
   AgentDefaults,
   AgentDockAction,
@@ -58,7 +58,7 @@ import type {
   UninstallSkillInput,
   UpdatePreferenceChange,
   VerifyEmailCodeInput,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   decodeExternalLinkTarget,
   GITHUB_SKILL_ID_MAX_LENGTH,
@@ -98,8 +98,8 @@ import {
   MAC_AUTOMATION_TARGETS,
   QUIT_GUARDS,
   RENDERER_TIMING_LIMITS,
-} from "@openbot/contracts/ipc";
-import { isReferralCode } from "@openbot/contracts/referral";
+} from "@zopb/contracts/ipc";
+import { isReferralCode } from "@zopb/contracts/referral";
 import {
   type DynamicRecord,
   isBoolean,
@@ -107,8 +107,8 @@ import {
   isNumber,
   isOneOf,
   isString,
-} from "@openbot/contracts/runtime-values";
-import { validateProfileName } from "@openbot/contracts/validation";
+} from "@zopb/contracts/runtime-values";
+import { validateProfileName } from "@zopb/contracts/validation";
 import { parseAvatarImage } from "./avatar-inputs";
 import { isObject, optionalBoolean, requireString } from "./validation";
 

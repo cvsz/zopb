@@ -16,13 +16,13 @@ export const messages = {
   "status.provider.modelRetryOutOfMemory":
     "نفدت ذاكرة خادم النموذج لهذه المحادثة. يحاول {provider} مرة أخرى: المحاولة {attempt}. المحادثة الجديدة تحتاج إلى ذاكرة أقل.",
   "status.provider.endpointRetryNotFound":
-    "لا يجد OpenBot العنوان {host} الخاص بـ«{provider}». يحاول مرة أخرى: المحاولة {attempt}.",
+    "لا يجد Zopb العنوان {host} الخاص بـ«{provider}». يحاول مرة أخرى: المحاولة {attempt}.",
   "status.provider.endpointRetryRefused":
-    "لا يقبل «{provider}» على {host} الاتصال. يحاول OpenBot مرة أخرى: المحاولة {attempt}.",
+    "لا يقبل «{provider}» على {host} الاتصال. يحاول Zopb مرة أخرى: المحاولة {attempt}.",
   "status.provider.endpointRetryCertificate":
-    "شهادة الأمان لـ«{provider}» على {host} غير موثوقة. يحاول OpenBot مرة أخرى: المحاولة {attempt}.",
+    "شهادة الأمان لـ«{provider}» على {host} غير موثوقة. يحاول Zopb مرة أخرى: المحاولة {attempt}.",
   "status.provider.endpointRetryUnreachable":
-    "لا يستطيع OpenBot الاتصال بـ«{provider}» على {host}. يحاول مرة أخرى: المحاولة {attempt}.",
+    "لا يستطيع Zopb الاتصال بـ«{provider}» على {host}. يحاول مرة أخرى: المحاولة {attempt}.",
   "status.provider.modelRetryRecovered": "يجيب مزود النموذج مجددًا.",
   "status.provider.modelAttemptRetried": "توقف النموذج قبل أن ينتهي. أعاد {provider} المحاولة.",
   "status.provider.retryRecovered": "يتلقى {provider} الإجابات من خادمه مجددًا.",
@@ -38,7 +38,7 @@ export const messages = {
   "status.provider.claudeFastModeUnavailable":
     "أجاب Claude بالسرعة العادية. تعذّر على Claude Code استخدام الوضع السريع في هذا الدور.",
   "status.provider.claudeOwnApiKey":
-    "Claude Code مضبوط لاستخدام مفتاح Anthropic API. تحتسب Anthropic كل طلب من رصيد API للمفتاح، وليس من خطة Claude الخاصة بك. لاستخدام خطتك، أزل المفتاح من إعدادات Claude Code أو من متغيرات البيئة، ثم أعد تشغيل OpenBot.",
+    "Claude Code مضبوط لاستخدام مفتاح Anthropic API. تحتسب Anthropic كل طلب من رصيد API للمفتاح، وليس من خطة Claude الخاصة بك. لاستخدام خطتك، أزل المفتاح من إعدادات Claude Code أو من متغيرات البيئة، ثم أعد تشغيل Zopb.",
   "status.provider.accountRemovesAfterTurn":
-    "يزيل OpenBot هذا الحساب عند انتهاء الأدوار الجارية. ثم يستخدم وكلاؤه حسابات أخرى.",
+    "يزيل Zopb هذا الحساب عند انتهاء الأدوار الجارية. ثم يستخدم وكلاؤه حسابات أخرى.",
 } as const satisfies PartialTranslation<typeof source>;

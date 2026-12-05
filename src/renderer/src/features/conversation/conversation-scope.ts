@@ -1,12 +1,12 @@
-import { isKnownAgentProvider, providerDisplayName } from "@openbot/contracts/agent-providers";
+import { isKnownAgentProvider, providerDisplayName } from "@zopb/contracts/agent-providers";
 import {
   type FileQuoteTarget,
   fileQuoteId,
   fileQuoteTarget,
   limitedQuoteText,
   serializeChatTagReference,
-} from "@openbot/contracts/chat-tag-references";
-import { isProgressBubbleItemId } from "@openbot/contracts/conversation-narration";
+} from "@zopb/contracts/chat-tag-references";
+import { isProgressBubbleItemId } from "@zopb/contracts/conversation-narration";
 import {
   type AgentModelChoice,
   AUTOMATIC_VOICE_LANGUAGE,
@@ -16,20 +16,20 @@ import {
   type RetryTurnInput,
   relayableSignInLink,
   type UpdateAgentInput,
-} from "@openbot/contracts/ipc";
-import { AGENT_FAST_MODE_CAPABILITY } from "@openbot/contracts/team-protocol/agent-fast-mode-v1";
-import { AGENT_SPEED_CAPABILITY } from "@openbot/contracts/team-protocol/agent-speed-v1";
-import { dialogShown, toast } from "@openbot/ui";
-import type { QuestionPromptComposerAnswer } from "@openbot/ui/components/QuestionPromptBubble";
-import type { AgentMessage } from "@openbot/ui/data";
-import { awaitingReplyEnded } from "@openbot/ui/features/conversation/AwaitingReplies";
-import type { QuoteRequest } from "@openbot/ui/features/conversation/ComposerEditor";
-import type { AgentThreadVoice } from "@openbot/ui/features/conversation/threads/AgentThreadView";
-import { MAIN_THREAD_ID } from "@openbot/ui/features/conversation/threads/thread-types";
-import { currentText } from "@openbot/ui/text";
-import { prefersReducedMotion, usesTouchLayout } from "@openbot/ui/utils";
-import { appendVoiceTranscript } from "@openbot/ui/voice-recording";
-import { errorReference } from "@openbot/user-errors";
+} from "@zopb/contracts/ipc";
+import { AGENT_FAST_MODE_CAPABILITY } from "@zopb/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_SPEED_CAPABILITY } from "@zopb/contracts/team-protocol/agent-speed-v1";
+import { dialogShown, toast } from "@zopb/ui";
+import type { QuestionPromptComposerAnswer } from "@zopb/ui/components/QuestionPromptBubble";
+import type { AgentMessage } from "@zopb/ui/data";
+import { awaitingReplyEnded } from "@zopb/ui/features/conversation/AwaitingReplies";
+import type { QuoteRequest } from "@zopb/ui/features/conversation/ComposerEditor";
+import type { AgentThreadVoice } from "@zopb/ui/features/conversation/threads/AgentThreadView";
+import { MAIN_THREAD_ID } from "@zopb/ui/features/conversation/threads/thread-types";
+import { currentText } from "@zopb/ui/text";
+import { prefersReducedMotion, usesTouchLayout } from "@zopb/ui/utils";
+import { appendVoiceTranscript } from "@zopb/ui/voice-recording";
+import { errorReference } from "@zopb/user-errors";
 import type { VirtualItem } from "@tanstack/virtual-core";
 import {
   createContext,

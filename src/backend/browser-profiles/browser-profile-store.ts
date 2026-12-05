@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto";
-import { type AvatarHue, isAvatarHue } from "@openbot/contracts/ipc";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
+import { type AvatarHue, isAvatarHue } from "@zopb/contracts/ipc";
+import type { DynamicRecord } from "@zopb/contracts/runtime-values";
 import { databaseRows, requiredNumberColumn, requiredStringColumn } from "../database/database-rows";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { ZopbDatabase } from "../zopb-database";
 
 export interface BrowserProfileRecord {
   id: string;
@@ -11,9 +11,9 @@ export interface BrowserProfileRecord {
 }
 
 export class BrowserProfileStore {
-  readonly #database: OpenBotDatabase;
+  readonly #database: ZopbDatabase;
 
-  constructor(database: OpenBotDatabase) {
+  constructor(database: ZopbDatabase) {
     this.#database = database;
   }
 

@@ -6,8 +6,8 @@ import { exportPKCS8, generateKeyPair } from "jose";
 import { FcmRelaySender, readWearRelayPush } from "../src/server/android-notification-relay";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT = join(ROOT, ".openbot-build", "wear-push-e2e");
-const PROJECT_ID = "openbot-wear-e2e";
+const OUT = join(ROOT, ".zopb-build", "wear-push-e2e");
+const PROJECT_ID = "zopb-wear-e2e";
 const ACCESS_TOKEN = "wear-e2e-access-token";
 const SEND_URL = `https://fcm.googleapis.com/v1/projects/${PROJECT_ID}/messages:send`;
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -75,8 +75,8 @@ async function wear(name: string, urgent: boolean) {
 const wearMessage = (name: string, priority: "HIGH" | "NORMAL") => ({
   message: {
     token: token(name),
-    data: { openbot: "watch-refresh" },
-    android: { priority, ttl: "3600s", collapse_key: "openbot-watch-refresh" },
+    data: { zopb: "watch-refresh" },
+    android: { priority, ttl: "3600s", collapse_key: "zopb-watch-refresh" },
   },
 });
 

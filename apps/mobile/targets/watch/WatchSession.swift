@@ -29,13 +29,13 @@ final class WatchSession: NSObject, ObservableObject {
   static let avatarBatch = WatchMerge.agentLimit
   static let avatarLoadLimit: TimeInterval = 10
   static let backgroundRefreshInterval: TimeInterval = 15 * 60
-  static let backgroundRefreshIdentifier = "run.openbot.mobile.watch.refresh"
+  static let backgroundRefreshIdentifier = "run.zopb.mobile.watch.refresh"
   static let pairMargin: TimeInterval = 7 * 24 * 60 * 60
   static let pairRetry: TimeInterval = 60 * 60
   static let pairFailureRetry: TimeInterval = 30
-  static let urlScheme = "openbot-watch"
-  nonisolated static let serverKey = "openbot.watch.server"
-  static let themeKey = "openbot.watch.theme"
+  static let urlScheme = "zopb-watch"
+  nonisolated static let serverKey = "zopb.watch.server"
+  static let themeKey = "zopb.watch.theme"
   static let shared = WatchSession()
 
   private static let snapshotKey = WidgetSource.snapshotKey

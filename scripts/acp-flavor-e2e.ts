@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { sourceText } from "@openbot/i18n/source";
+import { sourceText } from "@zopb/i18n/source";
 import { AcpAgentClient } from "../src/backend/acp-client";
 import { type AcpFlavor, customAgentFlavor, HERMES_ACP_FLAVOR } from "../src/backend/acp-flavor";
 import { isMissingProviderSessionError } from "../src/backend/agent/thread-items";
@@ -12,7 +12,7 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { CustomAgentStore } from "../src/main/custom-agent-store";
 import { installFakeAgent, readJsonl, runTurn, startThread, stopClients, xorCipher } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/acp-flavor-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/acp-flavor-e2e");
 
 const COMMANDS = ["omp", "other-agent"] as const;
 type Command = (typeof COMMANDS)[number];
@@ -74,7 +74,7 @@ interface Report {
   hermesEmptyReply: HermesCase[];
 }
 
-const root = await mkdtemp(join(tmpdir(), "openbot-acp-flavor-e2e-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-acp-flavor-e2e-"));
 const report: Report = { passed: false, cases: [], hermesEmptyReply: [] };
 const clients: AgentClient[] = [];
 

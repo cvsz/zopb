@@ -4,8 +4,8 @@ import {
   type McpAccessLevel,
   type McpServerAccess,
   mcpAccessRank,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
 import {
   Button,
   Dialog,
@@ -25,9 +25,9 @@ import {
   ShieldCheck,
   UsersRound,
   X,
-} from "@openbot/ui";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
+import { useText } from "@zopb/ui/text";
 import { createSignal, createStore, For, Show } from "solid-js";
 import { AgentSearchList } from "./MarketplaceAgentsDialog";
 import type { MarketplaceAgent, MarketplaceMcpAccess } from "./marketplace-model";

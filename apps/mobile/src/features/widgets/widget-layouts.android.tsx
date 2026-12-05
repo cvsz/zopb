@@ -15,7 +15,7 @@ import type { ReactElement } from "react";
 import type { WidgetAgent, WidgetProps, WidgetRoutine } from "./model/widget-props";
 import { WIDGET_NAMES, type WidgetKit } from "./widget-kit.types";
 
-function openBotWidget(props: WidgetProps, environment: WidgetEnvironment): ReactElement {
+function zopbWidget(props: WidgetProps, environment: WidgetEnvironment): ReactElement {
   "widget";
   const dark = environment.colorScheme === "dark";
   const widthDp = environment.widgetSize?.width ?? 276;
@@ -181,7 +181,7 @@ function openBotWidget(props: WidgetProps, environment: WidgetEnvironment): Reac
       </Row>
     </Column>
   );
-  if (!props?.kind) return root("openbot://widget", [dot(secondary, 24)]);
+  if (!props?.kind) return root("zopb://widget", [dot(secondary, 24)]);
   if (props.notice) {
     return root(props.homeUrl, [
       <Column key="notice">
@@ -352,10 +352,10 @@ function openBotWidget(props: WidgetProps, environment: WidgetEnvironment): Reac
   return stacked(next.url, (shape) => card("next", next.url, next.color, next, heroPicture, content(68), shape), rest);
 }
 
-const needsYou = createWidget(WIDGET_NAMES.needsYou, openBotWidget);
-const favoriteAgents = createWidget(WIDGET_NAMES.favoriteAgents, openBotWidget);
-const recentChats = createWidget(WIDGET_NAMES.recentChats, openBotWidget);
-const routines = createWidget(WIDGET_NAMES.routines, openBotWidget);
+const needsYou = createWidget(WIDGET_NAMES.needsYou, zopbWidget);
+const favoriteAgents = createWidget(WIDGET_NAMES.favoriteAgents, zopbWidget);
+const recentChats = createWidget(WIDGET_NAMES.recentChats, zopbWidget);
+const routines = createWidget(WIDGET_NAMES.routines, zopbWidget);
 
 export const nativeWidgets: WidgetKit = {
   dir: widgetsDirectory ?? "",

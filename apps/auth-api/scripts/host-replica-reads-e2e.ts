@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import { ACCOUNT_BOOKMARK_HEADER } from "@openbot/contracts/account-bookmark";
+import { ACCOUNT_BOOKMARK_HEADER } from "@zopb/contracts/account-bookmark";
 import { Effect, Exit } from "effect";
 import { BillingService } from "../src/server/billing-service";
 import { withD1RequestSession } from "../src/server/d1-request-session";
@@ -15,7 +15,7 @@ const MIGRATIONS = join(ROOT, "apps", "auth-api", "migrations");
 const OUT_ARGUMENT = process.argv.find((argument) => argument.startsWith("--out="));
 const REPORT = OUT_ARGUMENT
   ? resolve(OUT_ARGUMENT.slice("--out=".length))
-  : join(ROOT, ".openbot-build", "host-replica-reads-e2e", "report.json");
+  : join(ROOT, ".zopb-build", "host-replica-reads-e2e", "report.json");
 const REQUESTS = 100;
 const REPLICA_LAG_MS = 20_000;
 const POOL_SEEN_WRITE_AFTER_MS = 60_000;
@@ -280,7 +280,7 @@ function accountUser(id: string) {
 
 async function inAccountRequest(bookmark: string | null, run: () => Promise<boolean>): Promise<boolean> {
   let answered = false;
-  const request = new Request("https://api.openbot.test/v2/remote/hosts", {
+  const request = new Request("https://api.zopb.test/v2/remote/hosts", {
     headers: { Authorization: "Bearer account", ...(bookmark === null ? {} : { [ACCOUNT_BOOKMARK_HEADER]: bookmark }) },
   });
   await withD1RequestSession(request, database, async () => {

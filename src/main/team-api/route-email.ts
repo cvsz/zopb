@@ -5,8 +5,8 @@ import type {
   EmailMessage,
   EmailThread,
   EmailThreadSummary,
-} from "@openbot/contracts/ipc";
-import { EMAIL_DRAFTS_CAPABILITY, EMAIL_DRAFTS_ROUTES } from "@openbot/contracts/team-protocol/email-drafts-v1";
+} from "@zopb/contracts/ipc";
+import { EMAIL_DRAFTS_CAPABILITY, EMAIL_DRAFTS_ROUTES } from "@zopb/contracts/team-protocol/email-drafts-v1";
 import {
   EMAIL_ADMIN_ROUTES,
   EMAIL_CAPABILITY,
@@ -15,8 +15,8 @@ import {
   EMAIL_SIGNATURE_CARDS_CAPABILITY,
   EMAIL_TEMPLATE_ROUTES,
   EMAIL_TEMPLATES_CAPABILITY,
-} from "@openbot/contracts/team-protocol/email-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/team-protocol/email-v1";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import type { EmailFile } from "../email/email-operations";
 import { EmailError } from "../email/email-operations";

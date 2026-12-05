@@ -1,6 +1,6 @@
-import { Button } from "@openbot/ui/button";
-import { ChevronRight } from "@openbot/ui/icons";
-import { useText } from "@openbot/ui/text";
+import { Button } from "@zopb/ui/button";
+import { ChevronRight } from "@zopb/ui/icons";
+import { useText } from "@zopb/ui/text";
 import { type HierarchyRectangularNode, hierarchy, partition } from "d3-hierarchy";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show } from "solid-js";
 import { formatValue as defaultFormatValue } from "./chart-format";
@@ -326,19 +326,19 @@ export function SunburstChart(props: SunburstChartProps) {
   };
 
   return (
-    <figure class="openbot-chart openbot-chart-sunburst" aria-busy={ariaFlag(props.loading === true)}>
+    <figure class="zopb-chart zopb-chart-sunburst" aria-busy={ariaFlag(props.loading === true)}>
       <Show when={props.breadcrumb !== false && props.loading !== true}>
-        <nav class="openbot-chart-sunburst-crumbs" aria-label={t("chart.sunburst.path")}>
+        <nav class="zopb-chart-sunburst-crumbs" aria-label={t("chart.sunburst.path")}>
           <For each={crumbs()} keyed={false}>
             {(crumb, index) => (
               <>
                 <Show when={index > 0}>
-                  <ChevronRight class="openbot-chart-sunburst-crumb-separator" aria-hidden="true" />
+                  <ChevronRight class="zopb-chart-sunburst-crumb-separator" aria-hidden="true" />
                 </Show>
                 <Show
                   when={!crumb().current}
                   fallback={
-                    <span class="openbot-chart-sunburst-crumb-current" aria-current="page">
+                    <span class="zopb-chart-sunburst-crumb-current" aria-current="page">
                       {crumb().label}
                     </span>
                   }
@@ -357,7 +357,7 @@ export function SunburstChart(props: SunburstChartProps) {
           plotElement = element;
           measure(element);
         }}
-        class="openbot-chart-plot openbot-chart-sunburst-plot"
+        class="zopb-chart-plot zopb-chart-sunburst-plot"
         style={{ "max-width": `${props.size ?? DEFAULT_SIZE}px` }}
         role="img"
         aria-label={props.title}
@@ -369,7 +369,7 @@ export function SunburstChart(props: SunburstChartProps) {
         <Show when={props.loading !== true} fallback={<ChartSkeleton kind="ring" />}>
           <Show when={ready()}>
             <svg
-              class={["openbot-chart-svg", { "openbot-chart-sunburst-intro": props.animate !== false }]}
+              class={["zopb-chart-svg", { "zopb-chart-sunburst-intro": props.animate !== false }]}
               width={box().width}
               height={box().height}
               viewBox={`${-box().width / 2} ${-box().height / 2} ${box().width} ${box().height}`}
@@ -389,7 +389,7 @@ export function SunburstChart(props: SunburstChartProps) {
                       {(current) => (
                         <g
                           class={[
-                            "openbot-chart-sunburst-segment",
+                            "zopb-chart-sunburst-segment",
                             { "is-dimmed": !isRelated(arc()), "is-zoomable": arc().hasChildren },
                           ]}
                           transform={progress() < 1 ? `scale(${progress()})` : undefined}
@@ -398,9 +398,9 @@ export function SunburstChart(props: SunburstChartProps) {
                             setHoveredId(arc().id);
                           }}
                         >
-                          <path class="openbot-chart-sunburst-hit" d={arcPath(current().base, progress())} />
+                          <path class="zopb-chart-sunburst-hit" d={arcPath(current().base, progress())} />
                           <path
-                            class="openbot-chart-sunburst-arc"
+                            class="zopb-chart-sunburst-arc"
                             d={arcPath(current().visual, progress())}
                             fill={arc().color}
                             fill-opacity={opacityForDepth(relative())}
@@ -413,7 +413,7 @@ export function SunburstChart(props: SunburstChartProps) {
               </For>
               <Show when={centerRadius() > 1}>
                 <circle
-                  class={["openbot-chart-sunburst-center", { "is-zoomable": focus().parentId !== null }]}
+                  class={["zopb-chart-sunburst-center", { "is-zoomable": focus().parentId !== null }]}
                   r={Math.max(0, centerRadius() - 2)}
                   fill={focus().color}
                   onPointerEnter={() => {
@@ -423,11 +423,11 @@ export function SunburstChart(props: SunburstChartProps) {
                   onPointerLeave={() => setCenterHovered(false)}
                 />
               </Show>
-              <g class="openbot-chart-sunburst-labels" style={{ opacity: labelOpacity() }}>
+              <g class="zopb-chart-sunburst-labels" style={{ opacity: labelOpacity() }}>
                 <For each={labels()} keyed={false}>
                   {(label) => (
                     <text
-                      class="openbot-chart-sunburst-label"
+                      class="zopb-chart-sunburst-label"
                       x={label().x}
                       y={label().y}
                       text-anchor="middle"
@@ -444,9 +444,9 @@ export function SunburstChart(props: SunburstChartProps) {
         </Show>
       </div>
       <Show when={props.details !== false && props.loading !== true}>
-        <div class="openbot-chart-sunburst-details" aria-live="polite">
-          <span class="openbot-chart-sunburst-details-name">{details().name}</span>
-          <span class="openbot-chart-sunburst-details-value">{details().value}</span>
+        <div class="zopb-chart-sunburst-details" aria-live="polite">
+          <span class="zopb-chart-sunburst-details-name">{details().name}</span>
+          <span class="zopb-chart-sunburst-details-value">{details().value}</span>
           <span>{details().share}</span>
         </div>
       </Show>
@@ -470,7 +470,7 @@ function SunburstDataTable(props: {
 }) {
   const { t } = useText();
   return (
-    <div class="openbot-chart-sr-only">
+    <div class="zopb-chart-sr-only">
       <table>
         <caption>{props.title}</caption>
         <thead>
@@ -510,7 +510,7 @@ function buildLayout(data: SunburstNode): Layout {
     name: data.name,
     depth: 0,
     parentId: null,
-    color: "var(--chart-surface, var(--openbot-bg-canvas))",
+    color: "var(--chart-surface, var(--zopb-bg-canvas))",
     value: root.value ?? 0,
     a0: TOP,
     a1: TOP + TWO_PI,

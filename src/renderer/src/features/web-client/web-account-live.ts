@@ -2,15 +2,15 @@ import {
   ACCOUNT_LIVE_BROWSER_PATH,
   type AccountLivePresence,
   type AccountLiveTopic,
-} from "@openbot/contracts/account-live";
-import type { RemoteSessionTicket } from "@openbot/contracts/remote-control-plane";
-import { adoptAccountBookmark } from "@openbot/team-client/account-bookmark";
+} from "@zopb/contracts/account-live";
+import type { RemoteSessionTicket } from "@zopb/contracts/remote-control-plane";
+import { adoptAccountBookmark } from "@zopb/team-client/account-bookmark";
 import {
   type AccountLiveHostList,
   type AccountLiveSocket,
   accountLivePresenceUrl,
   startAccountLiveClient,
-} from "@openbot/team-client/account-live";
+} from "@zopb/team-client/account-live";
 
 export interface WebAccountLive {
   requestTicket(sessionId: string, clientPublicKey: string): Promise<RemoteSessionTicket | null>;

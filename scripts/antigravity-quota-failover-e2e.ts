@@ -4,13 +4,13 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { AGENT_PROVIDERS, type AgentEvent, MODEL_SWITCH_ITEM_TYPES } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import { AGENT_PROVIDERS, type AgentEvent, MODEL_SWITCH_ITEM_TYPES } from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/antigravity-quota-failover-e2e");
-const root = await mkdtemp(join(tmpdir(), "openbot-antigravity-quota-failover-"));
+const OUT = resolve(import.meta.dirname, "../.zopb-build/antigravity-quota-failover-e2e");
+const root = await mkdtemp(join(tmpdir(), "zopb-antigravity-quota-failover-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const install = join(root, "antigravity");
@@ -22,7 +22,7 @@ const CONTINUATION =
 
 process.env.HOME = home;
 process.env.GEMINI_HOME = join(home, ".gemini");
-process.env.OPENBOT_ANTIGRAVITY_PATH = fakeAgy;
+process.env.ZOPB_ANTIGRAVITY_PATH = fakeAgy;
 process.env.FAKE_AGY_LOG = logPath;
 mkdirSync(home, { recursive: true });
 
@@ -30,7 +30,7 @@ const { AgentService } = await import("../src/backend/agent-service");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 const { providerResetDelayMs } = await import("../src/backend/agent/provider-diagnostics");
 
 const FAKE_AGY = `#!/usr/bin/env node
@@ -157,11 +157,11 @@ async function bridge(server, session, body) {
   return response.text();
 }
 async function sendMessage(sessionId, args) {
-  const server = (servers.get(sessionId) ?? []).find((entry) => entry.name === "openbot");
+  const server = (servers.get(sessionId) ?? []).find((entry) => entry.name === "zopb");
   const session = { id: null };
   await bridge(server, session, { id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "fake-agy", version: "1" } } });
   await bridge(server, session, { method: "notifications/initialized" });
-  await bridge(server, session, { id: 2, method: "tools/call", params: { name: "tool_call", arguments: { name: "openbot.send_message", arguments: args } } });
+  await bridge(server, session, { id: 2, method: "tools/call", params: { name: "tool_call", arguments: { name: "zopb.send_message", arguments: args } } });
 }
 const after = (text, prefix) => {
   const start = text.lastIndexOf(prefix);
@@ -197,7 +197,7 @@ function teammateTurn(message, params, text) {
     : { recipientAgentIds: [sender], text: "TEAMMATE-REPLY", replyToMessageId: replyTo, expectsReply: false };
   const callId = "send-" + Date.now();
   const shown = model !== "gemini-reply-b";
-  if (shown) update(sessionId, { sessionUpdate: "tool_call", toolCallId: callId, title: "openbot / tool_call", kind: "other", status: "in_progress", rawInput: { name: "openbot.send_message" } });
+  if (shown) update(sessionId, { sessionUpdate: "tool_call", toolCallId: callId, title: "zopb / tool_call", kind: "other", status: "in_progress", rawInput: { name: "zopb.send_message" } });
   sendMessage(sessionId, args).then(() => {
     if (shown) update(sessionId, { sessionUpdate: "tool_call_update", toolCallId: callId, status: "completed", rawOutput: { ok: true } });
     done(model === "gemini-reply-q"
@@ -285,7 +285,7 @@ function prompts(): Prompt[] {
 
 await mkdir(join(install, "1.5.4", "bin"), { recursive: true });
 await writeFile(fakeAgy, FAKE_AGY, { mode: 0o755 });
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const store = new AgentStore(userData, home, database);
 const mailbox = new MailboxStore(userData, store.sharedRoot, store.database);
 const agents = new AgentService({

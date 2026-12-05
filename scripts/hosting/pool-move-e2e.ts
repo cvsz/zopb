@@ -3,15 +3,15 @@ import { createHash, createHmac, randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { z } from "zod";
 
-const logger = createOpenBotLogger("pool-move-e2e");
+const logger = createZopbLogger("pool-move-e2e");
 const ROOT = resolve(import.meta.dirname, "../..");
-const OUT = join(ROOT, ".openbot-build", "pool-move-e2e");
+const OUT = join(ROOT, ".zopb-build", "pool-move-e2e");
 const STATE = join(OUT, "state.json");
 const REPORT = join(OUT, "report.json");
-const API = "https://openbot-auth-api-test.internal9671.workers.dev";
+const API = "https://zopb-auth-api-test.internal9671.workers.dev";
 const USER_ID = "stripe-e2e-boat";
 const DAY_MS = 24 * 60 * 60_000;
 const MOVE_IDLE_MS = 10 * 60_000;
@@ -68,7 +68,7 @@ function d1<T>(sql: string, schema: z.ZodType<T>): T[] {
   delete environment.ELECTRON_RUN_AS_NODE;
   const result = spawnSync(
     join(ROOT, "node_modules/.bin/wrangler"),
-    ["d1", "execute", "openbot-auth-test", "--remote", "--env", "test", "--json", "--command", sql],
+    ["d1", "execute", "zopb-auth-test", "--remote", "--env", "test", "--json", "--command", sql],
     { cwd: join(ROOT, "apps/auth-api"), encoding: "utf8", env: environment },
   );
   if (result.status !== 0) throw new Error(`D1 failed: ${result.stderr?.slice(0, 400) ?? result.status}`);
@@ -144,8 +144,8 @@ async function browser(token: string, method: "GET" | "POST", path: string, body
   const response = await fetch(`${API}/api/browser/${path}`, {
     method,
     headers: {
-      Cookie: `__Host-openbot-web=${token}`,
-      ...(method === "GET" ? {} : { Origin: API, "X-OpenBot-Browser": "1", "Content-Type": "application/json" }),
+      Cookie: `__Host-zopb-web=${token}`,
+      ...(method === "GET" ? {} : { Origin: API, "X-Zopb-Browser": "1", "Content-Type": "application/json" }),
       ...headers,
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -227,7 +227,7 @@ async function start() {
   const before = secrets(address);
   record(
     "start",
-    "OpenBot keeps a secret encrypted with the keyring, and test sign-ins of providers are in the home",
+    "Zopb keeps a secret encrypted with the keyring, and test sign-ins of providers are in the home",
     lineOf(before, "record-decrypts") !== "record-decrypts -" &&
       !/ (no|failed)$/u.test(lineOf(before, "record-decrypts")) &&
       before.filter((line) => /\/(auth|\.credentials|oauth_creds)\.json [0-9a-f]{64}$/u.test(line)).length === 3,
@@ -260,7 +260,7 @@ async function order(from: string): Promise<State> {
     email: `${USER_ID}@example.com`,
     payment_method: "pm_card_visa",
     "invoice_settings[default_payment_method]": "pm_card_visa",
-    "metadata[openbot_user_id]": USER_ID,
+    "metadata[zopb_user_id]": USER_ID,
     "address[country]": "PL",
   });
   d1(
@@ -283,7 +283,7 @@ async function order(from: string): Promise<State> {
   if (session) await stripe("POST", `/v1/checkout/sessions/${session}/expire`, z.unknown()).catch(() => null);
   const price = await stripe(
     "GET",
-    "/v1/prices?lookup_keys[]=openbot_starter_month&active=true",
+    "/v1/prices?lookup_keys[]=zopb_starter_month&active=true",
     z.object({ data: z.array(z.object({ id: z.string() })) }),
   );
   const priceId = price.data[0]?.id;
@@ -292,8 +292,8 @@ async function order(from: string): Promise<State> {
     customer: customer.id,
     "items[0][price]": priceId,
     currency: "eur",
-    "metadata[openbot_user_id]": USER_ID,
-    "metadata[openbot_server_id]": serverId,
+    "metadata[zopb_user_id]": USER_ID,
+    "metadata[zopb_server_id]": serverId,
     payment_behavior: "error_if_incomplete",
   });
   const state: State = {
@@ -402,9 +402,9 @@ async function verify() {
   )[0]?.n;
   record("verify", "the archive is marked restored, so the next sync deletes it", archives === 0, { archives });
   const marker = ssh(address, `cat ${MARKER}`);
-  const active = ssh(address, "systemctl is-active openbot.service || true");
+  const active = ssh(address, "systemctl is-active zopb.service || true");
   record("verify", "the marker file moved with the server", marker === state.marker, { file: MARKER });
-  record("verify", "OpenBot runs on the new machine", active === "active", { active });
+  record("verify", "Zopb runs on the new machine", active === "active", { active });
   const after = secrets(address);
   const files = (lines: string[]) => lines.filter((line) => line.startsWith("file "));
   const signIns = (lines: string[]) =>
@@ -417,13 +417,13 @@ async function verify() {
   );
   record(
     "verify",
-    "the encrypted stores of OpenBot (vault, keys, credentials) moved byte for byte",
+    "the encrypted stores of Zopb (vault, keys, credentials) moved byte for byte",
     files(after).join("\n") === files(state.secrets).join("\n"),
     { before: files(state.secrets), after: files(after) },
   );
   record(
     "verify",
-    "the moved keyring decrypts the secret that OpenBot encrypted before the move",
+    "the moved keyring decrypts the secret that Zopb encrypted before the move",
     lineOf(after, "record-decrypts") === lineOf(state.secrets, "record-decrypts") &&
       /^record-decrypts [0-9a-f]{64}$/u.test(lineOf(after, "record-decrypts")),
     { before: lineOf(state.secrets, "record-decrypts"), after: lineOf(after, "record-decrypts") },

@@ -1,5 +1,5 @@
-import type { ConversationNearPayment } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { ConversationNearPayment } from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 
 export function nearPaymentText(payment: ConversationNearPayment): string {
   const values = { amount: `${payment.amount} ${payment.symbol}`, domain: payment.domain, reason: payment.reason };

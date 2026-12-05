@@ -1,32 +1,32 @@
-import { Badge, Heading, Text } from "@openbot/ui";
+import { Badge, Heading, Text } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
 const colors = [
-  ["Canvas", "--openbot-bg-canvas"],
-  ["Surface", "--openbot-bg-surface"],
-  ["Control", "--openbot-bg-control"],
-  ["Border", "--openbot-border-strong"],
-  ["Accent", "--openbot-accent"],
-  ["Success", "--openbot-success"],
-  ["Warning", "--openbot-warning"],
-  ["Danger", "--openbot-danger"],
+  ["Canvas", "--zopb-bg-canvas"],
+  ["Surface", "--zopb-bg-surface"],
+  ["Control", "--zopb-bg-control"],
+  ["Border", "--zopb-border-strong"],
+  ["Accent", "--zopb-accent"],
+  ["Success", "--zopb-success"],
+  ["Warning", "--zopb-warning"],
+  ["Danger", "--zopb-danger"],
 ] as const;
 
 const accentBlue = [
-  ["Accent", "--openbot-accent", "Filled buttons, switches, the send control"],
-  ["Accent hover", "--openbot-accent-hover", "Hover on a filled control"],
-  ["Accent text", "--openbot-accent-text", "Links, and the blue word in a badge"],
-  ["Accent soft", "--openbot-accent-soft", "Badge and selected-row fills"],
-  ["Accent strong", "--openbot-accent-strong", "Selection rings, glows and gradient stops"],
-  ["Border focus", "--openbot-border-focus", "Focus ring on an interactive edge"],
-  ["Focus tint", "--openbot-focus-tint", "The ring's outer glow"],
+  ["Accent", "--zopb-accent", "Filled buttons, switches, the send control"],
+  ["Accent hover", "--zopb-accent-hover", "Hover on a filled control"],
+  ["Accent text", "--zopb-accent-text", "Links, and the blue word in a badge"],
+  ["Accent soft", "--zopb-accent-soft", "Badge and selected-row fills"],
+  ["Accent strong", "--zopb-accent-strong", "Selection rings, glows and gradient stops"],
+  ["Border focus", "--zopb-border-focus", "Focus ring on an interactive edge"],
+  ["Focus tint", "--zopb-focus-tint", "The ring's outer glow"],
 ] as const;
 
 const accentPink = [
-  ["Badge new", "--openbot-badge-new", "The word in a New pill"],
-  ["Badge new soft", "--openbot-badge-new-soft", "Its fill"],
+  ["Badge new", "--zopb-badge-new", "The word in a New pill"],
+  ["Badge new soft", "--zopb-badge-new-soft", "Its fill"],
 ] as const;
 
 const meta = {

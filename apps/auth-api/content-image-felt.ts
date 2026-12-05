@@ -1,4 +1,4 @@
-import { APP_LOGO_CORNER, APP_LOGO_SIZE } from "@openbot/brand/app-logo-shape";
+import { APP_LOGO_CORNER, APP_LOGO_SIZE } from "@zopb/brand/app-logo-shape";
 import { appLogoEyes, drawMark, FONT_FAMILY, LOGO_BACKGROUND, roundedRect } from "./content-image-marks";
 import type { ContentImageJob, ContentImageMark } from "./content-images";
 
@@ -115,7 +115,7 @@ function drawFeltMark(
   y: number,
   size: number,
 ): void {
-  if (mark === "openbot") drawFeltOpenBotMark(context, job, felt, x, y, size);
+  if (mark === "zopb") drawFeltZopbMark(context, job, felt, x, y, size);
   else drawMark(context, mark, x, y, size);
 }
 
@@ -314,7 +314,7 @@ function drawStitch(
   context.restore();
 }
 
-function drawFeltOpenBotMark(
+function drawFeltZopbMark(
   context: CanvasRenderingContext2D,
   job: ContentImageJob,
   felt: HTMLCanvasElement,

@@ -1,5 +1,5 @@
-import { isExtensionSignInSnoozedForever } from "@openbot/contracts/extension-sign-in";
-import { Button, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@openbot/ui";
+import { isExtensionSignInSnoozedForever } from "@zopb/contracts/extension-sign-in";
+import { Button, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@zopb/ui";
 import { createEffect, createSignal, Show } from "solid-js";
 import { useText } from "../../text";
 

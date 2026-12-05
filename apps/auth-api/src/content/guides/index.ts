@@ -9,34 +9,34 @@ import { AIWorkspaceVsChat } from "./ai-workspace-vs-chat";
 import { FixAgentErrors } from "./fix-agent-errors";
 import { ImportGrokBotAgents } from "./import-grok-bot-agents";
 import { ImportHermesAgents } from "./import-hermes-agents";
-import { InstallOpenBotVPS } from "./install-openbot-vps";
-import { IsOpenBotOpenSource } from "./is-openbot-open-source";
-import { OpenBot101 } from "./openbot-101";
-import { OpenBotHostedServers } from "./openbot-hosted-servers";
-import { OpenBotMarketplace } from "./openbot-marketplace";
-import { UpgradeOpenBotHostedServer } from "./upgrade-openbot-hosted-server";
+import { InstallZopbVPS } from "./install-zopb-vps";
+import { IsZopbOpenSource } from "./is-zopb-open-source";
+import { Zopb101 } from "./zopb-101";
+import { ZopbHostedServers } from "./zopb-hosted-servers";
+import { ZopbMarketplace } from "./zopb-marketplace";
+import { UpgradeZopbHostedServer } from "./upgrade-zopb-hosted-server";
 import { WhatAreAIAgents } from "./what-are-ai-agents";
 import { WhatsAppAIAgent } from "./whatsapp-ai-agent";
-import { WtfIsOpenBot } from "./wtf-is-openbot";
+import { WtfIsZopb } from "./wtf-is-zopb";
 
 export const GUIDE_BODIES: Readonly<Record<string, ArticleBody>> = {
   "whatsapp-ai-agent": WhatsAppAIAgent,
-  "upgrade-openbot-hosted-server": UpgradeOpenBotHostedServer,
-  "is-openbot-open-source": IsOpenBotOpenSource,
+  "upgrade-zopb-hosted-server": UpgradeZopbHostedServer,
+  "is-zopb-open-source": IsZopbOpenSource,
   "fix-agent-errors": FixAgentErrors,
   "ai-agent-workflows": AIAgentWorkflows,
   "ai-agent-productivity": AIAgentProductivity,
   "ai-teammates-vs-ai-chatbots": AITeammatesVsAIChatbots,
   "ai-workspace-vs-chat": AIWorkspaceVsChat,
-  "install-openbot-vps": InstallOpenBotVPS,
+  "install-zopb-vps": InstallZopbVPS,
   "import-hermes-agents": ImportHermesAgents,
   "import-grok-bot-agents": ImportGrokBotAgents,
   "ai-agents-examples": AIAgentsExamples,
   "ai-agents-vs-agentic-ai": AIAgentsVsAgenticAI,
   "agentic-ai-definition": AgenticAIDefinition,
   "what-are-ai-agents": WhatAreAIAgents,
-  "openbot-101": OpenBot101,
-  "openbot-hosted-servers": OpenBotHostedServers,
-  "openbot-marketplace": OpenBotMarketplace,
-  "wtf-is-openbot": WtfIsOpenBot,
+  "zopb-101": Zopb101,
+  "zopb-hosted-servers": ZopbHostedServers,
+  "zopb-marketplace": ZopbMarketplace,
+  "wtf-is-zopb": WtfIsZopb,
 };

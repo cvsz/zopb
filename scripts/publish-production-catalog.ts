@@ -3,26 +3,26 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { buildProductionCatalog } from "./build-production-catalog";
 import { cloudflareAccessHeaders } from "./cloudflare-access-headers";
 
-const logger = createOpenBotLogger("publish-production-catalog");
+const logger = createZopbLogger("publish-production-catalog");
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const authApiRoot = join(projectRoot, "apps", "auth-api");
 const executableSuffix = process.platform === "win32" ? ".exe" : "";
 const wrangler = join(projectRoot, "node_modules", ".bin", `wrangler${executableSuffix}`);
-const productionApiUrl = "https://api.openbot.run";
-const productionDatabase = "openbot-auth";
-const productionBucket = "openbot-skills";
+const productionApiUrl = "https://api.zopb.zeaz.dev";
+const productionDatabase = "zopb-auth";
+const productionBucket = "zopb-skills";
 const owner = {
-  id: "openbot-production-catalog",
-  identityKey: "openbot-production-catalog",
-  email: "catalog@openbot.run",
-  name: "OpenBot",
-  avatarUrl: "https://openbot.run/icon-192x192.png",
+  id: "zopb-production-catalog",
+  identityKey: "zopb-production-catalog",
+  email: "catalog@zopb.zeaz.dev",
+  name: "Zopb",
+  avatarUrl: "https://zopb.zeaz.dev/icon-192x192.png",
 } as const;
 
 interface PublishedSkill {
@@ -88,7 +88,7 @@ export function createPublicationSql(publication: Publication, publishedAt: numb
 
   for (const slug of publication.retiredAgents) {
     statements.push(
-      `UPDATE marketplace_agents SET approved_version_id = NULL, featured = 0, updated_at = ${publishedAt} WHERE id = ${sql(`openbot-curated-agent-${slug}`)} AND owner_user_id = ${sql(owner.id)};`,
+      `UPDATE marketplace_agents SET approved_version_id = NULL, featured = 0, updated_at = ${publishedAt} WHERE id = ${sql(`zopb-curated-agent-${slug}`)} AND owner_user_id = ${sql(owner.id)};`,
     );
   }
 
@@ -100,8 +100,8 @@ export async function publishProductionCatalog(
   target: "local" | "production" = "production",
 ): Promise<void> {
   const mode = target === "local" ? "--local" : "--remote";
-  const bucket = target === "local" ? "openbot-skills-test" : productionBucket;
-  const temporaryRoot = await mkdtemp(join(tmpdir(), "openbot-production-publish-"));
+  const bucket = target === "local" ? "zopb-skills-test" : productionBucket;
+  const temporaryRoot = await mkdtemp(join(tmpdir(), "zopb-production-publish-"));
   try {
     const artifactRoot = join(temporaryRoot, "artifacts");
     await buildProductionCatalog(artifactRoot);
@@ -170,7 +170,7 @@ interface CatalogListing {
 }
 
 export async function unpublishedCatalogEntries(): Promise<string[]> {
-  const temporaryRoot = await mkdtemp(join(tmpdir(), "openbot-production-catalog-check-"));
+  const temporaryRoot = await mkdtemp(join(tmpdir(), "zopb-production-catalog-check-"));
   try {
     const artifactRoot = join(temporaryRoot, "artifacts");
     await buildProductionCatalog(artifactRoot);
@@ -182,7 +182,7 @@ export async function unpublishedCatalogEntries(): Promise<string[]> {
         version: skill.version,
       })),
       ...publication.agents.map((agent) => ({
-        label: `agent ${agent.id.replace("openbot-curated-agent-", "")}`,
+        label: `agent ${agent.id.replace("zopb-curated-agent-", "")}`,
         path: `/v1/marketplace/agents/${encodeURIComponent(agent.id)}`,
         version: agent.version,
       })),
@@ -192,7 +192,7 @@ export async function unpublishedCatalogEntries(): Promise<string[]> {
       Promise.all(
         publication.retiredAgents.map(async (slug) => ({
           slug,
-          liveVersion: await fetchLiveVersion(`/v1/marketplace/agents/openbot-curated-agent-${slug}`),
+          liveVersion: await fetchLiveVersion(`/v1/marketplace/agents/zopb-curated-agent-${slug}`),
         })),
       ),
     ]);

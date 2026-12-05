@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
-source /etc/openbot-ci/config
-source /opt/openbot-ci/slot-lib.sh
+source /etc/zopb-ci/config
+source /opt/zopb-ci/slot-lib.sh
 SLOT=$1
 if [ "$SLOT" -gt "$SLOTS" ]; then
   echo "Slot $SLOT is above SLOTS=$SLOTS" >&2
@@ -12,7 +12,7 @@ mkdir -p "$VMS"
 FAILURES_FILE="$VMS/slot$SLOT.failures"
 FAILURES=$(cat "$FAILURES_FILE" 2>/dev/null || echo 0)
 READY_SECONDS=300
-CODE="/opt/openbot-ci/preboot-slot.sh /opt/openbot-ci/slot-lib.sh"
+CODE="/opt/zopb-ci/preboot-slot.sh /opt/zopb-ci/slot-lib.sh"
 CODE_TIME=$(stat -c %Y $CODE | sort -n | tail -1)
 T_LAST_END=""
 declare -A PID BASE T_QEMU
@@ -63,7 +63,7 @@ prepare() {
     -device "virtio-net-pci,netdev=n0,mac=52:54:00:88:0$lane:$(printf %02x "$SLOT")" \
     -device virtio-balloon-pci,free-page-reporting=on \
     -drive "file=$base.env,if=virtio,format=raw,readonly=on" \
-    -device virtio-serial-pci -chardev "pipe,id=jit,path=$base.jit" -device virtserialport,chardev=jit,name=org.openbot.jit \
+    -device virtio-serial-pci -chardev "pipe,id=jit,path=$base.jit" -device virtserialport,chardev=jit,name=org.zopb.jit \
     -display none -monitor none -serial "file:$base.console.log" -serial "file:$base.result" &
   PID[$lane]=$!
   ( read -r -t "$READY_SECONDS" line < "$base.jit.out" && [ "$line" = READY ] && : > "$base.ready" ) &
@@ -113,7 +113,7 @@ finish() {
 lane=0
 prepare "$lane"
 while true; do
-  source /etc/openbot-ci/config
+  source /etc/zopb-ci/config
   if [ "$SLOT" -gt "$SLOTS" ]; then
     echo "Slot $SLOT is above SLOTS=$SLOTS" >&2
     exit 64

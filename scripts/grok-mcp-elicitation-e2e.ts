@@ -5,7 +5,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import type { AgentEvent, AgentPromptQuestion, ConversationSnapshot } from "@openbot/contracts/ipc";
+import type { AgentEvent, AgentPromptQuestion, ConversationSnapshot } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import { AttentionRegistry } from "../src/backend/agent/attention-registry";
 import { resolveGrokCli } from "../src/backend/cli";
@@ -15,7 +15,7 @@ import { getString, isRecord, PROVIDER_STOPPED_WAITING } from "../src/backend/pr
 import { ApprovalAutomation } from "../src/main/approval-automation-store";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/grok-mcp-elicitation-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/grok-mcp-elicitation-e2e");
 const AGENT = "grok-agent";
 const NL = String.fromCharCode(10);
 
@@ -176,7 +176,7 @@ const report: {
   errors: [],
 };
 const saved = { ...process.env };
-const root = await realpath(await mkdtemp(join(tmpdir(), "openbot-grok-mcp-elicitation-")));
+const root = await realpath(await mkdtemp(join(tmpdir(), "zopb-grok-mcp-elicitation-")));
 const model = await startFakeModel();
 const clients: GrokAgentClient[] = [];
 

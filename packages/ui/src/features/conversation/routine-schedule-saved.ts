@@ -1,15 +1,15 @@
-import type { RoutineSchedule } from "@openbot/contracts/ipc";
-import type { AppTextKey, AppTranslate } from "@openbot/i18n";
-import { routineOnceInstant } from "@openbot/team-client/routine-schedule";
+import type { RoutineSchedule } from "@zopb/contracts/ipc";
+import type { AppTextKey, AppTranslate } from "@zopb/i18n";
+import { routineOnceInstant } from "@zopb/team-client/routine-schedule";
 import {
   type RoutineDraftProblem,
   type RoutineScheduleDraft,
   routineDraftProblemCode,
-} from "@openbot/team-client/routine-schedule-draft";
+} from "@zopb/team-client/routine-schedule-draft";
 import { currentText } from "../../text";
 import { ROUTINE_DRAFT_KINDS } from "./routine-schedule-draft";
 
-export { routineScheduleFromDraft, routineScheduleToDraft } from "@openbot/team-client/routine-schedule-draft";
+export { routineScheduleFromDraft, routineScheduleToDraft } from "@zopb/team-client/routine-schedule-draft";
 
 export const ROUTINE_SAVED_DRAFT_KINDS = ROUTINE_DRAFT_KINDS.filter((option) => option.value !== "once");
 

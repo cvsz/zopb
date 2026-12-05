@@ -1,27 +1,27 @@
 import { generateKeyPairSync, randomBytes, sign, verify } from "node:crypto";
 import { EventEmitter } from "node:events";
-import type { AgentEvent, TeamRealtimeEvent } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
-import { SIGNAL_GO_AWAY_WITHIN_MS_LIMIT } from "@openbot/contracts/signal-protocol/messages";
-import { addAttachmentDimensions } from "@openbot/contracts/team-protocol/attachment-dimensions-v1";
+import type { AgentEvent, TeamRealtimeEvent } from "@zopb/contracts/ipc";
+import { isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
+import { SIGNAL_GO_AWAY_WITHIN_MS_LIMIT } from "@zopb/contracts/signal-protocol/messages";
+import { addAttachmentDimensions } from "@zopb/contracts/team-protocol/attachment-dimensions-v1";
 import {
   decodeTeamProtocolSupportExpanded,
   teamCapabilitiesForProtocol,
   teamCapabilityLists,
-} from "@openbot/contracts/team-protocol/current";
-import { optionalTeamEvent, optionalTeamEventToCurrent } from "@openbot/contracts/team-protocol/optional-events";
-import { addPromptQuestionDetails } from "@openbot/contracts/team-protocol/prompt-detail-v1";
-import { teamSideRouteCodec } from "@openbot/contracts/team-protocol/side-routes";
-import { addSkillSuggestionNames } from "@openbot/contracts/team-protocol/skill-learning-v1";
+} from "@zopb/contracts/team-protocol/current";
+import { optionalTeamEvent, optionalTeamEventToCurrent } from "@zopb/contracts/team-protocol/optional-events";
+import { addPromptQuestionDetails } from "@zopb/contracts/team-protocol/prompt-detail-v1";
+import { teamSideRouteCodec } from "@zopb/contracts/team-protocol/side-routes";
+import { addSkillSuggestionNames } from "@zopb/contracts/team-protocol/skill-learning-v1";
 import {
   decodeSyncServerMessage,
   type SyncClientMessage,
   type SyncServerMessage,
-} from "@openbot/contracts/team-protocol/sync-v1";
+} from "@zopb/contracts/team-protocol/sync-v1";
 import {
   type TeamProtocolV1CurrentEventControl,
   toWireTeamProtocolV1ClientEvent,
-} from "@openbot/contracts/team-protocol/v1-adapter";
+} from "@zopb/contracts/team-protocol/v1-adapter";
 import {
   decodeTeamProtocolV2AuthFrame,
   decodeTeamProtocolV2EventFrame,
@@ -31,16 +31,16 @@ import {
   type TeamProtocolV2Json,
   type TeamProtocolV2RpcFrame,
   teamProtocolV2AuthenticationTranscript,
-} from "@openbot/contracts/team-protocol/v2";
-import { decodeTeamProtocolV8CurrentEvent } from "@openbot/contracts/team-protocol/v8-webrtc-adapter";
-import { TEAM_PROTOCOL_V9 } from "@openbot/contracts/team-protocol/v9";
-import { encodeTeamProtocolV9WebRtcHttpRequest } from "@openbot/contracts/team-protocol/v9-webrtc-adapter";
-import { TEAM_PROTOCOL_V10 } from "@openbot/contracts/team-protocol/v10";
-import { decodeTeamProtocolV10WebRtcHttpResponse } from "@openbot/contracts/team-protocol/v10-webrtc-adapter";
-import { WORKFLOW_SPOT_CONTROL, type WorkflowSpotControl } from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { remoteWorkspaceReadTimeout, startRemoteRequestDeadline } from "@openbot/team-client/remote-recovery";
-import { type RemoteRequestProfile, startRemoteRequest } from "@openbot/team-client/sync-profile";
+} from "@zopb/contracts/team-protocol/v2";
+import { decodeTeamProtocolV8CurrentEvent } from "@zopb/contracts/team-protocol/v8-webrtc-adapter";
+import { TEAM_PROTOCOL_V9 } from "@zopb/contracts/team-protocol/v9";
+import { encodeTeamProtocolV9WebRtcHttpRequest } from "@zopb/contracts/team-protocol/v9-webrtc-adapter";
+import { TEAM_PROTOCOL_V10 } from "@zopb/contracts/team-protocol/v10";
+import { decodeTeamProtocolV10WebRtcHttpResponse } from "@zopb/contracts/team-protocol/v10-webrtc-adapter";
+import { WORKFLOW_SPOT_CONTROL, type WorkflowSpotControl } from "@zopb/contracts/team-protocol/workflow-presence-v1";
+import { sourceText } from "@zopb/i18n/source";
+import { remoteWorkspaceReadTimeout, startRemoteRequestDeadline } from "@zopb/team-client/remote-recovery";
+import { type RemoteRequestProfile, startRemoteRequest } from "@zopb/team-client/sync-profile";
 import { Context, Deferred, Effect, Exit, Fiber, Layer, Result, Schema } from "effect";
 import type { CentralAuthOperationError } from "./central-auth-effects";
 import type { RemoteConnectionBootstrap } from "./central-auth-manager";
@@ -234,7 +234,7 @@ class TeamClientBridge extends Context.Service<
     moveSignal(...args: Parameters<TeamWebRtcBridge["moveSignal"]>): Effect.Effect<void, RemoteWorkflowError>;
     disconnect(hostId: string): Effect.Effect<void, RemoteWorkflowError>;
   }
->()("openbot/main/TeamClientBridge") {}
+>()("zopb/main/TeamClientBridge") {}
 
 export class TeamWebRtcClientTransport extends EventEmitter<TeamWebRtcClientTransportEvents> {
   readonly #options: TeamWebRtcClientTransportOptions;

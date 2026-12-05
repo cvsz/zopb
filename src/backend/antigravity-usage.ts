@@ -2,8 +2,8 @@ import { spawn } from "node:child_process";
 import { link, mkdir, mkdtemp, rm, stat, symlink } from "node:fs/promises";
 import { devNull, tmpdir } from "node:os";
 import { join } from "node:path";
-import { usageGroupForModel } from "@openbot/contracts/agent-providers";
-import { createOpenBotLogger } from "@openbot/logging";
+import { usageGroupForModel } from "@zopb/contracts/agent-providers";
+import { createZopbLogger } from "@zopb/logging";
 import { Effect, Option, Schema } from "effect";
 import { ANTIGRAVITY_TOKEN_FILE } from "./antigravity-token-import";
 import { antigravityReportsUsage, cliSpawnTarget } from "./cli";
@@ -15,7 +15,7 @@ import {
 } from "./protocol";
 import { stopProcessTree } from "./windows-process-tree";
 
-const logger = createOpenBotLogger("antigravity-usage");
+const logger = createZopbLogger("antigravity-usage");
 
 const NO_USAGE: AccountRateLimitsReadResult = { rateLimits: null, rateLimitsByLimitId: null };
 const USAGE_RUN_TIMEOUT_MS = 25_000;
@@ -103,7 +103,7 @@ export const readAntigravityUsage = Effect.fn("AntigravityUsage.read")(function*
   const output = yield* runUsageCommand(options.executable, tokenFile, options.providerVariables);
   if (answerRanPrompt(output)) {
     executablesThatPrompt.add(options.executable);
-    logger.warn("The Antigravity CLI ran /usage as a prompt, so OpenBot stops reading the Gemini plan usage with it.");
+    logger.warn("The Antigravity CLI ran /usage as a prompt, so Zopb stops reading the Gemini plan usage with it.");
     return NO_USAGE;
   }
   const groups = usageGroups(output, requestedAt);
@@ -132,7 +132,7 @@ const runUsageCommand = Effect.fn("AntigravityUsage.run")(function* (
 function privateHome(tokenFile: string): Effect.Effect<string, AntigravityUsageFailed> {
   return Effect.tryPromise({
     try: async () => {
-      const home = await mkdtemp(join(tmpdir(), "openbot-agy-usage-"));
+      const home = await mkdtemp(join(tmpdir(), "zopb-agy-usage-"));
       try {
         const state = join(home, ".gemini", CLI_STATE_FOLDER);
         await mkdir(state, { recursive: true, mode: 0o700 });

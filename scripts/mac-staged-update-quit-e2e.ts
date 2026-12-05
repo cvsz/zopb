@@ -3,7 +3,7 @@ import { EventEmitter } from "node:events";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 import { Effect, Option, Schema } from "effect";
 import type { ProgressInfo, UpdateInfo } from "electron-updater";
 import {
@@ -14,8 +14,8 @@ import {
   UpdateService,
 } from "../src/main/update-service";
 
-const logger = createOpenBotLogger("mac-staged-update-quit-e2e");
-const OUT = resolve(import.meta.dirname, "../.openbot-build/mac-staged-update-quit-e2e");
+const logger = createZopbLogger("mac-staged-update-quit-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/mac-staged-update-quit-e2e");
 const CURRENT = "1.0.0";
 const RELEASE = "1.1.0";
 
@@ -93,7 +93,7 @@ async function runScenario(name: string, platform: NodeJS.Platform, staged: bool
   const stageStarted = Promise.withResolvers<void>();
   let preparation: UpdateInstallPreparation | null = null;
   let recordsAtShutdown: ScenarioResult["recordsAtShutdown"] = null;
-  const recordDirectory = await mkdtemp(join(tmpdir(), "openbot-staged-update-"));
+  const recordDirectory = await mkdtemp(join(tmpdir(), "zopb-staged-update-"));
   const handoverPath = join(recordDirectory, "update-handover.json");
   const installRecordPath = join(recordDirectory, "update-install.json");
   const service = new UpdateService(updater, {

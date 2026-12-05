@@ -5,20 +5,20 @@ import { chmod, mkdtemp, rm } from "node:fs/promises";
 import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { ProviderRuntimeSnapshot } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { ProviderRuntimeSnapshot } from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import lockValue from "../native-runtime.lock.json";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { ProviderRuntimeManager } from "../src/main/provider-runtime-manager";
 import { parseAgentRuntimeLock } from "./agent-runtime-lock";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/provider-download-unreachable-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/provider-download-unreachable-e2e");
 const WAIT_MS = 30_000;
 const VERSION = "999.0.0";
-const ETAG = '"openbot-e2e-archive"';
+const ETAG = '"zopb-e2e-archive"';
 const UNREACHABLE = sourceText("error.provider.downloadUnreachable");
-const root = await mkdtemp(join(tmpdir(), "openbot-provider-download-unreachable-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-provider-download-unreachable-"));
 
 type ServerMode = "reset-midway" | "resume" | "not-found";
 

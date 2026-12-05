@@ -1,9 +1,9 @@
-import { isDynamicRecord, isString } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
 import { Effect } from "effect";
 
 const CACHE_NAME = "skill-previews";
-const CACHE_ORIGIN = "https://openbot.run";
-const ENTRY_PATH = "/__openbot/skill-preview/v1/";
+const CACHE_ORIGIN = "https://zopb.zeaz.dev";
+const ENTRY_PATH = "/__zopb/skill-preview/v1/";
 const STORED_CACHE_CONTROL = "public, max-age=604800";
 const MEMO_LIMIT = 200;
 

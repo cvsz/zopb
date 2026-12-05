@@ -1,4 +1,4 @@
-import { signatureCardText } from "@openbot/brand/email-designs";
+import { signatureCardText } from "@zopb/brand/email-designs";
 import {
   canSendFromEmailAddress,
   EMAIL_PICTURE_ERROR,
@@ -33,10 +33,10 @@ import {
   type EmailTag,
   type EmailTemplate,
   type EmailThreadSummary,
-  type OpenBotDesktopApi,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import demoCardLogoUrl from "../assets/openbot-logo-production.png?inline";
+  type ZopbDesktopApi,
+} from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
+import demoCardLogoUrl from "../assets/zopb-logo-production.png?inline";
 
 export interface MockEmailMessage extends EmailMessage {
   accountId: string;
@@ -596,7 +596,7 @@ function detect(address: string): EmailDetectResult {
 export function mockEmail(
   seed: MockEmailSeed,
   emit: (type: "email-changed" | "email-templates-changed") => void,
-): OpenBotDesktopApi["email"] {
+): ZopbDesktopApi["email"] {
   let enabled = seed.enabled ?? false;
   let accounts: EmailAccount[] = structuredClone(seed.accounts ?? []);
   let folders: MockEmailFolder[] = structuredClone(seed.folders ?? []);

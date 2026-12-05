@@ -1,11 +1,11 @@
-import { CHAT_VISUAL_PAGE_LIMIT, isChatVisualMimeType } from "@openbot/contracts/chat-visual";
+import { CHAT_VISUAL_PAGE_LIMIT, isChatVisualMimeType } from "@zopb/contracts/chat-visual";
 
 export function chatVisualPageUrl(previewUrl: string | null | undefined): string | undefined {
   if (!previewUrl) return undefined;
-  const local = /^openbot-attachment:\/\/file\/([^/?#]+)$/.exec(previewUrl);
-  if (local) return `openbot-visual://file/${local[1]}`;
-  const remote = /^openbot-remote-attachment:\/\/([^/?#]+)\/([^/?#]+)$/.exec(previewUrl);
-  if (remote) return `openbot-remote-visual://${remote[1]}/${remote[2]}`;
+  const local = /^zopb-attachment:\/\/file\/([^/?#]+)$/.exec(previewUrl);
+  if (local) return `zopb-visual://file/${local[1]}`;
+  const remote = /^zopb-remote-attachment:\/\/([^/?#]+)\/([^/?#]+)$/.exec(previewUrl);
+  if (remote) return `zopb-remote-visual://${remote[1]}/${remote[2]}`;
   return undefined;
 }
 

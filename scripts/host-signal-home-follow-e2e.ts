@@ -1,14 +1,14 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { createOpenBotLogger } from "@openbot/logging";
+import { createZopbLogger } from "@zopb/logging";
 import { Effect } from "effect";
 import { RemoteWorkflowError } from "../src/main/remote-service-effects";
 import { TeamStore } from "../src/main/team-store";
 import { TeamWebRtcBridge } from "../src/main/team-webrtc-bridge";
 import { TeamWebRtcHostGateway } from "../src/main/team-webrtc-host-gateway";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/host-signal-home-follow-e2e");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/host-signal-home-follow-e2e");
 const HOST_ID = "host-signal-home-follow-e2e";
 const SIGNAL_URLS = { a: "wss://signal-a.e2e.invalid", b: "wss://signal-b.e2e.invalid" };
 const MOVE_WAIT_MS = 30_000;
@@ -16,7 +16,7 @@ const POLL_MS = 50;
 
 type SignalHome = keyof typeof SIGNAL_URLS;
 
-const logger = createOpenBotLogger("host-signal-home-follow-e2e");
+const logger = createZopbLogger("host-signal-home-follow-e2e");
 
 interface Check {
   name: string;
@@ -113,7 +113,7 @@ class ScriptedBridge extends TeamWebRtcBridge {
 
 async function main(): Promise<void> {
   mkdirSync(OUT, { recursive: true });
-  const work = mkdtempSync(join(tmpdir(), "openbot-host-signal-home-"));
+  const work = mkdtempSync(join(tmpdir(), "zopb-host-signal-home-"));
   const account = new AccountService();
   const bridge = new ScriptedBridge();
   const gateway = new TeamWebRtcHostGateway({

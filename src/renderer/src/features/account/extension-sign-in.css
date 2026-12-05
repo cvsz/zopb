@@ -7,29 +7,29 @@
 }
 
 .extension-sign-in-dialog.is-approved .ui-confirm-dialog-icon {
-  background: var(--openbot-success-soft);
-  color: var(--openbot-success-text);
+  background: var(--zopb-success-soft);
+  color: var(--zopb-success-text);
 }
 
 .extension-sign-in-dialog.is-blocked .ui-confirm-dialog-icon {
-  background: var(--openbot-danger-soft);
-  color: var(--openbot-danger-text);
+  background: var(--zopb-danger-soft);
+  color: var(--zopb-danger-text);
 }
 
 .extension-sign-in-body {
   display: grid;
-  gap: var(--openbot-space-4);
+  gap: var(--zopb-space-4);
 }
 
 .extension-sign-in-text {
   margin: 0;
-  color: var(--openbot-text-secondary);
+  color: var(--zopb-text-secondary);
 }
 
 .extension-sign-in-numbers {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--openbot-space-2);
+  gap: var(--zopb-space-2);
   min-inline-size: 0;
   margin: 0;
   padding: 0;
@@ -38,7 +38,7 @@
 
 .extension-sign-in-number.ui-button {
   height: 64px;
-  font-size: var(--openbot-text-3xl);
+  font-size: var(--zopb-text-3xl);
   font-weight: 600;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;

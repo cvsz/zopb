@@ -1,5 +1,5 @@
-import type { AgentModelOption, AgentProviderId, HostProviderAccounts } from "@openbot/contracts/ipc";
-import { CLAUDE_API_KEY_ACCOUNT_ID } from "@openbot/contracts/team-protocol/claude-api-key-v1";
+import type { AgentModelOption, AgentProviderId, HostProviderAccounts } from "@zopb/contracts/ipc";
+import { CLAUDE_API_KEY_ACCOUNT_ID } from "@zopb/contracts/team-protocol/claude-api-key-v1";
 import { create } from "zustand";
 import { isProviderKeyAccount } from "@/features/servers/model/provider-admin";
 

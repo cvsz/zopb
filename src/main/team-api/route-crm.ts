@@ -1,6 +1,6 @@
-import type { CrmActor, CrmCustomerPage, CrmOverview } from "@openbot/contracts/ipc";
-import { CRM_CAPABILITY, CRM_ROUTES } from "@openbot/contracts/team-protocol/crm-v1";
-import { sourceText } from "@openbot/i18n/source";
+import type { CrmActor, CrmCustomerPage, CrmOverview } from "@zopb/contracts/ipc";
+import { CRM_CAPABILITY, CRM_ROUTES } from "@zopb/contracts/team-protocol/crm-v1";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import { CrmError } from "../../backend/crm/crm-handle";
 import {

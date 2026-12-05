@@ -2,15 +2,15 @@ import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { EmailThreadSummary } from "@openbot/contracts/ipc";
-import { redactText, registerSecretValue } from "@openbot/logging";
+import type { EmailThreadSummary } from "@zopb/contracts/ipc";
+import { redactText, registerSecretValue } from "@zopb/logging";
 import { Effect } from "effect";
 import { ImapFlow } from "imapflow";
 import type { EmailService } from "../src/main/email/email-operations";
 import { createEmailService } from "../src/main/email/email-service";
 import type { SecretStorageCipher } from "../src/main/secret-storage-cipher";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/email-open-speed");
+const OUT = resolve(import.meta.dirname, "../.zopb-build/email-open-speed");
 const OPEN_COUNT = Number(process.env.EMAIL_SPEED_THREADS ?? 10);
 const SKIPPED_THREADS = Number(process.env.EMAIL_SPEED_SKIP ?? 20);
 const IMAP_QUIET_MS = 3_000;
@@ -247,7 +247,7 @@ async function main(): Promise<void> {
   const password = required("EMAIL_SMOKE_PASSWORD");
   registerSecretValue(password, { allowShort: true });
   registerSecretValue(address, { allowShort: true });
-  const directory = await mkdtemp(join(tmpdir(), "openbot-email-speed-"));
+  const directory = await mkdtemp(join(tmpdir(), "zopb-email-speed-"));
   const phases: Phase[] = [];
   let error: string | null = null;
   let threadCount = 0;

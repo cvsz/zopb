@@ -8,8 +8,8 @@ import {
   type HostLiveActivityResult,
   type HostLiveFeature,
   hostLivePath,
-} from "@openbot/contracts/account-live";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
+} from "@zopb/contracts/account-live";
+import type { LiveActivityRelayPush } from "@zopb/contracts/live-activity-relay";
 import { Context, Effect, Fiber, Layer, Option, Schema, Scope, Semaphore } from "effect";
 import { HttpsProxyAgent } from "https-proxy-agent";
 import WebSocket from "ws";
@@ -194,7 +194,7 @@ export class HostLiveConnection extends Context.Service<
     sendLiveActivity(push: LiveActivityRelayPush): Effect.Effect<HostLiveActivityResult | null>;
     readonly status: Effect.Effect<HostLiveStatus>;
   }
->()("openbot/main/HostLiveConnection") {
+>()("zopb/main/HostLiveConnection") {
   static layer(options: HostLiveOptions) {
     return Layer.effect(
       HostLiveConnection,

@@ -6,9 +6,9 @@ import {
   type ServerNotificationLevel,
   type SetAgentHiddenInput,
   type UpdateAgentInput,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect, Result } from "effect";
 
 interface TransferPreferences {

@@ -7,8 +7,8 @@ import {
   VAT_SELLER_COUNTRY,
   VAT_TAX_RATE,
   vatIdPrefix,
-} from "@openbot/contracts/billing-details";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/billing-details";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect, Option, Schema } from "effect";
 import { BillingError, type BillingOperationError, stripeFailure, stripeRequest } from "./billing-errors";
 import { requestCountry } from "./request-country";
@@ -32,11 +32,11 @@ export interface CheckoutTax {
 }
 
 const CUSTOMER_METADATA = {
-  vatId: "openbot_vat_id",
-  viesRequest: "openbot_vies_request",
-  checkedAt: "openbot_vat_checked_at",
-  pending: "openbot_vat_pending",
-  businessSaved: "openbot_business_saved",
+  vatId: "zopb_vat_id",
+  viesRequest: "zopb_vies_request",
+  checkedAt: "zopb_vat_checked_at",
+  pending: "zopb_vat_pending",
+  businessSaved: "zopb_business_saved",
 } as const;
 
 const VIES_CHECKOUT_DEADLINE_MS = 5_000;
@@ -147,7 +147,7 @@ function pendingText(customerId: string, vatId: string): string {
 }
 
 function invalidLaterText(customerId: string, vatId: string, source: string): string {
-  return `VAT check: ${source} says that VAT ID ${vatId} of customer ${customerId} is not valid, so OpenBot removed it and the customer now pays Polish VAT. Check the invoices that had reverse charge, and ask the customer to save a valid VAT ID.`;
+  return `VAT check: ${source} says that VAT ID ${vatId} of customer ${customerId} is not valid, so Zopb removed it and the customer now pays Polish VAT. Check the invoices that had reverse charge, and ask the customer to save a valid VAT ID.`;
 }
 
 const standardRate = Effect.fn("BillingTax.standardRate")(function* (

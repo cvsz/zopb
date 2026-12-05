@@ -1,6 +1,6 @@
-import type { NearOwnerAction } from "@openbot/contracts/ipc";
-import { WEB_NEAR_SIGNATURE_PATH } from "@openbot/contracts/web-near-signature";
-import { OPENBOT_SITE_URL } from "./site-metadata";
+import type { NearOwnerAction } from "@zopb/contracts/ipc";
+import { WEB_NEAR_SIGNATURE_PATH } from "@zopb/contracts/web-near-signature";
+import { ZOPB_SITE_URL } from "./site-metadata";
 
 export type NearJsonValue = string | number | boolean | null | NearJsonValue[] | NearJsonObject;
 export interface NearJsonObject {
@@ -53,7 +53,7 @@ const FRAGMENT_KEYS = new Set([
   "port",
   "return",
 ]);
-const PASSKEY_WALLET_HOST = "nearintents.openbot.run";
+const PASSKEY_WALLET_HOST = "nearintents.zopb.zeaz.dev";
 
 const NONCE_PATTERN = /^[A-Za-z0-9_-]{16,128}$/u;
 const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+$/u;
@@ -170,7 +170,7 @@ export function nearSignAction(request: NearSignRequest): NearOwnerAction {
 }
 
 function webClientOrigin(page: URL): string {
-  return page.hostname === PASSKEY_WALLET_HOST ? new URL(OPENBOT_SITE_URL).origin : page.origin;
+  return page.hostname === PASSKEY_WALLET_HOST ? new URL(ZOPB_SITE_URL).origin : page.origin;
 }
 
 export function nearReturnUrl(request: NearSignRequest, data: string, page: URL): string {
@@ -178,6 +178,6 @@ export function nearReturnUrl(request: NearSignRequest, data: string, page: URL)
   const target = request.returnTo;
   if (target.kind === "web") return `${webClientOrigin(page)}${WEB_NEAR_SIGNATURE_PATH}#${query}`;
   return target.kind === "app"
-    ? `openbot://near-signature?${query}`
+    ? `zopb://near-signature?${query}`
     : `http://127.0.0.1:${target.port}/near-signature?${query}`;
 }

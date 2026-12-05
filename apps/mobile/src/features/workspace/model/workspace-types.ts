@@ -1,4 +1,4 @@
-import type { AttachmentSupport } from "@openbot/contracts/attachment-files";
+import type { AttachmentSupport } from "@zopb/contracts/attachment-files";
 import type {
   AddAgentFolderInput,
   AddedAgent,
@@ -214,7 +214,7 @@ import type {
   WorkflowVersion,
   WorkflowVersionInput,
   WorkflowWebhookSecret,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import type {
   AgentWebhookSecret,
   EventActivity,
@@ -225,21 +225,21 @@ import type {
   SaveEventRoutineInput,
   SaveEventRoutineResult,
   WebhookSecret,
-} from "@openbot/contracts/ipc-events";
-import type { AgentUsageLimits } from "@openbot/contracts/team-protocol/agent-usage-limit-v1";
-import type { AttentionQueueSnapshot } from "@openbot/contracts/team-protocol/attention-queue-v1";
-import type { ServerAppearance } from "@openbot/contracts/team-protocol/host-appearance-v1";
-import type { LiveVoiceSessionResponse, LiveVoiceStartRequest } from "@openbot/contracts/team-protocol/live-voice-v1";
-import type { QueueEditRequest } from "@openbot/contracts/team-protocol/queue-edit-v1";
-import type { RemoteConnectionFailure, RemoteRecoveryStatus, RemoteTeamDirectoryClient } from "@openbot/team-client";
-import type { PlanLimits } from "@openbot/team-client/plan-limits";
-import type { RemoteDownloadWatch, RemoteFileUpload, RemoteLargeDownload } from "@openbot/team-client/remote-peer";
+} from "@zopb/contracts/ipc-events";
+import type { AgentUsageLimits } from "@zopb/contracts/team-protocol/agent-usage-limit-v1";
+import type { AttentionQueueSnapshot } from "@zopb/contracts/team-protocol/attention-queue-v1";
+import type { ServerAppearance } from "@zopb/contracts/team-protocol/host-appearance-v1";
+import type { LiveVoiceSessionResponse, LiveVoiceStartRequest } from "@zopb/contracts/team-protocol/live-voice-v1";
+import type { QueueEditRequest } from "@zopb/contracts/team-protocol/queue-edit-v1";
+import type { RemoteConnectionFailure, RemoteRecoveryStatus, RemoteTeamDirectoryClient } from "@zopb/team-client";
+import type { PlanLimits } from "@zopb/team-client/plan-limits";
+import type { RemoteDownloadWatch, RemoteFileUpload, RemoteLargeDownload } from "@zopb/team-client/remote-peer";
 import type {
   HostLocalServer,
   HostLocalServerList,
   MessagingConnectorPage,
-} from "@openbot/team-client/team-admin-requests";
-import type { AgentExportParts } from "@openbot/team-client/team-api-requests";
+} from "@zopb/team-client/team-admin-requests";
+import type { AgentExportParts } from "@zopb/team-client/team-api-requests";
 import type { NewAgentInput } from "@/features/agents/model/agent-initial-message";
 import type { MobileBrowserTab } from "@/features/browser/model/browser-tabs";
 import type { BrowserViewBridgeEvent, RemoteBrowserViewSession } from "@/features/browser/model/browser-view-bridge";

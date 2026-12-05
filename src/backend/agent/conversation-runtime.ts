@@ -1,4 +1,4 @@
-import { sortConversationMessages } from "@openbot/contracts/conversation-order";
+import { sortConversationMessages } from "@zopb/contracts/conversation-order";
 import {
   type AgentEvent,
   type AgentSummary,
@@ -6,15 +6,15 @@ import {
   type ConversationMessage,
   type ConversationSnapshot,
   type QueueDeliveryStatus,
-} from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger } from "@zopb/logging";
 import type { AgentClient } from "../agent-client";
 import type { AgentStore } from "../agent-store";
 import { isTurnEndEvent, withoutQueuePositions } from "../database/conversation-writer";
 import { withTransaction } from "../database/sqlite-transaction";
 import { MAILBOX_CONVERSATION_MESSAGE_LIMIT } from "../mailbox-store";
-import type { OpenBotDatabase } from "../openbot-database";
+import type { ZopbDatabase } from "../zopb-database";
 import { perfCount, perfTimed } from "../perf-probe-hooks";
 import { conversationContentSignature, conversationMessageHash } from "./delivery-content";
 
@@ -30,12 +30,12 @@ export const CONVERSATION_CACHE_TOTAL_BYTES_LIMIT = 64 * 1024 * 1024;
 const UNSTORED_SENDS_WARNING_COUNT = 10;
 const UNSTORED_SENDS_WARNING_INTERVAL_MS = 60_000;
 
-const logger = createOpenBotLogger("conversation-runtime");
+const logger = createZopbLogger("conversation-runtime");
 
-const openTransactions = new WeakMap<OpenBotDatabase, TransactionScope>();
+const openTransactions = new WeakMap<ZopbDatabase, TransactionScope>();
 
 export function withDatabaseTransaction<T>(
-  database: OpenBotDatabase,
+  database: ZopbDatabase,
   work: () => T,
   onRollback?: () => void,
   onCommit?: () => void,

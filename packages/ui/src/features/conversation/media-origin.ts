@@ -1,5 +1,5 @@
 const WEB_SCHEMES = new Set(["http:", "https:"]);
-const CORS_SCHEMES = new Set(["openbot-attachment:", "openbot-remote-attachment:"]);
+const CORS_SCHEMES = new Set(["zopb-attachment:", "zopb-remote-attachment:"]);
 
 function mediaUrl(source: string) {
   try {

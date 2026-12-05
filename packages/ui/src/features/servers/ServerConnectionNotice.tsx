@@ -1,11 +1,11 @@
-import type { BillingPlanId } from "@openbot/contracts/billing";
+import type { BillingPlanId } from "@zopb/contracts/billing";
 import type {
   HostedServerIssue,
   HostedServerSleep,
   HostedServerStart,
   HostedServerStartStep,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
 import { createEffect, createMemo, createSignal, onCleanup, Show, untrack } from "solid-js";
 import { Button, IconButton } from "../../button";
 import { ErrorReference } from "../../error-reference";
@@ -20,7 +20,7 @@ const START_STEP_TEXT = {
   restore: "server.hosted.detail.start.restore",
   move_save: "server.hosted.detail.start.moveSave",
   move_copy: "server.hosted.detail.start.moveCopy",
-  openbot: "server.hosted.detail.start.app",
+  zopb: "server.hosted.detail.start.app",
   provider_limit: "server.connection.providerLimit",
 } as const satisfies Record<HostedServerStartStep, AppTextKey>;
 

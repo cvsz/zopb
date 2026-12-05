@@ -7,7 +7,7 @@ point in time. Item F4 of the 100x plan needs it before the session truth and ho
 - AccountLive: [account-live.md](../architecture/account-live.md), one object for each user ID.
 - HostState: [host-state-durable-object.md](../architecture/host-state-durable-object.md), one object
   for each host ID.
-- Billing D1: [billing-d1.md](../architecture/billing-d1.md), database `openbot-billing`.
+- Billing D1: [billing-d1.md](../architecture/billing-d1.md), database `zopb-billing`.
 
 ## When to restore
 
@@ -57,7 +57,7 @@ The route `POST /v2/admin/truth-objects` on the main Worker calls the object. Th
   in `env.test`. When it is not `on`, the route returns `404`.
 - The route uses `requireOperationsAdmin`: the bearer token `SITE_OPERATIONS_ADMIN_TOKEN`, and the
   Cloudflare Access JWT when `CF_ACCESS_TEAM_DOMAIN` and `CF_ACCESS_ADMIN_AUD` are set. Production
-  Access covers `api.openbot.run/v2/admin/*`.
+  Access covers `api.zopb.zeaz.dev/v2/admin/*`.
 
 Request body:
 
@@ -89,8 +89,8 @@ state again.
 
 ## Restore one object
 
-On the test Worker, use `https://openbot-auth-api-test.internal9671.workers.dev` in place of
-`https://api.openbot.run`. `TRUTH_OBJECT_RESTORE` is `on` there, so skip steps 2 and 10. The test
+On the test Worker, use `https://zopb-auth-api-test.internal9671.workers.dev` in place of
+`https://api.zopb.zeaz.dev`. `TRUTH_OBJECT_RESTORE` is `on` there, so skip steps 2 and 10. The test
 Worker has no `SITE_OPERATIONS_ADMIN_TOKEN` and no Access policy, and `HOST_STATE_MODE` is `off`, so a
 HostState gets no writes. [Repeat the drill](#repeat-the-drill) does these settings for you.
 
@@ -105,7 +105,7 @@ HostState gets no writes. [Repeat the drill](#repeat-the-drill) does these setti
 4. Inspect the object now and keep the result. This is your undo point.
 
    ```sh
-   curl -sS -X POST https://api.openbot.run/v2/admin/truth-objects \
+   curl -sS -X POST https://api.zopb.zeaz.dev/v2/admin/truth-objects \
      -H "Authorization: Bearer $ADMIN_TOKEN" \
      -H "CF-Access-Client-Id: $ACCESS_CLIENT_ID" \
      -H "CF-Access-Client-Secret: $ACCESS_CLIENT_SECRET" \
@@ -134,8 +134,8 @@ HostState gets no writes. [Repeat the drill](#repeat-the-drill) does these setti
 While D1 is the write truth, sync the object from D1 after the restore. Otherwise the object can keep
 old data. For example, a session that was revoked after the target can be valid in the object again.
 
-The commands use the main D1 `openbot-auth`. Run them through the Dotenvx command with
-`wrangler d1 execute openbot-auth --remote --command "<sql>"`.
+The commands use the main D1 `zopb-auth`. Run them through the Dotenvx command with
+`wrangler d1 execute zopb-auth --remote --command "<sql>"`.
 
 AccountLive and the session truth of one user:
 
@@ -172,8 +172,8 @@ one HostState copy on the test Worker, set `HOST_STATE_MODE` to `write` and call
 ## Restore the billing D1
 
 Run the commands from `apps/auth-api` through the Dotenvx command in
-[AGENTS.md](../../AGENTS.md#account-service-environment-settings). Production is `openbot-billing`.
-Test is `openbot-billing-test`, which the preview environment also uses.
+[AGENTS.md](../../AGENTS.md#account-service-environment-settings). Production is `zopb-billing`.
+Test is `zopb-billing-test`, which the preview environment also uses.
 
 1. Get a decision from the developer. Read `BILLING_D1_MODE` and the state in
    [billing-d1.md](../architecture/billing-d1.md). In `compare` or `shadow` mode, the main D1 is the
@@ -182,27 +182,27 @@ Test is `openbot-billing-test`, which the preview environment also uses.
 2. Record the current bookmark. This is your undo point.
 
    ```sh
-   wrangler d1 time-travel info openbot-billing --json
+   wrangler d1 time-travel info zopb-billing --json
    ```
 
-   For the test database, use `openbot-billing-test`. Wrangler finds it by name, without `--env test`
+   For the test database, use `zopb-billing-test`. Wrangler finds it by name, without `--env test`
    (wrangler 4.152.0).
 
 3. Find the target. Use a bookmark that you recorded before the problem when you have one. Else use
-   `wrangler d1 time-travel info openbot-billing --timestamp=<ISO time> --json`. Risk: none. Read
+   `wrangler d1 time-travel info zopb-billing --timestamp=<ISO time> --json`. Risk: none. Read
    [Limits](#limits) first: the time index trails writes, and it does not show a restore until the
    next write.
 4. Restore. Risk: high. The restore cancels queries in progress and deletes all writes after the
    target. Wrangler does not ask for a confirmation when no terminal is attached.
 
    ```sh
-   wrangler d1 time-travel restore openbot-billing --bookmark=<target> --json
+   wrangler d1 time-travel restore zopb-billing --bookmark=<target> --json
    ```
 
    Keep `previous_bookmark` from the result.
 5. Check the result with `bun run api:billing-d1:check` from the repository root, through the
    Dotenvx command (`--env test` for the test database). It compares the main D1 and the billing D1
-   and writes `.openbot-build/billing-d1-check/report.json`. Also count the rows that you expect.
+   and writes `.zopb-build/billing-d1-check/report.json`. Also count the rows that you expect.
    On the test databases, the check fails with `same: false` also before a restore:
    `BILLING_D1_MODE` is `off` on the test Worker, and the test billing D1 has 3749 load-test rows in
    `credit_ledger` and `credit_grants` that the test main D1 does not have. On test, compare the row
@@ -215,10 +215,10 @@ Test is `openbot-billing-test`, which the preview environment also uses.
 drill on the test stack. Run it from the repository root through the Dotenvx command in
 [AGENTS.md](../../AGENTS.md#account-service-environment-settings). It takes about 13 minutes.
 
-1. It refuses to run unless `openbot-auth-api-test` binds `openbot-auth-test` and
-   `openbot-billing-test`, `TRUTH_OBJECT_RESTORE` is `on`, `BILLING_D1_MODE` is `off`, and no
+1. It refuses to run unless `zopb-auth-api-test` binds `zopb-auth-test` and
+   `zopb-billing-test`, `TRUTH_OBJECT_RESTORE` is `on`, `BILLING_D1_MODE` is `off`, and no
    `SITE_OPERATIONS_ADMIN_TOKEN` is set (another drill can be running).
-2. It adds a drill user, a session, a host and an owner membership to `openbot-auth-test`, sets a
+2. It adds a drill user, a session, a host and an owner membership to `zopb-auth-test`, sets a
    random `SITE_OPERATIONS_ADMIN_TOKEN`, and sets `HOST_STATE_MODE` to `write`.
 3. For one AccountLive and one HostState: it inspects S0, writes S1, and makes sure that `inspect`
    and `restore` with a time 29 days ago return `400 invalid_time` and do not change the object. Then
@@ -229,12 +229,12 @@ drill on the test stack. Run it from the repository root through the Dotenvx com
    uses a time in the stable time of S2 (its middle, its end or 1 s ago) that the time index gives as
    the S2 bookmark. The report shows each later bookmark move
    (`movesAfterFirstChange`) and the tables that changed.
-4. For `openbot-billing-test`: it records B0, makes a drill table with step 1 (B1), writes step 2,
+4. For `zopb-billing-test`: it records B0, makes a drill table with step 1 (B1), writes step 2,
    restores by time to B1, restores the `previous_bookmark`, and restores B0. It restores B0 only
    when no other write came after the drill; else it drops the drill table.
 5. It removes the drill user, the drill table and the token, and sets `HOST_STATE_MODE` back.
 
-It writes each step, its result and its time to `.openbot-build/truth-restore-drill/report.json`. The
+It writes each step, its result and its time to `.zopb-build/truth-restore-drill/report.json`. The
 AccountLive and HostState objects of the drill user and host stay, with only drill data. Do not run it
 while a load test or another script changes the test Worker settings.
 
@@ -263,8 +263,8 @@ writes: inspect again until the bookmark stays the same before you record a stat
 
 ## Drill record
 
-The first drill ran on 2026-12-05 on the test stack only: Worker `openbot-auth-api-test`, objects Worker
-`openbot-auth-api-test-objects`, D1 `openbot-auth-test` and `openbot-billing-test`. It did not touch
+The first drill ran on 2026-12-05 on the test stack only: Worker `zopb-auth-api-test`, objects Worker
+`zopb-auth-api-test-objects`, D1 `zopb-auth-test` and `zopb-billing-test`. It did not touch
 production. All times are UTC.
 
 Setup:
@@ -310,7 +310,7 @@ call only clears the HostState copy.
 The times 12:02:50 to 12:03:30 returned the H0 bookmark, but write 1 was at 12:02:45. The time
 12:04:00 returned the H2 bookmark.
 
-### Billing D1, `openbot-billing-test`
+### Billing D1, `zopb-billing-test`
 
 Baseline: `credit_ledger` 3749 rows, `credit_grants` 3749 rows, `d1_migrations` 4
 rows.
@@ -351,7 +351,7 @@ restore times are the times of the route call or the D1 API call.
 | --- | --- | --- | --- | --- |
 | AccountLive, drill user | Table counts and SHA-256 digest of S1, S2, S3 after `PATCH /v1/me/profile` | By time to S2, by bookmark to S1, undo to S3 | 0.7 to 2.0 s | Pass |
 | HostState, drill host | Table counts and digest of S1, S2, S3 after `DELETE /v2/remote/hosts/<id>/logo` | By time to S2, by bookmark to S1, undo to S3 | 0.7 to 1.2 s | Pass |
-| Billing D1, `openbot-billing-test` | Drill table rows, and the counts of `credit_ledger` (3749), `credit_grants` (3749) and `d1_migrations` (4) | By time to B1, `previous_bookmark`, back to B0 | 2.5 to 2.8 s (API), 3.1 to 3.4 s (wrangler) | Pass |
+| Billing D1, `zopb-billing-test` | Drill table rows, and the counts of `credit_ledger` (3749), `credit_grants` (3749) and `d1_migrations` (4) | By time to B1, `previous_bookmark`, back to B0 | 2.5 to 2.8 s (API), 3.1 to 3.4 s (wrangler) | Pass |
 
 Findings:
 
@@ -359,7 +359,7 @@ Findings:
   before 15:16:05. Its writes were at 15:15:08 and 15:15:37.
 - The time index caught up with the last write after 38 s (AccountLive), 52 s (HostState) and 52 s
   (billing D1). The poll step was 5 s.
-- `wrangler d1 time-travel info openbot-billing-test --timestamp` gave `00000009-00000002-…` for
+- `wrangler d1 time-travel info zopb-billing-test --timestamp` gave `00000009-00000002-…` for
   12:10 to 15:20:30. A test restore to it showed the drill table with step 1 from 12:04:42, which the
   restore to B0 at 12:05:33 had removed. Directly after a restore, the bookmark for the current time
   was also of the earlier lineage.

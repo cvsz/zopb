@@ -1,10 +1,10 @@
-import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+import { type DynamicRecord, isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
 import type { InboundAction, InboundFile, InboundMessage } from "../messaging-types";
 
 export const SLACK_ACTION_IDS = {
-  accept: "openbot_accept",
-  decline: "openbot_decline",
-  stop: "openbot_stop",
+  accept: "zopb_accept",
+  decline: "zopb_decline",
+  stop: "zopb_stop",
 } as const;
 
 export function slackInboundMessage(payload: unknown, workspaceId: string, botUserId: string): InboundMessage | null {

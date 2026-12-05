@@ -5,8 +5,8 @@ import {
   type ChatVisualAppearance,
   chatVisualAppTheme,
   chatVisualFrameUrl,
-} from "@openbot/contracts/chat-visual";
-import { redactText } from "@openbot/logging";
+} from "@zopb/contracts/chat-visual";
+import { redactText } from "@zopb/logging";
 import { Effect, Semaphore } from "effect";
 import { BrowserWindow, session as electronSession, type NativeImage, type Session } from "electron";
 import {
@@ -18,7 +18,7 @@ import {
 import { chatVisualResponse, STATIC_PREVIEW_POLICY } from "./chat-visual-protocol";
 import { usesX11Windows } from "./linux-wayland-output";
 
-const PREVIEW_PARTITION = "openbot-visual-preview";
+const PREVIEW_PARTITION = "zopb-visual-preview";
 const PREVIEW_HOST = "preview";
 const PREVIEW_TIMEOUT = "20 seconds";
 const INITIAL_HEIGHT = 600;
@@ -64,7 +64,7 @@ export class ChatVisualPreviewer implements ChatVisualPreviewHost {
   #previewSession(): Session {
     if (this.#session) return this.#session;
     const session = electronSession.fromPartition(PREVIEW_PARTITION);
-    session.protocol.handle("openbot-visual", (request) => {
+    session.protocol.handle("zopb-visual", (request) => {
       const url = new URL(request.url);
       const page = url.hostname === PREVIEW_HOST ? this.#pages.get(url.pathname.slice(1)) : undefined;
       if (!page) return new Response("Not found", { status: 404 });
@@ -118,7 +118,7 @@ export class ChatVisualPreviewer implements ChatVisualPreviewHost {
             });
             return { token, window };
           },
-          catch: () => previewFailure("OpenBot could not open a window to draw the page."),
+          catch: () => previewFailure("Zopb could not open a window to draw the page."),
         }),
         ({ token, window }) => this.#draw(window, token, request),
         ({ token, window }) =>
@@ -147,7 +147,7 @@ export class ChatVisualPreviewer implements ChatVisualPreviewHost {
     contents.on("will-navigate", (event) => event.preventDefault());
     contents.on("will-redirect", (event) => event.preventDefault());
     const theme = chatVisualAppTheme(request.appearance);
-    const pageUrl = `openbot-visual://${PREVIEW_HOST}/${token}`;
+    const pageUrl = `zopb-visual://${PREVIEW_HOST}/${token}`;
     const load = (url: string) =>
       Effect.gen(function* () {
         yield* Effect.tryPromise({
@@ -180,7 +180,7 @@ export class ChatVisualPreviewer implements ChatVisualPreviewHost {
       }
       const image = yield* Effect.tryPromise({
         try: () => contents.capturePage(),
-        catch: () => previewFailure("OpenBot could not capture the page."),
+        catch: () => previewFailure("Zopb could not capture the page."),
       });
       const imageUrl = yield* Effect.try({
         try: () => boundedPng(image),

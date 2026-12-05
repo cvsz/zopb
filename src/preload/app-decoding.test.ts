@@ -10,7 +10,7 @@ import type {
   NotificationOpenedEvent,
   UpdateStatus,
   WorkflowNotificationOpenedEvent,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import { describe, expect, it } from "vitest";
 import {
   decodeAccountSessions,
@@ -158,13 +158,13 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
   [
     "app info",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "darwin", variant: "dev" } satisfies AppInfo,
+    { name: "Zopb", version: "1.0.0", platform: "darwin", variant: "dev" } satisfies AppInfo,
   ],
   [
     "app info with an install ID",
     decodeAppInfo,
     {
-      name: "OpenBot",
+      name: "Zopb",
       version: "1.0.0",
       platform: "darwin",
       variant: "production",
@@ -175,7 +175,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     "app info drawn on the CPU",
     decodeAppInfo,
     {
-      name: "OpenBot",
+      name: "Zopb",
       version: "1.0.0",
       platform: "linux",
       variant: "production",
@@ -186,7 +186,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     "app info on a Mac set to a 24-hour clock",
     decodeAppInfo,
     {
-      name: "OpenBot",
+      name: "Zopb",
       version: "1.0.0",
       platform: "darwin",
       variant: "production",
@@ -197,7 +197,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     "app info on an X11 desktop with no compositor",
     decodeAppInfo,
     {
-      name: "OpenBot",
+      name: "Zopb",
       version: "1.0.0",
       platform: "linux",
       variant: "production",
@@ -208,7 +208,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     "app info on a server with no Dynamic Island",
     decodeAppInfo,
     {
-      name: "OpenBot",
+      name: "Zopb",
       version: "1.0.0",
       platform: "linux",
       variant: "production",
@@ -342,7 +342,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     decodeCentralAuthState,
     { status: "error", issue: { code: "offline", message: "No network." } } satisfies CentralAuthState,
   ],
-  ["Mobile Connect ticket", decodeMobileConnectTicket, { qrData: "openbot://mobile-connect", expiresAt: 1 }],
+  ["Mobile Connect ticket", decodeMobileConnectTicket, { qrData: "zopb://mobile-connect", expiresAt: 1 }],
   [
     "connected devices",
     decodeMobileConnectedDevices,
@@ -447,27 +447,27 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
   [
     "app info with an install ID that is not text",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "darwin", variant: "production", analyticsInstallId: 1 },
+    { name: "Zopb", version: "1.0.0", platform: "darwin", variant: "production", analyticsInstallId: 1 },
   ],
   [
     "app info with a software rendering flag that is not a boolean",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "linux", variant: "production", softwareRendering: "yes" },
+    { name: "Zopb", version: "1.0.0", platform: "linux", variant: "production", softwareRendering: "yes" },
   ],
   [
     "app info with an unknown hour cycle",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "darwin", variant: "production", hourCycle: "h24" },
+    { name: "Zopb", version: "1.0.0", platform: "darwin", variant: "production", hourCycle: "h24" },
   ],
   [
     "app info with an unknown agent dock screen support",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "linux", variant: "production", aboveAppsSupport: "no-composer" },
+    { name: "Zopb", version: "1.0.0", platform: "linux", variant: "production", aboveAppsSupport: "no-composer" },
   ],
   [
     "app info with a Dynamic Island availability that is not a boolean",
     decodeAppInfo,
-    { name: "OpenBot", version: "1.0.0", platform: "linux", variant: "production", dynamicIslandUnavailable: "yes" },
+    { name: "Zopb", version: "1.0.0", platform: "linux", variant: "production", dynamicIslandUnavailable: "yes" },
   ],
   ["a voice server with its key", decodeVoiceServerSettings, { ...voiceServer, apiKey: "sk-secret" }],
   [
@@ -489,7 +489,7 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
   [
     "app info on an unknown platform",
     decodeAppInfo,
-    { name: "OpenBot", version: "1", platform: "aix", variant: "dev" },
+    { name: "Zopb", version: "1", platform: "aix", variant: "dev" },
   ],
   [
     "setup state with an unknown provider",
@@ -673,7 +673,7 @@ const AGENT_ID = "0f8fad5b-d9cb-469f-a165-70867728950e";
 describe("pending Marketplace listing", () => {
   it.each([
     ["an agent", { kind: "agent", id: AGENT_ID }],
-    ["a curated agent", { kind: "agent", id: "openbot-curated-agent-copy-editor" }],
+    ["a curated agent", { kind: "agent", id: "zopb-curated-agent-copy-editor" }],
     ["a skill", { kind: "skill", id: "release-notes" }],
   ])("keeps %s", (_name, value) => {
     expect(decodePendingMarketplaceListing(value)).toEqual(value);

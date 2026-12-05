@@ -1,7 +1,7 @@
 ORG=nightly-labs
-LABEL=openbot-ci
+LABEL=zopb-ci
 EXTRA_LABELS=
-RUNNER_PREFIX=openbot-ci-1
+RUNNER_PREFIX=zopb-ci-1
 RUNNER_GROUP_ID=1
 SLOTS=16
 BIG_SLOTS=4
@@ -19,5 +19,5 @@ APT_SECURITY_MIRROR=http://mirror.hetzner.com/ubuntu/security
 PREBOOT=0
 APP_ID=
 APP_INSTALLATION_ID=
-STATE=/var/lib/openbot-ci
+STATE=/var/lib/zopb-ci
 JOB_TIMEOUT=7h

@@ -15,7 +15,7 @@ const PROBE_WORKER = join(APP, "scripts", "account-live-worker.ts");
 const CLIENT_PROBE = join(ROOT, "scripts", "account-live-client-probe.ts");
 const MIGRATIONS = join(APP, "migrations");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
-const OUT = join(ROOT, ".openbot-build", "account-live");
+const OUT = join(ROOT, ".zopb-build", "account-live");
 const FAR_FUTURE = 4_102_444_800_000;
 const MESSAGE_LIMIT_MS = 10_000;
 const SOCKETS_PER_USER = 32;
@@ -122,7 +122,7 @@ async function startProbe(): Promise<Unstable_DevWorker> {
         { type: "Data", globs: ["**/*.webp"], fallthrough: true },
       ],
       d1_databases: [
-        { binding: "DB", database_name: "openbot-auth", database_id: "account-live-e2e", migrations_dir: MIGRATIONS },
+        { binding: "DB", database_name: "zopb-auth", database_id: "account-live-e2e", migrations_dir: MIGRATIONS },
       ],
       durable_objects: {
         bindings: [
@@ -166,10 +166,10 @@ async function startProbe(): Promise<Unstable_DevWorker> {
   );
   const env = { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" };
   const wrangler = (args: string[]) => run(WRANGLER, args, { cwd: work, env, maxBuffer: 64 * 1024 * 1024 });
-  await wrangler(["d1", "migrations", "apply", "openbot-auth", "--local", "--persist-to", state, "-c", config]);
+  await wrangler(["d1", "migrations", "apply", "zopb-auth", "--local", "--persist-to", state, "-c", config]);
   const seed = join(work, "seed.sql");
   await writeFile(seed, seedSql());
-  await wrangler(["d1", "execute", "openbot-auth", "--local", "--persist-to", state, "-c", config, "--file", seed]);
+  await wrangler(["d1", "execute", "zopb-auth", "--local", "--persist-to", state, "-c", config, "--file", seed]);
   return unstable_dev(PROBE_WORKER, {
     config,
     persistTo: state,
@@ -290,7 +290,7 @@ const liveUrl = `ws://${worker.address}:${worker.port}/v1/live`;
 const browserUrl = `ws://${worker.address}:${worker.port}/api/browser/live`;
 const browserHeaders = (userId: string, from = origin) => ({
   Origin: from,
-  Cookie: `__Host-openbot-web=${sessionToken(userId)}`,
+  Cookie: `__Host-zopb-web=${sessionToken(userId)}`,
 });
 
 async function probe(request: ProbeRequest): Promise<ProbeResult> {
@@ -552,7 +552,7 @@ try {
   const issued = await requestTicket(bobTickets, "session-bob");
   const issuedReply = issued.reply;
   if (typeof issuedReply === "object" && issuedReply.type === "ticket" && typeof issuedReply.ticket === "string") {
-    const verified = await jwtVerify(issuedReply.ticket, ticketKey, { audience: "openbot-remote" });
+    const verified = await jwtVerify(issuedReply.ticket, ticketKey, { audience: "zopb-remote" });
     check(
       "member gets a signed ticket for their session",
       issuedReply.id === issued.id &&
@@ -586,7 +586,7 @@ try {
 
   const spoofed = await open(liveUrl, {
     ...bearer("erin"),
-    "x-openbot-live-account": JSON.stringify({ authSessionHash: tokenHash(sessionToken("bob")) }),
+    "x-zopb-live-account": JSON.stringify({ authSessionHash: tokenHash(sessionToken("bob")) }),
   });
   await spoofed.next();
   const spoofedTicket = await requestTicket(spoofed, "session-bob");

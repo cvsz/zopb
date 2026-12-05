@@ -1,6 +1,6 @@
-import { Button, Checkbox, toast } from "@openbot/ui";
-import { AgentAvatar } from "@openbot/ui/features/agents/AgentAvatar";
-import { useText } from "@openbot/ui/text";
+import { Button, Checkbox, toast } from "@zopb/ui";
+import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
+import { useText } from "@zopb/ui/text";
 import { createSignal, createUniqueId, For, Match, onCleanup, Show, Switch } from "solid-js";
 import type { OnboardingAvatarVariant } from "./onboarding-avatars";
 

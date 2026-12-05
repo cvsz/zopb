@@ -7,8 +7,8 @@ import {
   encodeHostLiveActivityResult,
   encodeHostLiveState,
   hostLivePath,
-} from "@openbot/contracts/account-live";
-import type { LiveActivityRelayPush } from "@openbot/contracts/live-activity-relay";
+} from "@zopb/contracts/account-live";
+import type { LiveActivityRelayPush } from "@zopb/contracts/live-activity-relay";
 import type { ServerWebSocket } from "bun";
 import { Effect, ManagedRuntime } from "effect";
 import {
@@ -20,7 +20,7 @@ import {
 } from "../src/main/host-live-connection";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build", "host-live-client");
+const OUT = join(ROOT, ".zopb-build", "host-live-client");
 const HOST_ID = "host-live-client-e2e";
 const FIRST_CREDENTIAL = "host-live-client-first-credential-0123456789";
 const SECOND_CREDENTIAL = "host-live-client-second-credential-0123456789";

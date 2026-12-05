@@ -12,8 +12,8 @@ import {
   AUTH_EVENT_STORE_HEADER,
   AUTH_EVENT_STORE_VERSION,
   AUTH_EVENT_STORED_HEADER,
-} from "@openbot/contracts/signal-protocol/auth-events";
-import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@openbot/contracts/signal-protocol/ticket";
+} from "@zopb/contracts/signal-protocol/auth-events";
+import { REMOTE_TICKET_AUDIENCE, REMOTE_TICKET_PROTOCOL_VERSION } from "@zopb/contracts/signal-protocol/ticket";
 import { Effect, Exit } from "effect";
 import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import { D1AuthRepository } from "../src/server/d1-auth-repository";
@@ -30,7 +30,7 @@ import { sqliteD1 } from "./sqlite-d1";
 const execFileAsync = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "auth-event-push");
+const OUT = join(ROOT, ".zopb-build", "auth-event-push");
 const MIGRATIONS = join(APP, "migrations");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const FAR_FUTURE = 4_102_444_800_000;
@@ -43,7 +43,7 @@ const AUTH_WEBHOOK_SECRET = randomBytes(32).toString("base64url");
 const SESSION_SECRET = randomBytes(32).toString("base64url");
 const TURN_SECRET = randomBytes(32).toString("base64url");
 const HANDOFF_TOKEN = randomBytes(32).toString("base64url");
-const STATE_DIR = mkdtempSync(join(tmpdir(), "openbot-auth-event-push-"));
+const STATE_DIR = mkdtempSync(join(tmpdir(), "zopb-auth-event-push-"));
 const SNAPSHOT_FILE = join(STATE_DIR, "signal-state.json");
 const JOURNAL_DIR = join(STATE_DIR, "auth-events");
 
@@ -226,11 +226,11 @@ async function fakeTarget(name: string, up: boolean, stores = false): Promise<Fa
     up,
     server: createServer(async (request, response) => {
       const body = await readBody(request);
-      const timestamp = String(request.headers["openbot-timestamp"] ?? "");
+      const timestamp = String(request.headers["zopb-timestamp"] ?? "");
       target.received.push({
         body,
         askedToStore: request.headers[AUTH_EVENT_STORE_HEADER.toLowerCase()] === AUTH_EVENT_STORE_VERSION,
-        signed: request.headers["openbot-signature"] === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
+        signed: request.headers["zopb-signature"] === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`),
       });
       if (!target.up) return response.writeHead(503).end();
       response.writeHead(204, stores ? { [AUTH_EVENT_STORED_HEADER]: AUTH_EVENT_STORE_VERSION } : {}).end();
@@ -247,12 +247,12 @@ const controlPlaneCalls = { resumeChecks: 0, authEventPages: 0 };
 async function startControlPlane(port: number) {
   const server = createServer(async (request, response) => {
     const body = await readBody(request);
-    const timestamp = String(request.headers["openbot-timestamp"] ?? "");
+    const timestamp = String(request.headers["zopb-timestamp"] ?? "");
     const answer = (status: number, value?: unknown) => {
       response.writeHead(status, { "Content-Type": "application/json" });
       response.end(value === undefined ? "" : JSON.stringify(value));
     };
-    if (request.headers["openbot-signature"] !== hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`)) return answer(401);
+    if (request.headers["zopb-signature"] !== hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`)) return answer(401);
     const payload = body ? JSON.parse(body) : {};
     if (request.url === "/v2/remote/resume/validate") {
       controlPlaneCalls.resumeChecks += 1;
@@ -424,7 +424,7 @@ function resealWithout(sessionId: string) {
   const text = JSON.stringify(payload);
   writeFileSync(
     SNAPSHOT_FILE,
-    JSON.stringify({ payload: text, signature: hmac(SESSION_SECRET, `openbot-signal-state-v1.${text}`) }),
+    JSON.stringify({ payload: text, signature: hmac(SESSION_SECRET, `zopb-signal-state-v1.${text}`) }),
   );
   return text.includes(sessionId) && !JSON.stringify(payload.refusals).includes(sessionId);
 }
@@ -855,7 +855,7 @@ async function startObjectProbe(webhookUrls: readonly string[], authSessionHash:
       d1_databases: [
         {
           binding: "DB",
-          database_name: "openbot-auth",
+          database_name: "zopb-auth",
           database_id: "auth-event-push-object",
           migrations_dir: MIGRATIONS,
         },
@@ -885,10 +885,10 @@ async function startObjectProbe(webhookUrls: readonly string[], authSessionHash:
   );
   const env = { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" };
   const wrangler = (args: string[]) => execFileAsync(WRANGLER, args, { cwd: work, env, maxBuffer: 64 * 1024 * 1024 });
-  await wrangler(["d1", "migrations", "apply", "openbot-auth", "--local", "--persist-to", state, "-c", config]);
+  await wrangler(["d1", "migrations", "apply", "zopb-auth", "--local", "--persist-to", state, "-c", config]);
   const seed = join(work, "seed.sql");
   await writeFile(seed, objectSeedSql(authSessionHash));
-  await wrangler(["d1", "execute", "openbot-auth", "--local", "--persist-to", state, "-c", config, "--file", seed]);
+  await wrangler(["d1", "execute", "zopb-auth", "--local", "--persist-to", state, "-c", config, "--file", seed]);
   const child = spawn("node", [join(APP, "scripts", "auth-event-push-object-host.ts"), config, state], {
     cwd: work,
     env,

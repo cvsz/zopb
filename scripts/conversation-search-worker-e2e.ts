@@ -4,13 +4,13 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import type { ConversationMessage, ConversationSearchPage } from "@openbot/contracts/ipc";
-import { sourceText } from "@openbot/i18n/source";
+import type { ConversationMessage, ConversationSearchPage } from "@zopb/contracts/ipc";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect, Exit } from "effect";
 import { build } from "esbuild";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = join(ROOT, ".openbot-build/conversation-search-worker-e2e");
+const OUT = join(ROOT, ".zopb-build/conversation-search-worker-e2e");
 const AGENTS = 8;
 const MAIN_MESSAGES = 10_000;
 const TASK_MESSAGES = 600;
@@ -26,14 +26,14 @@ const WORDS = ["kalo", "miren", "tusa", "vebor", "lanit", "quorra", "sefi", "dal
 const { AgentStore } = await import("../src/backend/agent-store");
 const { AgentThreadStore } = await import("../src/backend/agent-threads/agent-thread-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 const { createConversationSearch, mainThreadConversationSearch } = await import("../src/backend/conversation-search");
 const { runMessageSearch, SEARCH_LIVE_FUNCTION } = await import("../src/backend/database/conversation-message-search");
 const { registerTextFunctions } = await import("../src/backend/database/text-functions");
 type Search = Awaited<ReturnType<typeof runCreate>>;
 type Input = Parameters<Search["messages"]>[0];
 type SearchOptions = Parameters<typeof createConversationSearch>[0];
-type MessageSearchPlan = NonNullable<ReturnType<InstanceType<typeof OpenBotDatabase>["prepareMessageSearch"]>>;
+type MessageSearchPlan = NonNullable<ReturnType<InstanceType<typeof ZopbDatabase>["prepareMessageSearch"]>>;
 
 interface LagRun {
   name: string;
@@ -78,7 +78,7 @@ function sentence(next: () => number): string {
 }
 
 function writeMessages(
-  database: InstanceType<typeof OpenBotDatabase>,
+  database: InstanceType<typeof ZopbDatabase>,
   agentId: string,
   threadId: string,
   prefix: string,
@@ -211,13 +211,13 @@ function check(name: string): void {
 
 mkdirSync(OUT, { recursive: true });
 const workerPath = await buildWorker();
-const dir = await mkdtemp(join(tmpdir(), "openbot-search-worker-"));
+const dir = await mkdtemp(join(tmpdir(), "zopb-search-worker-"));
 try {
   const userData = join(dir, "u");
   const home = join(dir, "h");
   mkdirSync(userData, { recursive: true });
   mkdirSync(home, { recursive: true });
-  const database = new OpenBotDatabase(userData);
+  const database = new ZopbDatabase(userData);
   const store = new AgentStore(userData, home, database, undefined, undefined, () => 500);
   await runCauseEffect(store.initialize());
   const threads = new AgentThreadStore(database);
@@ -282,7 +282,7 @@ try {
   );
   check("worker pages, cursors and filters equal the main-thread pages");
 
-  const planInputs: Parameters<InstanceType<typeof OpenBotDatabase>["prepareMessageSearch"]>[] = [
+  const planInputs: Parameters<InstanceType<typeof ZopbDatabase>["prepareMessageSearch"]>[] = [
     ["quorra"],
     ["ex"],
     ["kalo miren", agentIds[1]],

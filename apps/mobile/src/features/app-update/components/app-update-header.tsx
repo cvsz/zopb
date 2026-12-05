@@ -283,7 +283,7 @@ export function AppUpdateBlock({
             type="h4"
             align="center"
             accessibilityRole="header"
-            className="tracking-openbot-tight"
+            className="tracking-zopb-tight"
             style={{ color: colors.eye }}
           >
             {t("mobile.app.update.title", { version: update.version })}

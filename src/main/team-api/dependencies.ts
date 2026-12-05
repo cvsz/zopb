@@ -26,11 +26,11 @@ import type {
   UpdateHostIdentityInput,
   VoiceLiveEvent,
   VoiceTranscriptionResult,
-} from "@openbot/contracts/ipc";
-import type { TeamClientUseKind } from "@openbot/contracts/team-protocol/client-kind-v1";
-import type { WatchRelaySetup } from "@openbot/contracts/team-protocol/watch-relay-v1";
-import type { WorkflowSpotEvent } from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import type { Logger } from "@openbot/logging";
+} from "@zopb/contracts/ipc";
+import type { TeamClientUseKind } from "@zopb/contracts/team-protocol/client-kind-v1";
+import type { WatchRelaySetup } from "@zopb/contracts/team-protocol/watch-relay-v1";
+import type { WorkflowSpotEvent } from "@zopb/contracts/team-protocol/workflow-presence-v1";
+import type { Logger } from "@zopb/logging";
 import type { Effect } from "effect";
 import type { AgentService } from "../../backend/agent-service";
 import type { BrowserHost } from "../../backend/browser-host";

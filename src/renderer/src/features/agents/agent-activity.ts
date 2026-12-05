@@ -1,7 +1,7 @@
-import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@openbot/contracts/team-protocol/agent-notification-levels-v1";
-import { computeAgentAvatarMoods } from "@openbot/ui/features/agents/agent-avatar-mood";
-import { computeSidebarAgentStates } from "@openbot/ui/features/sidebar/sidebar-agent-states";
-import type { SidebarAgentState } from "@openbot/ui/features/sidebar/sidebar-types";
+import { AGENT_NOTIFICATION_LEVELS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-notification-levels-v1";
+import { computeAgentAvatarMoods } from "@zopb/ui/features/agents/agent-avatar-mood";
+import { computeSidebarAgentStates } from "@zopb/ui/features/sidebar/sidebar-agent-states";
+import type { SidebarAgentState } from "@zopb/ui/features/sidebar/sidebar-types";
 import { createMemo } from "solid-js";
 import { useTurns } from "../../turns";
 import { useAgentTasks } from "../agent-tasks/agent-tasks-context";

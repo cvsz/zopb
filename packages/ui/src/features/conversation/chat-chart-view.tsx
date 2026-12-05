@@ -1,5 +1,5 @@
-import { type ChatChartSpec, isChatChartLanguage } from "@openbot/contracts/chat-chart";
-import { type ChatPreviewKind, chatPreviewKind } from "@openbot/contracts/chat-preview";
+import { type ChatChartSpec, isChatChartLanguage } from "@zopb/contracts/chat-chart";
+import { type ChatPreviewKind, chatPreviewKind } from "@zopb/contracts/chat-preview";
 import type { JSX } from "@solidjs/web";
 import { createContext, type ParentProps, useContext } from "solid-js";
 

@@ -5,7 +5,7 @@ import {
   type EmailTemplateDesign,
   type EmailTemplateStyle,
   isEmailTemplateStyle,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 
 export interface EmailDesignPicture {
   src: string;
@@ -83,7 +83,7 @@ const HEADING_TEXT = "#211e25";
 const LINK_PATTERN =
   /https?:\/\/[^\s<>"']*[^\s<>"'.,;:!?)\]]|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/gu;
 const LINK_STYLE = "color:inherit;text-decoration:underline;";
-const MARKER_NAME = "openbot-email-design";
+const MARKER_NAME = "zopb-email-design";
 const MARKER_PATTERN = new RegExp(`<meta name="${MARKER_NAME}" content="([^"]*)">`, "u");
 
 export function renderEmailDesign(input: EmailDesignInput): RenderedEmailDesign {

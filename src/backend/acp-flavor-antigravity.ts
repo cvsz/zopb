@@ -2,9 +2,9 @@ import { closeSync, openSync, readdirSync, readFileSync, readSync, statSync } fr
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { RequestError } from "@agentclientprotocol/sdk";
-import type { DynamicRecord } from "@openbot/contracts/runtime-values";
-import { type SourceMessages, sourceText } from "@openbot/i18n/source";
-import type { CauseCode } from "@openbot/telemetry";
+import type { DynamicRecord } from "@zopb/contracts/runtime-values";
+import { type SourceMessages, sourceText } from "@zopb/i18n/source";
+import type { CauseCode } from "@zopb/telemetry";
 import { type AcpFlavor, shownFailureDetail } from "./acp-flavor";
 import {
   GEMINI_INVALID_ARGUMENT,

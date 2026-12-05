@@ -1,5 +1,5 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
-import type { BillingPlanId } from "@openbot/contracts/billing";
+import type { BillingPlanId } from "@zopb/contracts/billing";
 import { z } from "zod";
 
 const CONTABO_API = "https://api.contabo.com/v1";
@@ -165,7 +165,7 @@ export class ContaboApi {
     );
     const ids: number[] = [];
     for (const line of keyLines.filter((item) => item.length <= CONTABO_SECRET_VALUE_MAX)) {
-      const name = `openbot-operator-${createHash("sha256")
+      const name = `zopb-operator-${createHash("sha256")
         .update(line.split(/\s+/u)[1] ?? "")
         .digest("hex")
         .slice(0, 16)}`;

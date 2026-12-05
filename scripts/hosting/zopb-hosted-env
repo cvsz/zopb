@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+
+[[ ${ZOPB_HOSTED_HOST_ID:-} =~ ^[0-9a-fA-F-]{36}$ ]] || { echo "ZOPB_HOSTED_HOST_ID is missing." >&2; exit 1; }
+[ -n "${ZOPB_HOSTED_CLAIM:-}" ] || { echo "ZOPB_HOSTED_CLAIM is missing." >&2; exit 1; }
+[[ $ZOPB_HOSTED_CLAIM =~ ^[A-Za-z0-9_-]+$ ]] || { echo "ZOPB_HOSTED_CLAIM is not valid." >&2; exit 1; }
+
+directory="$HOME/.config/zopb-hosted"
+mkdir -p "$directory"
+chmod 0700 "$directory"
+temporary=$(mktemp "$directory/env.XXXXXX")
+printf 'ZOPB_HOSTED_HOST_ID=%s\nZOPB_HOSTED_CLAIM=%s\n' "$ZOPB_HOSTED_HOST_ID" "$ZOPB_HOSTED_CLAIM" >"$temporary"
+mv -f "$temporary" "$directory/env"

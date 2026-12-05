@@ -14,13 +14,13 @@ export const messages = {
   "status.provider.modelRetryOutOfMemory":
     "לשרת המודל נגמר הזיכרון עבור השיחה הזו. {provider} מנסה שוב: ניסיון {attempt}. שיחה חדשה צריכה פחות זיכרון.",
   "status.provider.endpointRetryNotFound":
-    "OpenBot לא מוצא את {host}, הכתובת של ״{provider}״. מנסה שוב: ניסיון {attempt}.",
+    "Zopb לא מוצא את {host}, הכתובת של ״{provider}״. מנסה שוב: ניסיון {attempt}.",
   "status.provider.endpointRetryRefused":
-    "״{provider}״ בכתובת {host} לא מקבל את החיבור. OpenBot מנסה שוב: ניסיון {attempt}.",
+    "״{provider}״ בכתובת {host} לא מקבל את החיבור. Zopb מנסה שוב: ניסיון {attempt}.",
   "status.provider.endpointRetryCertificate":
-    "אישור האבטחה של ״{provider}״ בכתובת {host} אינו מהימן. OpenBot מנסה שוב: ניסיון {attempt}.",
+    "אישור האבטחה של ״{provider}״ בכתובת {host} אינו מהימן. Zopb מנסה שוב: ניסיון {attempt}.",
   "status.provider.endpointRetryUnreachable":
-    "OpenBot לא מצליח להתחבר אל ״{provider}״ בכתובת {host}. מנסה שוב: ניסיון {attempt}.",
+    "Zopb לא מצליח להתחבר אל ״{provider}״ בכתובת {host}. מנסה שוב: ניסיון {attempt}.",
   "status.provider.modelRetryRecovered": "ספק המודל עונה שוב.",
   "status.provider.modelAttemptRetried": "המודל נעצר לפני שסיים. {provider} ניסה שוב.",
   "status.provider.retryRecovered": "{provider} מקבל שוב תשובות מהשרת שלו.",
@@ -36,7 +36,7 @@ export const messages = {
   "status.provider.claudeFastModeUnavailable":
     "Claude ענה במהירות הרגילה. Claude Code לא הצליח להשתמש במצב המהיר בתור הזה.",
   "status.provider.claudeOwnApiKey":
-    "Claude Code מוגדר להשתמש במפתח API של Anthropic. Anthropic מחייבת כל בקשה מקרדיט ה-API של המפתח, ולא מתוכנית Claude שלך. כדי להשתמש בתוכנית שלך, הסר את המפתח מההגדרות של Claude Code או ממשתני הסביבה, ואז הפעל מחדש את OpenBot.",
+    "Claude Code מוגדר להשתמש במפתח API של Anthropic. Anthropic מחייבת כל בקשה מקרדיט ה-API של המפתח, ולא מתוכנית Claude שלך. כדי להשתמש בתוכנית שלך, הסר את המפתח מההגדרות של Claude Code או ממשתני הסביבה, ואז הפעל מחדש את Zopb.",
   "status.provider.accountRemovesAfterTurn":
-    "OpenBot מסיר את החשבון הזה כשהתורות הפעילים מסתיימים. אז הסוכנים שלו משתמשים בחשבונות אחרים.",
+    "Zopb מסיר את החשבון הזה כשהתורות הפעילים מסתיימים. אז הסוכנים שלו משתמשים בחשבונות אחרים.",
 } as const satisfies PartialTranslation<typeof source>;

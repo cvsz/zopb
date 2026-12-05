@@ -1,5 +1,5 @@
-import type { AgentApproval } from "@openbot/contracts/ipc";
-import { sourceTextValues } from "@openbot/i18n";
+import type { AgentApproval } from "@zopb/contracts/ipc";
+import { sourceTextValues } from "@zopb/i18n";
 
 export interface AppToolCall {
   app: string;

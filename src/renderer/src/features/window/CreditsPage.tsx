@@ -1,5 +1,5 @@
-import { BuyCreditsPage } from "@openbot/ui/features/credits/BuyCreditsPage";
-import { createCreditsStore } from "@openbot/ui/features/credits/credits-store";
+import { BuyCreditsPage } from "@zopb/ui/features/credits/BuyCreditsPage";
+import { createCreditsStore } from "@zopb/ui/features/credits/credits-store";
 import { createEffect, untrack } from "solid-js";
 import { appPort } from "../../app-port";
 import { useCreditModels } from "../credits/credits-context";

@@ -18,7 +18,7 @@ import {
   RotateCcw,
   SettingsSection,
   SwitchField,
-} from "@openbot/ui";
+} from "@zopb/ui";
 import { createSignal, Show } from "solid-js";
 import { useText } from "../../text";
 import { restartReasonKey } from "../updates/restart-reasons";

@@ -8,8 +8,8 @@ import {
   type SpeechVoice,
   speechVoiceGender,
   type VoiceGender,
-} from "@openbot/contracts/ipc";
-import type { AppTextKey } from "@openbot/i18n";
+} from "@zopb/contracts/ipc";
+import type { AppTextKey } from "@zopb/i18n";
 import {
   Button,
   Input,
@@ -28,7 +28,7 @@ import {
   SelectValue,
   SettingsSection,
   Shuffle,
-} from "@openbot/ui";
+} from "@zopb/ui";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { SettingsLinkGroup } from "../../components/SettingsPanel";
 import { useText } from "../../text";

@@ -6,8 +6,8 @@ import {
   type EmailInlinePicture,
   emailInlinePictureType,
   type TeamRealtimeEvent,
-} from "@openbot/contracts/ipc";
-import { EMAIL_DRAFTS_ROUTES } from "@openbot/contracts/team-protocol/email-drafts-v1";
+} from "@zopb/contracts/ipc";
+import { EMAIL_DRAFTS_ROUTES } from "@zopb/contracts/team-protocol/email-drafts-v1";
 import {
   EMAIL_ROUTES,
   EMAIL_SIGNATURE_CARD_ROUTES,
@@ -15,8 +15,8 @@ import {
   emailEvent,
   emailSyncEvent,
   emailTemplatesEvent,
-} from "@openbot/contracts/team-protocol/email-v1";
-import { decodeTeamProtocolV2Json } from "@openbot/contracts/team-protocol/v2";
+} from "@zopb/contracts/team-protocol/email-v1";
+import { decodeTeamProtocolV2Json } from "@zopb/contracts/team-protocol/v2";
 import {
   decodeRemoteEmailAccountResult,
   decodeRemoteEmailApplyResult,
@@ -36,9 +36,9 @@ import {
   decodeRemoteEmailTemplateLibrary,
   decodeRemoteEmailTemplateResult,
   decodeRemoteEmailThread,
-} from "@openbot/team-client/email-decoding";
-import type { TeamApiRequest } from "@openbot/team-client/team-api-requests";
-import { currentText } from "@openbot/ui/text";
+} from "@zopb/team-client/email-decoding";
+import type { TeamApiRequest } from "@zopb/team-client/team-api-requests";
+import { currentText } from "@zopb/ui/text";
 import { type EmailHost, fileData } from "../email/email-port";
 import { createWebFileSaver } from "./web-file-download";
 import { decodeWebFile, type WebFile } from "./web-runtime";

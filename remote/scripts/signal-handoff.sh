@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-project="${SIGNAL_COMPOSE_PROJECT:-openbot-remote}"
+project="${SIGNAL_COMPOSE_PROJECT:-zopb-remote}"
 ready_seconds="${SIGNAL_HANDOFF_READY_SECONDS:-120}"
 stop_seconds="${SIGNAL_HANDOFF_STOP_SECONDS:-1080}"
 steal_limit="${SIGNAL_HANDOFF_STEAL_LIMIT:-10}"
@@ -9,7 +9,7 @@ ignore_load="${SIGNAL_HANDOFF_IGNORE_LOAD:-0}"
 worker="${SIGNAL_HANDOFF_WORKER:-main}"
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 
-status_probe='const token=process.env.REMOTE_HANDOFF_TOKEN||process.env.REMOTE_METRICS_TOKEN||"";const answer=await fetch("http://127.0.0.1:"+process.env.REMOTE_HEALTH_PORT+"/handoff/status",{method:"POST",headers:{"OpenBot-Handoff-Token":token},signal:AbortSignal.timeout(3000)}).catch(()=>null);if(!answer||!answer.ok)process.exit(1);const body=await answer.json();console.log(JSON.stringify({state:body.state,linked:body.linked,sockets:body.sockets,drain:body.drain??null}))'
+status_probe='const token=process.env.REMOTE_HANDOFF_TOKEN||process.env.REMOTE_METRICS_TOKEN||"";const answer=await fetch("http://127.0.0.1:"+process.env.REMOTE_HEALTH_PORT+"/handoff/status",{method:"POST",headers:{"Zopb-Handoff-Token":token},signal:AbortSignal.timeout(3000)}).catch(()=>null);if(!answer||!answer.ok)process.exit(1);const body=await answer.json();console.log(JSON.stringify({state:body.state,linked:body.linked,sockets:body.sockets,drain:body.drain??null}))'
 
 case "$worker" in
   main)

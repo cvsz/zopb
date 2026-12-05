@@ -12,7 +12,7 @@ import { SESSION_IDLE_TIMEOUT_MS } from "../src/server/session-policy";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const SOURCE = join(ROOT, "apps", "auth-api");
-const OUT_DIR = join(ROOT, ".openbot-build", "session-idle-expiry");
+const OUT_DIR = join(ROOT, ".zopb-build", "session-idle-expiry");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
 const DAY_MS = 86_400_000;
 const HOUR_MS = 3_600_000;
@@ -51,7 +51,7 @@ await writeFile(
     d1_databases: [
       {
         binding: "DB",
-        database_name: "openbot-auth-idle",
+        database_name: "zopb-auth-idle",
         database_id: "idle-e2e",
         migrations_dir: join(SOURCE, "migrations"),
       },
@@ -60,7 +60,7 @@ await writeFile(
 );
 await run(
   WRANGLER,
-  ["d1", "migrations", "apply", "openbot-auth-idle", "--local", "--persist-to", state, "-c", config],
+  ["d1", "migrations", "apply", "zopb-auth-idle", "--local", "--persist-to", state, "-c", config],
   {
     cwd: work,
     env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" },

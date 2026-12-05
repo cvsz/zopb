@@ -1,10 +1,10 @@
 import { readFile, stat } from "node:fs/promises";
 import { isAbsolute, relative, resolve } from "node:path";
-import { playableMediaKind } from "@openbot/contracts/attachment-files";
-import { CHAT_VISUAL_PAGE_LIMIT, isChatVisualMimeType } from "@openbot/contracts/chat-visual";
-import { LOCAL_SERVER_ID } from "@openbot/contracts/ipc";
-import type { AppTranslate } from "@openbot/i18n";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import { playableMediaKind } from "@zopb/contracts/attachment-files";
+import { CHAT_VISUAL_PAGE_LIMIT, isChatVisualMimeType } from "@zopb/contracts/chat-visual";
+import { LOCAL_SERVER_ID } from "@zopb/contracts/ipc";
+import type { AppTranslate } from "@zopb/i18n";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { app, session } from "electron";
 import type { AgentService } from "../backend/agent-service";
 import { runCauseEffect } from "../backend/effect-boundary";
@@ -37,7 +37,7 @@ export function configureContentSecurityPolicy(): void {
   const policy = buildContentSecurityPolicy(
     app.isPackaged,
     process.env.REMOTE_SIGNAL_URL,
-    readSelfHostedSignalOrigin(process.env.OPENBOT_AUTH_API_URL, process.env.OPENBOT_REMOTE_SIGNAL_URL),
+    readSelfHostedSignalOrigin(process.env.ZOPB_AUTH_API_URL, process.env.ZOPB_REMOTE_SIGNAL_URL),
   );
 
   session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
@@ -126,10 +126,10 @@ export function configureAttachmentProtocol({
   attachmentPreviews,
   translate,
 }: AttachmentProtocolDependencies): void {
-  const logger = createOpenBotLogger("attachment-protocol");
+  const logger = createZopbLogger("attachment-protocol");
   const unavailableVisual = (url: URL, reason: UnavailablePageReason) =>
     chatVisualUnavailableResponse(url, unavailablePageText(translate, reason));
-  session.defaultSession.protocol.handle("openbot-attachment", async (request) => {
+  session.defaultSession.protocol.handle("zopb-attachment", async (request) => {
     try {
       const url = new URL(request.url);
       const id = url.pathname.split("/").filter(Boolean).at(-1);
@@ -158,7 +158,7 @@ export function configureAttachmentProtocol({
       return new Response("Not found", { status: 404 });
     }
   });
-  session.defaultSession.protocol.handle("openbot-remote-attachment", async (request) => {
+  session.defaultSession.protocol.handle("zopb-remote-attachment", async (request) => {
     try {
       const url = new URL(request.url);
       const serverId = decodeURIComponent(url.hostname);
@@ -231,7 +231,7 @@ export function configureAttachmentProtocol({
       });
     }
   });
-  session.defaultSession.protocol.handle("openbot-visual", async (request) => {
+  session.defaultSession.protocol.handle("zopb-visual", async (request) => {
     const url = URL.parse(request.url);
     if (!url) return new Response("Not found", { status: 404 });
     if (url.hostname === "preview") {
@@ -252,7 +252,7 @@ export function configureAttachmentProtocol({
       return unavailableVisual(url, isMissingFileError(error) ? "missing" : "unreadable");
     }
   });
-  session.defaultSession.protocol.handle("openbot-remote-visual", async (request) => {
+  session.defaultSession.protocol.handle("zopb-remote-visual", async (request) => {
     const url = URL.parse(request.url);
     if (!url) return new Response("Not found", { status: 404 });
     try {
@@ -268,7 +268,7 @@ export function configureAttachmentProtocol({
       return unavailableVisual(url, error instanceof RemoteRequestError && error.status === 404 ? "missing" : "server");
     }
   });
-  session.defaultSession.protocol.handle("openbot-avatar", async (request) => {
+  session.defaultSession.protocol.handle("zopb-avatar", async (request) => {
     try {
       const url = new URL(request.url);
       if (url.hostname !== "agent" && url.hostname !== "channel") return new Response("Not found", { status: 404 });
@@ -288,7 +288,7 @@ export function configureAttachmentProtocol({
       return new Response("Not found", { status: 404 });
     }
   });
-  session.defaultSession.protocol.handle("openbot-remote-avatar", async (request) => {
+  session.defaultSession.protocol.handle("zopb-remote-avatar", async (request) => {
     try {
       const target = parseRemoteAvatarUrl(request.url);
       if (!target) return new Response("Not found", { status: 404 });
@@ -316,7 +316,7 @@ export interface ServerLogoProtocolDependencies {
 }
 
 export function configureServerLogoProtocols({ teamStore, remoteServers }: ServerLogoProtocolDependencies): void {
-  session.defaultSession.protocol.handle("openbot-server-logo", async (request) => {
+  session.defaultSession.protocol.handle("zopb-server-logo", async (request) => {
     try {
       const url = new URL(request.url);
       const logo = teamStore.resolveLogo();
@@ -334,7 +334,7 @@ export function configureServerLogoProtocols({ teamStore, remoteServers }: Serve
       return new Response("Not found", { status: 404 });
     }
   });
-  session.defaultSession.protocol.handle("openbot-remote-server-logo", async (request) => {
+  session.defaultSession.protocol.handle("zopb-remote-server-logo", async (request) => {
     try {
       const url = new URL(request.url);
       const serverId = decodeURIComponent(url.hostname);
@@ -356,7 +356,7 @@ export function configureServerLogoProtocols({ teamStore, remoteServers }: Serve
 
 export function configureApplicationProtocol(): void {
   const rendererRoot = resolve(__dirname, "../renderer");
-  session.defaultSession.protocol.handle("openbot-app", async (request) => {
+  session.defaultSession.protocol.handle("zopb-app", async (request) => {
     try {
       const url = new URL(request.url);
       if (url.host !== "app") return new Response("Not found", { status: 404 });

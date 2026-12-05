@@ -1,5 +1,5 @@
 {
-  "name": "@openbot/charts",
+  "name": "@zopb/charts",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -31,8 +31,8 @@
     "typecheck": "bun ../../scripts/type-checker.ts --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@openbot/contracts": "workspace:*",
-    "@openbot/ui": "workspace:*",
+    "@zopb/contracts": "workspace:*",
+    "@zopb/ui": "workspace:*",
     "d3-array": "catalog:",
     "d3-hierarchy": "catalog:",
     "d3-sankey": "catalog:",

@@ -8,21 +8,21 @@ import {
   type ConversationPage,
   type ConversationPageAnchor,
   canAdministerServer,
-} from "@openbot/contracts/ipc";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { TEAM_API_ROUTES } from "@openbot/contracts/team-api-routes";
-import { CHANNEL_ROUTES } from "@openbot/contracts/team-protocol/channels-v1";
-import { TEAM_HISTORY_EXTENT_CAPABILITY } from "@openbot/contracts/team-protocol/current";
-import { SETTING_LINK_MARKERS_CAPABILITY } from "@openbot/contracts/team-protocol/setting-link-markers-v1";
-import { SYNC_SNAPSHOT_KEY, type SyncLogSpec } from "@openbot/contracts/team-protocol/sync-collections";
+} from "@zopb/contracts/ipc";
+import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
+import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
+import { TEAM_HISTORY_EXTENT_CAPABILITY } from "@zopb/contracts/team-protocol/current";
+import { SETTING_LINK_MARKERS_CAPABILITY } from "@zopb/contracts/team-protocol/setting-link-markers-v1";
+import { SYNC_SNAPSHOT_KEY, type SyncLogSpec } from "@zopb/contracts/team-protocol/sync-collections";
 import {
   AGENT_MESSAGES_SYNC_LOG,
   CHANNEL_MESSAGES_SYNC_LOG,
   CHANNEL_PAGE_META_SYNC_COLLECTION,
   CONVERSATION_PAGE_META_SYNC_COLLECTION,
   type ConversationPageMeta,
-} from "@openbot/contracts/team-protocol/sync-logs";
-import { SYNC_LIMITS, type SyncLogReference, type SyncLogRow } from "@openbot/contracts/team-protocol/sync-v1";
+} from "@zopb/contracts/team-protocol/sync-logs";
+import { SYNC_LIMITS, type SyncLogReference, type SyncLogRow } from "@zopb/contracts/team-protocol/sync-v1";
 import type { ChannelService } from "../../backend/channel-service";
 import { conversationMarkerSqlFilter } from "../../backend/database/conversation-queries";
 import {
@@ -34,7 +34,7 @@ import {
   requiredStringColumn,
 } from "../../backend/database/database-rows";
 import { runCauseEffect } from "../../backend/effect-boundary";
-import type { OpenBotDatabase } from "../../backend/openbot-database";
+import type { ZopbDatabase } from "../../backend/zopb-database";
 import type { TeamApiAgents } from "./dependencies";
 import { markerExclusionsForCapabilities, messageTextCut } from "./request-helpers";
 import { channelReadPage, channelVisible, peerChannel, shownChannelMessage } from "./route-channels";
@@ -46,7 +46,7 @@ type TeamSyncChannels = Pick<ChannelService, "store" | "taskWaits">;
 export interface TeamSyncLogSources {
   agents(): Pick<TeamApiAgents, "listAgents" | "listQueue" | "readConversationPageFor">;
   channels(): TeamSyncChannels | undefined;
-  database(): Pick<OpenBotDatabase, "connection"> | undefined;
+  database(): Pick<ZopbDatabase, "connection"> | undefined;
   response(viewer: TeamSyncViewer, method: string, path: string, value: TeamSyncLogBody): unknown;
 }
 

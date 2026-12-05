@@ -6,9 +6,9 @@ import { DatabaseSync, type StatementSync } from "node:sqlite";
 import { Effect, Result } from "effect";
 import {
   assertQuickCheckResult,
-  migrateOpenBotDatabase,
-  openBotDatabaseNeedsMigration,
-} from "../openbot-database-schema";
+  migrateZopbDatabase,
+  zopbDatabaseNeedsMigration,
+} from "../zopb-database-schema";
 import { storedIO, storedSync } from "../stored-state-effects";
 import { databaseRow, databaseRows, errorCode, requiredNumberColumn, requiredStringColumn } from "./database-rows";
 import { withTransaction } from "./sqlite-transaction";
@@ -42,7 +42,7 @@ export class DatabaseCore {
   #db: DatabaseSync | null = null;
 
   constructor(options: DatabaseCoreOptions) {
-    this.path = join(options.userDataPath, "openbot.db");
+    this.path = join(options.userDataPath, "zopb.db");
     this.#legacyBackupRoot = join(options.userDataPath, "legacy-backup-v1");
     this.#checkIntegrity = options.checkIntegrity;
   }
@@ -65,7 +65,7 @@ export class DatabaseCore {
         });
         const checkIntegrity = this.#checkIntegrity;
         const problems =
-          closedCleanly || !checkIntegrity || (yield* storedSync(() => openBotDatabaseNeedsMigration(db)))
+          closedCleanly || !checkIntegrity || (yield* storedSync(() => zopbDatabaseNeedsMigration(db)))
             ? null
             : yield* checkIntegrity(this.path);
         if (problems) yield* storedSync(() => assertQuickCheckResult(problems));
@@ -93,7 +93,7 @@ export class DatabaseCore {
   }
 
   get connection(): DatabaseSync {
-    if (!this.#db) throw new Error("OpenBot database is not initialized.");
+    if (!this.#db) throw new Error("Zopb database is not initialized.");
     return this.#db;
   }
 
@@ -186,7 +186,7 @@ export class DatabaseCore {
   }
 
   #migrate(closedCleanly: boolean): void {
-    migrateOpenBotDatabase(this.connection, { closedCleanly });
+    migrateZopbDatabase(this.connection, { closedCleanly });
   }
 }
 

@@ -1,54 +1,54 @@
-.openbot-chart-story {
+.zopb-chart-story {
   box-sizing: border-box;
   min-height: 100vh;
-  padding: var(--openbot-space-8);
-  --chart-surface: var(--openbot-bg-canvas);
+  padding: var(--zopb-space-8);
+  --chart-surface: var(--zopb-bg-canvas);
 
-  background: var(--openbot-bg-canvas);
-  color: var(--openbot-text-primary);
+  background: var(--zopb-bg-canvas);
+  color: var(--zopb-text-primary);
 }
 
-.openbot-chart-story-single {
+.zopb-chart-story-single {
   max-width: 880px;
 }
 
-.openbot-chart-story-grid {
+.zopb-chart-story-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: var(--openbot-space-8);
+  gap: var(--zopb-space-8);
 }
 
-.openbot-chart-story-card {
-  --chart-surface: var(--openbot-bg-grouped);
+.zopb-chart-story-card {
+  --chart-surface: var(--zopb-bg-grouped);
 
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-4);
+  gap: var(--zopb-space-4);
   min-width: 0;
-  padding: var(--openbot-space-6);
-  border: 1px solid var(--openbot-border-grouped);
-  border-radius: var(--openbot-radius-grouped);
-  background: var(--openbot-bg-grouped);
+  padding: var(--zopb-space-6);
+  border: 1px solid var(--zopb-border-grouped);
+  border-radius: var(--zopb-radius-grouped);
+  background: var(--zopb-bg-grouped);
 }
 
-.openbot-chart-story-card.is-wide {
+.zopb-chart-story-card.is-wide {
   grid-column: 1 / -1;
 }
 
-.openbot-chart-story-title {
+.zopb-chart-story-title {
   margin: 0;
-  font-size: var(--openbot-text-md);
-  line-height: var(--openbot-leading-md);
-  font-weight: var(--openbot-weight-medium);
+  font-size: var(--zopb-text-md);
+  line-height: var(--zopb-leading-md);
+  font-weight: var(--zopb-weight-medium);
 }
 
-.openbot-chart-story-stack {
+.zopb-chart-story-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-8);
+  gap: var(--zopb-space-8);
 }
 
-.openbot-chart-story-spark {
-  padding-top: calc(var(--openbot-space-8) * 2);
+.zopb-chart-story-spark {
+  padding-top: calc(var(--zopb-space-8) * 2);
 }

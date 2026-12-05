@@ -16,35 +16,35 @@ import {
   type WorkflowSaveResult,
   type WorkflowStep,
   type WorkflowSummary,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   WORKFLOW_PRESENCE_LIMITS,
   type WorkflowSpot,
   type WorkflowSpotEvent,
   type WorkflowSpotInput,
-} from "@openbot/contracts/team-protocol/workflow-presence-v1";
-import type { AppTextKey } from "@openbot/i18n";
-import { toast } from "@openbot/ui";
-import type { WorkflowCanvasProps } from "@openbot/ui/features/workflows/WorkflowCanvas";
-import type { WorkflowCanvasTabs } from "@openbot/ui/features/workflows/WorkflowTabs";
-import type { WorkflowBuild } from "@openbot/ui/features/workflows/workflow-build";
+} from "@zopb/contracts/team-protocol/workflow-presence-v1";
+import type { AppTextKey } from "@zopb/i18n";
+import { toast } from "@zopb/ui";
+import type { WorkflowCanvasProps } from "@zopb/ui/features/workflows/WorkflowCanvas";
+import type { WorkflowCanvasTabs } from "@zopb/ui/features/workflows/WorkflowTabs";
+import type { WorkflowBuild } from "@zopb/ui/features/workflows/workflow-build";
 import {
   EMPTY_GITHUB_HISTORY,
   githubItemUrl,
   type WorkflowGitHubCanvas,
-} from "@openbot/ui/features/workflows/workflow-github";
-import { stableJson } from "@openbot/ui/features/workflows/workflow-history";
-import { mergeWorkflowGraphs } from "@openbot/ui/features/workflows/workflow-merge";
+} from "@zopb/ui/features/workflows/workflow-github";
+import { stableJson } from "@zopb/ui/features/workflows/workflow-history";
+import { mergeWorkflowGraphs } from "@zopb/ui/features/workflows/workflow-merge";
 import type {
   WorkflowChannel,
   WorkflowDiscordServer,
   WorkflowPlace,
   WorkflowSlackWorkspace,
   WorkflowTelegramChat,
-} from "@openbot/ui/features/workflows/workflow-model";
-import type { WorkflowOwnSpot } from "@openbot/ui/features/workflows/workflow-presence";
-import { EMPTY_WORKFLOW_RUN_VIEW, sameWorkflowStep } from "@openbot/ui/features/workflows/workflow-run-view";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui/features/workflows/workflow-model";
+import type { WorkflowOwnSpot } from "@zopb/ui/features/workflows/workflow-presence";
+import { EMPTY_WORKFLOW_RUN_VIEW, sameWorkflowStep } from "@zopb/ui/features/workflows/workflow-run-view";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createMemo, createSignal, onSettled, untrack } from "solid-js";
 import { agentAskedHere } from "../../agent-requests";
 import type { DesktopAnalyticsScope, WorkflowAnalyticsAction } from "../../analytics";
@@ -142,7 +142,7 @@ const sameRunPage = (left: RunPageLike, right: RunPageLike): boolean =>
     return other !== undefined && sameWorkflowStep(step, other);
   });
 
-const lastWorkflowKey = (hostKey: string) => `openbot:last-workflow:${hostKey}`;
+const lastWorkflowKey = (hostKey: string) => `zopb:last-workflow:${hostKey}`;
 function readLastWorkflow(hostKey: string): string | undefined {
   try {
     return window.localStorage.getItem(lastWorkflowKey(hostKey)) ?? undefined;
@@ -158,7 +158,7 @@ function rememberLastWorkflow(hostKey: string, workflowId: string): void {
   } catch {}
 }
 
-const tabsKey = (hostKey: string) => `openbot:workflow-tabs:${hostKey}`;
+const tabsKey = (hostKey: string) => `zopb:workflow-tabs:${hostKey}`;
 function readTabs(hostKey: string | undefined): readonly string[] {
   if (hostKey === undefined) return [];
   try {

@@ -7,7 +7,7 @@ import type { Agent } from 'https'
 import type { IAudioMetadata } from 'music-metadata'
 import { tmpdir } from 'os'
 import { join } from 'path'
-import { pipeline, Readable, Transform } from 'stream' // OPENBOT PATCH: pipeline, see downloadEncryptedContent.
+import { pipeline, Readable, Transform } from 'stream' // ZOPB PATCH: pipeline, see downloadEncryptedContent.
 import { URL } from 'url'
 import { proto } from '../../WAProto/index.js'
 import { DEFAULT_ORIGIN, MEDIA_HKDF_KEY_MAPPING, MEDIA_PATH_MAP, type MediaType } from '../Defaults'
@@ -595,7 +595,7 @@ export const downloadEncryptedContent = async (
 
 	let remainingBytes = Buffer.from([])
 
-	let aes: Crypto.Decipheriv // OPENBOT PATCH: @types/node 24 has no Decipher
+	let aes: Crypto.Decipheriv // ZOPB PATCH: @types/node 24 has no Decipher
 
 	const pushBytes = (bytes: Buffer, push: (bytes: Buffer) => void) => {
 		if (startByte || endByte) {
@@ -649,7 +649,7 @@ export const downloadEncryptedContent = async (
 			}
 		}
 	})
-	// OPENBOT PATCH: pipe() does not forward a download error, so a cut connection threw an uncaught
+	// ZOPB PATCH: pipe() does not forward a download error, so a cut connection threw an uncaught
 	// 'TypeError: terminated' and the returned stream never ended. Upstream issue #2750, PR #2716.
 	pipeline(fetched, output, error => {
 		if (error && !output.destroyed) {

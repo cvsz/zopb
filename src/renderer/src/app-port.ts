@@ -1,33 +1,33 @@
-import type { OpenBotDesktopApi } from "@openbot/contracts/ipc";
+import type { ZopbDesktopApi } from "@zopb/contracts/ipc";
 import type { CompanySignInCalls } from "./features/servers/ServerCompanySignInSection";
 
 export interface AppPort {
-  getAppInfo: OpenBotDesktopApi["getAppInfo"];
-  getAppAppearancePreference: OpenBotDesktopApi["getAppAppearancePreference"];
-  getAppInterfaceSizePreference: OpenBotDesktopApi["getAppInterfaceSizePreference"];
-  getAppLanguagePreference: OpenBotDesktopApi["getAppLanguagePreference"];
-  getAppLogoColorPreference: OpenBotDesktopApi["getAppLogoColorPreference"];
-  listInstalledFonts: OpenBotDesktopApi["listInstalledFonts"];
-  onAppAppearancePreference: OpenBotDesktopApi["onAppAppearancePreference"];
-  onAppInterfaceSizePreference: OpenBotDesktopApi["onAppInterfaceSizePreference"];
-  onAppLanguagePreference: OpenBotDesktopApi["onAppLanguagePreference"];
-  onAppLogoColorPreference: OpenBotDesktopApi["onAppLogoColorPreference"];
-  openExternal: OpenBotDesktopApi["openExternal"];
-  getSentMessageStats: OpenBotDesktopApi["getSentMessageStats"];
-  reportRendererTiming: OpenBotDesktopApi["reportRendererTiming"];
-  openUrl: OpenBotDesktopApi["openUrl"];
-  openChatWindow: OpenBotDesktopApi["openChatWindow"];
-  openEmailWindow: OpenBotDesktopApi["openEmailWindow"];
-  openDashboardWindow: OpenBotDesktopApi["openDashboardWindow"];
-  getChatWindows: OpenBotDesktopApi["getChatWindows"];
-  onChatWindows: OpenBotDesktopApi["onChatWindows"];
-  onQuitShortcutHint: OpenBotDesktopApi["onQuitShortcutHint"];
-  setAppAppearancePreference: OpenBotDesktopApi["setAppAppearancePreference"];
-  setAppInterfaceSizePreference: OpenBotDesktopApi["setAppInterfaceSizePreference"];
-  setAppLanguagePreference: OpenBotDesktopApi["setAppLanguagePreference"];
-  setAppLogoColorPreference: OpenBotDesktopApi["setAppLogoColorPreference"];
+  getAppInfo: ZopbDesktopApi["getAppInfo"];
+  getAppAppearancePreference: ZopbDesktopApi["getAppAppearancePreference"];
+  getAppInterfaceSizePreference: ZopbDesktopApi["getAppInterfaceSizePreference"];
+  getAppLanguagePreference: ZopbDesktopApi["getAppLanguagePreference"];
+  getAppLogoColorPreference: ZopbDesktopApi["getAppLogoColorPreference"];
+  listInstalledFonts: ZopbDesktopApi["listInstalledFonts"];
+  onAppAppearancePreference: ZopbDesktopApi["onAppAppearancePreference"];
+  onAppInterfaceSizePreference: ZopbDesktopApi["onAppInterfaceSizePreference"];
+  onAppLanguagePreference: ZopbDesktopApi["onAppLanguagePreference"];
+  onAppLogoColorPreference: ZopbDesktopApi["onAppLogoColorPreference"];
+  openExternal: ZopbDesktopApi["openExternal"];
+  getSentMessageStats: ZopbDesktopApi["getSentMessageStats"];
+  reportRendererTiming: ZopbDesktopApi["reportRendererTiming"];
+  openUrl: ZopbDesktopApi["openUrl"];
+  openChatWindow: ZopbDesktopApi["openChatWindow"];
+  openEmailWindow: ZopbDesktopApi["openEmailWindow"];
+  openDashboardWindow: ZopbDesktopApi["openDashboardWindow"];
+  getChatWindows: ZopbDesktopApi["getChatWindows"];
+  onChatWindows: ZopbDesktopApi["onChatWindows"];
+  onQuitShortcutHint: ZopbDesktopApi["onQuitShortcutHint"];
+  setAppAppearancePreference: ZopbDesktopApi["setAppAppearancePreference"];
+  setAppInterfaceSizePreference: ZopbDesktopApi["setAppInterfaceSizePreference"];
+  setAppLanguagePreference: ZopbDesktopApi["setAppLanguagePreference"];
+  setAppLogoColorPreference: ZopbDesktopApi["setAppLogoColorPreference"];
   agent: Pick<
-    OpenBotDesktopApi["agent"],
+    ZopbDesktopApi["agent"],
     | "readConversationPage"
     | "searchConversationMessages"
     | "searchConversationFiles"
@@ -35,16 +35,16 @@ export interface AppPort {
     | "listAgents"
     | "onScopedEvent"
   >;
-  agentTemplates: Pick<OpenBotDesktopApi["agentTemplates"], "onOpenLink" | "takePendingLink">;
-  acpRegistry: OpenBotDesktopApi["acpRegistry"];
-  hostedSites: OpenBotDesktopApi["hostedSites"];
-  billing: OpenBotDesktopApi["billing"];
-  credits: OpenBotDesktopApi["credits"];
-  referral: OpenBotDesktopApi["referral"];
-  license: OpenBotDesktopApi["license"];
+  agentTemplates: Pick<ZopbDesktopApi["agentTemplates"], "onOpenLink" | "takePendingLink">;
+  acpRegistry: ZopbDesktopApi["acpRegistry"];
+  hostedSites: ZopbDesktopApi["hostedSites"];
+  billing: ZopbDesktopApi["billing"];
+  credits: ZopbDesktopApi["credits"];
+  referral: ZopbDesktopApi["referral"];
+  license: ZopbDesktopApi["license"];
   auth: CompanySignInCalls &
     Pick<
-      OpenBotDesktopApi["auth"],
+      ZopbDesktopApi["auth"],
       | "listOwnerTransfers"
       | "acceptOwnerTransfer"
       | "declineOwnerTransfer"
@@ -55,17 +55,17 @@ export interface AppPort {
       | "unsnoozeExtensionSignIn"
       | "onExtensionSignInRequestsChanged"
     >;
-  hostedServers: OpenBotDesktopApi["hostedServers"];
-  routineFeed: OpenBotDesktopApi["routineFeed"];
-  events: OpenBotDesktopApi["events"];
-  plugins: Pick<OpenBotDesktopApi["plugins"], "onOpenListing" | "takePendingListing">;
-  marketplace: Pick<OpenBotDesktopApi["marketplace"], "onOpenListing" | "takePendingListing">;
+  hostedServers: ZopbDesktopApi["hostedServers"];
+  routineFeed: ZopbDesktopApi["routineFeed"];
+  events: ZopbDesktopApi["events"];
+  plugins: Pick<ZopbDesktopApi["plugins"], "onOpenListing" | "takePendingListing">;
+  marketplace: Pick<ZopbDesktopApi["marketplace"], "onOpenListing" | "takePendingListing">;
   servers: Pick<
-    OpenBotDesktopApi["servers"],
+    ZopbDesktopApi["servers"],
     "onInvite" | "takePendingInvite" | "getOwnerTransfer" | "startOwnerTransfer" | "cancelOwnerTransfer"
   >;
 }
 
 export function appPort(): AppPort {
-  return window.openbot;
+  return window.zopb;
 }

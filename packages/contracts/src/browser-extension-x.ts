@@ -1,7 +1,7 @@
 import { CHROME_EXTENSION_URL } from "./browser-extension";
 import { isDynamicRecord, isString } from "./runtime-values";
 
-export const X_AGENT_LISTING_ID = "openbot-curated-agent-x-desk";
+export const X_AGENT_LISTING_ID = "zopb-curated-agent-x-desk";
 
 export const X_EXTENSION_URL = CHROME_EXTENSION_URL;
 
@@ -32,7 +32,7 @@ const SELECTORS_PER_PART = 12;
 const SELECTOR_LENGTH = 300;
 
 export const X_PAGE_RULES_DEFAULT: XPageRules = {
-  mention: "openbot_",
+  mention: "zopb_",
   selectors: {
     composer: [
       '[data-testid="tweetTextarea_0"]',

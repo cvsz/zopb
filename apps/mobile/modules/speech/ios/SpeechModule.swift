@@ -5,7 +5,7 @@ import Speech
 import UIKit
 import os
 
-private let voiceAudioLog = Logger(subsystem: "run.openbot.mobile", category: "VoiceAudio")
+private let voiceAudioLog = Logger(subsystem: "run.zopb.mobile", category: "VoiceAudio")
 
 private func sessionState(_ session: AVAudioSession) -> String {
   "\(session.category.rawValue) \(session.mode.rawValue) options=\(session.categoryOptions.rawValue) appActive=\(AppPresence.shared.isActive) otherAudio=\(session.isOtherAudioPlaying)"
@@ -30,7 +30,7 @@ private func logSessionCall(_ name: String, _ call: () throws -> Void) throws {
   }
 }
 
-/// The files of the Supertonic 3 export, as `@openbot/contracts/speech-models` downloads them.
+/// The files of the Supertonic 3 export, as `@zopb/contracts/speech-models` downloads them.
 private let supertonicFiles = (
   durationPredictor: "duration_predictor.int8.onnx",
   textEncoder: "text_encoder.int8.onnx",
@@ -115,7 +115,7 @@ private enum SpeechError: Error {
   case modelLoadFailed
 }
 
-/// The files of the Parakeet TDT 0.6B v3 export, as `@openbot/contracts/speech-models` downloads them.
+/// The files of the Parakeet TDT 0.6B v3 export, as `@zopb/contracts/speech-models` downloads them.
 private let parakeetFiles = (
   encoder: "encoder.int8.onnx",
   decoder: "decoder.int8.onnx",
@@ -129,7 +129,7 @@ private let whisperTurboFiles = (
   tokens: "turbo-tokens.txt"
 )
 
-/// The files of the Qwen3-ASR 0.6B export, as `@openbot/contracts/speech-models` downloads them. The
+/// The files of the Qwen3-ASR 0.6B export, as `@zopb/contracts/speech-models` downloads them. The
 /// tokenizer files are in the model directory itself.
 private let qwen3AsrFiles = (
   convFrontend: "conv_frontend.onnx",
@@ -298,7 +298,7 @@ private let interimFrames = 10
 /// The microphone, converted to 16 kHz mono. In `transcribe` mode it cuts the speech into segments
 /// at the user's pauses and recognizes each one with the loaded recognizer; in `stream` mode it sends the audio.
 private final class SpeechCapture {
-  let queue = DispatchQueue(label: "run.openbot.speech.capture", qos: .userInitiated)
+  let queue = DispatchQueue(label: "run.zopb.speech.capture", qos: .userInitiated)
   /// Its own engine: the playback engine changes its configuration when a reply starts. Each capture
   /// makes a new one. An engine keeps the microphone format of the route it first saw, and a reply
   /// or a new route between two captures changes that format: the old engine then cannot start.
@@ -508,7 +508,7 @@ private final class SpeechCapture {
   private func openEngine() throws {
     let audio = AVAudioSession.sharedInstance()
     guard audio.recordPermission == .granted else { throw CaptureError.permission }
-    NotificationCenter.default.post(name: Notification.Name("run.openbot.voice.captureWillOpen"), object: nil)
+    NotificationCenter.default.post(name: Notification.Name("run.zopb.voice.captureWillOpen"), object: nil)
     if conversation && voiceProcessing {
       try activateCallSession("capture", [.defaultToSpeaker, .allowBluetoothHFP], mode: .voiceChat) { session in
         session.category != .playAndRecord || session.mode != .voiceChat
@@ -905,7 +905,7 @@ private enum CaptureError: Error {
 }
 
 private final class CuePlayer {
-  private let queue = DispatchQueue(label: "run.openbot.speech.cue")
+  private let queue = DispatchQueue(label: "run.zopb.speech.cue")
   private var players: [AVAudioPlayer] = []
 
   func play(_ data: Data) {
@@ -941,7 +941,7 @@ private final class SpeechPlayer {
   private var paused = false
   private let onStart: (String) -> Void
   private let onDone: (String) -> Void
-  let queue = DispatchQueue(label: "run.openbot.speech.playback")
+  let queue = DispatchQueue(label: "run.zopb.speech.playback")
 
   init(host: @escaping () -> AVAudioEngine?, onStart: @escaping (String) -> Void, onDone: @escaping (String) -> Void) {
     self.host = host
@@ -1163,7 +1163,7 @@ private final class AudioHold {
   private var silence: AVAudioPCMBuffer?
   private(set) var active = false
   private var suspended = false
-  let queue = DispatchQueue(label: "run.openbot.speech.hold")
+  let queue = DispatchQueue(label: "run.zopb.speech.hold")
 
   func suspend(_ value: Bool) {
     guard suspended != value else { return }
@@ -1225,11 +1225,11 @@ private final class AudioHold {
 }
 
 public class SpeechModule: Module {
-  private let synthesis = DispatchQueue(label: "run.openbot.speech.synthesis", qos: .userInitiated)
+  private let synthesis = DispatchQueue(label: "run.zopb.speech.synthesis", qos: .userInitiated)
   private var voice: SupertonicVoice?
   /// Only `recognitionQueue` reads and writes it.
   private var recognizer: OfflineSpeechRecognizer?
-  private let recognitionQueue = DispatchQueue(label: "run.openbot.speech.recognition", qos: .userInitiated)
+  private let recognitionQueue = DispatchQueue(label: "run.zopb.speech.recognition", qos: .userInitiated)
   private var observers: [NSObjectProtocol] = []
   private lazy var capture: SpeechCapture = SpeechCapture(
     recognition: recognitionQueue,
@@ -1306,7 +1306,7 @@ public class SpeechModule: Module {
   }
 
   public func definition() -> ModuleDefinition {
-    Name("OpenBotSpeech")
+    Name("ZopbSpeech")
 
     Events(
       "onSpeechStart",
@@ -1667,7 +1667,7 @@ public class SpeechModule: Module {
   }
 }
 
-private let keyboardLanguageKey = "run.openbot.speech.keyboard-language"
+private let keyboardLanguageKey = "run.zopb.speech.keyboard-language"
 
 @discardableResult
 private func rememberKeyboardLanguage() -> String? {
@@ -1682,7 +1682,7 @@ private final class FirstResponder: NSObject {
 
   static func current() -> UIResponder? {
     found = nil
-    UIApplication.shared.sendAction(#selector(UIResponder.openBotCaptureFirstResponder), to: nil, from: nil, for: nil)
+    UIApplication.shared.sendAction(#selector(UIResponder.zopbCaptureFirstResponder), to: nil, from: nil, for: nil)
     return found
   }
 
@@ -1692,7 +1692,7 @@ private final class FirstResponder: NSObject {
 }
 
 extension UIResponder {
-  @objc fileprivate func openBotCaptureFirstResponder() {
+  @objc fileprivate func zopbCaptureFirstResponder() {
     FirstResponder.capture(self)
   }
 }

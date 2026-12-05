@@ -5,7 +5,7 @@
 .requests-inbox-inner {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--openbot-queue-border);
+  border-top: 1px solid var(--zopb-queue-border);
 }
 
 .composer-stack > .requests-inbox:first-child > .requests-inbox-inner {
@@ -25,17 +25,17 @@
 
 .requests-inbox-mark {
   flex: none;
-  width: var(--openbot-space-2);
-  height: var(--openbot-space-2);
-  margin-inline: calc((var(--stack-row-glyph) - var(--openbot-space-2)) / 2);
-  border-radius: var(--openbot-radius-pill);
-  background: linear-gradient(to bottom, var(--openbot-felt-amber-top), var(--openbot-felt-amber-bottom));
+  width: var(--zopb-space-2);
+  height: var(--zopb-space-2);
+  margin-inline: calc((var(--stack-row-glyph) - var(--zopb-space-2)) / 2);
+  border-radius: var(--zopb-radius-pill);
+  background: linear-gradient(to bottom, var(--zopb-felt-amber-top), var(--zopb-felt-amber-bottom));
 }
 
 .requests-inbox-title {
   min-width: 0;
   overflow: hidden;
-  font-size: var(--openbot-text-lg);
+  font-size: var(--zopb-text-lg);
   line-height: 20px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -43,17 +43,17 @@
 
 .requests-inbox-count {
   flex: none;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  color: var(--zopb-text-muted);
+  font-size: var(--zopb-text-sm);
 }
 
 .requests-inbox-chevron {
   flex: none;
-  width: var(--openbot-icon-sm);
-  height: var(--openbot-icon-sm);
+  width: var(--zopb-icon-sm);
+  height: var(--zopb-icon-sm);
   margin-inline-start: auto;
-  color: var(--openbot-text-muted);
-  transition: transform var(--composer-stack-duration) var(--openbot-ease-out);
+  color: var(--zopb-text-muted);
+  transition: transform var(--composer-stack-duration) var(--zopb-ease-out);
 }
 
 .requests-inbox-header[aria-expanded="false"] .requests-inbox-chevron {
@@ -63,11 +63,11 @@
 .requests-inbox-body {
   display: flex;
   flex-direction: column;
-  gap: var(--openbot-space-2);
+  gap: var(--zopb-space-2);
   max-height: var(--requests-inbox-max-height);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding-inline: var(--openbot-space-2);
+  padding-inline: var(--zopb-space-2);
 }
 
 .requests-inbox-body[hidden] {
@@ -84,8 +84,8 @@
 
 .requests-inbox-hint {
   margin: 0;
-  padding: var(--openbot-space-1) var(--stack-row-inset) var(--stack-row-gutter);
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  padding: var(--zopb-space-1) var(--stack-row-inset) var(--stack-row-gutter);
+  color: var(--zopb-text-muted);
+  font-size: var(--zopb-text-sm);
   line-height: 16px;
 }

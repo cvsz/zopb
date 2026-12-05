@@ -4,13 +4,13 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { createServer as createNetServer } from "node:net";
 import { join, resolve } from "node:path";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import { plugin } from "bun";
 import { sqliteD1 } from "./sqlite-d1";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const SOURCE = join(ROOT, "apps", "auth-api");
-const OUT = join(ROOT, ".openbot-build", "revocation-latency-e2e");
+const OUT = join(ROOT, ".zopb-build", "revocation-latency-e2e");
 const MIGRATIONS = join(SOURCE, "migrations");
 const GATE_MS = 2_000;
 const WAIT_MS = 10_000;
@@ -396,7 +396,7 @@ function seedAccountSession(userId: string, label: string) {
 }
 const MEMBERS = ["ender", "removed", "leaver", "device", "retry", "overlap"] as const;
 for (const userId of [OWNER, ...MEMBERS, "bystander"])
-  insertUser.run(userId, `identity:${userId}`, `${userId}@openbot.test`, userId);
+  insertUser.run(userId, `identity:${userId}`, `${userId}@zopb.test`, userId);
 const insertHost = database.prepare(
   `INSERT INTO remote_hosts(host_id, owner_user_id, name, auth_epoch, machine_token_hash, created_at, updated_at)
    VALUES (?, ?, ?, 1, ?, 1, 1)`,
@@ -429,7 +429,7 @@ async function send(path: string, init: RequestInit & { token: string }): Promis
   headers.set("Authorization", `Bearer ${init.token}`);
   if (init.body) headers.set("Content-Type", "application/json");
   const startedAt = Date.now();
-  const response = await callWorker(new Request(new URL(path, "https://account.openbot.test"), { ...init, headers }));
+  const response = await callWorker(new Request(new URL(path, "https://account.zopb.test"), { ...init, headers }));
   const respondedAt = Date.now();
   const body = await response.text();
   return { status: response.status, body, startedAt, respondedAt };

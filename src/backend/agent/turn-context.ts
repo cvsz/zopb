@@ -1,5 +1,5 @@
-import { AGENT_INSTRUCTION_FILE_NAMES } from "@openbot/contracts/ipc";
-import { isDynamicRecord, isNumber, isOneOf, isString } from "@openbot/contracts/runtime-values";
+import { AGENT_INSTRUCTION_FILE_NAMES } from "@zopb/contracts/ipc";
+import { isDynamicRecord, isNumber, isOneOf, isString } from "@zopb/contracts/runtime-values";
 import {
   COMPACTION_LANGUAGE_REMINDER,
   type InstructionsFileText,
@@ -63,8 +63,8 @@ export class TurnContext {
   }
 
   noteStop(threadId: string, params: unknown): void {
-    if (isDynamicRecord(params) && isString(params.openBotStopNote))
-      this.#stopNotes.set(threadId, params.openBotStopNote);
+    if (isDynamicRecord(params) && isString(params.zopbStopNote))
+      this.#stopNotes.set(threadId, params.zopbStopNote);
   }
 
   take(threadId: string, command = false): string[] {

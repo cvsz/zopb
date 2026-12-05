@@ -25,7 +25,7 @@ screens switch between the same conversation and workspace components. The share
 panel receives the web live-view runtime and hides unsupported native controls. `BrowserLiveView`
 accepts an explicit runtime; desktop and the existing preview still default to the preload-compatible
 API. The web Storybook runtime uses
-`preview/mock-openbot.ts` through `preview/mock-web-runtime.ts`.
+`preview/mock-zopb.ts` through `preview/mock-web-runtime.ts`.
 
 The browser runtime uses `packages/team-client` for the directory, authenticated WebRTC peer,
 Signal recovery, file transfers, and browser-view streams. The stream codec lives in contracts;
@@ -35,21 +35,21 @@ Browser tickets and session termination require the same account-session hash th
 remote session. Existing bearer-token endpoints retain their behavior. The browser edits the
 account's name, avatar, and sessions through `v1/me/profile`, `v1/me/avatar`, and `v1/me/sessions`,
 which call the same `AuthService` methods and avatar storage (`avatar-storage.ts`) as the bearer
-routes. The avatar upload is the one write that is not JSON; the origin and `X-OpenBot-Browser`
+routes. The avatar upload is the one write that is not JSON; the origin and `X-Zopb-Browser`
 checks still apply. `web-account.ts` makes these calls, and the Profile tab of the web Settings dialog
 (`WebAccountSettings.tsx`) shows them.
 
 An owner or admin gets the host controls of a desktop remote admin. Shared components keep their
 desktop port as the default and take injected calls: `web-server-settings.ts` gives
 `ServerSettingsModal` the host identity and storage routes through
-`@openbot/team-client/team-admin-requests`, and member and invitation calls through the closed
+`@zopb/team-client/team-admin-requests`, and member and invitation calls through the closed
 `/api/browser/*` list. The Worker applies the same `RemoteControlPlane` role checks as the bearer
 routes. A member or role change revokes every session on the host; the browser reconnects once when
 the directory still lists the host. `ConversationRuntime.admin` carries the skills and shared-table
 calls to the agent settings panel, which shows only Skills and Tables in the browser. Memories,
 routines, and files stay on the desktop. The Permissions select writes access and auto-approve through
 the agent-admin route. `web-marketplace.ts` gives `MarketplaceModal` its calls: the public catalog routes of
-the account service that serves `/app` (`@openbot/team-client/marketplace-catalog`), and installs on
+the account service that serves `/app` (`@zopb/team-client/marketplace-catalog`), and installs on
 the host over `skills-admin-v1`, `agent-install-v1`, `agent-update-v1`, and `mcp-servers-v1`. Try skill and a plugin
 prompt add a line to the agent's draft, as on desktop. A shared agent page also links
 `/app?agent=<id>`: `WebApp` reads the id once, removes the query, and keeps it through sign-in;
@@ -89,7 +89,7 @@ so a supplied image or text MIME type cannot enable a preview. Remote support is
 the `media-attachments` capability; released protocol adapters keep their existing meanings.
 
 ZIP attachments use the same contract with `application/zip` and no inline preview. Import copies
-and hashes the archive; OpenBot never extracts it. Remote support is additive through the
+and hashes the archive; Zopb never extracts it. Remote support is additive through the
 `zip-attachments` capability.
 
 MP4 attachments use the MP3 and MOV contract with `video/mp4`. Remote support is additive through
@@ -129,8 +129,8 @@ Enter key. A page focus or input handler that moves focus stops it with an error
 text is already in the field. The check also reads each frame element that holds the target,
 because a frame in another process can keep its active element after the page takes focus.
 `bun run test:browser --scenario=typing-focus` covers it and writes
-`.openbot-build/browser-typing-focus.json`.
-The browser session and service-worker fallback remove the `OpenBot/` and `Electron/` user-agent
+`.zopb-build/browser-typing-focus.json`.
+The browser session and service-worker fallback remove the `Zopb/` and `Electron/` user-agent
 tokens. They keep the installed Chromium major version and host platform, and give the other version
 parts as `0.0.0` (`Chrome/156.0.0.0`), as Chrome does: some bot checks refuse the full version that
 Electron sends. On Linux the platform is `X11; Linux x86_64` on each CPU, as Chrome does, because
@@ -157,7 +157,7 @@ value is the one that `getHighEntropyValues()` gives the page. The record is in 
 load after a restart is as a first visit. Windows sends no platform version: the page reads a
 contract version that the host cannot compute. The focused check is
 `bun run test:browser --scenario=identity`; add `--google-live` for the Google identifier check.
-The local identity report is `.openbot-build/browser-identity.json`.
+The local identity report is `.zopb-build/browser-identity.json`.
 The tab preload (`src/preload/browser-page.ts`) makes page values agree with Chrome: the outer size,
 the screen position, `window.chrome` and the passkey dialog. It also makes `window.print()` do
 nothing in each window that it installs in: the page, a frame that loads, and a blank frame that the
@@ -177,7 +177,7 @@ worker, so WebGL on an `OffscreenCanvas` in a worker still names SwiftShader. A 
 keeps its real names. The check is `bun scripts/browser-fingerprint-e2e.ts`; on Linux it uses the server GPU
 switches, so CI checks the SwiftShader case. It also builds a copy of the preload with `process.arch`
 set to `arm64` and checks the ARM64 names. Its report is
-`.openbot-build/browser-fingerprint-e2e/report.json`.
+`.zopb-build/browser-fingerprint-e2e/report.json`.
 Website popups are adopted into managed `WebContentsView` tabs through Electron's window creation
 hook. Native guests retain their opener, request body, and the browser session of the opener. Local tab and
 agent tool results expose `openerTabId` while that relationship is live. Independent `noopener`
@@ -214,7 +214,7 @@ person opened keeps its banner, and so does a secret tab. A takeover, user contr
 stops the script of the current page. The site stores the refusal in the profile of the tab, so a
 later tab on that site in the same profile shows no banner either. Banners in frames (for example
 Sourcepoint) are not handled. `bun run test:browser --scenario=cookie-banner` covers it and writes
-`.openbot-build/browser-cookie-banner.json`.
+`.zopb-build/browser-cookie-banner.json`.
 
 Each snapshot also looks for a bot check (`browser-challenge.ts`). It reads the DOM of the main frame
 in an isolated world: vendor markers of the interstitial page (Cloudflare, DataDome, PerimeterX,
@@ -259,7 +259,7 @@ after 4 seconds, the agent opens the page with `navigate`. Before, it waited and
 and 75k tokens.
 
 A memory can name a site (`site`, migration 60): a lowercase host without `www.`. The agent sets it
-with `openbot.remember` (a host or a URL), for example how to work a site. A snapshot of a page then
+with `zopb.remember` (a host or a URL), for example how to work a site. A snapshot of a page then
 has `siteMemories`, up to 5 of the agent's memories for the page's host and its parent domains
 (`app.example.com` also shows `example.com`), newest first. A tab shows them one time per host and
 turn, so the next pages of the same site in that turn do not show them again. A secret tab shows none.
@@ -288,7 +288,7 @@ view's press does not move `:hover`; the engine gives its point in the page's pi
 outside a control, on a password field, or on a field whose
 `autocomplete` is a password, a one-time code or a card value, gives no step. A field gives its label,
 never its value; key presses are never read. `UserBrowsingLog` keeps the steps in
-`openbot-browsing-steps-v1.json` (no migration), the newest 80 per agent. The next memory review of the
+`zopb-browsing-steps-v1.json` (no migration), the newest 80 per agent. The next memory review of the
 agent reads all of them in a `<user_browsing>` block, with secrets redacted, and deletes the steps
 that it read after its result decodes. A step that no review read goes after 30 days (at start and at
 each change). Turning the setting off deletes the file, and deleting an agent deletes its steps. Only
@@ -345,7 +345,7 @@ keep the wait open. `open` and `navigate` also end at `dom-ready` (`navigateAndW
 `end: "ready"`) and then settle. The page keeps loading its images after the result: the action
 does not stop a page that settled. Before, the wait ended at `did-stop-loading`, after all images,
 then waited for a new 250 ms DOM quiet, and did not wait for a fetch that a click started. A local
-fixture with a 1.2-second image and a 300 ms fetch (`.openbot-build/internal-speed/`, 5 runs,
+fixture with a 1.2-second image and a 300 ms fetch (`.zopb-build/internal-speed/`, 5 runs,
 medians): `open` 1360 → 298 ms, `navigate` 1587 → 284 ms, a link click 1693 → 355 ms, typing with
 submit 1657 → 300 ms, a click that loads data 310 ms without the data → 508 ms with the data in 5 of
 5 runs. A page that changes 120, 200 or 300 ms after its data arrives was read correctly in all runs.
@@ -354,7 +354,7 @@ Four changes remove agent turns at the start of a browser task:
 
 - `open`, `list_tabs`, `snapshot`, `navigate`, `click`, `type` and `run_script` are direct tools
   (`DIRECT_BROWSER_NAMES` in `tool-catalog.ts`). With only `open`, `list_tabs` and `run_script`
-  direct, Claude Haiku called `mcp__openbot_browser__snapshot` or `__click` after the first result
+  direct, Claude Haiku called `mcp__zopb_browser__snapshot` or `__click` after the first result
   in 40 of 393 sessions, got "No such tool available", and used one more turn for `tool_call`. The
   four tools add about 900 tokens to each request; one lost turn sends the full context again.
 
@@ -438,7 +438,7 @@ that the built page is equal to a `full: true` read at the end of each page. It 
 compaction of another thread keeps the diff and that a compaction of the same thread gives a full
 snapshot. These checks and the stale ref check add 5 steps that the summary leaves out
 (`measured: false`). It writes
-`.openbot-build/browser-snapshot-diff/<name>.json`. Tokens are UTF-8 bytes / 4, rounded up.
+`.zopb-build/browser-snapshot-diff/<name>.json`. Tokens are UTF-8 bytes / 4, rounded up.
 
 | 2026-12-05 | First snapshot | Repeat median (27 reads) | Repeat total | Flow total |
 | --- | --- | --- | --- | --- |
@@ -468,7 +468,7 @@ things stays a refusal:
 - `fill_fields` takes `value` as `text`, and takes `revision` from the refs when they all have the
   same one.
 - `open` drops a `tabId` and opens a new tab, so the page in that tab stays. A call written as
-  `{ name: "openbot_browser.<tool>", arguments }` is unwrapped, and a snake_case field such as
+  `{ name: "zopb_browser.<tool>", arguments }` is unwrapped, and a snake_case field such as
   `tab_id` takes its camelCase name when the call does not also give that name. The user-control
   check reads the same repaired `tabId`.
 - The Vault, secret and payment tools (`submit_secret`, `fill_card`, `list_logins`,
@@ -499,7 +499,7 @@ target, which the tools refuse on purpose, `document` read in the sandbox, and t
 
 ### Fill inspected ordinary fields
 
-`openbot_browser.fill_fields` is a deferred tool in the original browser catalog. It replaces
+`zopb_browser.fill_fields` is a deferred tool in the original browser catalog. It replaces
 1 to 16 main-frame native text inputs or textareas from one fresh snapshot revision. The combined
 literal text has a 16 KiB UTF-8 limit. The total operation deadline, including its final capture,
 is at most 30 seconds. It performs no submit, Enter, click, navigation, target search, or caller
@@ -538,7 +538,7 @@ codes; page exceptions do not enter the new progress result or diagnostic action
 `bun scripts/browser-fill-fields-e2e.ts` compiles only its native fixture and uses an owned hidden
 Electron process with a temporary profile and synthetic loopback forms. It must not make a window
 visible or request native focus to obtain a passing result. It is a local check, not a CI step; on
-Linux, run it under `xvfb-run -a`. The report is `.openbot-build/browser-fill-fields-e2e/report.json`.
+Linux, run it under `xvfb-run -a`. The report is `.zopb-build/browser-fill-fields-e2e/report.json`.
 It includes actual runtime versions, completed cases, three warm-up pairs and twenty measured pairs,
 serialized result bytes, and observed snapshot counts. Measurements include tool execution and loopback fixture
 confirmation. They do not measure provider tokens, model speed, or billable cost.
@@ -546,7 +546,7 @@ confirmation. They do not measure provider tokens, model speed, or billable cost
 ### Run many steps in one call
 
 Each single action tool takes one model turn, and the model reads the page with a separate snapshot.
-`openbot_browser.run_script` does many actions in one call and returns one final snapshot, so a long
+`zopb_browser.run_script` does many actions in one call and returns one final snapshot, so a long
 task takes fewer turns.
 
 `run_script` takes JavaScript that awaits helpers named after the action tools (`navigate`, `click`,
@@ -568,9 +568,9 @@ in place of a snapshot, so the token counts can be different now.
 Each turn sends the full context again, so the cost of a browser task comes from the number of turns,
 not from the size of one result. A smaller action result does not pay off unless it removes turns. The
 guidance in `agent/tool-guidance.ts` tells the agent that each call is a full model turn, to put the
-known steps in one `run_script`, and not to take a snapshot only to confirm a step. OpenBot keeps
-`openbot_browser` and does not use browser tools that attach to a CDP port: such a port also shows the
-OpenBot windows, and those tools do not have takeover, `submit_secret`, the vault or team tab control.
+known steps in one `run_script`, and not to take a snapshot only to confirm a step. Zopb keeps
+`zopb_browser` and does not use browser tools that attach to a CDP port: such a port also shows the
+Zopb windows, and those tools do not have takeover, `submit_secret`, the vault or team tab control.
 
 Rules for `bench:browser-tools` results:
 
@@ -610,7 +610,7 @@ backend bundle keeps the QuickJS packages external, so the WebAssembly file load
 
 `bun run test:browser-steps` compiles its native fixture and drives a hidden Electron process with
 loopback pages, like the fill fields check. CI runs it in the `browser` job under `xvfb-run -a`.
-The report is `.openbot-build/browser-steps-e2e/report.json`.
+The report is `.zopb-build/browser-steps-e2e/report.json`.
 
 ### Browser sessions
 
@@ -619,9 +619,9 @@ fields `ownBrowserSession` and `browserProfileId` (`agent_json`) select it:
 
 | Choice | Partition |
 | --- | --- |
-| Shared (default) | `persist:openbot-browser` |
-| Only this agent | `persist:openbot-browser-agent-<key>`. The key is the first 32 hex characters of the SHA-256 of the agent id. |
-| Named profile | `persist:openbot-browser-profile-<id>`. The id is 32 random hex characters. |
+| Shared (default) | `persist:zopb-browser` |
+| Only this agent | `persist:zopb-browser-agent-<key>`. The key is the first 32 hex characters of the SHA-256 of the agent id. |
+| Named profile | `persist:zopb-browser-profile-<id>`. The id is 32 random hex characters. |
 
 Named profiles are rows of the `browser_profiles` table (migration 45). Many agents can use one
 profile, so they share its sign-ins; a profile has no owner agent, and the tab rules below do not
@@ -668,7 +668,7 @@ settings > Browser profiles and in Agent info > Advanced > Browser profile.
 
 A named profile can use a saved proxy (migration 56: `browser_proxies` and `browser_profile_proxies`).
 Without one it is "Automatic": `{ mode: "system" }`, the proxy settings of the computer that runs
-OpenBot. The shared profile and "Only this agent" are always Automatic. A proxy is one address,
+Zopb. The shared profile and "Only this agent" are always Automatic. A proxy is one address,
 `scheme://[user[:password]@]host[:port]` with socks5, http or https (`parseBrowserProxyAddress`).
 Without a scheme it is http and needs a port: `user:password@host:port` or the
 `host:port:user:password` form of proxy sellers. The password can contain a raw `/`, `#` or `@`.
@@ -714,7 +714,7 @@ A proxy can also be the computer of a member (`kind = 'computer'`, one row for e
 The member selects "Use your computer…" in the Proxy submenu, or Share in the Proxies section, of a
 joined server. The desktop app then stores the server id in `browserEgressServerIds`
 (`remote-server-store.ts`), calls `/v1/admin/browser-proxies/computer`, and opens the
-`openbot.browser-egress.v1` data channel while it is connected (`BrowserEgressClient`). The host binds
+`zopb.browser-egress.v1` data channel while it is connected (`BrowserEgressClient`). The host binds
 the channel to the membership that signed in on that peer (`BrowserEgressHost.peerMemberChanged`);
 the newest open peer of a member carries its connections. A tab of a profile with a computer proxy
 uses the same loopback relay, with `BrowserEgressHost.exit` as its exit: each browser connection
@@ -770,7 +770,7 @@ stops at once with `page_crashed`, and its final snapshot loads the page again. 
 waited for its timeout. A tab with a secret, a typed card, a takeover or user control is not loaded
 again, because a reload could send a form again or lose the work of the person.
 `bun run test:browser-steps` covers the crash, the settle wait and the bot check, and writes
-`.openbot-build/browser-steps-e2e/report.json`.
+`.zopb-build/browser-steps-e2e/report.json`.
 
 ### Location requests
 
@@ -825,7 +825,7 @@ the note on the page, and its remove button removes the note. Send adds the note
 a list (`browserElementNotesMessage`), and then takes them from the tab (`takeElementNotes`). When the
 agent waits for an answer to its question, Send answers it and keeps the notes. A message longer than
 `INPUT_LIMITS.messageText` is not sent, and the notes stay. The
-message ends with a hint that tells the agent to call `openbot_browser` on the tab with a `css:`
+message ends with a hint that tells the agent to call `zopb_browser` on the tab with a `css:`
 target and the selector of the note, so the agent needs no extra instructions.
 
 A joined server has the same feature through the `browser-element-notes` capability:
@@ -891,7 +891,7 @@ its input does not count. A dialog that opened while
 the engine did not watch stays unknown: `Page.enable` waits behind it and reports nothing. While a
 dialog is open, the gateway drops pointer and key input and answers `copy` with no text. The desktop
 and web clients show the dialog as a sheet at the top of the page area, named after the site of the
-tab ("openbot.run says"). It dims only the page: the tabs, the address and the chat box stay usable.
+tab ("zopb.zeaz.dev says"). It dims only the page: the tabs, the address and the chat box stay usable.
 A click outside it does not answer it, and OK has the focus. Escape answers Cancel only when the focus
 is on the sheet or the page, not in the chat box or the address. Before the first
 frame, the page area says that the page waits for the answer. The phone shows it in `Alert.alert`.
@@ -935,7 +935,7 @@ version (`apps/auth-api/src/server/mobile-features-config.ts`).
 
 ## Secure browser authentication
 
-`openbot_browser.submit_secret` uses the existing attention/takeover lifecycle with optional public
+`zopb_browser.submit_secret` uses the existing attention/takeover lifecycle with optional public
 secret-request metadata. The attention registry creates a fresh request ID and owns the pending
 response. The secret travels through a dedicated typed IPC endpoint or the optional
 `browser-secret-handoff` Team API capability, never a prompt answer or provider tool argument.
@@ -949,7 +949,7 @@ an older host takes it only from an owner or admin. The card shows the save box 
 password request, and for a member of an older host, or an older host without the route, it shows
 the box off with the reason.
 
-`openbot_browser.request_vault_item` asks the user to add a login, a card or contact info that the
+`zopb_browser.request_vault_item` asks the user to add a login, a card or contact info that the
 Vault does not have. The attention registry surfaces a `form` UI block with `uiBlock.vault.kind`.
 The agent can fill in the fields that are not secret; the password, card number and security code
 are secret form fields, so the stored block never holds them. The desktop card opens the Vault
@@ -984,7 +984,7 @@ unclear OAuth account selection, CAPTCHA (after the one checkbox click that a sn
 passkeys, and a payment confirmation that the agent cannot complete, such as approval in a bank app,
 use takeover.
 
-A bank's payment code at checkout (3-D Secure) is not an OpenBot secret. When the code is in an email
+A bank's payment code at checkout (3-D Secure) is not an Zopb secret. When the code is in an email
 or SMS that the agent can read, such as a mail tab that it reloads, the agent types it into the bank's frame, so a weekly order
 does not wait for a person. The browser core guidance (`tool-guidance.ts`) limits this to a checkout
 that the user approved, and to a message that names the same merchant and amount; the agent types the

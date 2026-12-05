@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { sourceText } from "@openbot/i18n/source";
+import { sourceText } from "@zopb/i18n/source";
 import { Cause, Effect, Exit } from "effect";
 import { accountCodeSignInOffered, type ProviderAccountActions } from "../packages/ui/src/components/provider-accounts";
 import { startAcpAuthentication } from "../src/backend/acp-sign-in";
@@ -14,9 +14,9 @@ import {
   providerConnectRoute,
 } from "../src/renderer/src/features/provider-updates/provider-connect-route";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/gemini-linux-code-sign-in-e2e");
-const REAL_CLI = process.env.OPENBOT_E2E_ANTIGRAVITY_CLI?.trim() || null;
-const CODE = "4/0-openbot-e2e-code";
+const OUT = resolve(import.meta.dirname, "../.zopb-build/gemini-linux-code-sign-in-e2e");
+const REAL_CLI = process.env.ZOPB_E2E_ANTIGRAVITY_CLI?.trim() || null;
+const CODE = "4/0-zopb-e2e-code";
 const PLATFORMS = ["linux", "darwin", "win32"] as const;
 
 interface Report {
@@ -63,7 +63,7 @@ const accountActions = (overrides: Partial<ProviderAccountActions>): ProviderAcc
   ...overrides,
 });
 
-const root = await mkdtemp(join(tmpdir(), "openbot-gemini-linux-code-sign-in-e2e-"));
+const root = await mkdtemp(join(tmpdir(), "zopb-gemini-linux-code-sign-in-e2e-"));
 
 try {
   for (const platform of PLATFORMS) {

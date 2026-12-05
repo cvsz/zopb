@@ -3,7 +3,7 @@ import {
   isSkillLearningMode,
   RESPONSE_STYLES,
   type ResponseStyle,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import { Input, Typography } from "heroui-native";
 import BellRing from "lucide-react-native/icons/bell-ring";
 import BookOpen from "lucide-react-native/icons/book-open";

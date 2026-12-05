@@ -4,18 +4,18 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
-import { ACCOUNT_BOOKMARK_HEADER } from "@openbot/contracts/account-bookmark";
-import { CREDIT_MEDIA_REQUEST_PART } from "@openbot/contracts/credit-media";
-import { type DynamicRecord, isDynamicRecord } from "@openbot/contracts/runtime-values";
+import { ACCOUNT_BOOKMARK_HEADER } from "@zopb/contracts/account-bookmark";
+import { CREDIT_MEDIA_REQUEST_PART } from "@zopb/contracts/credit-media";
+import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-values";
 import { plugin } from "bun";
 import { getPlatformProxy } from "wrangler";
 
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
-const OUT_DIR = join(ROOT, ".openbot-build", "d1-replica-reads-all-e2e");
+const OUT_DIR = join(ROOT, ".zopb-build", "d1-replica-reads-all-e2e");
 const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
-const API = "https://account.openbot.test";
-const GATEWAY = "https://openbot-media-gateway.internal";
+const API = "https://account.zopb.test";
+const GATEWAY = "https://zopb-media-gateway.internal";
 const REQUESTS_PER_TYPE = 10;
 const DAY_MS = 86_400_000;
 const NOW = Date.now();
@@ -29,7 +29,7 @@ const SESSION_ID = "remote-session-1";
 const WEBHOOK_SECRET = "remote-webhook-secret";
 const LIVE_ACTIVITY_TOKEN = "a".repeat(64);
 const REVOKED_TOKEN = "revoked-session-token-0001";
-const SIGNAL_HOMES = "a=wss://a.signal.openbot.test, b=wss://b.signal.openbot.test";
+const SIGNAL_HOMES = "a=wss://a.signal.zopb.test, b=wss://b.signal.zopb.test";
 const SESSION_CHANGES_SQL = /\bauth_session_changes\b/u;
 const START_SESSION_SQL = /FROM remote_memberships m\s+LEFT JOIN remote_sessions s/u;
 const HOMED_ELSEWHERE_SQL = /SELECT host_id, signal_home FROM remote_hosts/u;
@@ -104,8 +104,8 @@ async function measure() {
   const state = join(work, "state");
   const config = join(work, "wrangler.jsonc");
   const databases = [
-    { binding: "PRIMARY", database_name: "openbot-auth-primary", database_id: "primary-e2e" },
-    { binding: "REPLICA", database_name: "openbot-auth-replica", database_id: "replica-e2e" },
+    { binding: "PRIMARY", database_name: "zopb-auth-primary", database_id: "primary-e2e" },
+    { binding: "REPLICA", database_name: "zopb-auth-replica", database_id: "replica-e2e" },
   ];
   await writeFile(
     config,
@@ -372,7 +372,7 @@ async function measure() {
     CONTACT_IP_RATE_LIMITER: sourceIpLimiter,
     MEDIA_GATEWAY,
     AUTH_EXPOSE_DEVELOPMENT_CODE: "true",
-    REMOTE_SIGNAL_URL: "wss://signal.openbot.test",
+    REMOTE_SIGNAL_URL: "wss://signal.zopb.test",
     REMOTE_SIGNAL_HOMES: SIGNAL_HOMES,
     SIGNAL_INGRESS_HOME_MODE: "on",
     REMOTE_AUTH_WEBHOOK_SECRET: WEBHOOK_SECRET,
@@ -392,7 +392,7 @@ async function measure() {
     APNS_PRIVATE_KEY: `-----BEGIN PRIVATE KEY-----\n${apnsPkcs8}\n-----END PRIVATE KEY-----`,
     APNS_KEY_ID: "KEY1234567",
     APNS_TEAM_ID: "TEAM123456",
-    APNS_TOPIC: "run.openbot.app",
+    APNS_TOPIC: "run.zopb.app",
     APNS_PROVIDER_TOKEN: {
       idFromName: (name: string) => name,
       get: () => ({ token: async () => ({ value: "provider-token", issuedAt: Math.floor(Date.now() / 1_000) }) }),
@@ -553,7 +553,7 @@ async function measure() {
     ).toString("base64url");
     return send(path, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "OpenBot-Timestamp": timestamp, "OpenBot-Signature": signature },
+      headers: { "Content-Type": "application/json", "Zopb-Timestamp": timestamp, "Zopb-Signature": signature },
       body: text,
     });
   }

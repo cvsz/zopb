@@ -8,12 +8,12 @@ import {
   type ProviderCodeLoginStart,
   type ProviderHostSignInStatus,
   type ProviderRelaySignInStatus,
-} from "@openbot/contracts/ipc";
-import { matchingSourceKeys } from "@openbot/i18n";
-import type { ProviderCodeLoginState } from "@openbot/ui/components/ProviderCodeLoginDialog";
-import type { BrowserViewRuntime } from "@openbot/ui/features/browser/BrowserLiveView";
-import { currentText } from "@openbot/ui/text";
-import { normalizeMessage } from "@openbot/user-errors/reference";
+} from "@zopb/contracts/ipc";
+import { matchingSourceKeys } from "@zopb/i18n";
+import type { ProviderCodeLoginState } from "@zopb/ui/components/ProviderCodeLoginDialog";
+import type { BrowserViewRuntime } from "@zopb/ui/features/browser/BrowserLiveView";
+import { currentText } from "@zopb/ui/text";
+import { normalizeMessage } from "@zopb/user-errors/reference";
 import { createEffect, createSignal, flush, onCleanup } from "solid-js";
 import { actionToast } from "../../action-toast";
 import type {

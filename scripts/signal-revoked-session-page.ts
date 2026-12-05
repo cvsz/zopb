@@ -1,7 +1,7 @@
-import { decodeSignalServerMessage } from "@openbot/contracts/signal-protocol/decode";
-import type { SignalClientMessage, SignalServerMessage } from "@openbot/contracts/signal-protocol/messages";
-import { TEAM_PROTOCOL_V2_CHANNELS } from "@openbot/contracts/team-protocol/webrtc-framing";
-import { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "@openbot/team-client";
+import { decodeSignalServerMessage } from "@zopb/contracts/signal-protocol/decode";
+import type { SignalClientMessage, SignalServerMessage } from "@zopb/contracts/signal-protocol/messages";
+import { TEAM_PROTOCOL_V2_CHANNELS } from "@zopb/contracts/team-protocol/webrtc-framing";
+import { encodeTeamWebRtcPayload, TeamWebRtcPayloadDecoder } from "@zopb/team-client";
 import { type BridgeCommand, CLIENT_RECONFIRM_MS } from "../src/renderer/src/features/team/team-webrtc";
 import { advanceClock, realClearTimeout, realSetTimeout } from "./signal-revoked-session-clock";
 
@@ -37,7 +37,7 @@ const CHANNEL_LABELS = [
   TEAM_PROTOCOL_V2_CHANNELS.rpc,
   TEAM_PROTOCOL_V2_CHANNELS.events,
   TEAM_PROTOCOL_V2_CHANNELS.files,
-  "openbot.remote-desktop.signal.v1",
+  "zopb.remote-desktop.signal.v1",
 ];
 const RPC_REPLY_PREFIX = "echo:";
 
@@ -60,7 +60,7 @@ bridge.port1.onmessage = (event: MessageEvent<BridgeEvent>) => {
   for (const wake of [...eventWaiters]) wake();
 };
 bridge.port1.start();
-window.postMessage("openbot-team-webrtc-port", "*", [bridge.port2]);
+window.postMessage("zopb-team-webrtc-port", "*", [bridge.port2]);
 
 function until<T>(read: () => T | undefined, milliseconds: number, label: string): Promise<T> {
   return new Promise((resolve, reject) => {

@@ -1,10 +1,10 @@
 import { isBoundedString } from "./ipc-bounded-values";
 import { isDynamicRecord, isNumber } from "./runtime-values";
 
-export const WEB_NEAR_SIGNATURE_CHANNEL = "openbot:near-signature";
+export const WEB_NEAR_SIGNATURE_CHANNEL = "zopb:near-signature";
 export const WEB_NEAR_SIGNATURE_PATH = "/near/signed";
 export const WEB_NEAR_SIGNATURE_TTL_MS = 10 * 60_000;
-export const WEB_NEAR_SIGNATURE_KEY_PREFIX = "openbot:near-signature:";
+export const WEB_NEAR_SIGNATURE_KEY_PREFIX = "zopb:near-signature:";
 
 const NONCE_LIMIT = 128;
 const DATA_LIMIT = 16_384;

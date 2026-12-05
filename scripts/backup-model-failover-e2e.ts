@@ -13,9 +13,9 @@ import {
   DEFAULT_PROVIDER_ACCOUNT_ID,
   defaultProviderModel,
   MODEL_SWITCH_ITEM_TYPES,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord } from "@openbot/contracts/runtime-values";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord } from "@zopb/contracts/runtime-values";
+import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import type { AgentClient, DiagnosticOrigin } from "../src/backend/agent-client";
@@ -24,8 +24,8 @@ import type { AppServerNotification, AppServerRequest, RequestId, ResponseDecode
 import { providerSync } from "../src/backend/provider-client-effects";
 import type { ReadProviderHistory } from "../src/backend/provider-history";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/backup-model-failover-e2e");
-const root = await mkdtemp(join(tmpdir(), "openbot-backup-model-failover-"));
+const OUT = resolve(import.meta.dirname, "../.zopb-build/backup-model-failover-e2e");
+const root = await mkdtemp(join(tmpdir(), "zopb-backup-model-failover-"));
 const userData = join(root, "user-data");
 const home = join(root, "home");
 const turnLog = join(root, "claude-turns.jsonl");
@@ -50,9 +50,9 @@ const defaultClaudeConfig = join(home, ".claude");
 const MODEL_NOT_OFFERED = `There's an issue with the selected model (${PRIMARY}). It may not exist or you may not have access to it.`;
 
 process.env.HOME = home;
-process.env.OPENBOT_CLAUDE_PATH = claudeExecutable;
+process.env.ZOPB_CLAUDE_PATH = claudeExecutable;
 process.env.CLAUDE_CONFIG_DIR = defaultClaudeConfig;
-process.env.OPENBOT_CODEX_PATH = codexExecutable;
+process.env.ZOPB_CODEX_PATH = codexExecutable;
 process.env.CODEX_HOME = join(home, ".codex");
 mkdirSync(home, { recursive: true });
 
@@ -62,7 +62,7 @@ const { ClaudeAgentClient } = await import("../src/backend/claude-client");
 const { CodexAppServerClient } = await import("../src/backend/app-server-client");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
 const { MailboxStore } = await import("../src/backend/mailbox-store");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 const { ProviderAccountStore } = await import("../src/backend/agent/provider-account-store");
 const { importProviderHistory } = await import("../src/backend/provider-history-import");
 
@@ -626,7 +626,7 @@ await writeFile(claudeExecutable, STAND_IN_CLAUDE, { mode: 0o755 });
 await writeFile(codexExecutable, STAND_IN_CODEX, { mode: 0o755 });
 failing([]);
 writeFileSync(usageWindowFile, "");
-const database = new OpenBotDatabase(userData);
+const database = new ZopbDatabase(userData);
 const clients: ClaudeStandIn[] = [];
 const events: AgentEvent[] = [];
 
@@ -707,7 +707,7 @@ async function callTool(tool: string, args: unknown) {
   client.emit("request", {
     id,
     method: "item/tool/call",
-    params: { threadId: thread, turnId: "e2e-turn", callId: id, namespace: "openbot", tool, arguments: args },
+    params: { threadId: thread, turnId: "e2e-turn", callId: id, namespace: "zopb", tool, arguments: args },
   });
   const answer = await waitFor(`${tool} to answer`, () => client.toolAnswers.get(id));
   assert.ok(isDynamicRecord(answer) && Array.isArray(answer.contentItems), `${tool} answers with content.`);
@@ -2068,7 +2068,7 @@ try {
         const accounts =
           account === "account"
             ? new ProviderAccountStore(
-                join(userData, "openbot-provider-accounts-v1.json"),
+                join(userData, "zopb-provider-accounts-v1.json"),
                 join(root, "provider-accounts"),
               )
             : undefined;
@@ -2157,7 +2157,7 @@ try {
 
   await check("a refused sign-in moves to a backup on another account and tells the user", async () => {
     const accounts = new ProviderAccountStore(
-      join(userData, "openbot-provider-accounts-v1.json"),
+      join(userData, "zopb-provider-accounts-v1.json"),
       join(root, "provider-accounts"),
     );
     await runCauseEffect(accounts.load());

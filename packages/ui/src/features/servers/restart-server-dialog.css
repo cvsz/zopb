@@ -1,11 +1,11 @@
 .restart-server-steps {
   display: grid;
-  gap: var(--openbot-space-1);
+  gap: var(--zopb-space-1);
   margin: 0;
-  padding: var(--openbot-space-2) var(--openbot-space-3);
-  border: 1px solid var(--openbot-border);
-  border-radius: var(--openbot-radius-lg);
-  background: var(--openbot-bg-control);
+  padding: var(--zopb-space-2) var(--zopb-space-3);
+  border: 1px solid var(--zopb-border);
+  border-radius: var(--zopb-radius-lg);
+  background: var(--zopb-bg-control);
   list-style: none;
 }
 
@@ -13,29 +13,29 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: var(--openbot-space-3);
-  padding-block: var(--openbot-space-1-5);
+  gap: var(--zopb-space-3);
+  padding-block: var(--zopb-space-1-5);
 }
 
 .restart-server-step-icon {
   display: grid;
   place-items: center;
-  width: var(--openbot-icon-lg);
-  height: var(--openbot-leading-md);
-  color: var(--openbot-text-dim);
+  width: var(--zopb-icon-lg);
+  height: var(--zopb-leading-md);
+  color: var(--zopb-text-dim);
 }
 
 .restart-server-step-icon svg {
-  width: var(--openbot-icon-md);
-  height: var(--openbot-icon-md);
+  width: var(--zopb-icon-md);
+  height: var(--zopb-icon-md);
 }
 
 .restart-server-step[data-status="done"] .restart-server-step-icon {
-  color: var(--openbot-success-text);
+  color: var(--zopb-success-text);
 }
 
 .restart-server-step[data-status="failed"] .restart-server-step-icon {
-  color: var(--openbot-danger-text);
+  color: var(--zopb-danger-text);
 }
 
 .restart-server-step-text {
@@ -45,20 +45,20 @@
 
 .restart-server-step-label {
   overflow-wrap: anywhere;
-  color: var(--openbot-text-primary);
-  font-size: var(--openbot-text-md);
-  font-weight: var(--openbot-weight-medium);
-  line-height: var(--openbot-leading-md);
+  color: var(--zopb-text-primary);
+  font-size: var(--zopb-text-md);
+  font-weight: var(--zopb-weight-medium);
+  line-height: var(--zopb-leading-md);
 }
 
 .restart-server-step[data-status="pending"] .restart-server-step-label,
 .restart-server-step-detail {
-  color: var(--openbot-text-muted);
+  color: var(--zopb-text-muted);
 }
 
 .restart-server-step-detail {
-  font-size: var(--openbot-text-sm);
-  line-height: var(--openbot-leading-sm);
+  font-size: var(--zopb-text-sm);
+  line-height: var(--zopb-leading-sm);
 }
 
 .server-status-meta {
@@ -66,9 +66,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--openbot-space-2);
-  margin: var(--openbot-space-3) 0 0;
-  color: var(--openbot-text-muted);
-  font-size: var(--openbot-text-sm);
+  gap: var(--zopb-space-2);
+  margin: var(--zopb-space-3) 0 0;
+  color: var(--zopb-text-muted);
+  font-size: var(--zopb-text-sm);
   font-variant-numeric: tabular-nums;
 }

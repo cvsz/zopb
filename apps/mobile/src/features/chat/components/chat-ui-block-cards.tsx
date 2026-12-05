@@ -1,4 +1,4 @@
-import type { AgentPromptResolution, ConversationQuestionPrompt } from "@openbot/contracts/ipc";
+import type { AgentPromptResolution, ConversationQuestionPrompt } from "@zopb/contracts/ipc";
 import {
   type ConversationUiBlock,
   UI_BLOCK_LIMITS,
@@ -16,7 +16,7 @@ import {
   uiBlockAnswersFromResponse,
   uiConfirmAnswersWithPreview,
   uiConfirmPreviewEditable,
-} from "@openbot/contracts/ui-blocks";
+} from "@zopb/contracts/ui-blocks";
 import { router } from "expo-router";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";
@@ -86,7 +86,7 @@ export function QuestionText({
   variant: "title" | "body" | "secondary";
   remoteContent?: boolean;
 }) {
-  const secondaryColor = useCSSVariable("--openbot-text-secondary");
+  const secondaryColor = useCSSVariable("--zopb-text-secondary");
   return (
     <ChatMarkdown
       body={question}
@@ -102,7 +102,7 @@ export function QuestionText({
 }
 
 export function QuestionDetail({ detail, remoteContent = false }: { detail: string; remoteContent?: boolean }) {
-  const secondaryColor = useCSSVariable("--openbot-text-secondary");
+  const secondaryColor = useCSSVariable("--zopb-text-secondary");
   return <ChatMarkdown body={detail} color={String(secondaryColor)} compact finished remoteContent={remoteContent} />;
 }
 

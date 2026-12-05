@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { dirname, join } from "node:path";
-import { redactText } from "@openbot/logging";
+import { redactText } from "@zopb/logging";
 import { Effect } from "effect";
 import { app, BrowserWindow, type WebContents, webContents } from "electron";
 import { z } from "zod";
@@ -220,7 +220,7 @@ async function main(): Promise<void> {
     ): Promise<DynamicToolResult> =>
       Effect.runPromise(
         host.handleDynamicTool({
-          namespace: "openbot_browser",
+          namespace: "zopb_browser",
           tool,
           arguments: args,
           ownerAgentId: AGENT_ID,

@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Effect } from "effect";
 
-const OUT = resolve(import.meta.dirname, "../.openbot-build/codex-api-key-models-e2e");
-const API_KEY = "sk-openbot-e2e-models-key-0123456789";
+const OUT = resolve(import.meta.dirname, "../.zopb-build/codex-api-key-models-e2e");
+const API_KEY = "sk-zopb-e2e-models-key-0123456789";
 const API_MODELS = [
   "gpt-5.5",
   "gpt-6.2-mini",
@@ -21,8 +21,8 @@ const API_MODELS = [
   "chatgpt-4o-latest",
   "gpt-5-chat-latest",
 ];
-const WRONG_KEY = "sk-openbot-e2e-wrong-key-9876543210";
-const root = await mkdtemp(join(tmpdir(), "openbot-codex-api-key-models-"));
+const WRONG_KEY = "sk-zopb-e2e-wrong-key-9876543210";
+const root = await mkdtemp(join(tmpdir(), "zopb-codex-api-key-models-"));
 const home = join(root, "home");
 const codexHome = join(home, ".codex");
 const authPath = join(codexHome, "auth.json");
@@ -45,8 +45,8 @@ const baseUrl = `http://127.0.0.1:${address.port}/v1`;
 
 process.env.HOME = home;
 process.env.CODEX_HOME = codexHome;
-process.env.OPENBOT_FAKE_OPENAI_BASE = baseUrl;
-delete process.env.OPENBOT_CODEX_PATH;
+process.env.ZOPB_FAKE_OPENAI_BASE = baseUrl;
+delete process.env.ZOPB_CODEX_PATH;
 mkdirSync(codexHome, { recursive: true });
 
 const { ConversationRuntime } = await import("../src/backend/agent/conversation-runtime");
@@ -54,7 +54,7 @@ const { creationModel } = await import("../src/backend/agent/model-choice");
 const { ProviderRuntime } = await import("../src/backend/agent/provider-runtime");
 const { AgentStore } = await import("../src/backend/agent-store");
 const { runCauseEffect } = await import("../src/backend/effect-boundary");
-const { OpenBotDatabase } = await import("../src/backend/openbot-database");
+const { ZopbDatabase } = await import("../src/backend/zopb-database");
 const { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } = await import("../src/backend/provider-drivers");
 const { checkCodexApiKey, codexHomeUsesApiKey } = await import("../src/backend/agent/codex-api-models");
 
@@ -89,7 +89,7 @@ const answer = (message) => {
     case "account/rateLimits/read": return write({ id: message.id, result: { rateLimits: { limitId: "codex", primary: null, secondary: null }, rateLimitsByLimitId: null } });
     case "model/list": return write({ id: message.id, result: { data: [{ model: "gpt-5.5", displayName: "GPT-5.5" }] } });
     case "plugin/list": return write({ id: message.id, result: { marketplaces: [] } });
-    case "config/read": return write({ id: message.id, result: { config: { mcp_servers: {}, openai_base_url: process.env.OPENBOT_FAKE_OPENAI_BASE }, layers: [] } });
+    case "config/read": return write({ id: message.id, result: { config: { mcp_servers: {}, openai_base_url: process.env.ZOPB_FAKE_OPENAI_BASE }, layers: [] } });
     case "config/batchWrite": return write({ id: message.id, result: {} });
     default: return write({ id: message.id, error: { code: -32601, message: "Method not found: " + message.method } });
   }
@@ -139,7 +139,7 @@ await mkdir(join(root, "codex", "bin"), { recursive: true });
 await writeFile(executable, FAKE_CODEX);
 await chmod(executable, 0o755);
 
-const store = new AgentStore(join(root, "profile"), home, new OpenBotDatabase(join(root, "profile")));
+const store = new AgentStore(join(root, "profile"), home, new ZopbDatabase(join(root, "profile")));
 const providers = new ProviderRuntime({
   offProviders: BUILT_IN_PROVIDER_DRIVERS.map((driver) => driver.id).filter((id) => id !== "codex"),
   conversation: new ConversationRuntime(

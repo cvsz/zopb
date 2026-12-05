@@ -3,7 +3,7 @@ import {
   VOICE_KEY_PROVIDER_NAMES,
   type VoiceKeyProvider,
   type VoiceModelStatus,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   Button,
   Download,
@@ -23,8 +23,8 @@ import {
   SelectValue,
   TOAST_DURATION,
   toast,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createEffect, createRoot, createStore, getOwner, onCleanup, runWithOwner, Show, untrack } from "solid-js";
 import type { ModelPlace } from "./voice-model-catalog";

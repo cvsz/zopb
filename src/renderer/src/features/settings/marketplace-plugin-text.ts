@@ -1,9 +1,9 @@
-import type { McpConnectFlow } from "@openbot/contracts/mcp-connect-flows";
-import { type AppTextKey, type AppTranslate, translateFor } from "@openbot/i18n";
+import type { McpConnectFlow } from "@zopb/contracts/mcp-connect-flows";
+import { type AppTextKey, type AppTranslate, translateFor } from "@zopb/i18n";
 import type {
   MarketplacePluginDetail,
   MarketplacePluginServer,
-} from "@openbot/ui/features/settings/marketplace-plugins";
+} from "@zopb/ui/features/settings/marketplace-plugins";
 
 interface PluginTextKeys {
   tagline: AppTextKey;

@@ -3,30 +3,30 @@ import {
   type BillingInterval,
   type BillingPlanId,
   isOpenBillingStatus,
-} from "@openbot/contracts/billing";
-import { type BillingDetails, isWithdrawalConsumer } from "@openbot/contracts/billing-details";
+} from "@zopb/contracts/billing";
+import { type BillingDetails, isWithdrawalConsumer } from "@zopb/contracts/billing-details";
 import type {
   HostedServerCatalog,
   HostedServerCatalogPlan,
   HostedServerEntryPoint,
   HostedServerList,
   HostedServerSummary,
-} from "@openbot/contracts/hosted-servers";
-import type { HostedServersDesktopApi, LicenseDesktopApi, ServerSummary } from "@openbot/contracts/ipc";
-import type { LicenseOrder, LicenseState, PricingOrder } from "@openbot/contracts/license";
-import { classifyFailure } from "@openbot/telemetry";
+} from "@zopb/contracts/hosted-servers";
+import type { HostedServersDesktopApi, LicenseDesktopApi, ServerSummary } from "@zopb/contracts/ipc";
+import type { LicenseOrder, LicenseState, PricingOrder } from "@zopb/contracts/license";
+import { classifyFailure } from "@zopb/telemetry";
 import {
   type BillingDetailsCalls,
   type BillingDetailsDraft,
   billingDetailsDraft,
   saveBillingDetails,
-} from "@openbot/ui/features/billing/BillingDetailsFields";
+} from "@zopb/ui/features/billing/BillingDetailsFields";
 import type {
   CreatedHostedServer,
   CreateHostedServerInput,
   HostedServerSetupStatus,
-} from "@openbot/ui/features/servers/AddServerDialog";
-import type { OrderConsent } from "@openbot/ui/features/servers/HostedPricingPage";
+} from "@zopb/ui/features/servers/AddServerDialog";
+import type { OrderConsent } from "@zopb/ui/features/servers/HostedPricingPage";
 import {
   guessHostedCurrency,
   HOSTED_BILLING_CURRENCY,
@@ -35,9 +35,9 @@ import {
   type HostedServerPlan,
   hostedCurrencies,
   hostedServerPlansFromCatalog,
-} from "@openbot/ui/features/servers/HostedServerPricing";
-import { currentText, useText } from "@openbot/ui/text";
-import type { UserErrorDetails } from "@openbot/user-errors";
+} from "@zopb/ui/features/servers/HostedServerPricing";
+import { currentText, useText } from "@zopb/ui/text";
+import type { UserErrorDetails } from "@zopb/user-errors";
 import { Portal } from "@solidjs/web";
 import { createEffect, createSignal, createStore, Loading, onSettled, type ParentProps, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
@@ -50,8 +50,8 @@ import { hostedServerDefaultName } from "./hosted-server-name";
 
 type PlansEvent = DesktopAnalyticsProperties<"hosted_server_plans_action">;
 
-const PRIVACY_URL = "https://openbot.run/privacy";
-const TERMS_URL = "https://openbot.run/terms";
+const PRIVACY_URL = "https://zopb.zeaz.dev/privacy";
+const TERMS_URL = "https://zopb.zeaz.dev/terms";
 
 const SETUP_POLL_INTERVAL_MS = 3_000;
 const RAIL_ANSWER_WAIT_MS = 60_000;

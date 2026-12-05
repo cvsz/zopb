@@ -1,58 +1,58 @@
-:root[data-openbot-window-glass] {
-  --window-glass-frame: color-mix(in srgb, var(--openbot-bg-frame) 20%, transparent);
-  --window-glass-card: color-mix(in srgb, var(--openbot-bg-canvas) 30%, transparent);
+:root[data-zopb-window-glass] {
+  --window-glass-frame: color-mix(in srgb, var(--zopb-bg-frame) 20%, transparent);
+  --window-glass-card: color-mix(in srgb, var(--zopb-bg-canvas) 30%, transparent);
 
-  --window-glass-canvas: color-mix(in srgb, var(--openbot-bg-canvas) 25%, transparent);
-  --window-glass-sidebar: color-mix(in srgb, var(--openbot-bg-sidebar) 25%, transparent);
-  --window-glass-frame-fill: color-mix(in srgb, var(--openbot-bg-frame) 30%, transparent);
-  --window-glass-sheet: color-mix(in srgb, var(--openbot-bg-sheet) 35%, transparent);
-  --window-glass-sheet-inset: color-mix(in srgb, var(--openbot-bg-sheet-inset) 25%, transparent);
-  --window-glass-grouped: color-mix(in srgb, var(--openbot-bg-grouped) 35%, transparent);
-  --window-glass-surface: color-mix(in srgb, var(--openbot-bg-surface) 35%, transparent);
-  --window-glass-surface-raised: color-mix(in srgb, var(--openbot-bg-surface-raised) 40%, transparent);
-  --window-glass-control: color-mix(in srgb, var(--openbot-bg-control) 35%, transparent);
-  --window-glass-control-hover: color-mix(in srgb, var(--openbot-bg-control-hover) 45%, transparent);
-  --window-glass-control-active: color-mix(in srgb, var(--openbot-bg-control-active) 55%, transparent);
-  --window-glass-tabs-bar: color-mix(in srgb, var(--openbot-tabs-bar-bg) 35%, transparent);
-  --window-glass-tabs-pill: color-mix(in srgb, var(--openbot-tabs-pill-bg) 45%, transparent);
+  --window-glass-canvas: color-mix(in srgb, var(--zopb-bg-canvas) 25%, transparent);
+  --window-glass-sidebar: color-mix(in srgb, var(--zopb-bg-sidebar) 25%, transparent);
+  --window-glass-frame-fill: color-mix(in srgb, var(--zopb-bg-frame) 30%, transparent);
+  --window-glass-sheet: color-mix(in srgb, var(--zopb-bg-sheet) 35%, transparent);
+  --window-glass-sheet-inset: color-mix(in srgb, var(--zopb-bg-sheet-inset) 25%, transparent);
+  --window-glass-grouped: color-mix(in srgb, var(--zopb-bg-grouped) 35%, transparent);
+  --window-glass-surface: color-mix(in srgb, var(--zopb-bg-surface) 35%, transparent);
+  --window-glass-surface-raised: color-mix(in srgb, var(--zopb-bg-surface-raised) 40%, transparent);
+  --window-glass-control: color-mix(in srgb, var(--zopb-bg-control) 35%, transparent);
+  --window-glass-control-hover: color-mix(in srgb, var(--zopb-bg-control-hover) 45%, transparent);
+  --window-glass-control-active: color-mix(in srgb, var(--zopb-bg-control-active) 55%, transparent);
+  --window-glass-tabs-bar: color-mix(in srgb, var(--zopb-tabs-bar-bg) 35%, transparent);
+  --window-glass-tabs-pill: color-mix(in srgb, var(--zopb-tabs-pill-bg) 45%, transparent);
 
-  --window-solid-canvas: var(--openbot-bg-canvas);
-  --window-solid-sidebar: var(--openbot-bg-sidebar);
-  --window-solid-frame: var(--openbot-bg-frame);
-  --window-solid-sheet: var(--openbot-bg-sheet);
-  --window-solid-sheet-inset: var(--openbot-bg-sheet-inset);
-  --window-solid-grouped: var(--openbot-bg-grouped);
-  --window-solid-surface: var(--openbot-bg-surface);
-  --window-solid-surface-raised: var(--openbot-bg-surface-raised);
-  --window-solid-control: var(--openbot-bg-control);
-  --window-solid-control-hover: var(--openbot-bg-control-hover);
-  --window-solid-control-active: var(--openbot-bg-control-active);
-  --window-solid-tabs-bar: var(--openbot-tabs-bar-bg);
-  --window-solid-tabs-pill: var(--openbot-tabs-pill-bg);
+  --window-solid-canvas: var(--zopb-bg-canvas);
+  --window-solid-sidebar: var(--zopb-bg-sidebar);
+  --window-solid-frame: var(--zopb-bg-frame);
+  --window-solid-sheet: var(--zopb-bg-sheet);
+  --window-solid-sheet-inset: var(--zopb-bg-sheet-inset);
+  --window-solid-grouped: var(--zopb-bg-grouped);
+  --window-solid-surface: var(--zopb-bg-surface);
+  --window-solid-surface-raised: var(--zopb-bg-surface-raised);
+  --window-solid-control: var(--zopb-bg-control);
+  --window-solid-control-hover: var(--zopb-bg-control-hover);
+  --window-solid-control-active: var(--zopb-bg-control-active);
+  --window-solid-tabs-bar: var(--zopb-tabs-bar-bg);
+  --window-solid-tabs-pill: var(--zopb-tabs-pill-bg);
   --ui-popover-frost: 100%;
   --ui-popover-frost-filter: none;
 }
 
-:root[data-openbot-window-glass] .app-window {
-  --openbot-bg-canvas: var(--window-glass-canvas);
-  --openbot-bg-sidebar: var(--window-glass-sidebar);
-  --openbot-bg-frame: var(--window-glass-frame-fill);
-  --openbot-bg-sheet: var(--window-glass-sheet);
-  --openbot-bg-sheet-inset: var(--window-glass-sheet-inset);
-  --openbot-bg-grouped: var(--window-glass-grouped);
-  --openbot-bg-surface: var(--window-glass-surface);
-  --openbot-bg-surface-raised: var(--window-glass-surface-raised);
-  --openbot-bg-control: var(--window-glass-control);
-  --openbot-bg-control-hover: var(--window-glass-control-hover);
-  --openbot-bg-control-active: var(--window-glass-control-active);
-  --openbot-tabs-bar-bg: var(--window-glass-tabs-bar);
-  --openbot-tabs-pill-bg: var(--window-glass-tabs-pill);
-  --openbot-queue-surface: var(--openbot-bg-surface);
-  --background: var(--openbot-bg-canvas);
-  --surface: var(--openbot-bg-surface);
+:root[data-zopb-window-glass] .app-window {
+  --zopb-bg-canvas: var(--window-glass-canvas);
+  --zopb-bg-sidebar: var(--window-glass-sidebar);
+  --zopb-bg-frame: var(--window-glass-frame-fill);
+  --zopb-bg-sheet: var(--window-glass-sheet);
+  --zopb-bg-sheet-inset: var(--window-glass-sheet-inset);
+  --zopb-bg-grouped: var(--window-glass-grouped);
+  --zopb-bg-surface: var(--window-glass-surface);
+  --zopb-bg-surface-raised: var(--window-glass-surface-raised);
+  --zopb-bg-control: var(--window-glass-control);
+  --zopb-bg-control-hover: var(--window-glass-control-hover);
+  --zopb-bg-control-active: var(--window-glass-control-active);
+  --zopb-tabs-bar-bg: var(--window-glass-tabs-bar);
+  --zopb-tabs-pill-bg: var(--window-glass-tabs-pill);
+  --zopb-queue-surface: var(--zopb-bg-surface);
+  --background: var(--zopb-bg-canvas);
+  --surface: var(--zopb-bg-surface);
 }
 
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass]
   .app-window
   :is(
     [data-popper-positioner],
@@ -87,41 +87,41 @@
     .sidebar-section-drag-preview,
     .crm-drawer
   ) {
-  --openbot-bg-canvas: var(--window-solid-canvas);
-  --openbot-bg-sidebar: var(--window-solid-sidebar);
-  --openbot-bg-frame: var(--window-solid-frame);
-  --openbot-bg-sheet: var(--window-solid-sheet);
-  --openbot-bg-sheet-inset: var(--window-solid-sheet-inset);
-  --openbot-bg-grouped: var(--window-solid-grouped);
-  --openbot-bg-surface: var(--window-solid-surface);
-  --openbot-bg-surface-raised: var(--window-solid-surface-raised);
-  --openbot-bg-control: var(--window-solid-control);
-  --openbot-bg-control-hover: var(--window-solid-control-hover);
-  --openbot-bg-control-active: var(--window-solid-control-active);
-  --openbot-tabs-bar-bg: var(--window-solid-tabs-bar);
-  --openbot-tabs-pill-bg: var(--window-solid-tabs-pill);
-  --openbot-queue-surface: var(--openbot-bg-surface);
-  --background: var(--openbot-bg-canvas);
-  --surface: var(--openbot-bg-surface);
+  --zopb-bg-canvas: var(--window-solid-canvas);
+  --zopb-bg-sidebar: var(--window-solid-sidebar);
+  --zopb-bg-frame: var(--window-solid-frame);
+  --zopb-bg-sheet: var(--window-solid-sheet);
+  --zopb-bg-sheet-inset: var(--window-solid-sheet-inset);
+  --zopb-bg-grouped: var(--window-solid-grouped);
+  --zopb-bg-surface: var(--window-solid-surface);
+  --zopb-bg-surface-raised: var(--window-solid-surface-raised);
+  --zopb-bg-control: var(--window-solid-control);
+  --zopb-bg-control-hover: var(--window-solid-control-hover);
+  --zopb-bg-control-active: var(--window-solid-control-active);
+  --zopb-tabs-bar-bg: var(--window-solid-tabs-bar);
+  --zopb-tabs-pill-bg: var(--window-solid-tabs-pill);
+  --zopb-queue-surface: var(--zopb-bg-surface);
+  --background: var(--zopb-bg-canvas);
+  --surface: var(--zopb-bg-surface);
 }
 
-:root[data-openbot-window-glass] .app-window .crm-sheet-scroll[data-fade-top] .crm-sheet thead :is(th, td),
-:root[data-openbot-window-glass] .app-window .crm-sheet-scroll[data-fade-bottom] .crm-sheet tfoot td,
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass] .app-window .crm-sheet-scroll[data-fade-top] .crm-sheet thead :is(th, td),
+:root[data-zopb-window-glass] .app-window .crm-sheet-scroll[data-fade-bottom] .crm-sheet tfoot td,
+:root[data-zopb-window-glass]
   .app-window
   .crm-sheet-scroll[data-fade-left]
   .crm-sheet
   :is(.crm-sheet-index, :is(th, td):nth-child(2)),
-:root[data-openbot-window-glass] .app-window .crm-sheet-scroll[data-fade-right] .crm-sheet .crm-sheet-action {
+:root[data-zopb-window-glass] .app-window .crm-sheet-scroll[data-fade-right] .crm-sheet .crm-sheet-action {
   --crm-sheet-bg: var(--window-solid-canvas);
 }
 
 @supports (animation-timeline: view()) {
-  :root[data-openbot-window-glass] .app-window .sidebar:not(.sidebar-compact) .sidebar-folder > header {
-    --openbot-bg-sidebar: transparent;
+  :root[data-zopb-window-glass] .app-window .sidebar:not(.sidebar-compact) .sidebar-folder > header {
+    --zopb-bg-sidebar: transparent;
   }
 
-  :root[data-openbot-window-glass]
+  :root[data-zopb-window-glass]
     .app-window
     .sidebar:not(.sidebar-compact)
     .sidebar-folder[data-sticky-level]
@@ -134,7 +134,7 @@
     animation-range: exit-crossing;
   }
 
-  :root[data-openbot-window-glass]
+  :root[data-zopb-window-glass]
     .app-window
     .sidebar:not(.sidebar-compact)
     .sidebar-folder[data-sticky-level="1"]
@@ -143,7 +143,7 @@
     animation-timeline: view(block 64px 0px);
   }
 
-  :root[data-openbot-window-glass]
+  :root[data-zopb-window-glass]
     .app-window
     .sidebar:not(.sidebar-compact)
     .sidebar-folder[data-sticky-level="2"]
@@ -154,8 +154,8 @@
 }
 
 @supports not (animation-timeline: view()) {
-  :root[data-openbot-window-glass] .app-window .sidebar:not(.sidebar-compact) .sidebar-folder > header {
-    --openbot-bg-sidebar: var(--window-solid-sidebar);
+  :root[data-zopb-window-glass] .app-window .sidebar:not(.sidebar-compact) .sidebar-folder > header {
+    --zopb-bg-sidebar: var(--window-solid-sidebar);
   }
 }
 
@@ -169,32 +169,32 @@
   }
 }
 
-:root[data-openbot-window-glass] .app-window :is(.agent-row-agent-status, .ui-bubble-reactions) {
-  --openbot-bg-surface: var(--window-solid-surface);
+:root[data-zopb-window-glass] .app-window :is(.agent-row-agent-status, .ui-bubble-reactions) {
+  --zopb-bg-surface: var(--window-solid-surface);
 }
 
-:root[data-openbot-window-glass] body {
+:root[data-zopb-window-glass] body {
   background: transparent;
 }
 
-:root[data-openbot-window-glass] .app-window {
+:root[data-zopb-window-glass] .app-window {
   --window-frame: var(--window-glass-frame);
 }
 
 @media (max-width: 720px) {
-  :root[data-openbot-window-glass] .app-window > .app-frame-edge {
+  :root[data-zopb-window-glass] .app-window > .app-frame-edge {
     background: var(--window-glass-card);
   }
 }
 
 @media (min-width: 721px) {
-  :root[data-openbot-window-glass] .app-window > .app-frame-edge,
-  :root[data-openbot-window-glass] .app-window > .app-frame-edge > .server-rail {
+  :root[data-zopb-window-glass] .app-window > .app-frame-edge,
+  :root[data-zopb-window-glass] .app-window > .app-frame-edge > .server-rail {
     background: transparent;
   }
 
-  :root[data-openbot-window-glass] .app-window > .app-frame-edge::before,
-  :root[data-openbot-window-glass]
+  :root[data-zopb-window-glass] .app-window > .app-frame-edge::before,
+  :root[data-zopb-window-glass]
     .app-window
     > .app-frame-edge
     .side-panel-maximized
@@ -203,9 +203,9 @@
   }
 }
 
-:root[data-openbot-window-glass] .app-window > .app-frame-edge > .sidebar,
-:root[data-openbot-window-glass] .app-window > .app-frame-edge :is(.channel-empty, .channel-title),
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass] .app-window > .app-frame-edge > .sidebar,
+:root[data-zopb-window-glass] .app-window > .app-frame-edge :is(.channel-empty, .channel-title),
+:root[data-zopb-window-glass]
   .app-window
   > .app-frame-edge
   > .sidebar
@@ -214,14 +214,14 @@
   --agent-avatar-outline: transparent;
 }
 
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass]
   .app-window
   > .app-frame-edge
   > .sidebar
   .agent-row:not(:hover, .agent-row-active)
   .channel-avatar-cluster
   .agent-avatar:has(> .bloub-avatar-svg image),
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass]
   .app-window
   > .app-frame-edge
   > .sidebar
@@ -232,7 +232,7 @@
   filter: none;
 }
 
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass]
   .app-window
   > .app-frame-edge
   :is(.channel-empty, .channel-title)
@@ -242,17 +242,17 @@
   margin-inline-start: 0;
 }
 
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass]
   .app-window
   :is(.schedule-pane, .agent-usage, .tasks-page, .workflows-notice, .settings-page-content .agent-files-view) {
   background: transparent;
 }
 
-:root[data-openbot-window-glass] .app-window .tasks-page-composer.composer-wrap {
+:root[data-zopb-window-glass] .app-window .tasks-page-composer.composer-wrap {
   background: transparent;
 }
 
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass]
   .app-window
   .tasks-page:not([data-empty])
   > .tasks-page-scroll[data-composer-stuck]
@@ -260,15 +260,15 @@
   background: var(--window-glass-card);
 }
 
-:root[data-openbot-window-glass] .app-window .settings-page-content .settings-modal-scroll-frame::before {
+:root[data-zopb-window-glass] .app-window .settings-page-content .settings-modal-scroll-frame::before {
   background: linear-gradient(to bottom, var(--window-glass-card) 28%, transparent 100%);
 }
 
-:root[data-openbot-window-glass] .app-window .settings-page-content .settings-modal-scroll-frame::after {
+:root[data-zopb-window-glass] .app-window .settings-page-content .settings-modal-scroll-frame::after {
   background: linear-gradient(to top, var(--window-glass-card) 28%, transparent 100%);
 }
 
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass]
   .app-window
   :is(
     .marketplace-skill-group-bar,
@@ -277,49 +277,49 @@
     .trace-row[data-parent],
     .trace-axis-row
   ) {
-  backdrop-filter: blur(var(--openbot-space-4));
+  backdrop-filter: blur(var(--zopb-space-4));
 }
 
-:root[data-openbot-window-glass] .app-window .composer-stack {
+:root[data-zopb-window-glass] .app-window .composer-stack {
   clip-path: inset(0 0 var(--composer-stack-overlap) 0);
 }
 
-:root[data-openbot-window-glass] .app-window .wfn-stage {
+:root[data-zopb-window-glass] .app-window .wfn-stage {
   --wfn-glass: color-mix(in srgb, var(--window-solid-surface-raised) 75%, transparent);
   --wfn-card: var(--window-solid-canvas);
   --wfn-field: var(--window-solid-surface-raised);
-  --wfn-port: color-mix(in srgb, var(--openbot-text-primary) 10%, var(--window-solid-canvas));
+  --wfn-port: color-mix(in srgb, var(--zopb-text-primary) 10%, var(--window-solid-canvas));
 }
 
-:root[data-openbot-window-glass][data-openbot-color-scheme="light"] .app-window .wfn-stage {
+:root[data-zopb-window-glass][data-zopb-color-scheme="light"] .app-window .wfn-stage {
   --wfn-card: var(--window-solid-surface);
   --wfn-field: var(--window-solid-control-hover);
 }
 
-:root[data-openbot-window-glass] .app-window .ui-bubble.message-bubble-colored > .ui-bubble-content {
-  --openbot-bg-canvas: var(--window-glass-canvas);
-  --openbot-bg-sidebar: var(--window-glass-sidebar);
-  --openbot-bg-surface: var(--window-glass-surface);
-  --openbot-bg-surface-raised: var(--window-glass-surface-raised);
-  --openbot-bg-control: var(--window-glass-control);
-  --openbot-bg-control-hover: var(--window-glass-control-hover);
-  --openbot-bg-control-active: var(--window-glass-control-active);
+:root[data-zopb-window-glass] .app-window .ui-bubble.message-bubble-colored > .ui-bubble-content {
+  --zopb-bg-canvas: var(--window-glass-canvas);
+  --zopb-bg-sidebar: var(--window-glass-sidebar);
+  --zopb-bg-surface: var(--window-glass-surface);
+  --zopb-bg-surface-raised: var(--window-glass-surface-raised);
+  --zopb-bg-control: var(--window-glass-control);
+  --zopb-bg-control-hover: var(--window-glass-control-hover);
+  --zopb-bg-control-active: var(--window-glass-control-active);
 }
 
-:root[data-openbot-window-glass] .app-window .ui-bubble.message-bubble-member > .ui-bubble-content {
+:root[data-zopb-window-glass] .app-window .ui-bubble.message-bubble-member > .ui-bubble-content {
   background: color-mix(
     in srgb,
-    color-mix(in srgb, var(--message-author-color, var(--openbot-accent)) 22%, var(--window-solid-surface-raised)) 40%,
+    color-mix(in srgb, var(--message-author-color, var(--zopb-accent)) 22%, var(--window-solid-surface-raised)) 40%,
     transparent
   );
 }
 
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass]
   .app-window
   .message-entry-agent
   .ui-bubble-variant-muted.message-bubble-colored
   > .ui-bubble-content,
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass]
   .app-window
   .agent-dock-bubble.ui-bubble-variant-muted.message-bubble-colored
   > .ui-bubble-content {
@@ -330,7 +330,7 @@
   );
 }
 
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass]
   .app-window
   .message-entry-user
   .ui-bubble.message-bubble-colored
@@ -343,27 +343,27 @@
   );
 }
 
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass]
   .app-window
   .message-entry-user
   .ui-bubble.message-bubble-colored.message-bubble-solid
   > .ui-bubble-content {
   --message-solid-surface: color-mix(
     in srgb,
-    color-mix(in srgb, var(--openbot-text-primary) var(--message-surface-lift), var(--message-chat-color)) 45%,
+    color-mix(in srgb, var(--zopb-text-primary) var(--message-surface-lift), var(--message-chat-color)) 45%,
     transparent
   );
-  --openbot-bg-canvas: var(--message-solid-surface);
-  --openbot-bg-sidebar: var(--message-solid-surface);
-  --openbot-bg-surface: var(--message-solid-surface);
-  --openbot-bg-surface-raised: var(--message-solid-surface);
-  --openbot-bg-control: var(--message-solid-surface);
-  --openbot-bg-control-hover: var(--message-solid-surface);
-  --openbot-bg-control-active: var(--message-solid-surface);
+  --zopb-bg-canvas: var(--message-solid-surface);
+  --zopb-bg-sidebar: var(--message-solid-surface);
+  --zopb-bg-surface: var(--message-solid-surface);
+  --zopb-bg-surface-raised: var(--message-solid-surface);
+  --zopb-bg-control: var(--message-solid-surface);
+  --zopb-bg-control-hover: var(--message-solid-surface);
+  --zopb-bg-control-active: var(--message-solid-surface);
   background: color-mix(in srgb, var(--message-chat-color) var(--message-glass-solid-opacity, 55%), transparent);
 }
 
-:root[data-openbot-window-glass][data-openbot-color-scheme="light"]
+:root[data-zopb-window-glass][data-zopb-color-scheme="light"]
   .app-window
   .message-entry-user
   .ui-bubble.message-bubble-colored.message-bubble-solid
@@ -371,7 +371,7 @@
   --message-glass-solid-opacity: 80%;
 }
 
-:root[data-openbot-window-glass]
+:root[data-zopb-window-glass]
   .app-window
   .message-entry-user
   .ui-bubble.message-bubble-colored.message-bubble-solid.message-bubble-solid-dark-text

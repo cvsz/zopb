@@ -1,11 +1,11 @@
-import type { SkillSuggestionEvent } from "@openbot/contracts/ipc";
-import { toast } from "@openbot/ui";
-import type { AgentMessage } from "@openbot/ui/data";
+import type { SkillSuggestionEvent } from "@zopb/contracts/ipc";
+import { toast } from "@zopb/ui";
+import type { AgentMessage } from "@zopb/ui/data";
 import {
   MarketplaceSuggestionCard,
   type MarketplaceSuggestionSkillAction,
-} from "@openbot/ui/features/conversation/MarketplaceSuggestionCard";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui/features/conversation/MarketplaceSuggestionCard";
+import { useText } from "@zopb/ui/text";
 import { dismissMarketplaceSuggestion, marketplaceSuggestionDismissed } from "./marketplace-suggestion-dismissals";
 import {
   type SkillSuggestionPressKey,

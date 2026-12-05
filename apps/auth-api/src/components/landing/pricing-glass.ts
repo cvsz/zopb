@@ -10,7 +10,7 @@ import {
 import { fitSize, paintCentered, paintElement, paintRobot } from "./glass-scene";
 
 const AMOUNT = "$0";
-const WORD = "openbot";
+const WORD = "zopb";
 const KONAMI = [
   "arrowup",
   "arrowup",
@@ -24,7 +24,7 @@ const KONAMI = [
   "a",
 ];
 const CYCLE: readonly GlassShape[] = ["lens", "diamond", "prism", "torus", "blob", "pill"];
-const PARTY_TOKEN = "--openbot-logo-production";
+const PARTY_TOKEN = "--zopb-logo-production";
 const WHITE = "#ffffff";
 const SHAKE_TRAVEL = 30;
 const SHAKE_FLIPS = 4;

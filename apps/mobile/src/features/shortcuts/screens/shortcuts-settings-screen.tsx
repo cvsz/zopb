@@ -76,7 +76,7 @@ export function ShortcutsSettingsScreen() {
 function AgentHero() {
   const { t } = useText();
   const reduced = useReducedMotion();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--zopb-text-grouped-secondary"));
   const ready = useShortcutAgent((state) => state.account !== null);
   const saving = useShortcutAgent((state) => state.saving);
   const hasAgents = useMobileWorkspaceSelector((current) => current.agents.length > 0);
@@ -187,7 +187,7 @@ function SwitchBadge({ saving }: { saving: boolean }) {
 
 function ShortcutList() {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--zopb-text-grouped-secondary"));
   const failed = useShortcutAgent((state) => state.failed);
   const { agent } = useChosenAgent();
   const name = agent?.name;
@@ -235,7 +235,7 @@ function ShortcutList() {
 
 function ShortcutPlaces() {
   const { t } = useText();
-  const muted = String(useCSSVariable("--openbot-text-grouped-secondary"));
+  const muted = String(useCSSVariable("--zopb-text-grouped-secondary"));
   const rows = [
     {
       title: t("mobile.settings.shortcuts.actionButton.title"),

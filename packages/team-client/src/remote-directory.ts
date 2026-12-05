@@ -1,16 +1,16 @@
-import { type CustomServerPlan, optionalCustomServerPayment } from "@openbot/contracts/custom-server-plans";
-import { type HostKeyHandover, optionalHostKeyHandovers } from "@openbot/contracts/host-key-handover";
+import { type CustomServerPlan, optionalCustomServerPayment } from "@zopb/contracts/custom-server-plans";
+import { type HostKeyHandover, optionalHostKeyHandovers } from "@zopb/contracts/host-key-handover";
 import {
   createInviteUrl,
   type InviteLinkOptions,
   inviteUseCount,
   isPermanentInvite,
-  OPENBOT_CONTROL_PLANE_ORIGIN,
-  OPENBOT_INVITE_ORIGIN,
+  ZOPB_CONTROL_PLANE_ORIGIN,
+  ZOPB_INVITE_ORIGIN,
   parseInviteUrl,
   selfHostedApiOrigin,
-} from "@openbot/contracts/invite-links";
-import type { MobileConnectHostBinding } from "@openbot/contracts/mobile-connect";
+} from "@zopb/contracts/invite-links";
+import type { MobileConnectHostBinding } from "@zopb/contracts/mobile-connect";
 import {
   type AcceptedOwnerTransfer,
   decodeAcceptedOwnerTransfer,
@@ -19,21 +19,21 @@ import {
   decodeOwnerTransfer,
   decodePendingOwnerTransfer,
   type OwnerTransfer,
-} from "@openbot/contracts/owner-transfer";
+} from "@zopb/contracts/owner-transfer";
 import {
   decodeRemoteSession,
   decodeRemoteSessionStart,
   decodeRemoteSessionTicket,
   type RemoteSessionStart,
   type RemoteSessionTicket,
-} from "@openbot/contracts/remote-control-plane";
-import { isBoolean, isDynamicRecord, isNumber, isString } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/remote-control-plane";
+import { isBoolean, isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
 import {
   optionalServerAppearanceField,
   type ServerAppearance,
-} from "@openbot/contracts/team-protocol/host-appearance-v1";
-import { sourceText } from "@openbot/i18n/source";
-import { referenceFrom, safeReference } from "@openbot/user-errors/reference";
+} from "@zopb/contracts/team-protocol/host-appearance-v1";
+import { sourceText } from "@zopb/i18n/source";
+import { referenceFrom, safeReference } from "@zopb/user-errors/reference";
 import { Deferred, Effect, Schema, Semaphore } from "effect";
 import { accountAccessTokens } from "./account-access-token";
 import {
@@ -548,8 +548,8 @@ export class RemoteTeamDirectoryClient {
 
   #inviteApiUrl(): string {
     const url = new URL(this.#apiUrl);
-    return this.#authentication.kind === "browser" && url.origin === OPENBOT_INVITE_ORIGIN
-      ? new URL(OPENBOT_CONTROL_PLANE_ORIGIN).toString()
+    return this.#authentication.kind === "browser" && url.origin === ZOPB_INVITE_ORIGIN
+      ? new URL(ZOPB_CONTROL_PLANE_ORIGIN).toString()
       : url.toString();
   }
 
@@ -566,8 +566,8 @@ export class RemoteTeamDirectoryClient {
       const origin = new URL(this.#apiUrl).origin;
       const publicWebsiteInvite =
         this.#authentication.kind === "browser" &&
-        origin === "https://openbot.run" &&
-        inviteOrigin === "https://api.openbot.run";
+        origin === "https://zopb.zeaz.dev" &&
+        inviteOrigin === "https://api.zopb.zeaz.dev";
       if (inviteOrigin !== origin && !publicWebsiteInvite) {
         return yield* directoryFailure(sourceText("error.remote.inviteOtherService"));
       }
@@ -727,7 +727,7 @@ export class RemoteTeamDirectoryClient {
                     ...accountBookmarkHeaders(url),
                     ...(bearer === null ? {} : { Authorization: `Bearer ${bearer}` }),
                     ...(browser
-                      ? { "X-OpenBot-Browser": "1", "Content-Type": "application/json" }
+                      ? { "X-Zopb-Browser": "1", "Content-Type": "application/json" }
                       : options.body
                         ? { "Content-Type": "application/json" }
                         : {}),

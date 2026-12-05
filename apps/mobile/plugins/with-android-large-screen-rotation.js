@@ -31,9 +31,9 @@ function merge(src, newSrc, tag, anchor, offset) {
 
 /** @param {string} contents */
 function addRotationPolicy(contents) {
-  let next = merge(contents, imports, "openbot-rotation-imports", /^import android\.os\.Bundle\s*$/, 1);
-  next = merge(next, applyBeforeCreate, "openbot-rotation-create", /^\s*super\.onCreate\(/, 0);
-  return merge(next, orientationMembers, "openbot-rotation-members", /^class MainActivity\s*:\s*ReactActivity\(\)/, 1);
+  let next = merge(contents, imports, "zopb-rotation-imports", /^import android\.os\.Bundle\s*$/, 1);
+  next = merge(next, applyBeforeCreate, "zopb-rotation-create", /^\s*super\.onCreate\(/, 0);
+  return merge(next, orientationMembers, "zopb-rotation-members", /^class MainActivity\s*:\s*ReactActivity\(\)/, 1);
 }
 
 /** @param {import('expo/config-plugins').AndroidManifest} manifest */

@@ -4,12 +4,12 @@ import {
   parseRemoveNotificationExceptionInput,
   parseSetNotificationDefaultsInput,
   parseSetNotificationExceptionInput,
-} from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
 import {
   NOTIFICATION_RULES_CAPABILITY,
   NOTIFICATION_RULES_ROUTES,
-} from "@openbot/contracts/team-protocol/notification-rules-v1";
-import { sourceText } from "@openbot/i18n/source";
+} from "@zopb/contracts/team-protocol/notification-rules-v1";
+import { sourceText } from "@zopb/i18n/source";
 import type { ChannelService } from "../../backend/channel-service";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAgents, TeamApiNotificationRules } from "./dependencies";

@@ -1,11 +1,11 @@
-import { AppLogo } from "@openbot/brand";
-import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
-import type { CentralAuthState } from "@openbot/contracts/ipc";
-import { Button, Input } from "@openbot/ui";
-import { AccountLogin } from "@openbot/ui/features/account/AccountLogin";
-import { ResultWave } from "@openbot/ui/features/conversation/ResultWave";
-import { FAILED, type ResultWaveTransition, SUCCEEDED } from "@openbot/ui/features/conversation/result-waves";
-import { useText } from "@openbot/ui/text";
+import { AppLogo } from "@zopb/brand";
+import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
+import type { CentralAuthState } from "@zopb/contracts/ipc";
+import { Button, Input } from "@zopb/ui";
+import { AccountLogin } from "@zopb/ui/features/account/AccountLogin";
+import { ResultWave } from "@zopb/ui/features/conversation/ResultWave";
+import { FAILED, type ResultWaveTransition, SUCCEEDED } from "@zopb/ui/features/conversation/result-waves";
+import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
 import { createSignal, Match, onCleanup, Show, Switch } from "solid-js";
 import { APP_SIGN_IN_NUMBER, AppSignInFailed, type AppSignInResult, AppSignInWaiting } from "./AppSignInCard";
@@ -14,7 +14,7 @@ import { type SignInMethod, track } from "./analytics";
 import { startAppSignIn, waitForAppApproval } from "./app-sign-in";
 import type { ExtensionSession } from "./extension-storage";
 
-const PRODUCT_NAME = "OpenBot";
+const PRODUCT_NAME = "Zopb";
 const MINUTE_SECONDS = 60;
 
 interface SignInScreenProps {

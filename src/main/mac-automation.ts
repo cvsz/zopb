@@ -1,9 +1,9 @@
 import { execFile } from "node:child_process";
-import type { MacAutomationResult, MacAutomationTarget } from "@openbot/contracts/ipc";
-import { createOpenBotLogger, toLogValue } from "@openbot/logging";
+import type { MacAutomationResult, MacAutomationTarget } from "@zopb/contracts/ipc";
+import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { Effect } from "effect";
 
-const logger = createOpenBotLogger("mac-automation");
+const logger = createZopbLogger("mac-automation");
 
 const BUNDLE_IDS: Record<MacAutomationTarget, string> = {
   calendar: "com.apple.iCal",

@@ -37,8 +37,8 @@ import type {
   EmailTemplateResult,
   EmailThread,
   EmailThreadInput,
-} from "@openbot/contracts/ipc";
-import { EMAIL_ERROR_CODES } from "@openbot/contracts/ipc";
+} from "@zopb/contracts/ipc";
+import { EMAIL_ERROR_CODES } from "@zopb/contracts/ipc";
 import { type Effect, Schema } from "effect";
 import type { SecretStorageCipher } from "../secret-storage-cipher";
 import type { DictationGenerator } from "./email-dictation";

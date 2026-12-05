@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import { createServer as createNetServer } from "node:net";
 import { resolve } from "node:path";
-import { createHostGrantKeyPair } from "@openbot/contracts/host-grant";
+import { createHostGrantKeyPair } from "@zopb/contracts/host-grant";
 import {
   GITHUB_DELIVERY_BODY_BYTES_LIMIT,
   GITHUB_DELIVERY_HEADER,
@@ -13,25 +13,25 @@ import {
   GITHUB_EVENTS_PATH,
   GITHUB_ROUTE_AUDIENCE,
   GITHUB_SIGNATURE_HEADER,
-} from "@openbot/contracts/signal-protocol/github-route";
+} from "@zopb/contracts/signal-protocol/github-route";
 import {
   createIngressQueueKeyPair,
   importIngressQueuePrivateKey,
   openQueuedDelivery,
-} from "@openbot/contracts/signal-protocol/ingress-queue";
+} from "@zopb/contracts/signal-protocol/ingress-queue";
 import {
   SLACK_DELIVERY_BODY_BYTES_LIMIT,
   SLACK_LEGACY_DELIVERY_BODY_BYTES_LIMIT,
   WEBHOOK_DELIVERY_BODY_BYTES_LIMIT,
   WEBHOOK_LEGACY_DELIVERY_BODY_BYTES_LIMIT,
-} from "@openbot/contracts/signal-protocol/messages";
-import { SLACK_EVENTS_PATH, SLACK_ROUTE_AUDIENCE } from "@openbot/contracts/signal-protocol/slack-route";
-import { TELEGRAM_ROUTE_AUDIENCE, TELEGRAM_UPDATES_PATH } from "@openbot/contracts/signal-protocol/telegram-route";
+} from "@zopb/contracts/signal-protocol/messages";
+import { SLACK_EVENTS_PATH, SLACK_ROUTE_AUDIENCE } from "@zopb/contracts/signal-protocol/slack-route";
+import { TELEGRAM_ROUTE_AUDIENCE, TELEGRAM_UPDATES_PATH } from "@zopb/contracts/signal-protocol/telegram-route";
 import {
   REMOTE_TICKET_AUDIENCE,
   REMOTE_TICKET_PROTOCOL_VERSION,
   type RemoteTicketClaims,
-} from "@openbot/contracts/signal-protocol/ticket";
+} from "@zopb/contracts/signal-protocol/ticket";
 import {
   openWatchReply,
   openWatchRequest,
@@ -43,7 +43,7 @@ import {
   type WatchTicketClaims,
   watchProofMessage,
   watchSealedDigest,
-} from "@openbot/contracts/signal-protocol/watch-relay";
+} from "@zopb/contracts/signal-protocol/watch-relay";
 import {
   STANDARD_WEBHOOKS_FORMAT,
   WEBHOOK_DELIVERY_ID_HEADER,
@@ -51,17 +51,17 @@ import {
   WEBHOOK_ROUTE_AUDIENCE,
   WEBHOOK_SIGNATURE_HEADER,
   WEBHOOK_TIMESTAMP_HEADER,
-} from "@openbot/contracts/signal-protocol/webhook-route";
-import type { WatchCommand } from "@openbot/contracts/watch-protocol";
-import { sourceText } from "@openbot/i18n/source";
-import { createOpenBotLogger } from "@openbot/logging";
+} from "@zopb/contracts/signal-protocol/webhook-route";
+import type { WatchCommand } from "@zopb/contracts/watch-protocol";
+import { sourceText } from "@zopb/i18n/source";
+import { createZopbLogger } from "@zopb/logging";
 import { decodeJwt, exportJWK, type JWTPayload, SignJWT } from "jose";
 
 const ROOT = resolve(import.meta.dirname, "..");
-const OUT = resolve(ROOT, ".openbot-build/signal-security-e2e");
+const OUT = resolve(ROOT, ".zopb-build/signal-security-e2e");
 const WAIT_MS = 10_000;
 
-const logger = createOpenBotLogger("signal-security-e2e");
+const logger = createZopbLogger("signal-security-e2e");
 
 const BOT_ID = "777000111";
 const BOT_TOKEN_SECRET = `AAH-${randomBytes(18).toString("base64url")}`;
@@ -308,8 +308,8 @@ function readBody(request: IncomingMessage): Promise<string> {
 function startControlPlane(port: number): Promise<Server> {
   const server = createServer(async (request, response) => {
     const body = await readBody(request);
-    const timestamp = String(request.headers["openbot-timestamp"] ?? "");
-    const signature = String(request.headers["openbot-signature"] ?? "");
+    const timestamp = String(request.headers["zopb-timestamp"] ?? "");
+    const signature = String(request.headers["zopb-signature"] ?? "");
     const signed =
       signature === hmac(AUTH_WEBHOOK_SECRET, `${timestamp}.${body}`, "base64url") &&
       Math.abs(Date.now() / 1_000 - Number(timestamp)) < 300;
@@ -644,7 +644,7 @@ const update = (chatId: string, text: string) =>
 const postAuthEvent = (body: string, timestamp: string, signature: string) =>
   fetch(`${base}/internal/auth-events`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "OpenBot-Timestamp": timestamp, "OpenBot-Signature": signature },
+    headers: { "Content-Type": "application/json", "Zopb-Timestamp": timestamp, "Zopb-Signature": signature },
     body,
   });
 const postSlack = (body: string, timestamp: string, signature: string) =>
@@ -724,7 +724,7 @@ async function metricShows(port: number, sample: string): Promise<string> {
     const page = await fetch(`http://127.0.0.1:${port}/metrics`, {
       headers: { Authorization: `Bearer ${METRICS_TOKEN}` },
     }).then((response) => response.text());
-    lines = page.split("\n").filter((line) => line.startsWith("openbot_remote_signal_entry"));
+    lines = page.split("\n").filter((line) => line.startsWith("zopb_remote_signal_entry"));
     if (lines.includes(sample)) return sample;
     await new Promise((wake) => setTimeout(wake, 200));
   }
@@ -736,7 +736,7 @@ async function authFailureReasons(port: number): Promise<Map<string, number>> {
     headers: { Authorization: `Bearer ${METRICS_TOKEN}` },
   }).then((response) => response.text());
   const reasons = new Map<string, number>();
-  for (const match of page.matchAll(/^openbot_remote_auth_failure_reasons_total\{reason="([a-z]+)"\} (\d+)$/gm)) {
+  for (const match of page.matchAll(/^zopb_remote_auth_failure_reasons_total\{reason="([a-z]+)"\} (\d+)$/gm)) {
     const [, reason, value] = match;
     if (reason && value) reasons.set(reason, Number(value));
   }
@@ -868,7 +868,7 @@ try {
     return "the next socket got the kept link with linked=true, and the next update of the chat";
   });
 
-  await check("Only a Telegram update that can address OpenBot asks to start a hosted server", async () => {
+  await check("Only a Telegram update that can address Zopb asks to start a hosted server", async () => {
     const message = <Fields extends object>(fields: Fields) => ({ message_id: 1, from: { id: 5 }, ...fields });
     const cases: Array<{ chatId: string; wake: boolean; body: object }> = [
       { chatId: "-600", wake: false, body: { message: message({ chat: { id: -600, type: "group" }, text: "hi" }) } },
@@ -1513,8 +1513,8 @@ try {
       withDeadline(fetch(`${base}${path}`, { method: "POST", headers, body: endless() }), path);
     const event = await post("/internal/auth-events", {
       "Content-Type": "application/json",
-      "OpenBot-Timestamp": nowSeconds(),
-      "OpenBot-Signature": "v1=bad",
+      "Zopb-Timestamp": nowSeconds(),
+      "Zopb-Signature": "v1=bad",
     });
     const slack = await post(SLACK_EVENTS_PATH, {
       "Content-Type": "application/json",
@@ -2135,7 +2135,7 @@ try {
 
   await check("Signal marks each TURN relay by its probe", async () => {
     const expected = [...LIVE_RELAYS.map((host) => `{host="${host}"} 1`), `{host="${DOWN_RELAY}"} 0`].map(
-      (sample) => `openbot_remote_turn_relay_available${sample}`,
+      (sample) => `zopb_remote_turn_relay_available${sample}`,
     );
     const deadline = Date.now() + WAIT_MS;
     let samples: string[] = [];
@@ -2143,7 +2143,7 @@ try {
       const page = await fetch(`http://127.0.0.1:${healthPort}/metrics`, {
         headers: { Authorization: `Bearer ${METRICS_TOKEN}` },
       }).then((response) => response.text());
-      samples = page.split("\n").filter((line) => line.startsWith("openbot_remote_turn_relay_available{"));
+      samples = page.split("\n").filter((line) => line.startsWith("zopb_remote_turn_relay_available{"));
       if (expected.every((sample) => samples.includes(sample))) return samples.join(", ");
       await new Promise((wake) => setTimeout(wake, 200));
     }
@@ -2256,7 +2256,7 @@ try {
   await waitForReady(`${entryBase}/health/ready`, secondSignal);
 
   await check("A Signal whose address the entry name has is the entry", async () => {
-    const sample = await metricShows(entryHealthPort, `openbot_remote_signal_entry{signal="${SIGNAL_ID}"} 1`);
+    const sample = await metricShows(entryHealthPort, `zopb_remote_signal_entry{signal="${SIGNAL_ID}"} 1`);
     const webhook = await postEntryWebhook();
     expect(webhook.status === 415, `webhook status: ${webhook.status}`);
     return `${sample}; webhook ${webhook.status}`;
@@ -2265,7 +2265,7 @@ try {
   const homedPeer = (await helloReady(entrySignalUrl, await entryTicket("host-homed-e2e", SIGNAL_ID))).peer;
   entryDns.address = OTHER_IPV4;
   await check("When the entry name names another machine, the Signal stops being the entry", async () => {
-    const sample = await metricShows(entryHealthPort, `openbot_remote_signal_entry{signal="${SIGNAL_ID}"} 0`);
+    const sample = await metricShows(entryHealthPort, `zopb_remote_signal_entry{signal="${SIGNAL_ID}"} 0`);
     return sample;
   });
   await check("The Signal closes the sockets without a signal claim with 1013 and no error", async () => {
@@ -2324,7 +2324,7 @@ try {
   homedPeer.socket.close();
   entryDns.address = ENTRY_IPV4;
   await check("When the entry name names the Signal again, it is the entry again", async () => {
-    const sample = await metricShows(entryHealthPort, `openbot_remote_signal_entry{signal="${SIGNAL_ID}"} 1`);
+    const sample = await metricShows(entryHealthPort, `zopb_remote_signal_entry{signal="${SIGNAL_ID}"} 1`);
     const { peer } = await helloReady(entrySignalUrl, await entryTicket("host-entry-e2e"));
     peer.socket.close();
     return `${sample}; a ticket without a signal claim is ready`;
@@ -2364,5 +2364,5 @@ const report = {
   ],
 };
 writeFileSync(resolve(OUT, "report.json"), `${JSON.stringify(report, null, 2)}\n`);
-logger.info(`Wrote .openbot-build/signal-security-e2e/report.json: ${report.passed} passed, ${report.failed} failed.`);
+logger.info(`Wrote .zopb-build/signal-security-e2e/report.json: ${report.passed} passed, ${report.failed} failed.`);
 process.exit(failed.length === 0 ? 0 : 1);

@@ -1,9 +1,9 @@
-import type { NotificationSound } from "@openbot/contracts/notification-relay";
-import type { MobileTextKey } from "@openbot/i18n/mobile";
+import type { NotificationSound } from "@zopb/contracts/notification-relay";
+import type { MobileTextKey } from "@zopb/i18n/mobile";
 import { isAndroid } from "@/shared/lib/platform";
 
 const SOUND_KEYS = {
-  openbot: "mobile.settings.notifications.sound.openbot",
+  zopb: "mobile.settings.notifications.sound.zopb",
   warm: "mobile.settings.notifications.sound.warm",
   mech: "mobile.settings.notifications.sound.mech",
   bubble: "mobile.settings.notifications.sound.bubble",

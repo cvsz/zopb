@@ -1,4 +1,4 @@
-import type { RoutineFeed, RoutineFeedDesktopApi } from "@openbot/contracts/ipc";
+import type { RoutineFeed, RoutineFeedDesktopApi } from "@zopb/contracts/ipc";
 import {
   Button,
   CalendarClock,
@@ -21,8 +21,8 @@ import {
   SettingsSection,
   Spinner,
   Text,
-} from "@openbot/ui";
-import { useText } from "@openbot/ui/text";
+} from "@zopb/ui";
+import { useText } from "@zopb/ui/text";
 import { createSignal, createStore, Show, untrack } from "solid-js";
 import type { ServerSettingsSectionHost } from "./server-settings-section";
 

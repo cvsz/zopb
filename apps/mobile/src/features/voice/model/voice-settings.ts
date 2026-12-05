@@ -6,8 +6,8 @@ import {
   isSpeechVoice,
   type SpeechSpeed,
   type SpeechVoice,
-} from "@openbot/contracts/ipc";
-import { isDynamicRecord, isOneOf, isString } from "@openbot/contracts/runtime-values";
+} from "@zopb/contracts/ipc";
+import { isDynamicRecord, isOneOf, isString } from "@zopb/contracts/runtime-values";
 import * as SecureStore from "expo-secure-store";
 import { create } from "zustand";
 
@@ -97,9 +97,9 @@ const DEFAULT_SETTINGS: VoiceSettings = {
   gptLiveVoice: null,
 };
 
-const SETTINGS_KEY = "openbot.mobile.voice-settings.v1";
-const ELEVENLABS_KEY = "openbot.mobile.elevenlabs-key.v1";
-const GROQ_KEY = "openbot.mobile.groq-key.v1";
+const SETTINGS_KEY = "zopb.mobile.voice-settings.v1";
+const ELEVENLABS_KEY = "zopb.mobile.elevenlabs-key.v1";
+const GROQ_KEY = "zopb.mobile.groq-key.v1";
 
 export const useVoiceSettings = create<
   VoiceSettings & { ready: boolean; hasElevenLabsKey: boolean; hasGroqKey: boolean }

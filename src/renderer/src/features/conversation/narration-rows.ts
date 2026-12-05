@@ -1,11 +1,11 @@
-import type { AgentProviderRef } from "@openbot/contracts/agent-providers";
+import type { AgentProviderRef } from "@zopb/contracts/agent-providers";
 import {
   isNarrationItemId,
   isProgressBubbleItemId,
   narrationKey,
   showsNarration,
-} from "@openbot/contracts/conversation-narration";
-import type { AgentMessage } from "@openbot/ui/data";
+} from "@zopb/contracts/conversation-narration";
+import type { AgentMessage } from "@zopb/ui/data";
 import { formatMessageTime } from "../../app-message-projection";
 import { isTurnAnswer } from "./turn-steps";
 

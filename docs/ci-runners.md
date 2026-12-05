@@ -3,36 +3,36 @@
 The free GitHub plan runs at most 20 Linux jobs at the same time, and one CI run starts about 16
 jobs. When two or more pull requests run CI, jobs wait in the queue. Other workflows, such as
 Contribution policy and CLA, use the same 20 places. To remove the wait, the CI jobs can run on
-self-hosted runners with the label `openbot-ci`. The files are in
+self-hosted runners with the label `zopb-ci`. The files are in
 `scripts/ci-runners/`.
 
 ## Which job runs where
 
 | Runners | Jobs |
 | --- | --- |
-| `openbot-ci` (self-hosted, Linux VMs) | All CI jobs except `detect`, `all-checks-pass`, `mobile-runtime` and `deploy-production`, and except the overflow lanes when the self-hosted queue is long (see below). Also Changelog, and Vulnerability scan except its daily run and its `track` job |
+| `zopb-ci` (self-hosted, Linux VMs) | All CI jobs except `detect`, `all-checks-pass`, `mobile-runtime` and `deploy-production`, and except the overflow lanes when the self-hosted queue is long (see below). Also Changelog, and Vulnerability scan except its daily run and its `track` job |
 | `ubuntu-latest` (GitHub) | `detect`, `all-checks-pass` and `mobile-runtime` (each takes less than 20 s, and a self-hosted queue before the first and after the last job adds to each run), `deploy-production` (production secrets), CLA and Contribution policy (`pull_request_target`), the NorbiAI `authorize` job, scheduled runs, all other workflows |
 | `self-hosted` Macs | NorbiAI review, Provider live E2E |
 
 The `detect` job in `.github/workflows/ci.yml` runs on `ubuntu-latest`. It sets the output
-`ci_runner` to `openbot-ci` only when the repository variable `CI_SELF_HOSTED` is `true` and the run is a push, a manual run, or
+`ci_runner` to `zopb-ci` only when the repository variable `CI_SELF_HOSTED` is `true` and the run is a push, a manual run, or
 a pull request from a branch of this repository that Dependabot did not open. In all other cases it
 is `ubuntu-latest`. The other jobs use `ci_runner`.
 
 To stop using the self-hosted runners, set `CI_SELF_HOSTED` to `false`. The next runs use
-`ubuntu-latest`. Do this when the host is down, or jobs wait for an `openbot-ci` runner that does
+`ubuntu-latest`. Do this when the host is down, or jobs wait for an `zopb-ci` runner that does
 not come.
 
-A pull request from a fork runs the workflow files of the fork, so it can ask for `openbot-ci`
+A pull request from a fork runs the workflow files of the fork, so it can ask for `zopb-ci`
 itself. The Default runner group, which has these runners and the Macs, accepts only
-`nightly-labs/openbot` (organization settings, Actions, Runner groups). Each VM also checks each
+`cvsz/zopb` (organization settings, Actions, Runner groups). Each VM also checks each
 job before it starts: the runner calls
-`job-guard.sh` (`ACTIONS_RUNNER_HOOK_JOB_STARTED`), which accepts only `nightly-labs/openbot` and
+`job-guard.sh` (`ACTIONS_RUNNER_HOOK_JOB_STARTED`), which accepts only `cvsz/zopb` and
 only a push, a manual run, or a pull request from a branch of this repository that Dependabot did
 not open. For all other jobs it stops the job before the first step. Keep the repository setting
 "Require approval for all external contributors" for fork pull request workflows too.
 
-The `openbot-ci` runners have only the label `openbot-ci`. They do not have `self-hosted`, so the
+The `zopb-ci` runners have only the label `zopb-ci`. They do not have `self-hosted`, so the
 NorbiAI review (`runs-on: [self-hosted]`) never runs on them, and the CI jobs never run on the
 Macs.
 
@@ -61,7 +61,7 @@ Macs.
   test step needs no manual shard.
 - **Overflow to GitHub.** The repository is public, so `ubuntu-latest` costs nothing, and the
   organization can run 20 such jobs at the same time. `detect` counts the self-hosted jobs that
-  wait and the GitHub-hosted jobs (every job without an `openbot-ci`, `openbot-ci-big` or `self-hosted` label, such as release builds on macOS or Windows) that run or wait in the other runs of all workflows (step "Choose the runner of the
+  wait and the GitHub-hosted jobs (every job without an `zopb-ci`, `zopb-ci-big` or `self-hosted` label, such as release builds on macOS or Windows) that run or wait in the other runs of all workflows (step "Choose the runner of the
   overflow lanes", output `overflow_runner`). When 4 or more self-hosted jobs wait and the 8 jobs of
   the overflow lanes still fit under 18 GitHub-hosted jobs, the overflow lanes of this run use
   `ubuntu-latest`: Signal E2E and Team API and reverse actions E2E (3 shards each, the largest small
@@ -77,18 +77,18 @@ Macs.
 - **Pre-boot (`PREBOOT=1`).** A host with this config value runs `preboot-slot.sh` for each slot (`slot.sh`
   starts it). It keeps two VMs, in two lanes (ports `ocitap<n>` and `ocitap<n + 128>`, addresses
   `.<10 + n>` and `.<138 + n>`). While one VM runs a job, the other boots, starts its network, writes
-  `READY` to the virtio-serial port `org.openbot.jit` and waits. When the job ends, the slot asks GitHub
+  `READY` to the virtio-serial port `org.zopb.jit` and waits. When the job ends, the slot asks GitHub
   for a JIT configuration and writes it to that port, so the next runner starts about 1 s after the
   last job. The waiting VM has no runner, so a slot never takes two jobs. A VM that does not get
   ready in 300 s, or that runs no job, counts as a failure with the usual backoff. The guest uses
   the port only when it exists, so an image works with and without `PREBOOT`. Each slot keeps one
   more VM (about 0.7 GB while it waits): use it only where `SLICE_MEMORY_MAX` has that room. To turn
-  it on, set `PREBOOT=1`, rebuild the image (`systemctl start openbot-ci-image.service`: an image
-  from before the change does not write `READY`, so each VM fails), and run `/opt/openbot-ci/net.sh`
+  it on, set `PREBOOT=1`, rebuild the image (`systemctl start zopb-ci-image.service`: an image
+  from before the change does not write `READY`, so each VM fails), and run `/opt/zopb-ci/net.sh`
   (it adds the second taps) before the slots restart. Each lane has its own console log,
   `slot<n>.lane<l>.console.log`. After each job the loop restarts itself when `preboot-slot.sh` or
   `slot-lib.sh` changed, so a new version takes effect without stopping a job. On
-  `openbot-ci-4` (nested VMs, 11 s boot) the next job started about 4 s after the last one ended,
+  `zopb-ci-4` (nested VMs, 11 s boot) the next job started about 4 s after the last one ended,
   against about 17 s without it.
 - **Few short jobs.** Each job costs about 35 s of runner time before its first step: the VM
   turnaround (18 s) and the job setup (17 s). Jobs of less than 2 minutes are steps of a longer job
@@ -109,79 +109,79 @@ Macs.
 - **Warm image.** The image has Node from `.nvmrc` in `/opt/hostedtoolcache`, the Bun version of
   `setup-bun`, a Bun package cache and the Electron cache from a `bun install` of `main`, Google
   Chrome, the Docker CLI with the compose plugin, and a clone of the repository at
-  `/home/runner/work/openbot/openbot`, so `actions/checkout` fetches only new objects. It also
+  `/home/runner/work/zopb/zopb`, so `actions/checkout` fetches only new objects. It also
   has the archive of each action that `.github` pins (`/opt/actionarchivecache`,
   `ACTIONS_RUNNER_ACTION_ARCHIVE_CACHE`), so the runner does not download them.
 
 ## Hosts
 
-The Hetzner hosts also run a validator or a node. Do not stop or change those services. `openbot-ci-4` runs only the runners. The runners get
+The Hetzner hosts also run a validator or a node. Do not stop or change those services. `zopb-ci-4` runs only the runners. The runners get
 what is left after the peak memory use of the last 7 days (sysstat), with headroom.
 
 | SSH host | CPU, memory | Also runs | `SLOTS` | `BIG_SLOTS` | `SLICE_MEMORY_MAX` | `RUNNER_PREFIX` |
 | --- | --- | --- | --- | --- | --- | --- |
-| `openbot-ci` | Ryzen 9 5950X, 128 GB | IOTA node (peak 27 GB) | 25 | 6 | `90G` | `openbot-ci-1` |
-| `openbot-ci-2` | Ryzen 7 3700X, 64 GB | IOTA node (peak 20 GB) | 9 | 3 | `33G` | `openbot-ci-2` |
-| `openbot-ci-3` | Ryzen 7 1700X, 64 GB, SATA | Canton validator (peak 18 GB, caps 20 + 8 GB) | 10 | 0 | `32G` | `openbot-ci-3` |
-| `openbot-ci-4` | Contabo Cloud VDS XXL (`V16`): EPYC 7282, 12 cores and 24 threads, 94 GB, NVMe | nothing | 12 | 6 | `80G` | `openbot-ci-4` |
+| `zopb-ci` | Ryzen 9 5950X, 128 GB | IOTA node (peak 27 GB) | 25 | 6 | `90G` | `zopb-ci-1` |
+| `zopb-ci-2` | Ryzen 7 3700X, 64 GB | IOTA node (peak 20 GB) | 9 | 3 | `33G` | `zopb-ci-2` |
+| `zopb-ci-3` | Ryzen 7 1700X, 64 GB, SATA | Canton validator (peak 18 GB, caps 20 + 8 GB) | 10 | 0 | `32G` | `zopb-ci-3` |
+| `zopb-ci-4` | Contabo Cloud VDS XXL (`V16`): EPYC 7282, 12 cores and 24 threads, 94 GB, NVMe | nothing | 12 | 6 | `80G` | `zopb-ci-4` |
 
 There are two VM sizes. Slots 1 to `BIG_SLOTS` have `BIG_MEMORY_MB` (7 GB) and only the label
-`openbot-ci-big`, so other jobs cannot take them; the other slots have `MEMORY_MB` (4 GB). Three
+`zopb-ci-big`, so other jobs cannot take them; the other slots have `MEMORY_MB` (4 GB). Three
 hosts have big slots, so one host down does not stop the big jobs. The memory a job used (`vm stats`,
 with the guest file cache) decides its size: API shard 1 (typecheck and build) 7.0 GB, Storybook
-6.6 GB, Check 5.9 GB and Tests (desktop) 4.5 GB ask for `openbot-ci-big`; all other jobs used at
+6.6 GB, Check 5.9 GB and Tests (desktop) 4.5 GB ask for `zopb-ci-big`; all other jobs used at
 most 3.5 GB. The host keeps the node or validator peak plus 50 % and 4 GB, and `SLICE_MEMORY_MAX`
 is the rest. The slots can ask for more than `SLICE_MEMORY_MAX`, because VMs seldom use all their
 memory at the same time: the highest slice use plus the full size of each added VM must stay below
 it. With 16 and 6 slots, the slice used at most 44.6 GB and 19.4 GB (60 s samples, 2026-12-01), so
-`openbot-ci` got 7 more slots (2 more big) and `openbot-ci-2` 2 more (2 more big).
-`openbot-ci-2` breaks this rule: 3 big and 5 small VMs ask for 41 GB, 14 GB more than before. On
+`zopb-ci` got 7 more slots (2 more big) and `zopb-ci-2` 2 more (2 more big).
+`zopb-ci-2` breaks this rule: 3 big and 5 small VMs ask for 41 GB, 14 GB more than before. On
 2026-12-02 its slice reached the `29G` limit (peak 29.0 GB, 1580 `max` events in `memory.events`).
 The kernel took back guest file cache and stopped no VM (`oom_kill` 0). Do not add slots there; when
 `oom_kill` goes above 0, go back to 2 big slots or raise the limit. On
 2026-12-02 the big slots were full in 90 % of the samples and the small slots in 66 %, with a slice
-peak of 63.7 GB on `openbot-ci`. Two other settings on `openbot-ci` did worse. With 23 slots and
+peak of 63.7 GB on `zopb-ci`. Two other settings on `zopb-ci` did worse. With 23 slots and
 10 big, it ran at 96 % CPU (p95) with CPU pressure 26 % (p95), and its slowest jobs took 58 %
 longer than at night: the big jobs (API shard 1, Storybook, Tests) use the most CPU. With 20 slots
 and 8 big, small jobs waited up to 27 minutes (p90 13 minutes) at the busy hour while the CPU was
 at 72 % (p95). It went back to 23 slots and 6 big: there, small jobs waited 1.9 minutes (p90) at
 83 % CPU (p95). Memory is not the limit there, CPU is, and more big slots cost the most CPU.
-`openbot-ci-3` was
+`zopb-ci-3` was
 the busiest host (all slots full in 86 % of the samples) with low disk wait (IO pressure p95 0.8 %)
 and a slice peak of 16.5 GB, so it got 2 more small slots. When the slice is full, the kernel stops a
 CI VM, not the node: the job fails and runs again. Host 3 has no big slots, because the Canton
 database shares its SATA disks. Watch its IO pressure before you add more.
 
 On 2026-12-03 the slots went from 23, 8 and 8 to 25, 9 and 10, with limits of 90, 33 and 32 GB.
-The Canton participant and validator used at most 10.4 and 6.5 GB (`VmHWM`), so `openbot-ci-3`
-still keeps its validator peak plus 50 % and 4 GB. `openbot-ci-2` and `openbot-ci` keep 4 to 9 GB
+The Canton participant and validator used at most 10.4 and 6.5 GB (`VmHWM`), so `zopb-ci-3`
+still keeps its validator peak plus 50 % and 4 GB. `zopb-ci-2` and `zopb-ci` keep 4 to 9 GB
 less than that rule for the IOTA node; the CI VMs have `OOMScoreAdjust=500`, so under memory
-pressure the kernel stops a CI VM first. The two new slots on `openbot-ci` are a trial: its CPU was
+pressure the kernel stops a CI VM first. The two new slots on `zopb-ci` are a trial: its CPU was
 at 93 to 95 % (p95) before them, and its jobs took 14 % longer than on the other hosts.
 
-On 2026-12-04 `openbot-ci-4` went from 2 to 4 big slots. In the busy hours the big jobs waited
+On 2026-12-04 `zopb-ci-4` went from 2 to 4 big slots. In the busy hours the big jobs waited
 longer than the small ones: in 2 hours, API shard 5 waited 9.1 minutes (p90), API shard 1 7.0 and
-Check 5.3, while small jobs waited 3.1 minutes and `openbot-ci` ran at 95 % CPU (p95). On
-`openbot-ci-4` the CPU was at 54 % (p95) and the slice peak was 47.5 GB. Each slot there has two
+Check 5.3, while small jobs waited 3.1 minutes and `zopb-ci` ran at 95 % CPU (p95). On
+`zopb-ci-4` the CPU was at 54 % (p95) and the slice peak was 47.5 GB. Each slot there has two
 VMs (pre-boot), so the 2 new big slots add at most 4 × 3 GB to the peak: 59.5 GB, below `80G`.
 Later that day the big queue stayed long (p90 4.7 minutes over 30 minutes) while the GitHub
 overflow had cut the small queue to 1.9 minutes. All 13 big slots were full in 18 % of the samples:
-each run asks for 5 big jobs at the same time. The slice peak on `openbot-ci-4` was 55.2 GB, so it
+each run asks for 5 big jobs at the same time. The slice peak on `zopb-ci-4` was 55.2 GB, so it
 went to 6 big slots, at most 12 GB more: 67.2 GB, below `80G`.
 
-All small slots take the same jobs. An earlier label `openbot-ci-fast` kept the long jobs off the
+All small slots take the same jobs. An earlier label `zopb-ci-fast` kept the long jobs off the
 1700X (`Check API` took 784 s there, and 542 s on the 3700X), but with the shards each part takes
 3 to 5 minutes, and the label made the long jobs wait up to 5 minutes for a slot while short jobs
 used the other hosts' slots. `EXTRA_LABELS` in the config can still add labels.
 
-The runner units are in `openbot-ci.slice` with `CPUWeight=50` and `MemoryMax=$SLICE_MEMORY_MAX`
+The runner units are in `zopb-ci.slice` with `CPUWeight=50` and `MemoryMax=$SLICE_MEMORY_MAX`
 (`net.sh` sets it). After a VM ends, systemd starts the slot again in 1 s, and it never stops
 restarting a slot (`StartLimitIntervalSec=0`). When a slot cannot
 register or start a VM, or the VM ran no job, `slot.sh` counts a failure in
 `$STATE/vms/slot<N>.failures` and waits 10 s before the next start, then longer, up to 5 minutes,
 so a GitHub outage or a broken image does not use up the token's API limit. A VM that ran a job
-clears the count. The guest writes `OPENBOT_CI_JOB_RAN` (a runner `Worker_*.log` exists) or
-`OPENBOT_CI_NO_JOB` to its second serial port, `$STATE/vms/slot<N>.result`. An image from before
+clears the count. The guest writes `ZOPB_CI_JOB_RAN` (a runner `Worker_*.log` exists) or
+`ZOPB_CI_NO_JOB` to its second serial port, `$STATE/vms/slot<N>.result`. An image from before
 this marker writes nothing; then a VM that ran 20 s or more counts as a job. Do not use `RestartSteps` for this: systemd counts each normal exit too and never resets
 the count, so after 6 jobs each slot waited 5 minutes between jobs. All slots together get one third of
 the CPU when `system.slice`, where the other services run, also needs it. The units have
@@ -232,34 +232,34 @@ Measured on 2026-12-03 (10 Lilith slots and three developers):
 
 Three times the pull requests need about 7200 slot-minutes in a busy hour: about 133 slots, or
 fewer when a run costs less. The GitHub overflow adds up to 18 GitHub-hosted jobs. Size a new host
-by its CPU and memory: about 1.5 CPU threads for each slot (`openbot-ci` with 32 threads is at
+by its CPU and memory: about 1.5 CPU threads for each slot (`zopb-ci` with 32 threads is at
 93 to 95 % CPU with 23 to 25 slots), and 4 GB for each small slot and 7 GB for each big slot in
 `SLICE_MEMORY_MAX`. A host with no other service keeps about 10 % of its memory for itself; a host
 with a node or validator keeps the service peak plus 50 % and 4 GB. Jobs on the nested VMs of
-`openbot-ci-4` took about as long as on `openbot-ci-2` and `openbot-ci-3`; their boot took 11 s
+`zopb-ci-4` took about as long as on `zopb-ci-2` and `zopb-ci-3`; their boot took 11 s
 instead of 6 s.
 
 Ubuntu's automatic updates (`unattended-upgrades`) run `needrestart`, which restarts the services
-that use an upgraded library. On 2026-12-04 at 06:51 it restarted all ten slots of `openbot-ci-3`
+that use an upgraded library. On 2026-12-04 at 06:51 it restarted all ten slots of `zopb-ci-3`
 after a libssl and util-linux update, and every running job stopped. `install.sh` therefore installs
-`needrestart.conf` as `/etc/needrestart/conf.d/openbot-ci.conf`, which keeps the `openbot-ci-*`
+`needrestart.conf` as `/etc/needrestart/conf.d/zopb-ci.conf`, which keeps the `zopb-ci-*`
 units out of these restarts. Each slot uses the new libraries from its next VM on, and running jobs
 finish. `ci-host.sh check` fails on a host with `needrestart` and without this file.
 
 ## How a host works
 
-- Each slot (`openbot-ci-runner@<n>.service`) is a loop. It asks GitHub for a one-time runner
+- Each slot (`zopb-ci-runner@<n>.service`) is a loop. It asks GitHub for a one-time runner
   configuration (JIT), makes a new disk from the base image, and starts a KVM VM. The VM runs one
   job and stops. Then the slot deletes the disk and the runner, and starts again.
 - The VM reads its address and its JIT configuration from a small read-only second disk
   (`/dev/vdb`). The Ubuntu cloud kernel does not have `qemu_fw_cfg`.
-- Each VM has 4 CPUs, 4 or 7 GB of memory and an 80 GB disk (`/etc/openbot-ci/config`). The job user
+- Each VM has 4 CPUs, 4 or 7 GB of memory and an 80 GB disk (`/etc/zopb-ci/config`). The job user
   `runner` has `sudo`. Runner names are `<RUNNER_PREFIX>-s<slot>-<time>`.
-- `openbot-ci-net.service` makes the bridge `ocibr0` (`10.88.0.0/24`) with one isolated port for
+- `zopb-ci-net.service` makes the bridge `ocibr0` (`10.88.0.0/24`) with one isolated port for
   each slot. A VM can open connections to the internet only. It cannot reach the host, private
   address ranges, Docker networks, or another VM. IPv6 is off on the bridge. When Docker is
   installed, `DOCKER-USER` also sends VM traffic to the same rules.
-- `openbot-ci-image.timer` builds a new base image each Sunday with the newest GitHub Actions
+- `zopb-ci-image.timer` builds a new base image each Sunday with the newest GitHub Actions
   runner. `provision-image.sh` runs in the build VM, and the build keeps the image only when the
   script completes. The build VM uses the isolated port `ocitap0` (address `.250`), so the same
   firewall applies to the dependency scripts that run in it. A running VM keeps its old base image. The build keeps the two newest images and each
@@ -268,14 +268,14 @@ finish. `ci-host.sh check` fails on a host with `needrestart` and without this f
 
 The hosts get GitHub tokens from the GitHub App `ob-ci-runners` (App ID `6043542`, installation
 `188671712` on `nightly-labs`). Its only permission is the organization permission "Self-hosted
-runners: Read and write". Its private key is in `/etc/openbot-ci/github-app.pem` (root, mode 0600),
-and `APP_ID` and `APP_INSTALLATION_ID` in `/etc/openbot-ci/config` select it.
-`/opt/openbot-ci/github-token.sh` makes an installation token, keeps it in
+runners: Read and write". Its private key is in `/etc/zopb-ci/github-app.pem` (root, mode 0600),
+and `APP_ID` and `APP_INSTALLATION_ID` in `/etc/zopb-ci/config` select it.
+`/opt/zopb-ci/github-token.sh` makes an installation token, keeps it in
 `$STATE/github-app-token` until 15 minutes before it expires (tokens last 1 hour), and prints it.
 `slot.sh` gets a token at the start and again before it deletes the runner, because a job can run
 longer than one token. An App token does not expire with a person's token and does not use a
 person's API limit. When the App fails, the script writes a warning and uses the old fine-grained
-token in `/etc/openbot-ci/github-token`, which expires on 2026-12-31. No token goes into a VM.
+token in `/etc/zopb-ci/github-token`, which expires on 2026-12-31. No token goes into a VM.
 
 ## Install
 
@@ -289,14 +289,14 @@ scripts/ci-runners/ci-host.sh check <ssh-host>
 
 `install` stops when the host has no `/dev/kvm`. It copies `scripts/ci-runners/`, runs `install.sh`,
 allows only key login over SSH, copies the App key and its IDs from `KEY_FROM` (default
-`openbot-ci-2`; an empty copy never replaces the key), writes the config, runs `net.sh` (taps and
+`zopb-ci-2`; an empty copy never replaces the key), writes the config, runs `net.sh` (taps and
 slice limit for the new `SLOTS`), and builds the image. It then starts slot 1, waits until the host
 reaches its VM, and runs the isolation probe; it starts the other slots only when GitHub and npm are
 `OPEN`, the `CONTROL` line says that the host reaches slot 1, and every other line is `BLOCKED`.
 When the probe fails, it stops slot 1 again. It can run again on a host whose last slot runs: it
 then keeps the image and skips the probe. `check` lists what a working host needs (KVM, key-only SSH, config, App key and token,
 image, network, timer, all slots active, slice limit) and exits with 1 when a line fails.
-On 2026-12-03, `openbot-ci` still allowed SSH password login; it also runs the IOTA node, so
+On 2026-12-03, `zopb-ci` still allowed SSH password login; it also runs the IOTA node, so
 change it only with whoever runs that node.
 
 The manual steps follow. The host needs KVM inside it: bare metal, or a VM with nested virtualization (Contabo VDS has it;
@@ -304,19 +304,19 @@ Contabo Cloud VPS and Leaseweb VPS do not). Check `ls /dev/kvm` and `grep -c svm
 first. Allow only key login over SSH (`PasswordAuthentication no` in `/etc/ssh/sshd_config.d/`),
 because the host keeps the App key. Copy `scripts/ci-runners/` to the host and run these commands
 as root. Set `SLOTS`, `BIG_SLOTS`, `SLICE_MEMORY_MAX` and `RUNNER_PREFIX` in
-`/etc/openbot-ci/config` after `install.sh`, the Ubuntu mirror (`APT_MIRROR`,
+`/etc/zopb-ci/config` after `install.sh`, the Ubuntu mirror (`APT_MIRROR`,
 `APT_SECURITY_MIRROR`) when the host is not at Hetzner, and `APP_ID` and
-`APP_INSTALLATION_ID`. Copy the App private key to `/etc/openbot-ci/github-app.pem` with mode 0600
-(for example `ssh <host> 'install -m 600 /dev/stdin /etc/openbot-ci/github-app.pem' < key.pem`).
+`APP_INSTALLATION_ID`. Copy the App private key to `/etc/zopb-ci/github-app.pem` with mode 0600
+(for example `ssh <host> 'install -m 600 /dev/stdin /etc/zopb-ci/github-app.pem' < key.pem`).
 
 ```sh
 ./install.sh
-systemctl enable --now openbot-ci-net.service
-/opt/openbot-ci/build-image.sh
-systemctl start openbot-ci-runner@1
-/opt/openbot-ci/probe.sh
-systemctl enable --now openbot-ci-image.timer
-systemctl enable --now $(seq -f 'openbot-ci-runner@%g' 1 "$(. /etc/openbot-ci/config; echo "$SLOTS")")
+systemctl enable --now zopb-ci-net.service
+/opt/zopb-ci/build-image.sh
+systemctl start zopb-ci-runner@1
+/opt/zopb-ci/probe.sh
+systemctl enable --now zopb-ci-image.timer
+systemctl enable --now $(seq -f 'zopb-ci-runner@%g' 1 "$(. /etc/zopb-ci/config; echo "$SLOTS")")
 ```
 
 `probe.sh` starts one VM on the port of the last slot and prints which addresses it can reach:
@@ -325,19 +325,19 @@ and npm must be `OPEN`. All other lines must be `BLOCKED`. The `CONTROL` line sh
 reaches slot 1, so `other-vm BLOCKED` proves that VMs cannot reach each other. When all slots run,
 stop the last slot first.
 
-To change the number of slots, change `SLOTS` in `/etc/openbot-ci/config`, run
-`/opt/openbot-ci/net.sh`, and enable or disable `openbot-ci-runner@<n>`. A slot above `SLOTS`
+To change the number of slots, change `SLOTS` in `/etc/zopb-ci/config`, run
+`/opt/zopb-ci/net.sh`, and enable or disable `zopb-ci-runner@<n>`. A slot above `SLOTS`
 stops and does not restart. Do not restart
-`openbot-ci-net.service` while jobs run: the slots require it and restart with it.
+`zopb-ci-net.service` while jobs run: the slots require it and restart with it.
 
 ## Operations
 
 ```sh
-systemctl list-units 'openbot-ci-*'
-journalctl -u openbot-ci-runner@3
-journalctl -u 'openbot-ci-runner@*' -o cat | grep 'vm stats'
-tail -f /var/lib/openbot-ci/vms/slot3.console.log
-systemctl start openbot-ci-image.service
+systemctl list-units 'zopb-ci-*'
+journalctl -u zopb-ci-runner@3
+journalctl -u 'zopb-ci-runner@*' -o cat | grep 'vm stats'
+tail -f /var/lib/zopb-ci/vms/slot3.console.log
+systemctl start zopb-ci-image.service
 ```
 
 With `PREBOOT=1`, the console logs are `slot3.lane0.console.log` and `slot3.lane1.console.log`.

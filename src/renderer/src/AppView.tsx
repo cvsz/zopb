@@ -1,6 +1,6 @@
-import { AppLoadingScreen } from "@openbot/ui/features/account/AppLoadingScreen";
-import { UpdateRequiredScreen } from "@openbot/ui/features/updates/UpdateRequiredScreen";
-import { useText } from "@openbot/ui/text";
+import { AppLoadingScreen } from "@zopb/ui/features/account/AppLoadingScreen";
+import { UpdateRequiredScreen } from "@zopb/ui/features/updates/UpdateRequiredScreen";
+import { useText } from "@zopb/ui/text";
 import { createEffect, createMemo, createSignal, Loading, Show } from "solid-js";
 import { appPort } from "./app-port";
 import { useAuth } from "./features/account/account-context";
@@ -80,7 +80,7 @@ export function AppAccessGate() {
     },
   );
   createEffect(started, (ready) => {
-    if (ready) performance.mark("openbot:app-started");
+    if (ready) performance.mark("zopb:app-started");
   });
   createEffect(workspaceReady, (ready) => {
     if (ready && !platform.secondaryWindow) reportWorkspaceReady();

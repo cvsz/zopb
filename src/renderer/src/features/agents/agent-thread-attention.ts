@@ -1,7 +1,7 @@
-import type { AgentApproval, AgentTask, BrowserTakeoverRequest } from "@openbot/contracts/ipc";
-import { isAgentTaskOpen, taskApproval } from "@openbot/team-client/agent-tasks";
-import type { AgentProfile } from "@openbot/ui/data";
-import type { SidebarApproval, SidebarAttention } from "@openbot/ui/features/sidebar/sidebar-agent-states";
+import type { AgentApproval, AgentTask, BrowserTakeoverRequest } from "@zopb/contracts/ipc";
+import { isAgentTaskOpen, taskApproval } from "@zopb/team-client/agent-tasks";
+import type { AgentProfile } from "@zopb/ui/data";
+import type { SidebarApproval, SidebarAttention } from "@zopb/ui/features/sidebar/sidebar-agent-states";
 import { createEffect } from "solid-js";
 import type { AgentTasks } from "../agent-tasks/agent-tasks-state";
 import type { ThreadWaits } from "../agent-threads/conversation-threads";

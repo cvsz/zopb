@@ -1,7 +1,7 @@
-import type { DashboardCard } from "@openbot/contracts/ipc";
-import { classifyFailure } from "@openbot/telemetry";
-import { DashboardView } from "@openbot/ui/features/dashboard/DashboardView";
-import { currentText } from "@openbot/ui/text";
+import type { DashboardCard } from "@zopb/contracts/ipc";
+import { classifyFailure } from "@zopb/telemetry";
+import { DashboardView } from "@zopb/ui/features/dashboard/DashboardView";
+import { currentText } from "@zopb/ui/text";
 import { Show } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { appPort } from "../../app-port";
@@ -54,7 +54,7 @@ function DesktopDashboard(props: { serverId: string }) {
   const sendUpdateRequest = async (card: DashboardCard) => {
     const serverId = props.serverId;
     try {
-      await window.openbot.agent.sendMessage(
+      await window.zopb.agent.sendMessage(
         { agentId: card.agentId, text: dashboardUpdatePrompt(card), clientMessageId: crypto.randomUUID() },
         serverId,
       );
