@@ -145,5 +145,9 @@
     "typecheck": "bun ../../scripts/mobile-codegen.ts && bun ../../scripts/type-checker.ts --noEmit",
     "doctor": "bunx expo-doctor@latest"
   },
-  "private": true
+  "private": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/cvsz",
+    "access": "restricted"
+  }
 }

@@ -16,5 +16,9 @@
     "@cloudflare/workers-types": "catalog:",
     "typescript": "catalog:",
     "wrangler": "catalog:"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/cvsz",
+    "access": "restricted"
   }
 }

@@ -24,5 +24,9 @@
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/cvsz",
+    "access": "restricted"
   }
 }

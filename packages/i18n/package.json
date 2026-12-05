@@ -20,5 +20,9 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "typescript": "catalog:"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/cvsz",
+    "access": "restricted"
   }
 }
