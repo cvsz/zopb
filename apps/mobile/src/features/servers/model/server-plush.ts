@@ -1,6 +1,6 @@
+import { ImageFormat, Skia } from "@shopify/react-native-skia";
 import { serverPlushHex } from "@zopb/brand/bloub-avatar";
 import type { ServerAppearance, ServerAppearanceShape } from "@zopb/contracts/team-protocol/host-appearance-v1";
-import { ImageFormat, Skia } from "@shopify/react-native-skia";
 import { useEffect, useState } from "react";
 import { PixelRatio } from "react-native";
 import { loadFurBody, plushPixels } from "@/features/agents/model/plush/plush-assets";

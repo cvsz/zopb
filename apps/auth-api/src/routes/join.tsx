@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/solid-router";
 import { JoinPage } from "../components/landing/JoinPage";
 import { joinPageText } from "../components/transactional/page-text";
 import { loadPageText } from "../lib/page-text";
-import { ZOPB_X_HANDLE, type PageSocialImage, pageSocialImageMeta } from "../lib/site-metadata";
+import { type PageSocialImage, pageSocialImageMeta, ZOPB_X_HANDLE } from "../lib/site-metadata";
 
 const JOIN_SOCIAL_IMAGE: PageSocialImage = {
   path: "/social/join.jpg",

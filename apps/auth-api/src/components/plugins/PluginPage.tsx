@@ -1,6 +1,6 @@
-import { createZopbPluginUrl, createWebAppPluginPath, pluginLinkText } from "@zopb/contracts/plugin-links";
 import type { JSX } from "@solidjs/web";
 import { Link } from "@tanstack/solid-router";
+import { createWebAppPluginPath, createZopbPluginUrl, pluginLinkText } from "@zopb/contracts/plugin-links";
 import { For, onSettled, Show } from "solid-js";
 import { findPluginGuide } from "../../content/plugins";
 import { landingAnalytics } from "../../lib/analytics";
@@ -83,8 +83,8 @@ function PluginConnectStep(props: { step: SitePluginConnectStep; appCount: numbe
       <Show when={props.step.kind === "link"}>
         <h3 class="provider-step-title">{prefix()}Sign in</h3>
         <p class="provider-step-text">
-          Press Connect and finish the sign-in in your browser. Zopb keeps the token on the computer that runs
-          Zopb. You can disconnect at any time.
+          Press Connect and finish the sign-in in your browser. Zopb keeps the token on the computer that runs Zopb. You
+          can disconnect at any time.
         </p>
       </Show>
       <Show when={props.step.kind === "key" ? props.step : undefined}>

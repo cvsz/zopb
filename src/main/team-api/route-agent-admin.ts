@@ -24,19 +24,13 @@ import {
   AGENT_BUILTIN_MEMORY_ROUTES,
 } from "@zopb/contracts/team-protocol/agent-builtin-memory-v1";
 import { AGENT_DEFAULTS_CAPABILITY, AGENT_DEFAULTS_ROUTES } from "@zopb/contracts/team-protocol/agent-defaults-v1";
-import {
-  AGENT_FAST_MODE_CAPABILITY,
-  AGENT_FAST_MODE_ROUTES,
-} from "@zopb/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_FAST_MODE_CAPABILITY, AGENT_FAST_MODE_ROUTES } from "@zopb/contracts/team-protocol/agent-fast-mode-v1";
 import {
   AGENT_HOST_SETTINGS_CAPABILITY,
   AGENT_HOST_SETTINGS_ROUTES,
 } from "@zopb/contracts/team-protocol/agent-host-settings-v1";
 import { AGENT_NEW_CHAT_CAPABILITY, AGENT_NEW_CHAT_ROUTES } from "@zopb/contracts/team-protocol/agent-new-chat-v1";
-import {
-  AGENT_PLAN_CARD_CAPABILITY,
-  AGENT_PLAN_CARD_ROUTES,
-} from "@zopb/contracts/team-protocol/agent-plan-card-v1";
+import { AGENT_PLAN_CARD_CAPABILITY, AGENT_PLAN_CARD_ROUTES } from "@zopb/contracts/team-protocol/agent-plan-card-v1";
 import { AGENT_SPEED_CAPABILITY, AGENT_SPEED_ROUTES } from "@zopb/contracts/team-protocol/agent-speed-v1";
 import {
   AGENT_TASK_LIMIT_CAPABILITY,

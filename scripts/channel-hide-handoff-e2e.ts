@@ -26,9 +26,7 @@ try {
   assert.ok(lead && b && c);
 
   const isHidden = async (agentId: string) =>
-    (await page.evaluate(() => window.zopb.agent.listHiddenAgents())).agents.some(
-      (agent) => agent.agentId === agentId,
-    );
+    (await page.evaluate(() => window.zopb.agent.listHiddenAgents())).agents.some((agent) => agent.agentId === agentId);
 
   const routed = await client.create("E2E hidden lead", [lead.id, b.id, c.id], lead.id);
   await client.setHidden(lead.id, true);

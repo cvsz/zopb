@@ -8,8 +8,7 @@ export const messages = {
   "error.update.downloadStalled": "De download van de update reageert niet meer. Probeer het opnieuw.",
   "error.update.downloadStopped":
     "De download van de update is gestopt. Controleer de internetverbinding en probeer het opnieuw.",
-  "error.update.installFailed":
-    "Kan de update niet installeren. Stop Zopb, open het opnieuw en probeer het nog eens.",
+  "error.update.installFailed": "Kan de update niet installeren. Stop Zopb, open het opnieuw en probeer het nog eens.",
   "error.update.notInstalled":
     "Bij de laatste herstart is de update niet geïnstalleerd. Start opnieuw om het nog eens te proberen.",
   "error.update.notInstalledAgain":

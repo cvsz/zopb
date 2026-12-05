@@ -5,10 +5,7 @@ import {
   resolveRemoteAgentImportResult,
 } from "@zopb/contracts/ipc";
 import { AGENT_IMPORT_UPLOAD_BYTES } from "@zopb/contracts/team-protocol/agent-import-v1";
-import {
-  decodeHermesImportReadResponse,
-  HERMES_IMPORT_ROUTES,
-} from "@zopb/contracts/team-protocol/hermes-import-v1";
+import { decodeHermesImportReadResponse, HERMES_IMPORT_ROUTES } from "@zopb/contracts/team-protocol/hermes-import-v1";
 import {
   applyAgentImport,
   discardAgentImport,

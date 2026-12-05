@@ -6,8 +6,8 @@ import { ConversationRuntime } from "../src/backend/agent/conversation-runtime";
 import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/provider-update-only-copy-e2e");
 const NEWER = "1.5.4";

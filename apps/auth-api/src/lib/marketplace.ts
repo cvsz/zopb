@@ -1,6 +1,6 @@
+import { createServerFn } from "@tanstack/solid-start";
 import type { MarketplaceAgentDetail, MarketplaceAgentRoutine, MarketplaceSkillSummary } from "@zopb/contracts/ipc";
 import { isMarketplaceAgentId, isMarketplaceSkillSlug } from "@zopb/contracts/marketplace-links";
-import { createServerFn } from "@tanstack/solid-start";
 import { runApiEffect } from "../server/effect-runtime";
 
 export type MarketplaceRoutineView = Omit<MarketplaceAgentRoutine, "instruction">;

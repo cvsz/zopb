@@ -1,5 +1,5 @@
-import type { AgentTasksSnapshot } from "@zopb/contracts/ipc";
 import { useQueryClient } from "@tanstack/react-query";
+import type { AgentTasksSnapshot } from "@zopb/contracts/ipc";
 import { router, useGlobalSearchParams, useSegments } from "expo-router";
 import { type NavigationState, useNavigationState } from "expo-router/react-navigation";
 import { Stack } from "expo-router/stack";

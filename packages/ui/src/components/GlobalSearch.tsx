@@ -1,3 +1,4 @@
+import { Dynamic, type JSX } from "@solidjs/web";
 import { agentMentionRank } from "@zopb/contracts/agent-mention-rank";
 import { expandAttachmentReferences } from "@zopb/contracts/attachment-references";
 import { expandChatTagReferences } from "@zopb/contracts/chat-tag-references";
@@ -24,7 +25,6 @@ import {
 import type { AgentMessage, AgentProfile } from "@zopb/ui/data";
 import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
 import { useText } from "@zopb/ui/text";
-import { Dynamic, type JSX } from "@solidjs/web";
 import {
   type Accessor,
   createEffect,

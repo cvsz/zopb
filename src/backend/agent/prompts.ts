@@ -805,9 +805,7 @@ export function browserUserControlResult(): DynamicToolResult {
   };
 }
 
-export function browserTakeoverError(
-  message = "Zopb could not create a browser takeover request.",
-): DynamicToolResult {
+export function browserTakeoverError(message = "Zopb could not create a browser takeover request."): DynamicToolResult {
   return {
     success: false,
     contentItems: [{ type: "inputText", text: message }],

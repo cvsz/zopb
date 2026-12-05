@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { ProviderLogoVariant } from "@zopb/brand";
 import { isKnownAgentProvider } from "@zopb/contracts/agent-providers";
 import {
@@ -36,7 +37,6 @@ import {
   TriangleAlert,
   Type,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { children, createEffect, createSignal, createStore, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { useText } from "../../text";

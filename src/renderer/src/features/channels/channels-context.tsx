@@ -6,10 +6,7 @@ import { CHANNEL_PICTURE_CAPABILITY } from "@zopb/contracts/team-protocol/channe
 import { CHAT_HISTORY_CAPABILITY } from "@zopb/contracts/team-protocol/chat-history-v1";
 import { MESSAGE_DELETE_CAPABILITY } from "@zopb/contracts/team-protocol/message-delete-v1";
 import { CHANNELS_SYNC_COLLECTION } from "@zopb/contracts/team-protocol/sync-collections";
-import {
-  CHANNEL_MESSAGES_SYNC_LOG,
-  CHANNEL_PAGE_META_SYNC_COLLECTION,
-} from "@zopb/contracts/team-protocol/sync-logs";
+import { CHANNEL_MESSAGES_SYNC_LOG, CHANNEL_PAGE_META_SYNC_COLLECTION } from "@zopb/contracts/team-protocol/sync-logs";
 import { parseSyncName } from "@zopb/contracts/team-protocol/sync-v1";
 import { createContext, onSettled, type ParentProps, untrack, useContext } from "solid-js";
 import { noteAgentRequest } from "../../agent-requests";

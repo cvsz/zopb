@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/solid-router";
 import { BrandPage } from "../../components/brand/BrandPage";
 import { BRAND_PAGE_META, BRAND_ROUTE } from "../../lib/brand-page";
-import { ZOPB_X_HANDLE, type PageSocialImage, pageSocialImageMeta } from "../../lib/site-metadata";
+import { type PageSocialImage, pageSocialImageMeta, ZOPB_X_HANDLE } from "../../lib/site-metadata";
 
 const BRAND_SOCIAL_IMAGE: PageSocialImage = {
   path: "/social/brand.jpg",

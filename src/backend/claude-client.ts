@@ -327,10 +327,7 @@ const ZOPB_CLAUDE_CLIENT = {
   CLAUDE_CODE_SILENT_TURN_REMINDER: "0",
   CLAUDE_CODE_TODO_REMINDER_MODE: "off",
 };
-const CLAUDE_TERMINAL_CHANNEL_TOOLS: readonly string[] = [
-  "mcp__zopb__channel_result",
-  "mcp__zopb__channel_reply",
-];
+const CLAUDE_TERMINAL_CHANNEL_TOOLS: readonly string[] = ["mcp__zopb__channel_result", "mcp__zopb__channel_reply"];
 const CLAUDE_TERMINAL_NO_UPDATE_TOOL = `mcp__zopb__${ROUTINE_NO_UPDATE_TOOL}`;
 
 function claudeTerminalTools(channelTools: boolean): readonly string[] {
@@ -3901,10 +3898,7 @@ const writeClaudeFlagSettings = Effect.fn("ClaudeAgentClient.writeFlagSettings")
   return file;
 });
 
-export function claudeZopbTools(
-  call: (name: string, args: unknown) => Promise<CallToolResult>,
-  channelTools = false,
-) {
+export function claudeZopbTools(call: (name: string, args: unknown) => Promise<CallToolResult>, channelTools = false) {
   const channel = channelTools
     ? CHANNEL_TOOL_DEFINITIONS.filter((definition) =>
         CLAUDE_TERMINAL_CHANNEL_TOOLS.includes(`mcp__zopb__${definition.name}`),

@@ -1,6 +1,6 @@
+import { Link, useLocation } from "@tanstack/solid-router";
 import { AppLogo } from "@zopb/brand";
 import { prefersReducedMotion } from "@zopb/ui/utils";
-import { Link, useLocation } from "@tanstack/solid-router";
 import { createSignal, For, onSettled } from "solid-js";
 import { ButtonLink } from "../ui/button";
 import { LandingFooter } from "./LandingFooter";

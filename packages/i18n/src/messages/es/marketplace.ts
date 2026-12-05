@@ -34,8 +34,7 @@ export const messages = {
   "marketplace.agents.yours": "Tus agentes",
   "marketplace.agents.all": "Todos los agentes",
   "marketplace.agents.missing": "Este agente no está en el Marketplace.",
-  "marketplace.agents.trust.reviewed":
-    "Creado por otra persona usuaria de Zopb. Zopb lo revisó antes de publicarlo.",
+  "marketplace.agents.trust.reviewed": "Creado por otra persona usuaria de Zopb. Zopb lo revisó antes de publicarlo.",
   "marketplace.agents.trust.reviewedBeforeAdd":
     "Creado por otra persona usuaria de Zopb. Zopb lo revisó antes de publicarlo. Una vez añadido, puede actuar en tu nombre.",
   "marketplace.agents.trust.pending": "Compartido por su creador antes de que Zopb lo revisara.",
@@ -653,8 +652,7 @@ export const messages = {
   "marketplace.skills.origin.github": "De GitHub · {repository}",
   "marketplace.skills.github.search": "Busca o pega un enlace de GitHub",
   "marketplace.skills.github.reading": "Buscando habilidades en el repositorio",
-  "marketplace.skills.github.trust":
-    "Zopb no revisó las habilidades de GitHub. Lee una habilidad antes de añadirla.",
+  "marketplace.skills.github.trust": "Zopb no revisó las habilidades de GitHub. Lee una habilidad antes de añadirla.",
   "marketplace.skills.github.source": "GitHub · {repository} en {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "Abrir {repository} en GitHub",

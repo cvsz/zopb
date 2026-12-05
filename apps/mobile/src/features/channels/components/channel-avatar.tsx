@@ -1,6 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { avatarHueSwatch } from "@zopb/brand/bloub-avatar";
 import type { AvatarHue, ChannelIconName, ChannelSummary } from "@zopb/contracts/ipc";
-import { useQuery } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

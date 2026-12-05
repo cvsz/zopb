@@ -32,8 +32,7 @@ export const messages = {
   "status.messaging.filesSkipped": "Niektóre pliki nie zostały wysłane: {names}.",
   "status.messaging.orchestratorName": "Slack Orchestrator",
   "status.messaging.orchestratorTitle": "Odpowiada w Slacku i pyta zespół",
-  "status.messaging.discordNoAgent":
-    "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Discord Orchestrator w Zopb.",
+  "status.messaging.discordNoAgent": "Żaden agent nie może tu jeszcze odpowiadać. Dodaj Discord Orchestrator w Zopb.",
   "status.messaging.discordOrchestratorName": "Discord Orchestrator",
   "status.messaging.discordOrchestratorTitle": "Odpowiada na Discordzie i pyta zespół",
   "status.messaging.integrationsSection": "Integracje",
@@ -57,8 +56,7 @@ export const messages = {
     "Zopb nie mógł połączyć tej grupy. Możliwe przyczyny: link wygasł, serwer Zopb ma maksymalną liczbę czatów albo inne konto Zopb jest połączone z tą grupą. W Zopb przejdź do Marketplace → Aplikacje → Telegram i ponownie wybierz „Dodaj do grupy”.",
   "status.messaging.telegramOrchestratorName": "Telegram Orchestrator",
   "status.messaging.telegramOrchestratorTitle": "Odpowiada w Telegramie i pyta zespół",
-  "status.messaging.whatsappNoAgent":
-    "Żaden agent nie może tu jeszcze odpowiadać. Dodaj WhatsApp Orchestrator w Zopb.",
+  "status.messaging.whatsappNoAgent": "Żaden agent nie może tu jeszcze odpowiadać. Dodaj WhatsApp Orchestrator w Zopb.",
   "status.messaging.whatsappApprovalMenu": "Odpowiedz 1, aby zatwierdzić, lub 2, aby odrzucić.",
   "status.messaging.whatsappStopMenu": "Odpowiedz „stop”, aby zatrzymać.",
   "status.messaging.whatsappPairingCode":

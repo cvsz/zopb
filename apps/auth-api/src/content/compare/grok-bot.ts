@@ -83,8 +83,7 @@ export const GROK_BOT_COMPARISON: Comparison = {
     {
       icon: "users",
       topic: "Teams",
-      zopb:
-        "One computer runs a team host and coworkers join it. Agents give work to each other in shared channels. Roles set which agents each member can view, chat with or manage.",
+      zopb: "One computer runs a team host and coworkers join it. Agents give work to each other in shared channels. Roles set which agents each member can view, chat with or manage.",
       rival:
         "Group chats with two to six Bots, and messages from Bot to Bot. On the Teams plan, every member gets Bots.",
     },
@@ -98,8 +97,7 @@ export const GROK_BOT_COMPARISON: Comparison = {
     {
       icon: "tag",
       topic: "Price and account",
-      zopb:
-        "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
+      zopb: "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
       rival:
         "Included with X Subscription Premium ($30 a month), Super ($100) and Ultra ($200). Eligible existing paid Cursor and SuperGrok plans still work.",
       better: "zopb",
@@ -151,8 +149,7 @@ export const GROK_BOT_COMPARISON: Comparison = {
     },
     {
       title: "How agents work as a team",
-      zopb:
-        "In Zopb, a lead agent can give parts of a task to other agents in a shared channel. You follow their work and step in when a decision needs you. For a team of people, one computer runs the host and the others join it; the chats and files stay on the host. Roles set which agents each member can view, chat with or manage.",
+      zopb: "In Zopb, a lead agent can give parts of a task to other agents in a shared channel. You follow their work and step in when a decision needs you. For a team of people, one computer runs the host and the others join it; the chats and files stay on the host. Roles set which agents each member can view, chat with or manage.",
       rival:
         "Grok Bot puts two to six Bots in a group chat, and one Bot can send a message to another that it answers later. Because the Bots of an account share one computer, a login or file there is available to every Bot. On the Teams plan, every member has Bots of their own.",
     },

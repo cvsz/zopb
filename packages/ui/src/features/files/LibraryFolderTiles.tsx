@@ -1,8 +1,8 @@
+import type { JSX } from "@solidjs/web";
 import type { LibraryFolder } from "@zopb/contracts/ipc";
 import { Button, buttonVariants, DropdownMenu, Ellipsis, FolderPlus, Pencil, Trash2 } from "@zopb/ui";
 import type { AgentProfile } from "@zopb/ui/data";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import { AgentAvatar } from "../agents/AgentAvatar";
 import { fileBadge } from "../conversation/AttachmentCards";

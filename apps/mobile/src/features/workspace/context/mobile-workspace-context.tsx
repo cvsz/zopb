@@ -1,3 +1,4 @@
+import { replaceEqualDeep, useQueryClient } from "@tanstack/react-query";
 import {
   type AgentPendingRuntime,
   type AvatarColor,
@@ -125,10 +126,7 @@ import {
   SERVER_SAFE_MODE_ROUTES,
 } from "@zopb/contracts/team-protocol/server-safe-mode-v1";
 import { SHARED_TABLES_CAPABILITY } from "@zopb/contracts/team-protocol/shared-tables-v1";
-import {
-  SIDEBAR_FOLDERS_CAPABILITY,
-  SIDEBAR_FOLDERS_ROUTES,
-} from "@zopb/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_FOLDERS_CAPABILITY, SIDEBAR_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-folders-v1";
 import { SIDEBAR_PINS_CAPABILITY } from "@zopb/contracts/team-protocol/sidebar-pins-v1";
 import { SIGN_IN_RELAY_CAPABILITY } from "@zopb/contracts/team-protocol/sign-in-relay-v1";
 import { SKILL_LEARNING_CAPABILITY } from "@zopb/contracts/team-protocol/skill-learning-v1";
@@ -195,7 +193,6 @@ import {
   type TeamApiRequest,
   uploadAttachmentDraft,
 } from "@zopb/team-client/team-api-requests";
-import { replaceEqualDeep, useQueryClient } from "@tanstack/react-query";
 import { Effect } from "effect";
 import * as Crypto from "expo-crypto";
 import * as Network from "expo-network";

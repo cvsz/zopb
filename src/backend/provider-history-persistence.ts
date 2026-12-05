@@ -3,9 +3,9 @@ import type { AcpHistoryPersistence } from "./acp-client";
 import type { AgentProvider } from "./agent-client";
 import { databaseRow, optionalStringColumn, requiredStringColumn } from "./database/database-rows";
 import type { ProviderHistoryTurnCursor } from "./database/provider-history-store";
-import type { ZopbDatabase } from "./zopb-database";
 import { providerSync } from "./provider-client-effects";
 import type { ProviderHistoryConsumer, ProviderHistoryRequest } from "./provider-history";
+import type { ZopbDatabase } from "./zopb-database";
 
 export function providerHistoryPersistence(database: ZopbDatabase, provider: AgentProvider): AcpHistoryPersistence {
   const recordsOnly = provider !== "codex" && provider !== "claude";

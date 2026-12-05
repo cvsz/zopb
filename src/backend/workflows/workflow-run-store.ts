@@ -29,8 +29,8 @@ import {
   requiredNumberColumn,
   requiredStringColumn,
 } from "../database/database-rows";
-import type { ZopbDatabase } from "../zopb-database";
 import { webhookReceiptCutoff } from "../webhook-route-store";
+import type { ZopbDatabase } from "../zopb-database";
 import { workflowTransaction } from "./workflow-transaction";
 
 export interface StoredWorkflowRun extends WorkflowRun {

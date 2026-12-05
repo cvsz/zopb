@@ -1,8 +1,5 @@
 import { decodeRoutineResultConnectionOptions, decodeRoutineResultDestinationAnswer } from "@zopb/contracts/ipc";
-import {
-  ROUTINE_RESULTS_CAPABILITY,
-  ROUTINE_RESULTS_ROUTES,
-} from "@zopb/contracts/team-protocol/routine-results-v1";
+import { ROUTINE_RESULTS_CAPABILITY, ROUTINE_RESULTS_ROUTES } from "@zopb/contracts/team-protocol/routine-results-v1";
 import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../../backend/effect-boundary";

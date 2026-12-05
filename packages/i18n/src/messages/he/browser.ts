@@ -115,8 +115,7 @@ export const messages = {
   "browser.secret.vaultSkip.noPassword": "Zopb לא השתמש בפרטי ההתחברות השמורים כי אין בהם סיסמה לאתר הזה.",
   "browser.secret.vaultSkip.noAuthenticatorKey":
     "Zopb לא השתמש בפרטי ההתחברות השמורים כי אין בהם מפתח של אפליקציית אימות.",
-  "browser.secret.vaultSkip.vaultUnreadable":
-    "Zopb לא השתמש בפרטי התחברות שמורים כי לא הצליח לקרוא את מנהל הסיסמאות.",
+  "browser.secret.vaultSkip.vaultUnreadable": "Zopb לא השתמש בפרטי התחברות שמורים כי לא הצליח לקרוא את מנהל הסיסמאות.",
   "browser.error.openAddress": "לא ניתן לפתוח את הכתובת בלשונית הזו.",
   "browser.error.channelNoBrowserMember": "אף חבר לא יכול לפתוח לשונית חדשה בערוץ הזה.",
   "browser.error.closeTab": "לא ניתן לסגור את לשונית הדפדפן.",

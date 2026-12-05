@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { SkillCategory } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
-import type { JSX } from "@solidjs/web";
 import {
   BitwardenTile,
   DiscordTile,

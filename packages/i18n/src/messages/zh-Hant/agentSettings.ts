@@ -227,8 +227,7 @@ export const messages = {
     "「僅工作區」只限制寫入該助手的工作區、共享資料夾和臨時資料夾，讀取與網路仍可用。",
   "agentSettings.runtime.workspaceEnforcedCommand": "需要在外部寫入的命令會先詢問你。",
   "agentSettings.runtime.workspaceEnforcedClaude": "在工作區外編輯檔案會先詢問你；命令無法在外部寫入。",
-  "agentSettings.runtime.workspaceUnlimited":
-    "Computer Use 和 Zopb 瀏覽器不受該限制；你可以在下方關閉 Computer Use。",
+  "agentSettings.runtime.workspaceUnlimited": "Computer Use 和 Zopb 瀏覽器不受該限制；你可以在下方關閉 Computer Use。",
   "agentSettings.computerUse.title": "Computer Use",
   "agentSettings.computerUse.description": "允許該助手控制這台電腦上的應用",
   "agentSettings.automation.title": "本機指令碼",

@@ -18,8 +18,8 @@ import { withoutQueuePositions } from "../src/backend/database/conversation-writ
 import type { MailboxProjectionState } from "../src/backend/database/mailbox-projection";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { RoutineTimer } from "../src/backend/routine-timer";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/mailbox-page-read-e2e");
 const AGENTS = Number(process.env.PAGE_READ_AGENTS ?? 85);

@@ -3,10 +3,7 @@ import type { ProviderClaudeUserSetup } from "@zopb/ui/features/settings/Provide
 import { useText } from "@zopb/ui/text";
 import { createHostSetting } from "./host-setting-state";
 
-export type HostClaudeUserSetupCalls = Pick<
-  ZopbDesktopApi["hostAdmin"],
-  "getClaudeUserSetup" | "setClaudeUserSetup"
->;
+export type HostClaudeUserSetupCalls = Pick<ZopbDesktopApi["hostAdmin"], "getClaudeUserSetup" | "setClaudeUserSetup">;
 
 export interface HostClaudeUserSetupOptions {
   calls?: HostClaudeUserSetupCalls;

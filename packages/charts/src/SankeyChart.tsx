@@ -1,5 +1,5 @@
-import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
+import { useText } from "@zopb/ui/text";
 import {
   type SankeyNode as LayoutNodeOf,
   type SankeyGraph,

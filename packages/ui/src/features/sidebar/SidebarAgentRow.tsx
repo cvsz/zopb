@@ -1,5 +1,5 @@
-import { AppWindow, Badge, buttonVariants, Clock3, ContextMenu, Lock } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { AppWindow, Badge, buttonVariants, Clock3, ContextMenu, Lock } from "@zopb/ui";
 import { createSignal, Show } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { useText } from "../../text";

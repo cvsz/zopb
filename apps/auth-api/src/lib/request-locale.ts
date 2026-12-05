@@ -1,6 +1,6 @@
-import type { TranslatedLocale } from "@zopb/i18n";
 import { createIsomorphicFn } from "@tanstack/solid-start";
 import { getRequestHeader } from "@tanstack/solid-start/server";
+import type { TranslatedLocale } from "@zopb/i18n";
 import { cookieValue, firstTranslated, serverRequestLocale } from "./request-locale-headers";
 import { chosenSiteLocale, SITE_LOCALE_COOKIE } from "./site-paths";
 

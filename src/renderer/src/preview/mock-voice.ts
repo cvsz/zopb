@@ -5,7 +5,6 @@ import {
   type DictationKeyProvider,
   ELEVENLABS_VOICE_MODEL_ID,
   isLocalVoiceModelId,
-  type ZopbDesktopApi,
   SPEECH_MODEL_ID,
   type SpeechKeyProvider,
   type SpeechModelStatus,
@@ -20,6 +19,7 @@ import {
   type VoiceServerSettings,
   type VoiceSettings,
   type VoiceStreamTranscript,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { clone, type Listener, type MockRuntime } from "./mock-support";
 

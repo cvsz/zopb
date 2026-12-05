@@ -14,8 +14,8 @@ import type { AgentStore } from "../agent-store";
 import { isTurnEndEvent, withoutQueuePositions } from "../database/conversation-writer";
 import { withTransaction } from "../database/sqlite-transaction";
 import { MAILBOX_CONVERSATION_MESSAGE_LIMIT } from "../mailbox-store";
-import type { ZopbDatabase } from "../zopb-database";
 import { perfCount, perfTimed } from "../perf-probe-hooks";
+import type { ZopbDatabase } from "../zopb-database";
 import { conversationContentSignature, conversationMessageHash } from "./delivery-content";
 
 interface TransactionScope {

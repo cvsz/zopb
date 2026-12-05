@@ -1,8 +1,8 @@
+import type { JSX } from "@solidjs/web";
 import { type MarketplaceAgentSummary, SKILL_CATEGORIES, type SkillCategory } from "@zopb/contracts/ipc";
 import { Badge, Button, Heading, Plus, Text } from "@zopb/ui";
 import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createStore, For, Match, onCleanup, Show, Switch, untrack } from "solid-js";
 import { Done, ListingPanel, MissingNotice } from "./MarketplaceParts";
 import { GroupHead, MarketplaceSearch, SourceSwitch, VerifiedMark } from "./MarketplaceSkills";

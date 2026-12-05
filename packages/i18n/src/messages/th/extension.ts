@@ -56,8 +56,7 @@ export const messages = {
   "extension.chat.dictation.empty": "ไม่ได้ยินเสียงพูด ลองอีกครั้ง",
   "extension.chat.dictation.failed": "การพูดเพื่อพิมพ์ไม่ทำงาน ลองอีกครั้ง",
   "extension.chat.dictation.noMicrophone": "ไม่พบไมโครโฟน",
-  "extension.chat.dictation.microphoneBlocked":
-    "ไมโครโฟนถูกบล็อกสำหรับ Zopb อนุญาตในการตั้งค่าเว็บไซต์ของเบราว์เซอร์ แล้วลองอีกครั้ง",
+  "extension.chat.dictation.microphoneBlocked": "ไมโครโฟนถูกบล็อกสำหรับ Zopb อนุญาตในการตั้งค่าเว็บไซต์ของเบราว์เซอร์ แล้วลองอีกครั้ง",
   "extension.chat.dictation.allowInTab": "อนุญาตไมโครโฟนในแท็บใหม่ แล้วกดปุ่มไมโครโฟนอีกครั้ง",
   "extension.x.armed": "โพสต์คำตอบและส่งโพสต์นี้ไปยังเอเจนต์ Zopb ของคุณ",
   "extension.x.outbox.title": { other: "{count} โพสต์จาก X กำลังรอเซิร์ฟเวอร์ของคุณ" },

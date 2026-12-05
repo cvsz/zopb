@@ -338,8 +338,7 @@ async function removeMade(): Promise<boolean> {
     await waitFor(
       host.page,
       "the new agent is idle",
-      (): Promise<ConversationSnapshot> =>
-        host.page.evaluate((id) => window.zopb.agent.readConversation(id), agentId),
+      (): Promise<ConversationSnapshot> => host.page.evaluate((id) => window.zopb.agent.readConversation(id), agentId),
       (snapshot) => snapshot.activeTurnId === null,
     );
     await host.page.evaluate((id) => window.zopb.agent.deleteAgent(id), value.agentId);
@@ -758,8 +757,8 @@ try {
   const xAgent = () =>
     host.page.evaluate(
       async (listingId) =>
-        (await window.zopb.agent.listAgents()).find((entry) => entry.marketplaceSource?.listingId === listingId)
-          ?.id ?? null,
+        (await window.zopb.agent.listAgents()).find((entry) => entry.marketplaceSource?.listingId === listingId)?.id ??
+        null,
       X_AGENT_LISTING_ID,
     );
   const xPage = await context.newPage();

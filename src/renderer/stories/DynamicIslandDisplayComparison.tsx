@@ -1,5 +1,5 @@
-import type { DynamicIslandStateChangeReason, DynamicIslandViewState } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import type { DynamicIslandStateChangeReason, DynamicIslandViewState } from "@zopb/ui";
 import { BatteryFull, Bot, Wifi } from "lucide-solid";
 import { type Accessor, createSignal, untrack } from "solid-js";
 

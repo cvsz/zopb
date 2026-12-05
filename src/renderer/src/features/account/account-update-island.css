@@ -30,8 +30,7 @@
   box-shadow: 0 0 0 1px var(--zopb-accent-soft);
   -webkit-backdrop-filter: blur(var(--zopb-space-3));
   backdrop-filter: blur(var(--zopb-space-3));
-  padding: calc(var(--zopb-space-1) + 1px) var(--zopb-space-1-5)
-    calc(var(--zopb-space-4) + var(--zopb-space-1) - 1px);
+  padding: calc(var(--zopb-space-1) + 1px) var(--zopb-space-1-5) calc(var(--zopb-space-4) + var(--zopb-space-1) - 1px);
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--zopb-space-2);
   color: var(--zopb-accent-text);
@@ -126,12 +125,7 @@
   position: relative;
   display: grid;
 
-  min-width: calc(
-    var(--zopb-control-xl) +
-    var(--zopb-control-xl) +
-    var(--zopb-space-6) +
-    var(--zopb-space-1)
-  );
+  min-width: calc(var(--zopb-control-xl) + var(--zopb-control-xl) + var(--zopb-space-6) + var(--zopb-space-1));
   flex-shrink: 0;
 }
 

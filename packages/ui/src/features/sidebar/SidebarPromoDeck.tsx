@@ -1,5 +1,5 @@
-import { Button } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Button } from "@zopb/ui";
 import { createMemo, createSignal, For, Show } from "solid-js";
 
 export interface SidebarPromoCard {

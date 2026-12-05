@@ -37,8 +37,7 @@ export const messages = {
   "mobile.link.template.server.title": "Adicionar ao servidor",
   "mobile.link.template.server.footer":
     "A lista mostra apenas os servidores dos quais você é proprietário ou administrador.",
-  "mobile.link.template.server.updateRequired":
-    "Atualize o Zopb neste servidor para adicionar agentes compartilhados.",
+  "mobile.link.template.server.updateRequired": "Atualize o Zopb neste servidor para adicionar agentes compartilhados.",
   "mobile.link.template.server.none":
     "Você precisa ser proprietário ou administrador de um servidor para adicionar um agente compartilhado.",
   "mobile.link.template.install.action": "Adicionar agente",

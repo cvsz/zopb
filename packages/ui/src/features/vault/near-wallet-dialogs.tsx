@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   isNearBudgetText,
   NEAR_RULE_DAILY_USD,
@@ -6,7 +7,6 @@ import {
   type NearWalletStatus,
 } from "@zopb/contracts/ipc";
 import { Button, Field, Input, NativeSelect, RadioGroup, Text } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createStore, For, Match, Show, Switch, untrack } from "solid-js";
 import { useText } from "../../text";
 import { AddFundsFields } from "./near-wallet-funds";

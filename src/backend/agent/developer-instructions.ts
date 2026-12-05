@@ -17,9 +17,9 @@ import {
   COMPUTER_USE_MCP_SERVER_NAME,
   DEFAULT_AGENT_MEMORY_LIMIT,
   DEFAULT_RESPONSE_STYLE,
-  ZOPB_COMMIT_TRAILER,
   type ResponseStyle,
   workspaceAccessEnforced,
+  ZOPB_COMMIT_TRAILER,
 } from "@zopb/contracts/ipc";
 import { redactPostText, redactSecrets, redactText } from "@zopb/logging";
 import { automationRunCommand } from "../automation-command";

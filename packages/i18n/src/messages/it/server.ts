@@ -514,8 +514,7 @@ export const messages = {
   "server.settings.restartTitle": "Riavvia",
   "server.settings.restarting": "Riavvio…",
   "server.settings.restartedTitle": "{name} si sta riavviando",
-  "server.settings.restartHiddenDescription":
-    "Zopb si riconnette automaticamente quando il server torna disponibile.",
+  "server.settings.restartHiddenDescription": "Zopb si riconnette automaticamente quando il server torna disponibile.",
   "server.settings.restartHide": "Nascondi",
   "server.settings.restartProgressTitle": "Riavvio di {name}",
   "server.settings.restartProgressDescription": "{time} · di solito circa un minuto. Puoi nascondere questa finestra.",
@@ -696,8 +695,7 @@ export const messages = {
   "server.update.loadFailed": "Lo stato dell'aggiornamento di {name} non è stato caricato.",
   "server.update.hostAction": "Aggiorna l'host",
   "server.update.dialog.offerTitle": "Aggiorna {name} a Zopb {version}",
-  "server.update.dialog.offerDescription":
-    "{name} usa Zopb {current}. Prima scarica l'aggiornamento, poi si riavvia.",
+  "server.update.dialog.offerDescription": "{name} usa Zopb {current}. Prima scarica l'aggiornamento, poi si riavvia.",
   "server.update.dialog.offerReadyDescription":
     "{name} usa Zopb {current}. L'aggiornamento è scaricato. {name} si riavvia per installarlo.",
   "server.update.dialog.progressTitle": "Aggiornamento di {name}",
@@ -754,8 +752,7 @@ export const messages = {
   "server.restartNotice.waitingDescription":
     "Il riavvio attende che i suoi agenti siano inattivi. Vieni disconnesso per poco tempo, poi Zopb si riconnette automaticamente.",
   "server.restartNotice.restartingTitle": "{name} si sta riavviando per installare un aggiornamento",
-  "server.restartNotice.restartingDescription":
-    "Zopb si riconnette automaticamente quando {name} torna disponibile.",
+  "server.restartNotice.restartingDescription": "Zopb si riconnette automaticamente quando {name} torna disponibile.",
   "server.restartNotice.backTitle": "{name} è di nuovo online",
   "server.settings.personalityTitle": "Personalità",
   "server.settings.personalityDescription": "Scegli come ti parlano gli agenti di questo server.",

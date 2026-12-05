@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   EASE_OUT,
   ISLAND_CLOSE,
@@ -7,7 +8,6 @@ import {
   springKeyframes,
 } from "@zopb/ui/spring-motion";
 import { clamp, mix, prefersReducedMotion } from "@zopb/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, flush, omit, onCleanup, Show, untrack } from "solid-js";
 
 const BUD = { width: 64, height: 22 };

@@ -1,6 +1,6 @@
-import { AppLoadingShell } from "@zopb/ui/features/account/AppLoadingShell";
 import { Dynamic } from "@solidjs/web";
 import { createLazyFileRoute } from "@tanstack/solid-router";
+import { AppLoadingShell } from "@zopb/ui/features/account/AppLoadingShell";
 import { type Component, createSignal, flush, lazy, onSettled, Show } from "solid-js";
 import { WebSlowLoadNotice } from "../../../../src/renderer/src/features/web-client/WebSlowLoadNotice";
 import { showSavedAppearance } from "../../../../src/renderer/src/features/web-client/web-appearance-preference";

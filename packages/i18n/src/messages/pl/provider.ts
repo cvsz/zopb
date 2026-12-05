@@ -116,8 +116,7 @@ export const messages = {
   "provider.codeLogin.relayStarting": "Uruchamianie logowania do {name} na {host}…",
   "provider.codeLogin.pageOpening": "Otwieranie strony logowania {name} na {host}…",
   "provider.codeLogin.linkStep": "Zaloguj się do {name}. Zopb będzie kontynuować samodzielnie.",
-  "provider.codeLogin.thisComputerDescription":
-    "Otwórz ten link w przeglądarce na tym komputerze. Zopb czeka tutaj.",
+  "provider.codeLogin.thisComputerDescription": "Otwórz ten link w przeglądarce na tym komputerze. Zopb czeka tutaj.",
   "provider.codeLogin.copyLink": "Kopiuj link",
   "provider.codeLogin.chatgptDeviceSetting":
     "W ChatGPT na komputerze otwórz ustawienia bezpieczeństwa i włącz logowanie kodem urządzenia dla Codex. Na koncie służbowym włącza je administrator obszaru roboczego.",
@@ -383,8 +382,7 @@ export const messages = {
   "provider.settings.modelsLoadFailed": "Nie udało się wczytać modeli tego serwera.",
   "provider.settings.deleteTitle": "Usuń {name}",
   "provider.settings.deleteOn": "Wyłącza {name} i usuwa CLI pobrane przez Zopb. Konta, logowania i agenci zostają.",
-  "provider.settings.deleteOff":
-    "Usuwa CLI pobrane przez Zopb dla {name} ({size}). Konta, logowania i agenci zostają.",
+  "provider.settings.deleteOff": "Usuwa CLI pobrane przez Zopb dla {name} ({size}). Konta, logowania i agenci zostają.",
   "provider.settings.removeDownloadFailed": "Nie udało się usunąć pobranych plików.",
   "provider.settings.disconnectLocalOnly":
     "Zopb wylogowuje {provider} na tym komputerze. CLI {provider} w terminalu pozostaje zalogowane.",

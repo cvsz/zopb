@@ -28,8 +28,8 @@ import {
   MessagingAdapterError,
   type MessagingIngress,
 } from "../src/backend/messaging/messaging-types";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { parseSetDiscordAccessInput } from "../src/main/ipc/messaging-inputs";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/messaging-discord-access-e2e");

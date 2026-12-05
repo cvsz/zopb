@@ -798,8 +798,7 @@ export const messages = {
   "mobile.chat.threads.delete.body":
     "Zopb usuwa wątek, jego wiadomości i pliki na zawsze. Główny czat się nie zmienia.",
   "mobile.chat.threads.filesUnsupported": "Ten host nie przyjmuje plików w wątku. Zaktualizuj Zopb na hoście.",
-  "mobile.chat.threads.unsupported":
-    "Ten host nie może zmieniać nazw ani usuwać wątków. Zaktualizuj Zopb na hoście.",
+  "mobile.chat.threads.unsupported": "Ten host nie może zmieniać nazw ani usuwać wątków. Zaktualizuj Zopb na hoście.",
   "mobile.chat.threads.error.rename": "Nie udało się zmienić nazwy wątku.",
   "mobile.chat.threads.error.delete": "Nie udało się usunąć wątku.",
   "mobile.chat.channelWork.working": "Pracuje w kanale {channel}",

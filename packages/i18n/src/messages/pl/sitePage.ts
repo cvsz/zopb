@@ -238,8 +238,7 @@ export const messages = {
   "sitePage.marketplace.emptyApps": "Żadna aplikacja nie pasuje.",
   "sitePage.marketplace.breadcrumb": "Ścieżka nawigacji",
   "sitePage.marketplace.addToZopb": "Dodaj do Zopb",
-  "sitePage.marketplace.addFromApp":
-    "{name} dodajesz w Zopb. Pobierz aplikację, a potem otwórz ten link jeszcze raz.",
+  "sitePage.marketplace.addFromApp": "{name} dodajesz w Zopb. Pobierz aplikację, a potem otwórz ten link jeszcze raz.",
   "sitePage.marketplace.downloadFor": "Pobierz na {platform}",
   "sitePage.marketplace.copyLink": "Kopiuj link",
   "sitePage.marketplace.copied": "Skopiowano",

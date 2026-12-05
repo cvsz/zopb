@@ -115,8 +115,7 @@ export const messages = {
   "provider.codeLogin.relayStarting": "Запуск входа в {name} на {host}…",
   "provider.codeLogin.pageOpening": "Открываем страницу входа {name} на {host}…",
   "provider.codeLogin.linkStep": "Войдите в {name}. Zopb продолжит сам.",
-  "provider.codeLogin.thisComputerDescription":
-    "Откройте эту ссылку в браузере на этом компьютере. Zopb ждёт здесь.",
+  "provider.codeLogin.thisComputerDescription": "Откройте эту ссылку в браузере на этом компьютере. Zopb ждёт здесь.",
   "provider.codeLogin.copyLink": "Копировать ссылку",
   "provider.codeLogin.chatgptDeviceSetting":
     "В ChatGPT на компьютере откройте настройки безопасности и включите вход по коду устройства для Codex. Для рабочего аккаунта его включает администратор рабочего пространства.",
@@ -378,8 +377,7 @@ export const messages = {
   "provider.settings.modelsNoMatch": "Нет моделей по вашему запросу.",
   "provider.settings.modelsLoadFailed": "Не удалось загрузить модели этого сервера.",
   "provider.settings.deleteTitle": "Удалить {name}",
-  "provider.settings.deleteOn":
-    "Выключает {name} и удаляет CLI, загруженный Zopb. Аккаунты, входы и агенты останутся.",
+  "provider.settings.deleteOn": "Выключает {name} и удаляет CLI, загруженный Zopb. Аккаунты, входы и агенты останутся.",
   "provider.settings.deleteOff":
     "Удаляет CLI, который Zopb загрузил для {name} ({size}). Аккаунты, входы и агенты останутся.",
   "provider.settings.removeDownloadFailed": "Не удалось удалить загрузку.",

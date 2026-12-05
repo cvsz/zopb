@@ -1,8 +1,8 @@
+import type { JSX } from "@solidjs/web";
 import type { EventFilterDraft } from "@zopb/contracts/event-filter-value";
 import type { WebhookTestResult } from "@zopb/contracts/ipc-events";
 import type { AppTextKey } from "@zopb/i18n";
 import { Button, Check, ChevronDown, ChevronRight, Text, Webhook } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, Show } from "solid-js";
 import { useText } from "../../text";
 import { CodeBlock } from "./CodeBlock";

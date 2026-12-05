@@ -11,8 +11,8 @@ export function Zopb101() {
   return (
     <>
       <p>
-        I built Zopb because I wanted teammates that could keep their work between tasks. An agent keeps its
-        workspace, saved conversations and identity after a restart, and when you change its model or provider.
+        I built Zopb because I wanted teammates that could keep their work between tasks. An agent keeps its workspace,
+        saved conversations and identity after a restart, and when you change its model or provider.
       </p>
       <p>
         This is the page I would send someone who has never opened the app. It covers what Zopb is, what an agent
@@ -34,10 +34,9 @@ export function Zopb101() {
         scenes. Each agent gets its own workspace, saved conversations and identity.
       </p>
       <p>
-        Zopb saves conversations and application records in a local database called <code>zopb.db</code>. The
-        files your agents create live in their workspace folders. The computer or server running Zopb holds the main
-        copy of this work. If you connect the mobile app, your phone also keeps an encrypted copy of recently loaded
-        chats.
+        Zopb saves conversations and application records in a local database called <code>zopb.db</code>. The files your
+        agents create live in their workspace folders. The computer or server running Zopb holds the main copy of this
+        work. If you connect the mobile app, your phone also keeps an encrypted copy of recently loaded chats.
       </p>
       <p>
         <strong>Local-first is not the same as offline.</strong> Codex still talks to OpenAI, Claude to Anthropic, Grok
@@ -74,8 +73,8 @@ export function Zopb101() {
 
       <h2>Install it, then connect a provider</h2>
       <p>
-        Zopb runs on macOS 13 or newer on Apple silicon or Intel, Windows 10 or newer on x64, and x64 or arm64 Linux
-        as an AppImage. Grab the installer from{" "}
+        Zopb runs on macOS 13 or newer on Apple silicon or Intel, Windows 10 or newer on x64, and x64 or arm64 Linux as
+        an AppImage. Grab the installer from{" "}
         <a href={ZOPB_LINKS.releases} target="_blank" rel={EXTERNAL_LINK_REL}>
           GitHub Releases
         </a>
@@ -89,9 +88,9 @@ export function Zopb101() {
       </p>
       <p>
         Then pick a provider. In onboarding, in Settings or in the model picker, select one and press{" "}
-        <strong>Download</strong> if it needs a provider tool. Zopb can download and manage that tool for you and
-        checks for updates automatically. It can also use a compatible installation already on the computer running the
-        agent. The provider settings show which version is running.
+        <strong>Download</strong> if it needs a provider tool. Zopb can download and manage that tool for you and checks
+        for updates automatically. It can also use a compatible installation already on the computer running the agent.
+        The provider settings show which version is running.
       </p>
       <p>
         Follow the provider's sign-in steps in Zopb, or add an API key if that provider uses one. Some providers can
@@ -211,9 +210,9 @@ export function Zopb101() {
         through an encrypted relay. For this connection, Signal handles the setup.
       </p>
       <p>
-        Zopb's account service stores account details, avatars, host configuration, memberships, invitations and
-        logical session records. Its database does not store the chats, files or commands sent through the connection to
-        your Zopb computer or server.
+        Zopb's account service stores account details, avatars, host configuration, memberships, invitations and logical
+        session records. Its database does not store the chats, files or commands sent through the connection to your
+        Zopb computer or server.
       </p>
 
       <h2>What is next</h2>

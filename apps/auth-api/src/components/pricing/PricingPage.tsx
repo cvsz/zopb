@@ -1,10 +1,10 @@
+import { Link } from "@tanstack/solid-router";
 import type { BillingPlanId } from "@zopb/contracts/billing";
 import { type LicenseTier, pricingOrderSearch } from "@zopb/contracts/license";
 import type { TranslatedLocale } from "@zopb/i18n";
 import { Checkbox } from "@zopb/ui/checkbox";
 import { OrderForm, type OrderFormOrder } from "@zopb/ui/features/billing/OrderForm";
 import { TextProvider, useText } from "@zopb/ui/text";
-import { Link } from "@tanstack/solid-router";
 import { type Accessor, createSignal, createUniqueId, onSettled, Show } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
 import { PRICING_ROUTE, type PricingOffer } from "../../lib/pricing-page";

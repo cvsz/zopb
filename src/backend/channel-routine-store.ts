@@ -5,7 +5,6 @@ import type {
   CreateChannelRoutineInput,
   UpdateChannelRoutineInput,
 } from "@zopb/contracts/ipc";
-import type { ZopbDatabase } from "./zopb-database";
 import {
   type DueRoutine,
   type ImportedRoutineRun,
@@ -17,6 +16,7 @@ import {
   type WebhookReceiveResult,
 } from "./routine-store";
 import { ROUTINE_TABLES } from "./routine-tables";
+import type { ZopbDatabase } from "./zopb-database";
 
 export interface DueChannelRoutine {
   routine: ChannelRoutine;

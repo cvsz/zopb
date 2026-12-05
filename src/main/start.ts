@@ -10,9 +10,7 @@ function isDamagedInstallation(error: unknown): boolean {
 }
 
 function runsAsServer(): boolean {
-  return (
-    process.platform === "linux" && (process.env.ZOPB_SERVER === "1" || process.env.ZOPB_HOSTED_SERVER === "1")
-  );
+  return process.platform === "linux" && (process.env.ZOPB_SERVER === "1" || process.env.ZOPB_HOSTED_SERVER === "1");
 }
 
 function report(message: string, error: unknown): void {

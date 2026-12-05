@@ -1,5 +1,5 @@
-import type { CreditMediaModel } from "@zopb/contracts/credit-media";
 import { createServerFn } from "@tanstack/solid-start";
+import type { CreditMediaModel } from "@zopb/contracts/credit-media";
 
 export const readCreditsCatalog = createServerFn({ method: "GET" }).handler(
   async (): Promise<readonly CreditMediaModel[]> => {

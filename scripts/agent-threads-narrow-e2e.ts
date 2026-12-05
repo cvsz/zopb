@@ -156,13 +156,9 @@ try {
   await cdp.send("Emulation.clearDeviceMetricsOverride").catch(() => undefined);
   if (taskId) {
     const id = taskId;
-    await page
-      .evaluate((input) => window.zopb.agent.stopTask(input), { agentId, taskId: id })
-      .catch(() => undefined);
+    await page.evaluate((input) => window.zopb.agent.stopTask(input), { agentId, taskId: id }).catch(() => undefined);
     await waitFor(page, "the cleanup stop", readTask, (current) => current?.state !== "running").catch(() => undefined);
-    await page
-      .evaluate((input) => window.zopb.agent.deleteTask(input), { agentId, taskId: id })
-      .catch(() => undefined);
+    await page.evaluate((input) => window.zopb.agent.deleteTask(input), { agentId, taskId: id }).catch(() => undefined);
   }
   writeReport("agent-threads-narrow-e2e", report);
   await session.close();

@@ -8,12 +8,12 @@ import { ProviderRuntime } from "../src/backend/agent/provider-runtime";
 import { AgentStore } from "../src/backend/agent-store";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import {
   BUILT_IN_PROVIDER_DRIVERS,
   NO_PROVIDER_CREDENTIALS,
   requireProviderDriver,
 } from "../src/backend/provider-drivers";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/provider-launch-order-e2e");
 

@@ -81,8 +81,7 @@ export const messages = {
   "status.agent.nearPaymentPaid": "Оплачено {amount} для {domain}: {reason}",
   "status.agent.nearPaymentNotPaid": "Не оплачено: {amount} для {domain}: {reason}",
   "status.agent.nearPaymentUncertain": "Не подтверждено: {amount} для {domain}: {reason}",
-  "status.agent.nearSummaryCreate":
-    "Все агенты могут платить до {amount} USD в день. Это можно изменить позже в Zopb.",
+  "status.agent.nearSummaryCreate": "Все агенты могут платить до {amount} USD в день. Это можно изменить позже в Zopb.",
   "status.agent.nearSummaryGrant":
     "Разрешить этому приложению Zopb платить из кошелька {days} дней в рамках ваших правил.",
   "status.agent.nearSummaryBudget": "Изменить дневной бюджет кошелька на {amount} USD.",

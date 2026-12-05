@@ -201,8 +201,7 @@ export const messages = {
   "mobile.settings.notifications.title": "Notifiche",
   "mobile.settings.notifications.toggle": "Consenti notifiche",
   "mobile.settings.notifications.denied": "Le notifiche di Zopb sono disattivate nelle Impostazioni di iOS.",
-  "mobile.settings.notifications.deniedAndroid":
-    "Le notifiche di Zopb sono disattivate nelle impostazioni di Android.",
+  "mobile.settings.notifications.deniedAndroid": "Le notifiche di Zopb sono disattivate nelle impostazioni di Android.",
   "mobile.settings.notifications.openSettings": "Apri le Impostazioni di iOS",
   "mobile.settings.notifications.openSettingsAndroid": "Apri le impostazioni di Android",
   "mobile.settings.notifications.preview": "Mostra l'anteprima della risposta",

@@ -126,8 +126,7 @@ export const messages = {
   "sitePage.teams.setups.action": "تحدّث إلينا",
   "sitePage.teams.setups.local.label": "محلي",
   "sitePage.teams.setups.local.title": "شغّله محليًا",
-  "sitePage.teams.setups.local.description":
-    "الأنسب للأفراد الذين يريدون تشغيل Zopb مباشرةً على بنيتهم التحتية الخاصة.",
+  "sitePage.teams.setups.local.description": "الأنسب للأفراد الذين يريدون تشغيل Zopb مباشرةً على بنيتهم التحتية الخاصة.",
   "sitePage.teams.setups.managed.label": "خادم مُدار",
   "sitePage.teams.setups.managed.title": "استخدم خادمًا مُدارًا",
   "sitePage.teams.setups.managed.description":

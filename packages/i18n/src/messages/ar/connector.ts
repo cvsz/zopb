@@ -133,8 +133,7 @@ export const messages = {
   "connector.slack.stepWorkspace": "مساحة العمل",
   "connector.slack.stepAgent": "الوكيل",
   "connector.slack.connectTitle": "ربط مساحة عمل Slack",
-  "connector.slack.connectDescription":
-    "يثبّت Zopb تطبيقًا واحدًا باسم Zopb في مساحة العمل، وينضم إلى كل قناة عامة.",
+  "connector.slack.connectDescription": "يثبّت Zopb تطبيقًا واحدًا باسم Zopb في مساحة العمل، وينضم إلى كل قناة عامة.",
   "connector.slack.connectStepBrowser": "يُفتح Slack في المتصفح",
   "connector.slack.connectStepAllow": "اختر مساحة العمل في الزاوية العلوية، ثم Allow",
   "connector.slack.connectStepReturn": "يتابع مربع الحوار هذا عندما ينتهي Slack",
@@ -227,8 +226,7 @@ export const messages = {
   "connector.discord.connectInDiscord": "الربط في Discord",
   "connector.discord.connectWaiting": "في انتظار Discord. أكمل التفويض في المتصفح.",
   "connector.discord.agentStepTitle": "إضافة Discord Orchestrator",
-  "connector.discord.agentStepDescription":
-    "يجيب هذا الوكيل الجديد عن كل ما يرسله الأشخاص إلى @Zopb في {workspace}.",
+  "connector.discord.agentStepDescription": "يجيب هذا الوكيل الجديد عن كل ما يرسله الأشخاص إلى @Zopb في {workspace}.",
   "connector.discord.orchestratorName": "Discord Orchestrator",
   "connector.discord.orchestratorRole": "يجيب في Discord ويسأل الفريق",
   "connector.discord.orchestratorDoesReceive": "يستقبل كل طلب من Discord أولًا",
@@ -239,10 +237,8 @@ export const messages = {
   "connector.discord.doneDescription": "اذكر @Zopb في قناة. ردّ على Zopb للمتابعة.",
   "connector.discord.done": "تم",
   "connector.discord.disconnectTitle": "هل تريد قطع اتصال {workspace}؟",
-  "connector.discord.disconnectDescription":
-    "يتوقف Zopb عن الإجابة في {workspace} ويزيل اتصال Discord من هذا الحاسوب.",
-  "connector.discord.disconnectDescriptionHost":
-    "يتوقف Zopb عن الإجابة في {workspace} ويزيل اتصال Discord من {host}.",
+  "connector.discord.disconnectDescription": "يتوقف Zopb عن الإجابة في {workspace} ويزيل اتصال Discord من هذا الحاسوب.",
+  "connector.discord.disconnectDescriptionHost": "يتوقف Zopb عن الإجابة في {workspace} ويزيل اتصال Discord من {host}.",
   "connector.discord.disconnectEffect": "لن يتمكن الأشخاص في {workspace} بعد ذلك من الوصول إلى وكلائك عبر @Zopb.",
   "connector.discord.removeEffectKept": "تبقى المحادثات وDiscord Orchestrator في Zopb.",
   "connector.discord.removeEffectDeleted": "يُحذف Discord Orchestrator ومحادثاته من Zopb.",
@@ -412,8 +408,7 @@ export const messages = {
     "تصل دردشة «مراسلة نفسك» والأشخاص الذين تسمح لهم إلى Zopb. يحصل الآخرون على رمز ليعطوه لك.",
   "connector.whatsapp.helpLoggedOut": "أزال WhatsApp هذا الحاسوب من الأجهزة المرتبطة. اربط الرقم مرة أخرى.",
   "connector.whatsapp.helpLoggedOutHost": "أزال WhatsApp هذا الخادم من الأجهزة المرتبطة. اربط الرقم مرة أخرى.",
-  "connector.whatsapp.helpError":
-    "لا يستطيع Zopb الوصول إلى WhatsApp على هذا الرقم. أعد الربط، أو اقطع اتصال الرقم.",
+  "connector.whatsapp.helpError": "لا يستطيع Zopb الوصول إلى WhatsApp على هذا الرقم. أعد الربط، أو اقطع اتصال الرقم.",
   "connector.whatsapp.helpKeysUnreadable": "لا يستطيع Zopb قراءة المفاتيح المحفوظة لهذا الرقم. اربط الرقم مرة أخرى.",
   "connector.whatsapp.retryAt": "طلب WhatsApp من Zopb الانتظار. سيحاول مرة أخرى في {time}.",
   "connector.whatsapp.pause": "إيقاف مؤقت",

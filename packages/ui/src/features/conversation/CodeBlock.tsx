@@ -1,7 +1,7 @@
-import type { AppTextKey, AppTranslate } from "@zopb/i18n";
-import { Button, Check, Copy, LabelTooltip, LabelTooltipTrigger, WrapText } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
 import { type ShjLanguage, type ShjToken, tokenize } from "@speed-highlight/core";
+import type { AppTextKey, AppTranslate } from "@zopb/i18n";
+import { Button, Check, Copy, LabelTooltip, LabelTooltipTrigger, WrapText } from "@zopb/ui";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { ScrollEdges } from "../../components/ScrollEdges";
 import { useText } from "../../text";

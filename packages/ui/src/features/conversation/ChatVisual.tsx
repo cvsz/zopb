@@ -1,3 +1,4 @@
+import { Portal } from "@solidjs/web";
 import {
   CHAT_VISUAL_FRAME_SANDBOX,
   CHAT_VISUAL_STATIC_SANDBOX,
@@ -17,7 +18,6 @@ import {
 } from "@zopb/contracts/chat-visual";
 import type { AttachmentSummary } from "@zopb/contracts/ipc";
 import { Button, Maximize2, PanelRight, Wallpaper } from "@zopb/ui";
-import { Portal } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
 import { documentColorScheme } from "../../document-color-scheme";
 import { useText } from "../../text";

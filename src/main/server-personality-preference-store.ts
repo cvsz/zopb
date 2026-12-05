@@ -1,9 +1,4 @@
-import {
-  DEFAULT_RESPONSE_STYLE,
-  type HostPersonality,
-  isResponseStyle,
-  type ResponseStyle,
-} from "@zopb/contracts/ipc";
+import { DEFAULT_RESPONSE_STYLE, type HostPersonality, isResponseStyle, type ResponseStyle } from "@zopb/contracts/ipc";
 import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import { sourceText } from "@zopb/i18n/source";
 import { Effect, Result, Semaphore } from "effect";

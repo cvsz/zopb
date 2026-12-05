@@ -5,18 +5,7 @@ import {
   type ProviderAccountState,
 } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
-import {
-  Badge,
-  buttonVariants,
-  DropdownMenu,
-  Ellipsis,
-  Input,
-  LogIn,
-  Pencil,
-  Smartphone,
-  Trash2,
-  X,
-} from "@zopb/ui";
+import { Badge, buttonVariants, DropdownMenu, Ellipsis, Input, LogIn, Pencil, Smartphone, Trash2, X } from "@zopb/ui";
 import { createSignal, For, Show, untrack } from "solid-js";
 import { useText } from "../text";
 import {

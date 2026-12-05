@@ -1,3 +1,4 @@
+import { replaceEqualDeep } from "@tanstack/react-query";
 import { isAvatarMimeType } from "@zopb/contracts/avatar-images";
 import {
   CHANNEL_CHATS_CAPABILITY,
@@ -27,10 +28,7 @@ import {
   CHANNEL_COMPACT_AVAILABILITY_ROUTE,
   decodeChannelCompactAvailability,
 } from "@zopb/contracts/team-protocol/channel-compact-availability-v1";
-import {
-  CHANNEL_PICTURE_CAPABILITY,
-  CHANNEL_PICTURE_ROUTES,
-} from "@zopb/contracts/team-protocol/channel-picture-v1";
+import { CHANNEL_PICTURE_CAPABILITY, CHANNEL_PICTURE_ROUTES } from "@zopb/contracts/team-protocol/channel-picture-v1";
 import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
 import { CHAT_HISTORY_CAPABILITY, CHAT_HISTORY_ROUTES } from "@zopb/contracts/team-protocol/chat-history-v1";
 import { ROUTINES_ONCE_CAPABILITY } from "@zopb/contracts/team-protocol/routines-once-v1";
@@ -47,7 +45,6 @@ import {
   updateChannelRoutineOnce,
 } from "@zopb/team-client/routines-once";
 import type { SyncCollection } from "@zopb/team-client/sync-client";
-import { replaceEqualDeep } from "@tanstack/react-query";
 import { answeredPromptResolution } from "../../chat/model/question-prompt";
 import { saveChannelImage, savedChannelImage } from "../../workspace/model/agent-avatar-cache";
 import { type ChannelLogs, createChannelLogs } from "../../workspace/sync/message-logs";

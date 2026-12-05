@@ -5,8 +5,8 @@ export function AITeammatesVsAIChatbots() {
     <>
       <p>
         A chat is enough when you need a quick explanation or a second opinion on a paragraph. When the same project
-        needs research, writing and review, it helps to give each part a clear owner. In Zopb, you can give agents
-        their own roles and pass work between them.
+        needs research, writing and review, it helps to give each part a clear owner. In Zopb, you can give agents their
+        own roles and pass work between them.
       </p>
 
       <p>
@@ -63,8 +63,8 @@ export function AITeammatesVsAIChatbots() {
       <h2>Give the next agent a usable handoff</h2>
 
       <p>
-        Zopb agents can message each other and attach files. Agents on the same Zopb computer or server can also
-        use its shared folder. A channel gives participating agents a shared conversation for the task.
+        Zopb agents can message each other and attach files. Agents on the same Zopb computer or server can also use its
+        shared folder. A channel gives participating agents a shared conversation for the task.
       </p>
 
       <p>

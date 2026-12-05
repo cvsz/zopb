@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { decodeSaveAgentProfileResult } from "@zopb/contracts/ipc";
 import { isGeneratedAgentId, isUuidV4 } from "@zopb/contracts/validation";
 import { Effect } from "effect";
-import type { ZopbDatabase } from "../zopb-database";
 import { StoredStateFailure, storedIO, storedSync } from "../stored-state-effects";
+import type { ZopbDatabase } from "../zopb-database";
 
 export class ProfileCreationRecovery {
   constructor(

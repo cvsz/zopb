@@ -137,8 +137,7 @@ function LandingPageContent() {
                   </>
                 )}
               </Show>
-              <AppLogo variant="production" animation="blink" interactive class="landing-hero-logo" />{" "}
-              <span>Zopb</span>
+              <AppLogo variant="production" animation="blink" interactive class="landing-hero-logo" /> <span>Zopb</span>
               <Show when={hero().title.after}>
                 {(after) => (
                   <>

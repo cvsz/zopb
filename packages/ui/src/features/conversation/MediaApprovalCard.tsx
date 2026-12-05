@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   type CreditMediaGenerationKind,
   type CreditMediaModel,
@@ -40,7 +41,6 @@ import { CreditAmount } from "@zopb/ui/features/credits/CreditIcon";
 import { MakerLogo } from "@zopb/ui/features/credits/MakerLogo";
 import { createPickerFades } from "@zopb/ui/features/workflows/WorkflowPicker";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createStore, Show, untrack } from "solid-js";
 import type { CreditsHoldControls } from "./CreditsHoldCard";
 import { UiBlockCard } from "./ui-blocks/UiBlockCard";

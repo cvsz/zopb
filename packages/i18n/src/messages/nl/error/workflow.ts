@@ -13,8 +13,7 @@ export const messages = {
   "error.workflow.duplicateEdge": "Deze twee stappen hebben deze verbinding al.",
   "error.workflow.serverTooOld":
     "Deze server ondersteunt geen workflows. Werk Zopb bij op de computer waarop de server draait.",
-  "error.workflow.newerSteps":
-    "Deze workflow heeft stappen uit een nieuwere Zopb. Werk Zopb bij om hem te wijzigen.",
+  "error.workflow.newerSteps": "Deze workflow heeft stappen uit een nieuwere Zopb. Werk Zopb bij om hem te wijzigen.",
   "error.workflow.nodeUnsupported":
     "Deze versie van Zopb kan nog geen stappen voor afbeeldingen, bestanden en berichten uitvoeren.",
   "error.workflow.approvalAlone":
@@ -85,8 +84,7 @@ export const messages = {
   "error.workflow.noDecision": "Deze stap wacht niet op een beslissing.",
   "error.workflow.outputPlaceMissing": "Kies een berichtenplek voor deze uitvoer.",
   "error.workflow.outputChannelMissing": "Kies een kanaal voor deze uitvoer.",
-  "error.workflow.outputChannelFailed":
-    "Zopb kon het resultaat niet in het kanaal plaatsen. Voer de stap opnieuw uit.",
+  "error.workflow.outputChannelFailed": "Zopb kon het resultaat niet in het kanaal plaatsen. Voer de stap opnieuw uit.",
   "error.workflow.discordNoMessage":
     "Deze uitvoer werkt op het Discord-bericht dat de run startte. Start de run vanuit een vermelding in Discord, of kies Posten in kanaal.",
   "error.workflow.slackNoMessage":

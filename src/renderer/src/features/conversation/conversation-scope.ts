@@ -1,3 +1,4 @@
+import type { VirtualItem } from "@tanstack/virtual-core";
 import { isKnownAgentProvider, providerDisplayName } from "@zopb/contracts/agent-providers";
 import {
   type FileQuoteTarget,
@@ -30,7 +31,6 @@ import { currentText } from "@zopb/ui/text";
 import { prefersReducedMotion, usesTouchLayout } from "@zopb/ui/utils";
 import { appendVoiceTranscript } from "@zopb/ui/voice-recording";
 import { errorReference } from "@zopb/user-errors";
-import type { VirtualItem } from "@tanstack/virtual-core";
 import {
   createContext,
   createEffect,

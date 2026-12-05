@@ -209,13 +209,9 @@ try {
 } finally {
   if (taskId) {
     const id = taskId;
-    await page
-      .evaluate((input) => window.zopb.agent.stopTask(input), { agentId, taskId: id })
-      .catch(() => undefined);
+    await page.evaluate((input) => window.zopb.agent.stopTask(input), { agentId, taskId: id }).catch(() => undefined);
     await waitFor(page, "the cleanup stop", readTask, (latest) => latest?.state !== "running").catch(() => undefined);
-    await page
-      .evaluate((input) => window.zopb.agent.deleteTask(input), { agentId, taskId: id })
-      .catch(() => undefined);
+    await page.evaluate((input) => window.zopb.agent.deleteTask(input), { agentId, taskId: id }).catch(() => undefined);
   }
   for (const file of files) rmSync(file, { force: true });
   const restored = await page.evaluate(({ id, access }) => window.zopb.agent.updateAgent({ agentId: id, access }), {

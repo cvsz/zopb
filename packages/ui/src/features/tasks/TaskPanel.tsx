@@ -1,10 +1,10 @@
+import type { JSX } from "@solidjs/web";
 import type { AgentTask } from "@zopb/contracts/ipc";
 import { isAgentTaskActive } from "@zopb/team-client/agent-tasks";
 import { Archive, ArchiveRestore, Button, MessageSquare, X } from "@zopb/ui";
 import { AgentTaskMark, type AgentTaskWait } from "@zopb/ui/features/conversation/AgentTasks";
 import { UiBlockCard } from "@zopb/ui/features/conversation/ui-blocks/UiBlockCard";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 
 interface TaskPanelProps {

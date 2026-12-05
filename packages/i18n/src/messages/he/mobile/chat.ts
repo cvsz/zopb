@@ -452,8 +452,7 @@ export const messages = {
   "mobile.chat.browserSecret.vaultSkip.fieldKind": "Zopb לא השתמש בפרטי ההתחברות השמורים כי הסוכן בחר שדה שגוי בדף.",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
     "Zopb לא השתמש בפרטי התחברות שמורים כי הסוכן לא בחר אף אחד מפרטי ההתחברות השמורים לאתר הזה. צריך לומר לסוכן באיזה חשבון להשתמש.",
-  "mobile.chat.browserSecret.vaultSkip.noPassword":
-    "Zopb לא השתמש בפרטי ההתחברות השמורים כי אין בהם סיסמה לאתר הזה.",
+  "mobile.chat.browserSecret.vaultSkip.noPassword": "Zopb לא השתמש בפרטי ההתחברות השמורים כי אין בהם סיסמה לאתר הזה.",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
     "Zopb לא השתמש בפרטי ההתחברות השמורים כי אין בהם מפתח של אפליקציית אימות.",
   "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":

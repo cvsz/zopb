@@ -8,10 +8,7 @@ import {
   type StoredFileRow,
 } from "@zopb/contracts/ipc";
 import { isString } from "@zopb/contracts/runtime-values";
-import {
-  STORAGE_CHANNEL_CAPABILITY,
-  STORAGE_CHANNEL_ROUTES,
-} from "@zopb/contracts/team-protocol/storage-channel-v1";
+import { STORAGE_CHANNEL_CAPABILITY, STORAGE_CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/storage-channel-v1";
 import { STORAGE_DISK_CAPABILITY, STORAGE_DISK_ROUTES } from "@zopb/contracts/team-protocol/storage-disk-v1";
 import {
   STORAGE_USER_FILES_CAPABILITY,

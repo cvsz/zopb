@@ -12,8 +12,8 @@ export function PrivacyPolicy() {
       <p>
         This Privacy Policy describes how Synthetify Labs sp. z o.o., a limited liability company incorporated under the
         laws of Poland, with its registered office at Trzebunia 513, 32-438 Trzebunia, Poland, registered in the Polish
-        National Court Register (KRS) under number 0000895882, Tax Identification Number (NIP) 6812085952 ("Zopb,"
-        "we," "us," or "our"), processes personal data in connection with the Services.
+        National Court Register (KRS) under number 0000895882, Tax Identification Number (NIP) 6812085952 ("Zopb," "we,"
+        "us," or "our"), processes personal data in connection with the Services.
       </p>
       <p>
         Zopb is operated from Poland and is available to users worldwide. It provides a platform that allows users to
@@ -23,8 +23,8 @@ export function PrivacyPolicy() {
         tasks.
       </p>
       <p>
-        This Privacy Policy applies to the Zopb website at <a href="https://zopb.zeaz.dev">https://zopb.zeaz.dev</a>, its
-        applications, and related services (collectively, the "Services").
+        This Privacy Policy applies to the Zopb website at <a href="https://zopb.zeaz.dev">https://zopb.zeaz.dev</a>,
+        its applications, and related services (collectively, the "Services").
       </p>
       <p>
         By accessing or using the Services, you acknowledge that you have read and understood this Privacy Policy. If
@@ -50,9 +50,9 @@ export function PrivacyPolicy() {
         computers or using optional hosted servers.
       </p>
       <p>
-        Zopb follows a local-first approach, under which conversations, files, agent workspaces, and related content
-        are stored on the computer or server running the application. Certain features require the processing of
-        personal data through Zopb's infrastructure or third-party services, as described in this Privacy Policy.
+        Zopb follows a local-first approach, under which conversations, files, agent workspaces, and related content are
+        stored on the computer or server running the application. Certain features require the processing of personal
+        data through Zopb's infrastructure or third-party services, as described in this Privacy Policy.
       </p>
 
       <h2>Roles and Responsibilities</h2>
@@ -62,28 +62,28 @@ export function PrivacyPolicy() {
       </p>
       <ul>
         <li>
-          <strong>Zopb as a Data Processor</strong> – Zopb acts as a Data Processor when it processes personal
-          data on behalf of customers who act as Data Controllers, particularly in connection with hosted server
-          services. In such cases, Zopb processes personal data in accordance with the customer's documented
-          instructions and applicable data protection laws.
+          <strong>Zopb as a Data Processor</strong> – Zopb acts as a Data Processor when it processes personal data on
+          behalf of customers who act as Data Controllers, particularly in connection with hosted server services. In
+          such cases, Zopb processes personal data in accordance with the customer's documented instructions and
+          applicable data protection laws.
         </li>
         <li>
-          <strong>Zopb as Data Controller</strong> – Zopb acts as a Data Controller when it determines the
-          purposes and means of processing personal data in connection with the operation and provision of the Services.
-          This includes managing user accounts, authentication, subscriptions, payments, customer support, platform
-          security, and service analytics.
+          <strong>Zopb as Data Controller</strong> – Zopb acts as a Data Controller when it determines the purposes and
+          means of processing personal data in connection with the operation and provision of the Services. This
+          includes managing user accounts, authentication, subscriptions, payments, customer support, platform security,
+          and service analytics.
         </li>
       </ul>
       <p>
-        When users operate Zopb on their own devices or independently managed servers, their conversations, files,
-        and workspace data remain within their chosen environment. Zopb does not act as a Data Processor solely by
-        providing the software used to process such data.
+        When users operate Zopb on their own devices or independently managed servers, their conversations, files, and
+        workspace data remain within their chosen environment. Zopb does not act as a Data Processor solely by providing
+        the software used to process such data.
       </p>
       <p>
-        Where required under Article 28 GDPR, Zopb enters into a{" "}
-        <Link to="/dpa">Data Processing Agreement (DPA)</Link> with customers governing the processing of personal data
-        on their behalf. Any international transfers carried out in this capacity are subject to applicable contractual
-        requirements and appropriate data protection safeguards.
+        Where required under Article 28 GDPR, Zopb enters into a <Link to="/dpa">Data Processing Agreement (DPA)</Link>{" "}
+        with customers governing the processing of personal data on their behalf. Any international transfers carried
+        out in this capacity are subject to applicable contractual requirements and appropriate data protection
+        safeguards.
       </p>
 
       <h2>Data We Collect</h2>
@@ -126,10 +126,10 @@ export function PrivacyPolicy() {
       </p>
       <p>
         Analytics events contain operational metadata, including feature usage, event types, provider and model
-        identifiers, timing information, performance metrics, and application versions. When a user signs in, their
-        Zopb account ID and email address are processed for analytics purposes, allowing certain activities to be
-        associated with their account. Additional information about their device, browser, operating system, network,
-        and approximate geographic location may also be derived.
+        identifiers, timing information, performance metrics, and application versions. When a user signs in, their Zopb
+        account ID and email address are processed for analytics purposes, allowing certain activities to be associated
+        with their account. Additional information about their device, browser, operating system, network, and
+        approximate geographic location may also be derived.
       </p>
       <p>
         Product analytics events do not contain conversation content, prompts, AI-generated responses, file contents,
@@ -226,8 +226,8 @@ export function PrivacyPolicy() {
 
       <h3>Information Obtained from Third Parties</h3>
       <p>
-        Zopb may process personal data obtained from third-party services when users enable integrations or authorise
-        AI agents to access external applications and platforms.
+        Zopb may process personal data obtained from third-party services when users enable integrations or authorise AI
+        agents to access external applications and platforms.
       </p>
       <p>
         Depending on the connected service and the functionality used, such information may include account identifiers,
@@ -246,8 +246,8 @@ export function PrivacyPolicy() {
       <p>
         Where Zopb processes such information on behalf of a customer acting as a Data Controller, the customer is
         responsible for ensuring that the processing has an appropriate legal basis and that applicable information
-        obligations towards the individuals concerned are fulfilled. Zopb assists customers in meeting their
-        obligations where required by law or contractual arrangements.
+        obligations towards the individuals concerned are fulfilled. Zopb assists customers in meeting their obligations
+        where required by law or contractual arrangements.
       </p>
 
       <h2>How We Use Information</h2>
@@ -312,8 +312,8 @@ export function PrivacyPolicy() {
       </ul>
       <p>
         Where Zopb acts as a Data Processor, the relevant customer acting as Data Controller is responsible for
-        determining the applicable legal basis for processing Customer Data. Zopb processes such data in accordance
-        with the customer's documented instructions and applicable data protection laws.
+        determining the applicable legal basis for processing Customer Data. Zopb processes such data in accordance with
+        the customer's documented instructions and applicable data protection laws.
       </p>
 
       <h2>Provision of Personal Data</h2>
@@ -338,8 +338,8 @@ export function PrivacyPolicy() {
 
       <h2>Use of Artificial Intelligence</h2>
       <p>
-        Zopb enables users to access and operate artificial intelligence technologies supplied by different
-        providers, including OpenAI, Anthropic, Google, xAI, and other supported services or locally configured models.
+        Zopb enables users to access and operate artificial intelligence technologies supplied by different providers,
+        including OpenAI, Anthropic, Google, xAI, and other supported services or locally configured models.
       </p>
       <p>
         Users can select and configure AI providers according to their preferences, available subscriptions, and the
@@ -380,15 +380,14 @@ export function PrivacyPolicy() {
         improvement or training may differ.
       </p>
       <p>
-        Zopb does not determine the data processing policies of independently selected AI providers. Users should
-        review the relevant provider's terms before transmitting personal, confidential, or otherwise sensitive
-        information.
+        Zopb does not determine the data processing policies of independently selected AI providers. Users should review
+        the relevant provider's terms before transmitting personal, confidential, or otherwise sensitive information.
       </p>
 
       <h2>Automated Decision-Making</h2>
       <p>
-        Zopb enables users to create and configure AI agents that can perform tasks, analyse information, and carry
-        out automated activities based on their instructions.
+        Zopb enables users to create and configure AI agents that can perform tasks, analyse information, and carry out
+        automated activities based on their instructions.
       </p>
       <p>
         Depending on how the Services are used, these activities may involve the processing of personal data and
@@ -460,8 +459,8 @@ export function PrivacyPolicy() {
       </p>
       <p>
         Where users independently select or connect third-party AI providers or external services, those providers may
-        process personal data under their own terms and privacy policies. Zopb does not determine the purposes and
-        means of processing carried out independently by such providers.
+        process personal data under their own terms and privacy policies. Zopb does not determine the purposes and means
+        of processing carried out independently by such providers.
       </p>
 
       <h2>Third-Party Service Providers</h2>
@@ -499,18 +498,18 @@ export function PrivacyPolicy() {
         arrangements, and applicable Data Protection Laws.
       </p>
       <p>
-        Payment card and billing details are provided directly to Stripe through its payment pages. Zopb receives
-        only the information necessary to administer subscriptions and related transactions, including subscription
-        plans, billing periods, payment statuses, amounts, and transaction references. Zopb does not collect or store
-        complete payment card numbers.
+        Payment card and billing details are provided directly to Stripe through its payment pages. Zopb receives only
+        the information necessary to administer subscriptions and related transactions, including subscription plans,
+        billing periods, payment statuses, amounts, and transaction references. Zopb does not collect or store complete
+        payment card numbers.
       </p>
 
       <h2>AI Providers and Optional Integrations</h2>
       <p>
-        Zopb allows users to select and configure third-party AI providers and connect external applications,
-        platforms, tools, and services according to their individual needs and preferences. The range of available
-        integrations depends on the services and configurations selected by users and is not limited to a predefined
-        list of providers.
+        Zopb allows users to select and configure third-party AI providers and connect external applications, platforms,
+        tools, and services according to their individual needs and preferences. The range of available integrations
+        depends on the services and configurations selected by users and is not limited to a predefined list of
+        providers.
       </p>
       <p>
         When users enable external AI providers or integrations, personal data may be transmitted to the relevant
@@ -529,8 +528,8 @@ export function PrivacyPolicy() {
       <h2>Google User Data</h2>
       <p>
         Zopb allows users to connect their Google accounts and authorise AI agents to access Google services through
-        Google APIs. This section describes how Zopb accesses, uses, stores, and shares information received from
-        Google APIs ("Google User Data") and supplements the other provisions of this Privacy Policy.
+        Google APIs. This section describes how Zopb accesses, uses, stores, and shares information received from Google
+        APIs ("Google User Data") and supplements the other provisions of this Privacy Policy.
       </p>
 
       <h3>Google User Data We Access</h3>
@@ -585,8 +584,8 @@ export function PrivacyPolicy() {
       <h3>Storage of Google User Data</h3>
       <p>
         Google User Data and the access tokens used to connect to Google services are stored on the computer or server
-        running the relevant Zopb environment. Where users use hosted server services, this information is stored
-        within the infrastructure allocated to the relevant server.
+        running the relevant Zopb environment. Where users use hosted server services, this information is stored within
+        the infrastructure allocated to the relevant server.
       </p>
       <p>
         Zopb's central account service only relays the exchange of authorisation codes and access tokens between the
@@ -600,8 +599,8 @@ export function PrivacyPolicy() {
 
       <h3>Sharing of Google User Data</h3>
       <p>
-        Zopb does not sell or rent Google User Data and does not transfer it to advertising platforms, data brokers,
-        or information resellers.
+        Zopb does not sell or rent Google User Data and does not transfer it to advertising platforms, data brokers, or
+        information resellers.
       </p>
       <p>
         Google User Data is transmitted to the third-party AI provider selected by the user only when an AI agent
@@ -662,14 +661,14 @@ export function PrivacyPolicy() {
       </p>
       <p>
         Users may disconnect a Google account in the application settings at any time. Disconnecting a Google account
-        deletes the associated access tokens and stops further access to Google User Data. Users may also revoke
-        Zopb's access through their Google Account settings at{" "}
+        deletes the associated access tokens and stops further access to Google User Data. Users may also revoke Zopb's
+        access through their Google Account settings at{" "}
         <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.
       </p>
       <p>
         Revoking access does not automatically delete Google User Data previously retrieved and stored in the user's
-        Zopb environment, including conversations, task histories, and agent memories containing such information.
-        Users can delete such information within the application or remove the relevant environment, as described in the
+        Zopb environment, including conversations, task histories, and agent memories containing such information. Users
+        can delete such information within the application or remove the relevant environment, as described in the
         Account Deletion and Data Removal section.
       </p>
       <p>
@@ -679,10 +678,10 @@ export function PrivacyPolicy() {
 
       <h2>Data Storage and Local Processing</h2>
       <p>
-        Zopb allows users to store and manage their conversations, files, and other content either on their own
-        devices or on hosted servers, depending on how they choose to use the Services. Account information and other
-        data necessary for the operation of the Services may be processed through Zopb's central infrastructure, as
-        described in this Privacy Policy.
+        Zopb allows users to store and manage their conversations, files, and other content either on their own devices
+        or on hosted servers, depending on how they choose to use the Services. Account information and other data
+        necessary for the operation of the Services may be processed through Zopb's central infrastructure, as described
+        in this Privacy Policy.
       </p>
 
       <h2>Product Analytics and Anonymisation</h2>
@@ -715,9 +714,9 @@ export function PrivacyPolicy() {
 
       <h2>Data Security</h2>
       <p>
-        Zopb implements appropriate technical and organisational measures to ensure a level of security appropriate
-        to the risks associated with the processing of personal data. These measures are designed to protect personal
-        data against accidental or unlawful destruction, loss, alteration, unauthorised disclosure, or access.
+        Zopb implements appropriate technical and organisational measures to ensure a level of security appropriate to
+        the risks associated with the processing of personal data. These measures are designed to protect personal data
+        against accidental or unlawful destruction, loss, alteration, unauthorised disclosure, or access.
       </p>
       <p>Our security measures include, where applicable:</p>
       <ul>
@@ -732,8 +731,8 @@ export function PrivacyPolicy() {
         <li>regular assessment and improvement of security practices.</li>
       </ul>
       <p>
-        Zopb allows users to store and manage Customer Data on their own devices or hosted servers. The security of
-        data stored in user-managed environments also depends on the operating system, device configuration, access
+        Zopb allows users to store and manage Customer Data on their own devices or hosted servers. The security of data
+        stored in user-managed environments also depends on the operating system, device configuration, access
         permissions, and security measures implemented by the relevant user or organisation.
       </p>
       <p>
@@ -747,8 +746,8 @@ export function PrivacyPolicy() {
         possible, and maintain appropriate backups and security measures.
       </p>
       <p>
-        While Zopb takes appropriate measures to protect personal data, no method of electronic transmission or
-        storage can guarantee absolute security.
+        While Zopb takes appropriate measures to protect personal data, no method of electronic transmission or storage
+        can guarantee absolute security.
       </p>
 
       <h2>International Data Transfers</h2>
@@ -823,9 +822,9 @@ export function PrivacyPolicy() {
         </li>
       </ul>
       <p>
-        Where Zopb processes personal data on behalf of customers acting as Data Controllers, the retention and
-        deletion of such data are governed by their documented instructions, applicable contractual arrangements, and
-        legal requirements.
+        Where Zopb processes personal data on behalf of customers acting as Data Controllers, the retention and deletion
+        of such data are governed by their documented instructions, applicable contractual arrangements, and legal
+        requirements.
       </p>
       <p>
         Upon expiration of the applicable retention period, personal data is deleted or anonymised, unless further
@@ -834,18 +833,18 @@ export function PrivacyPolicy() {
 
       <h2>Account Deletion and Data Removal</h2>
       <p>
-        Users may request the deletion of their Zopb account and associated personal data in accordance with
-        applicable data protection laws.
+        Users may request the deletion of their Zopb account and associated personal data in accordance with applicable
+        data protection laws.
       </p>
       <p>
-        Upon account deletion, Zopb removes personal data associated with the account from its central account
-        services, except where continued retention is necessary to comply with legal obligations, protect legitimate
-        interests, or maintain essential security and operational records.
+        Upon account deletion, Zopb removes personal data associated with the account from its central account services,
+        except where continued retention is necessary to comply with legal obligations, protect legitimate interests, or
+        maintain essential security and operational records.
       </p>
       <p>
-        Because Zopb allows users to store Customer Data on their own devices or independently managed servers,
-        deleting an account does not automatically remove conversations, files, agent workspaces, or other information
-        stored in those environments. Users are responsible for managing and deleting such locally stored data.
+        Because Zopb allows users to store Customer Data on their own devices or independently managed servers, deleting
+        an account does not automatically remove conversations, files, agent workspaces, or other information stored in
+        those environments. Users are responsible for managing and deleting such locally stored data.
       </p>
       <p>
         Users who operate hosted servers can remove the relevant server environments through the available service
@@ -854,8 +853,8 @@ export function PrivacyPolicy() {
         integrity and security of the Services.
       </p>
       <p>
-        Content published through Zopb's sharing functionalities, including publicly available agent templates, can
-        be unpublished or removed. Certain identifiers and technical records may be retained to prevent previously used
+        Content published through Zopb's sharing functionalities, including publicly available agent templates, can be
+        unpublished or removed. Certain identifiers and technical records may be retained to prevent previously used
         public links from being reassigned.
       </p>
       <p>
@@ -898,9 +897,9 @@ export function PrivacyPolicy() {
         applicable law.
       </p>
       <p>
-        Where Zopb processes personal data solely on behalf of a customer as a Data Processor, requests relating to
-        such personal data should generally be directed to the relevant customer acting as the Data Controller. Zopb
-        will assist its customers in responding to such requests where required by applicable law or contractual
+        Where Zopb processes personal data solely on behalf of a customer as a Data Processor, requests relating to such
+        personal data should generally be directed to the relevant customer acting as the Data Controller. Zopb will
+        assist its customers in responding to such requests where required by applicable law or contractual
         arrangements.
       </p>
       <p>
@@ -915,8 +914,8 @@ export function PrivacyPolicy() {
 
       <h2>Use of cookies</h2>
       <p>
-        Zopb does not use cookies or similar technologies for advertising, marketing, behavioural profiling,
-        analytics, or cross-site tracking.
+        Zopb does not use cookies or similar technologies for advertising, marketing, behavioural profiling, analytics,
+        or cross-site tracking.
       </p>
       <p>
         The Platform uses only strictly necessary cookies required to authenticate users, maintain secure user sessions,
@@ -925,8 +924,8 @@ export function PrivacyPolicy() {
       </p>
       <p>
         When you choose a language on the zopb.zeaz.dev website, the website saves that choice in the{" "}
-        <code>zopb_lang</code> cookie for one year, so that the next pages open in the same language. The cookie
-        holds only the language code. To remove it, clear the site data of zopb.zeaz.dev.
+        <code>zopb_lang</code> cookie for one year, so that the next pages open in the same language. The cookie holds
+        only the language code. To remove it, clear the site data of zopb.zeaz.dev.
       </p>
 
       <h2>Children's Privacy</h2>
@@ -940,8 +939,8 @@ export function PrivacyPolicy() {
       <h2>External services</h2>
       <p>
         The Platform may integrate with or provide access to external services. The collection and processing of
-        information by such services are governed by their own privacy policies and terms. Zopb is not responsible
-        for the privacy practices or content of any external services.
+        information by such services are governed by their own privacy policies and terms. Zopb is not responsible for
+        the privacy practices or content of any external services.
       </p>
 
       <h2>Changes and Updates</h2>

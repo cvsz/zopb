@@ -8,11 +8,7 @@ import { join, resolve } from "node:path";
 import { decodeHostKeyHandover, type HostKeyHandover } from "@zopb/contracts/host-key-handover";
 import { decodeRecord, requiredString } from "@zopb/contracts/ipc-decoding";
 import { verifyEd25519Base64Url } from "@zopb/team-client/ed25519";
-import {
-  followHostKeyHandovers,
-  hostKeyChangedAt,
-  remoteHostFingerprint,
-} from "@zopb/team-client/host-key-handover";
+import { followHostKeyHandovers, hostKeyChangedAt, remoteHostFingerprint } from "@zopb/team-client/host-key-handover";
 import { Effect } from "effect";
 import { verifyHostKeySignature } from "../src/main/remote-server-host-directory";
 

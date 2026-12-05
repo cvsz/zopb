@@ -11,9 +11,9 @@ import type {
   ChannelPage,
   ChannelSummary,
   ClientAgentSummary,
-  ZopbDesktopApi,
   QueueSnapshot,
   UpdateAgentInput,
+  ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { TEAM_PROTOCOL_V8, TEAM_PROTOCOL_VERSION_HEADER } from "@zopb/contracts/team-protocol";
 import { createZopbLogger } from "@zopb/logging";

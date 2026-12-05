@@ -300,8 +300,7 @@ export const messages = {
   "mobile.chat.sideQuestion.deleteBody":
     "Sus preguntas y respuestas solo están en este teléfono. No podrás recuperarlas.",
   "mobile.chat.sideQuestion.notFound": "Este agente ya no está en el servidor.",
-  "mobile.chat.sideQuestion.unsupported":
-    "Este host no puede responder preguntas aparte. Actualiza Zopb en el host.",
+  "mobile.chat.sideQuestion.unsupported": "Este host no puede responder preguntas aparte. Actualiza Zopb en el host.",
   "mobile.chat.pins.title": "Mensajes fijados",
   "mobile.chat.pins.emptyTitle": "No hay mensajes fijados",
   "mobile.chat.pins.emptyBody": "Mantén pulsado un mensaje y toca Fijar para guardarlo aquí.",
@@ -403,8 +402,7 @@ export const messages = {
   "mobile.chat.imageGallery.saveAll": "Guardar todo",
   "mobile.chat.imageGallery.saved": "Guardado en Fotos",
   "mobile.chat.imageGallery.shareAll": "Compartir todo",
-  "mobile.chat.imageGallery.photosPermission":
-    "Permite que Zopb añada fotos en Ajustes para guardar estas imágenes.",
+  "mobile.chat.imageGallery.photosPermission": "Permite que Zopb añada fotos en Ajustes para guardar estas imágenes.",
   "mobile.chat.imageGallery.saveFailed": "No se pudieron guardar las imágenes",
   "mobile.chat.imageGallery.shareFailed": "No se pudieron compartir las imágenes",
   "mobile.chat.imageGallery.shareNeedsUpdate":
@@ -692,8 +690,7 @@ export const messages = {
   "mobile.chat.threads.delete.title": "¿Eliminar este hilo?",
   "mobile.chat.threads.delete.body":
     "Zopb elimina el hilo, sus mensajes y sus archivos para siempre. El chat principal no cambia.",
-  "mobile.chat.threads.filesUnsupported":
-    "Este host no puede recibir archivos en un hilo. Actualiza Zopb en el host.",
+  "mobile.chat.threads.filesUnsupported": "Este host no puede recibir archivos en un hilo. Actualiza Zopb en el host.",
   "mobile.chat.threads.unsupported": "Este host no puede renombrar ni eliminar hilos. Actualiza Zopb en el host.",
   "mobile.chat.threads.error.rename": "No se pudo renombrar el hilo.",
   "mobile.chat.threads.error.delete": "No se pudo eliminar el hilo.",

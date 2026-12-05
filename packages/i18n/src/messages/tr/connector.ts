@@ -169,8 +169,7 @@ export const messages = {
   "connector.discord.addAgent": "Ajan ekle",
   "connector.discord.actionFailed": "Discord değişikliği kabul etmedi",
   "connector.discord.workspaceTitle": "Discord sunucuları",
-  "connector.discord.workspaceDescription":
-    "Bir kanalda @Zopb'tan bahsedin. Devam etmek için Zopb'a yanıt verin.",
+  "connector.discord.workspaceDescription": "Bir kanalda @Zopb'tan bahsedin. Devam etmek için Zopb'a yanıt verin.",
   "connector.discord.disconnectWorkspace": "Bağlantıyı kes",
   "connector.discord.disconnectAllTitle": "Discord bağlantısını kes",
   "connector.discord.disconnectAllSummary":
@@ -216,8 +215,7 @@ export const messages = {
     "Zopb {workspace} içinde yanıt vermeyi bırakır ve Discord bağlantısını bu bilgisayardan kaldırır.",
   "connector.discord.disconnectDescriptionHost":
     "Zopb {workspace} içinde yanıt vermeyi bırakır ve Discord bağlantısını {host} sunucusundan kaldırır.",
-  "connector.discord.disconnectEffect":
-    "{workspace} içindeki kişiler artık @Zopb aracılığıyla ajanlarınıza ulaşamaz.",
+  "connector.discord.disconnectEffect": "{workspace} içindeki kişiler artık @Zopb aracılığıyla ajanlarınıza ulaşamaz.",
   "connector.discord.removeEffectKept": "Konuşmalar ve Discord Düzenleyicisi Zopb'ta kalır.",
   "connector.discord.removeEffectDeleted": "Discord Düzenleyicisi ve konuşmaları Zopb'tan silinir.",
   "connector.discord.keep": "Bağlı tut",
@@ -321,10 +319,8 @@ export const messages = {
   "connector.telegram.doneTitle": "Zopb {chat} içinde",
   "connector.telegram.done": "Bitti",
   "connector.telegram.disconnectTitle": "{chat} bağlantısı kesilsin mi?",
-  "connector.telegram.leaveDescription":
-    "Zopb botu {chat} sohbetinden ayrılır ve Zopb orada yanıt vermeyi bırakır.",
-  "connector.telegram.disconnectEffect":
-    "{chat} içindeki kişiler artık Zopb botu aracılığıyla ajanlarınıza ulaşamaz.",
+  "connector.telegram.leaveDescription": "Zopb botu {chat} sohbetinden ayrılır ve Zopb orada yanıt vermeyi bırakır.",
+  "connector.telegram.disconnectEffect": "{chat} içindeki kişiler artık Zopb botu aracılığıyla ajanlarınıza ulaşamaz.",
   "connector.telegram.removeEffectKept": "Konuşmalar ve Telegram Düzenleyicisi Zopb'ta kalır.",
   "connector.telegram.removeEffectDeleted":
     "Bu son sohbet olduğundan Telegram Düzenleyicisi ve konuşmaları Zopb'tan silinir.",

@@ -11,12 +11,12 @@ import {
 } from "./content-collection";
 import { PLUGIN_PAGE_SOCIAL_IMAGE, pluginUrl, type SitePlugin } from "./plugins";
 import {
+  pageSocialImageMeta,
   ZOPB_LOGO_URL,
   ZOPB_SITE_TITLE,
   ZOPB_SITE_URL,
   ZOPB_SOCIAL_IMAGE_TAGS,
   ZOPB_X_HANDLE,
-  pageSocialImageMeta,
 } from "./site-metadata";
 
 const OG_IMAGE_WIDTH = 1200;

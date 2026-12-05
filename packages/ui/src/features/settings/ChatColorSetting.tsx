@@ -1,5 +1,5 @@
-import type { AvatarColor } from "@zopb/contracts/ipc";
 import type { JSX } from "@solidjs/web";
+import type { AvatarColor } from "@zopb/contracts/ipc";
 import { createEffect, createSignal, onSettled, Show, untrack } from "solid-js";
 import { type ColorPickerAnchor, ColorPickerPopover, ColorPickerTrigger } from "../../color-picker";
 import { SettingsLinkGroup, SettingsLinkRow } from "../../components/SettingsPanel";

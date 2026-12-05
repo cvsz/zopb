@@ -46,9 +46,7 @@ export async function recoverFromNewerDatabase(options: NewerDatabaseRecoveryOpt
     await Effect.runPromise(updater.stop());
   }
   if (loopVersion) {
-    logger.warn(
-      `An older Zopb started over newer data, and Zopb ${loopVersion} did not start. Not installing it.`,
-    );
+    logger.warn(`An older Zopb started over newer data, and Zopb ${loopVersion} did not start. Not installing it.`);
     await showLatestDidNotStart(options.translate, loopVersion);
   } else {
     await showUpdateRequired(options.translate);

@@ -231,8 +231,7 @@ export const messages = {
     other: "{count} serveurs Discord · Le Discord Orchestrator répond",
   },
   "connector.discord.accessTitle": "Qui peut utiliser Zopb",
-  "connector.discord.accessDescription":
-    "Zopb répond uniquement à ces personnes. Il ignore les mentions des autres.",
+  "connector.discord.accessDescription": "Zopb répond uniquement à ces personnes. Il ignore les mentions des autres.",
   "connector.discord.accessEveryone": "Tout le monde sur le serveur",
   "connector.discord.accessEveryoneDescription":
     "Toute personne qui peut publier dans un canal visible par Zopb peut le mentionner.",
@@ -363,8 +362,7 @@ export const messages = {
     "WhatsApp a retiré cet ordinateur des appareils connectés. Associez à nouveau le numéro.",
   "connector.whatsapp.helpLoggedOutHost":
     "WhatsApp a retiré ce serveur des appareils connectés. Associez à nouveau le numéro.",
-  "connector.whatsapp.helpError":
-    "Zopb ne peut pas joindre WhatsApp sur ce numéro. Reconnectez-le ou déconnectez-le.",
+  "connector.whatsapp.helpError": "Zopb ne peut pas joindre WhatsApp sur ce numéro. Reconnectez-le ou déconnectez-le.",
   "connector.whatsapp.helpKeysUnreadable":
     "Zopb ne peut pas lire les clés enregistrées de ce numéro. Associez à nouveau le numéro.",
   "connector.whatsapp.retryAt": "WhatsApp a demandé à Zopb de patienter. Nouvel essai à {time}.",
@@ -523,8 +521,7 @@ export const messages = {
   "connector.onePassword.approveInApp": "Approuvez la demande dans l’app 1Password",
   "connector.onePassword.cancel": "Annuler",
   "connector.onePassword.chooseAccountTitle": "Choisir un compte",
-  "connector.onePassword.chooseAccountDescription":
-    "Zopb crée le coffre partagé dans le compte que vous choisissez.",
+  "connector.onePassword.chooseAccountDescription": "Zopb crée le coffre partagé dans le compte que vous choisissez.",
   "connector.onePassword.useAccount": "Utiliser ce compte",
   "connector.onePassword.vaultTitle": "Coffre partagé",
   "connector.onePassword.vaultDescription":

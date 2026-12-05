@@ -1,11 +1,11 @@
+import type { JSX } from "@solidjs/web";
+import { Link } from "@tanstack/solid-router";
 import {
   type BrowserLogoVariant,
   type MobilePlatformLogoVariant,
   PlatformLogo,
   type PlatformLogoVariant,
 } from "@zopb/brand";
-import type { JSX } from "@solidjs/web";
-import { Link } from "@tanstack/solid-router";
 import { For, Show } from "solid-js";
 import { ANDROID_APK_AVAILABLE } from "../../lib/android-apk";
 import { CHROME_EXTENSION } from "../../lib/browser-extension";

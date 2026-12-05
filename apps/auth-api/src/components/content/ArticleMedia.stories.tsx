@@ -1,5 +1,5 @@
-import { AppLogo } from "@zopb/brand";
 import type { JSX } from "@solidjs/web";
+import { AppLogo } from "@zopb/brand";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import "../../styles.css";
 import "./ArticleMedia.stories.css";
@@ -99,8 +99,8 @@ export const InTheArticle: Story = {
           </div>
           <div class="post-prose">
             <p>
-              I built Zopb because I wanted teammates, not chats. A chat window forgets. A teammate keeps the folder
-              it works in, the history of what it did, and a name you can call it by.
+              I built Zopb because I wanted teammates, not chats. A chat window forgets. A teammate keeps the folder it
+              works in, the history of what it did, and a name you can call it by.
             </p>
             <p>
               Four things belong to an agent, and all four survive a restart and a change of model: a workspace, a

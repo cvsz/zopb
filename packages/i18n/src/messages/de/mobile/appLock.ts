@@ -18,8 +18,7 @@ export const messages = {
   "mobile.appLock.lockAfter.minutes": { one: "Nach {count} Minute", other: "Nach {count} Minuten" },
   "mobile.appLock.lockAfter.hours": { one: "Nach {count} Stunde", other: "Nach {count} Stunden" },
   "mobile.appLock.lockWithPhone": "Wenn das Telefon gesperrt wird",
-  "mobile.appLock.lockAfter.footer":
-    "Die Zeit beginnt, wenn du Zopb verlässt. Zopb wird bei jedem Neustart gesperrt.",
+  "mobile.appLock.lockAfter.footer": "Die Zeit beginnt, wenn du Zopb verlässt. Zopb wird bei jedem Neustart gesperrt.",
   "mobile.appLock.device.turnOnPrompt": "{method} für Zopb aktivieren",
   "mobile.appLock.device.failed": "{method} wurde nicht bestätigt. Versuche es erneut.",
   "mobile.appLock.device.unavailable": "Lege zuerst einen Code auf deinem Telefon fest.",

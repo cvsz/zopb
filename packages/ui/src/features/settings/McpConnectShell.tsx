@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { McpServerConfig, McpTestResult } from "@zopb/contracts/ipc";
 import { Alert, AlertContent, AlertDescription, AlertIcon, AlertTitle, Button, OctagonX, Puzzle } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, createStore, onCleanup, Show } from "solid-js";
 import { useText } from "../../text";
 import { WizardDialog } from "./IntegrationLayout";

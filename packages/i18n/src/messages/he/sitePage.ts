@@ -40,8 +40,7 @@ export const messages = {
   "sitePage.connect.failure.tabClosed":
     "הלשונית של Zopb שהתחילה את החיבור אל {name} לא הגיבה. יש לפתוח את Zopb בדפדפן ולחבר שוב את {name}.",
   "sitePage.connect.failure.failed": "{name} לא סיים את החיבור. יש לנסות שוב.",
-  "sitePage.connect.restartHint":
-    "ב-Zopb יש לפתוח את {marketplace}, אחר כך {apps}, אחר כך {name}, ולבחור {connect}.",
+  "sitePage.connect.restartHint": "ב-Zopb יש לפתוח את {marketplace}, אחר כך {apps}, אחר כך {name}, ולבחור {connect}.",
   "sitePage.connect.notOpened":
     "יש להפעיל את Zopb ולנסות שוב. אם Zopb אינו במחשב הזה, יש להוריד אותו ולחבר את {name} מהאפליקציה.",
   "sitePage.openApp.title": "שום דבר לא נפתח?",
@@ -129,8 +128,7 @@ export const messages = {
   "sitePage.teams.setups.action": "דברו איתנו",
   "sitePage.teams.setups.local.label": "מקומי",
   "sitePage.teams.setups.local.title": "הרצה מקומית",
-  "sitePage.teams.setups.local.description":
-    "מתאים במיוחד למשתמשים בודדים שרוצים להריץ את Zopb ישירות על התשתית שלהם.",
+  "sitePage.teams.setups.local.description": "מתאים במיוחד למשתמשים בודדים שרוצים להריץ את Zopb ישירות על התשתית שלהם.",
   "sitePage.teams.setups.managed.label": "שרת מנוהל",
   "sitePage.teams.setups.managed.title": "שימוש בשרת מנוהל",
   "sitePage.teams.setups.managed.description":
@@ -169,8 +167,7 @@ export const messages = {
   "sitePage.teams.closing.accent": "עמיתי ה-AI",
   "sitePage.teams.closing.action": "נדבר על ההגדרה שלכם",
   "sitePage.contact.title": "יצירת קשר עם צוות Zopb",
-  "sitePage.contact.description":
-    "אפשר לשלוח לצוות Zopb הודעה על הגדרה מותאמת, שותפות או עיתונות. אדם קורא כל הודעה.",
+  "sitePage.contact.description": "אפשר לשלוח לצוות Zopb הודעה על הגדרה מותאמת, שותפות או עיתונות. אדם קורא כל הודעה.",
   "sitePage.contact.imageAlt": "צוות קטן. תמיד על זה. סוכני Zopb סביב כוכב לכת מנייר",
   "sitePage.contact.heading": "דברו עם הצוות",
   "sitePage.contact.intro": "ספרו לנו מה אתם צריכים. אדם מצוות Zopb קורא כל הודעה.",
@@ -238,8 +235,7 @@ export const messages = {
   "sitePage.marketplace.copied": "הועתק",
   "sitePage.marketplace.trust.agentReviewed":
     "נוצר על ידי משתמש Zopb אחר. Zopb סקר אותו לפני שעלה לאוויר. לאחר ההוספה הוא יכול לפעול בשמך.",
-  "sitePage.marketplace.trust.agentPending":
-    "שותף על ידי יוצרו לפני ש-Zopb סקר אותו. לאחר ההוספה הוא יכול לפעול בשמך.",
+  "sitePage.marketplace.trust.agentPending": "שותף על ידי יוצרו לפני ש-Zopb סקר אותו. לאחר ההוספה הוא יכול לפעול בשמך.",
   "sitePage.marketplace.trust.skillReviewed": "נוצרה על ידי משתמש Zopb אחר. Zopb סקר אותה לפני שעלתה לאוויר.",
   "sitePage.marketplace.source.verified": "מאומת על ידי Zopb",
   "sitePage.marketplace.source.reviewed": "נסקר על ידי Zopb",
@@ -351,8 +347,7 @@ export const messages = {
   "sitePage.landing.pricing.eggs.forever": "לתמיד",
   "sitePage.landing.teams.title": "Zopb לצוותים",
   "sitePage.landing.teams.statement": "עמיתי AI לכל החברה שלכם.",
-  "sitePage.landing.teams.description":
-    "אנחנו מריצים את Zopb על שרתים מנוהלים ומגדירים אותו סביב הצוות והכלים שלכם.",
+  "sitePage.landing.teams.description": "אנחנו מריצים את Zopb על שרתים מנוהלים ומגדירים אותו סביב הצוות והכלים שלכם.",
   "sitePage.landing.teams.contact": "צרו איתנו קשר",
   "sitePage.landing.teams.learn": "מידע על Teams",
   "sitePage.landing.teams.servers.label": "שרתים מנוהלים",

@@ -1,3 +1,4 @@
+import MaskedView from "@react-native-masked-view/masked-view";
 import {
   type AttachmentSummary,
   type ImageGenerationAspectRatio,
@@ -5,7 +6,6 @@ import {
   imageAspectRatioOf,
   imagePixelSize,
 } from "@zopb/contracts/ipc";
-import MaskedView from "@react-native-masked-view/masked-view";
 import { Image } from "expo-image";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

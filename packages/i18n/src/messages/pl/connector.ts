@@ -186,8 +186,7 @@ export const messages = {
   "connector.discord.addAgent": "Dodaj agenta",
   "connector.discord.actionFailed": "Discord nie przyjął zmiany",
   "connector.discord.workspaceTitle": "Serwery Discord",
-  "connector.discord.workspaceDescription":
-    "Oznacz @Zopb na kanale. Odpowiedz na wiadomość Zopb, aby kontynuować.",
+  "connector.discord.workspaceDescription": "Oznacz @Zopb na kanale. Odpowiedz na wiadomość Zopb, aby kontynuować.",
   "connector.discord.disconnectWorkspace": "Odłącz",
   "connector.discord.disconnectAllTitle": "Odłącz Discord",
   "connector.discord.disconnectAllSummary":

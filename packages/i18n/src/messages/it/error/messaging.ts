@@ -19,8 +19,7 @@ export const messages = {
     "Zopb non riesce a connettersi al suo servizio da questo computer. Controlla la connessione a Internet, la VPN, il proxy o il firewall e riprova.",
   "error.messaging.telegramRelayCertificate":
     "Zopb non riesce a creare una connessione sicura con il suo servizio da questo computer. La causa può essere un software di sicurezza che analizza il traffico HTTPS, oppure una data e un'ora errate su questo computer. Controllali e riprova.",
-  "error.messaging.telegramServiceUnavailable":
-    "Zopb non può collegare Telegram in questo momento. Riprova più tardi.",
+  "error.messaging.telegramServiceUnavailable": "Zopb non può collegare Telegram in questo momento. Riprova più tardi.",
   "error.messaging.whatsappNotConnected": "Questo numero WhatsApp non è collegato.",
   "error.messaging.whatsappUnsupported": "Questo computer non può collegarsi a WhatsApp.",
   "error.messaging.whatsappTooManySenders": "Un numero WhatsApp può autorizzare al massimo 200 contatti e gruppi.",

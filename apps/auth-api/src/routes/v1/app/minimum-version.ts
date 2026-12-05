@@ -1,5 +1,5 @@
-import { isAppSurface } from "@zopb/contracts/app-minimum-version";
 import { createFileRoute } from "@tanstack/solid-router";
+import { isAppSurface } from "@zopb/contracts/app-minimum-version";
 import { APP_MINIMUM_VERSIONS } from "../../../server/app-minimum-version";
 
 export const Route = createFileRoute("/v1/app/minimum-version")({

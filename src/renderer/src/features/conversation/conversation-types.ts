@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   AccountUsage,
   AgentApproval,
@@ -47,7 +48,6 @@ import type { SidePanelPane } from "@zopb/ui/features/conversation/SidePanel";
 import type { AgentThreadOlderMessages } from "@zopb/ui/features/conversation/threads/AgentThreadView";
 import type { ThreadHeaderProps, ThreadItem } from "@zopb/ui/features/conversation/threads/thread-types";
 import type { SidebarAgentWait } from "@zopb/ui/features/sidebar/sidebar-agent-states";
-import type { JSX } from "@solidjs/web";
 import type { ConnectorRegistry } from "../connectors/connector-registry";
 import type { AppSettingLinkId } from "../settings/setting-link-targets";
 import type { ChannelReplyView } from "../speech/speech-replies";

@@ -22,8 +22,7 @@ export const messages = {
   "webClient.pane.chat": "الدردشة",
   "webClient.pane.workspace": "مساحة العمل",
   "webClient.phoneApp.title": "استخدم تطبيق Zopb",
-  "webClient.phoneApp.description":
-    "على الهاتف، يعمل Zopb بشكل أفضل في التطبيق. سجّل الدخول بالبريد الإلكتروني نفسه.",
+  "webClient.phoneApp.description": "على الهاتف، يعمل Zopb بشكل أفضل في التطبيق. سجّل الدخول بالبريد الإلكتروني نفسه.",
   "webClient.phoneApp.ios": "تنزيل لـ iPhone",
   "webClient.phoneApp.android": "تنزيل لـ Android",
   "webClient.phoneApp.continue": "المتابعة في المتصفح",

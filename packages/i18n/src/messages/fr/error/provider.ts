@@ -587,8 +587,7 @@ export const messages = {
   "error.provider.customAgentNotFound": "Zopb ne trouve pas {command}. Saisissez le chemin complet de la commande.",
   "error.provider.customAgentCheckTimedOut": "L’agent n’a pas répondu en 20 secondes.",
   "error.provider.customAgentCheckStopped": "L’agent s’est arrêté avant de répondre.",
-  "error.provider.customAgentProtocolVersion":
-    "L’agent utilise la version {version} d’ACP. Zopb utilise la version 1.",
+  "error.provider.customAgentProtocolVersion": "L’agent utilise la version {version} d’ACP. Zopb utilise la version 1.",
   "error.provider.customAgentCheckFailed": "L’agent n’a pas répondu comme un agent ACP.",
   "error.provider.customAgentRemoveBusy":
     "Attendez la fin du tour actif et de la file d’attente avant de supprimer cet agent personnalisé.",

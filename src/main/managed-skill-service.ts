@@ -253,8 +253,7 @@ export const listManagedSkillsForChat = Effect.fn("ManagedSkill.listForChat")(fu
         yield* rejectSymlink(marker);
         yield* rejectSymlink(file);
         if (
-          (yield* optionalText(marker)) !==
-          `${JSON.stringify({ managedBy: "zopb", slug: entry.name, version: 1 })}\n`
+          (yield* optionalText(marker)) !== `${JSON.stringify({ managedBy: "zopb", slug: entry.name, version: 1 })}\n`
         )
           return;
         const content = yield* managedIO(() => readFile(file, "utf8"));

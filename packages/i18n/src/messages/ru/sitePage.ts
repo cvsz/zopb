@@ -211,8 +211,7 @@ export const messages = {
   "sitePage.marketplace.agents.description":
     "Агенты, которых другие люди создали в Zopb. Добавьте агента в Zopb вместе с его навыками и регулярными задачами.",
   "sitePage.marketplace.skills.title": "Навыки — каталог Zopb",
-  "sitePage.marketplace.skills.description":
-    "Навыки, которые может использовать агент Zopb. Добавьте навык в Zopb.",
+  "sitePage.marketplace.skills.description": "Навыки, которые может использовать агент Zopb. Добавьте навык в Zopb.",
   "sitePage.marketplace.apps.title": "Приложения — каталог Zopb",
   "sitePage.marketplace.apps.description":
     "Приложения и инструменты, которые может использовать агент Zopb. Откройте приложение в Zopb и там решите, к чему оно подключается.",
@@ -250,8 +249,7 @@ export const messages = {
     "Создано другим пользователем Zopb. Zopb проверил это перед публикацией. После добавления может действовать от вашего имени.",
   "sitePage.marketplace.trust.agentPending":
     "Автор поделился этим до проверки Zopb. После добавления может действовать от вашего имени.",
-  "sitePage.marketplace.trust.skillReviewed":
-    "Создано другим пользователем Zopb. Zopb проверил это перед публикацией.",
+  "sitePage.marketplace.trust.skillReviewed": "Создано другим пользователем Zopb. Zopb проверил это перед публикацией.",
   "sitePage.marketplace.source.verified": "Проверено Zopb",
   "sitePage.marketplace.source.reviewed": "Просмотрено Zopb",
   "sitePage.marketplace.source.pending": "Ещё не проверено",

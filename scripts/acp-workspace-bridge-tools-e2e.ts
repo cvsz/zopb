@@ -12,7 +12,7 @@ import {
   MISTRAL_ACP_FLAVOR,
 } from "../src/backend/acp-flavor";
 import { ANTIGRAVITY_ACP_FLAVOR } from "../src/backend/acp-flavor-antigravity";
-import { zopbTool, toolActivity, toolUsage, toThreadItem } from "../src/backend/agent/thread-items";
+import { toolActivity, toolUsage, toThreadItem, zopbTool } from "../src/backend/agent/thread-items";
 import type { AgentClient } from "../src/backend/agent-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import {

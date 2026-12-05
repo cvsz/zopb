@@ -4,8 +4,8 @@ import { resolve } from "node:path";
 import {
   type CreateRoutineInput,
   canAdministerServer,
-  type ZopbDesktopApi,
   type UpdateRoutineInput,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import type { SaveEventRoutineInput } from "@zopb/contracts/ipc-events";
 import { ROUTINE_RUN_PLACE_CAPABILITY } from "@zopb/contracts/team-protocol/routine-run-place-v1";
@@ -136,10 +136,10 @@ try {
       trigger: { kind: "schedule", schedule: { kind: "hourly", minute: 0 } },
       runIn: "thread",
     } satisfies SaveEventRoutineInput;
-    const saved = await page.evaluate(
-      async ([value, s]) => (await window.zopb.events.saveRoutine(value, s)).routine,
-      [event, serverId] as const,
-    );
+    const saved = await page.evaluate(async ([value, s]) => (await window.zopb.events.saveRoutine(value, s)).routine, [
+      event,
+      serverId,
+    ] as const);
     const listed = await page.evaluate(([o, s]) => window.zopb.events.listRoutines({ owner: o }, s), [
       owner,
       serverId,

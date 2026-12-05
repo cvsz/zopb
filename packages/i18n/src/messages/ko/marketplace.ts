@@ -135,8 +135,7 @@ export const messages = {
   "marketplace.xApp.agentDoesNoPost": "X에 게시하지 않습니다. 응답은 채팅에서 기다립니다",
   "marketplace.xApp.addAgent": "에이전트 추가",
   "marketplace.xApp.doneTitle": "X 준비 완료",
-  "marketplace.xApp.doneDescription":
-    "X에서 게시물에 답글을 달고 @zopb_을 멘션하세요. 응답은 X 채팅에서 기다립니다.",
+  "marketplace.xApp.doneDescription": "X에서 게시물에 답글을 달고 @zopb_을 멘션하세요. 응답은 X 채팅에서 기다립니다.",
   "marketplace.app.onePasswordCategory": "로그인 및 자격 증명 관리",
   "marketplace.app.yourApps": "내 앱",
   "marketplace.app.off": "꺼짐",

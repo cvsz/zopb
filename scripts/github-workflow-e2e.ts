@@ -6,7 +6,6 @@ import { join, resolve } from "node:path";
 import type { WorkflowGitHubHistory, WorkflowGraph, WorkflowNode } from "@zopb/contracts/ipc";
 import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { EXTERNAL_EVENT_END } from "../src/backend/webhook-trigger";
 import type { WorkflowGitHubApi, WorkflowGitHubChange } from "../src/backend/workflows/workflow-github-api";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
@@ -19,6 +18,7 @@ import {
   type WorkflowsDependencies,
   type WorkflowsHandle,
 } from "../src/backend/workflows/workflows";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { receiveGitHubDelivery } from "../src/main/github-relay";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/github-workflow-e2e");

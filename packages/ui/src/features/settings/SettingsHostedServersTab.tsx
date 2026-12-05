@@ -1,9 +1,5 @@
 import { type BillingPlanId, serverStorageGb } from "@zopb/contracts/billing";
-import {
-  HOSTED_SERVER_SIZES,
-  type HostedServerState,
-  type HostedServerSummary,
-} from "@zopb/contracts/hosted-servers";
+import { HOSTED_SERVER_SIZES, type HostedServerState, type HostedServerSummary } from "@zopb/contracts/hosted-servers";
 import type { AppTextKey } from "@zopb/i18n";
 import {
   Badge,

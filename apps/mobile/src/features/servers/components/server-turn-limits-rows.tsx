@@ -1,3 +1,4 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   HOST_AGENT_LIMIT_MAX,
   HOST_AGENT_TASK_LIMIT_MAX,
@@ -8,7 +9,6 @@ import {
   type HostTurnLimitsInput,
 } from "@zopb/contracts/ipc";
 import { AGENT_LIST_LIMIT_WITHOUT_LARGE_LISTS } from "@zopb/contracts/team-protocol/large-agent-lists-v1";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Typography } from "heroui-native";
 import type { LucideIcon } from "lucide-react-native";
 import Gauge from "lucide-react-native/icons/gauge";

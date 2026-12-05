@@ -154,8 +154,7 @@ export const messages = {
   "error.provider.noModel": "El proveedor seleccionado no tiene ningún modelo disponible.",
   "error.provider.noModelNamed": "{provider} no tiene ningún modelo disponible.",
   "error.provider.acpModelsNotLoaded": "{provider} no pudo cargar sus modelos. Vuelve a enviar tu mensaje.",
-  "error.provider.acpNoModels":
-    "La CLI de ACP no anunció ningún modelo ACP. Zopb no adivinará un modelo alternativo.",
+  "error.provider.acpNoModels": "La CLI de ACP no anunció ningún modelo ACP. Zopb no adivinará un modelo alternativo.",
   "error.provider.endpointRemoveBusy":
     "Espera a que terminen el turno activo y la cola antes de eliminar este endpoint.",
   "error.provider.codexOutdated": "Codex CLI {version} es demasiado antiguo. Zopb requiere 0.156.0 o posterior.",

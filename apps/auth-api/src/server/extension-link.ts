@@ -1,5 +1,5 @@
 import { X_EXTENSION_URL } from "@zopb/contracts/browser-extension-x";
-import { ZOPB_X_HANDLE, type PageSocialImage, pageSocialImageMeta, siteUrlForPage } from "../lib/site-metadata";
+import { type PageSocialImage, pageSocialImageMeta, siteUrlForPage, ZOPB_X_HANDLE } from "../lib/site-metadata";
 
 const EXTENSION_TITLE = "Zopb for Chrome";
 const EXTENSION_DESCRIPTION =

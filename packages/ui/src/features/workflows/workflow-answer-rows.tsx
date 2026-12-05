@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { parseWorkflowAnswerSpec, type WorkflowAnswerType } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
 import {
@@ -17,7 +18,6 @@ import {
   ToggleLeft,
   X,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { type Accessor, createEffect, createSignal, For, type Setter, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 

@@ -163,16 +163,14 @@ export const messages = {
     "Codex CLI は見つかりましたが、起動できませんでした。新しいターミナルで `codex --version` を実行してください。",
   "error.provider.codexManagedNotStarted":
     "ChatGPT はダウンロード済みですが、起動できませんでした。Zopb でもう一度ダウンロードしてください。",
-  "error.provider.codexMissing":
-    "ChatGPT はダウンロードされていません。続けるには Zopb でダウンロードしてください。",
+  "error.provider.codexMissing": "ChatGPT はダウンロードされていません。続けるには Zopb でダウンロードしてください。",
   "error.provider.claudeOutdated": "Claude Code {version} は古すぎます。Zopb には 2.1.232 以降が必要です。",
   "error.provider.claudeNotStarted": "Claude CLI は見つかりましたが、起動できませんでした。",
   "error.provider.claudeNotStartedHint":
     "Claude CLI は見つかりましたが、起動できませんでした。新しいターミナルで `claude --version` を実行してください。",
   "error.provider.claudeManagedNotStarted":
     "Claude はダウンロード済みですが、起動できませんでした。Zopb でもう一度ダウンロードしてください。",
-  "error.provider.claudeMissing":
-    "Claude はダウンロードされていません。続けるには Zopb でダウンロードしてください。",
+  "error.provider.claudeMissing": "Claude はダウンロードされていません。続けるには Zopb でダウンロードしてください。",
   "error.provider.grokOutdated": "Grok CLI {version} は古すぎます。Zopb には 1.0.5 以降が必要です。",
   "error.provider.grokNotStarted": "Grok CLI は見つかりましたが、起動できませんでした。",
   "error.provider.grokNotStartedHint":
@@ -282,8 +280,7 @@ export const messages = {
     "OpenCode のローカルサービスが失敗したため、このターンを完了できませんでした。もう一度お試しください。エラーが続く場合は、設定で OpenCode を再接続してください。",
   "error.provider.opencodeEventTooLarge":
     "エージェントが OpenCode には大きすぎるファイルを開いたため、OpenCode が停止しました。このため、すべての OpenCode エージェントの作業が同時に止まりました。メッセージをもう一度送信してください。約 7 MB を超えるファイルを開かないようエージェントに伝えてください。",
-  "error.provider.opencodeStillStarting":
-    "OpenCode の読み込みが時間内に終わりませんでした。Zopb がもう一度試します。",
+  "error.provider.opencodeStillStarting": "OpenCode の読み込みが時間内に終わりませんでした。Zopb がもう一度試します。",
   "error.provider.opencodeRateLimited":
     "モデルプロバイダーがレート制限のためリクエストを拒否しました。数分待つか別のモデルを選んでから、もう一度お試しください。\n{detail}",
   "error.provider.opencodeBilling":
@@ -414,8 +411,7 @@ export const messages = {
   "error.provider.cursorArchivePath": "Cursor のアーカイブに予期しないファイルがあります。",
   "error.provider.cursorChecksum": "Cursor ランタイムのチェックサムが一致しません。",
   "error.provider.cursorReleaseShape": "Cursor のリリースの形式が予期しないものです。",
-  "error.provider.cursorMissing":
-    "Cursor はダウンロードされていません。続けるには Zopb でダウンロードしてください。",
+  "error.provider.cursorMissing": "Cursor はダウンロードされていません。続けるには Zopb でダウンロードしてください。",
   "error.provider.cursorNotStarted": "Cursor エージェントは見つかりましたが、バージョンを読み取れません。",
   "error.provider.cursorVersionUnreadable": "Cursor エージェントのバージョンを読み取れません。",
   "error.provider.cursorSignIn": "Cursor を使うには Cursor でサインインするか、CURSOR_API_KEY を設定してください。",
@@ -567,8 +563,7 @@ export const messages = {
     "モデルサービスがリクエストを拒否しました。別のモデルを選択するか、サービスでこのモデルへのアクセス権を確認してください。",
   "error.provider.modelServiceRefusedReason":
     "モデルサービスがリクエストを拒否しました: {reason}。別のモデルを選択するか、サービスでこのモデルへのアクセス権を確認してください。",
-  "error.provider.messageTooLarge":
-    "{limit} MB を超えるメッセージを送信したため、Zopb は {provider} を停止しました。",
+  "error.provider.messageTooLarge": "{limit} MB を超えるメッセージを送信したため、Zopb は {provider} を停止しました。",
   "error.provider.customAgentIdInvalid":
     "エージェント ID には英小文字、数字、`-` のみを使用してください。組み込みプロバイダーの ID は使用できません。",
   "error.provider.customAgentEnvInvalid":

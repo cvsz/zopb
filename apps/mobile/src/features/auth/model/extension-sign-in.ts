@@ -1,6 +1,6 @@
+import { skipToken, useQuery } from "@tanstack/react-query";
 import type { ExtensionSignInRequests } from "@zopb/contracts/extension-sign-in";
 import type { AppFormat } from "@zopb/i18n/mobile";
-import { skipToken, useQuery } from "@tanstack/react-query";
 import { create } from "zustand";
 import { readExtensionSignInRequests } from "@/features/auth/api/extension-sign-in";
 import { MobileSessionExpiredError } from "@/features/auth/api/mobile-auth";

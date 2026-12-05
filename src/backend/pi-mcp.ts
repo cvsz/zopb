@@ -7,9 +7,9 @@ import type { LocalMcpSession } from "./local-mcp-bridge";
 import type { ClaudeMcpServer } from "./mcp-provider-shapes";
 import { isInheritedProfileValue } from "./mcp-redaction";
 import { type StdioMcpRelay, startStdioMcpRelay } from "./mcp-stdio-relay";
-import { ZOPB_DYNAMIC_TOOLS } from "./zopb-tools";
 import { COMPUTER_USE_GUIDE_URI, piMcpServerName } from "./pi-mcp-names";
 import { providerCall } from "./provider-client-effects";
+import { ZOPB_DYNAMIC_TOOLS } from "./zopb-tools";
 
 const EXTENSION = String.raw`export default function (pi) {
   pi.on("tool_result", (event) => {

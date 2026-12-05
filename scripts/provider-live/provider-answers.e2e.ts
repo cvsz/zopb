@@ -52,8 +52,6 @@ test("the agent answers a message", async ({ app, screen, browser }) => {
     await app.screenshot("no-answer").catch(() => undefined);
     throw error;
   } finally {
-    await browser
-      .evaluate((id) => window.zopb.agent.deleteAgent(id).then(() => null), agentId)
-      .catch(() => undefined);
+    await browser.evaluate((id) => window.zopb.agent.deleteAgent(id).then(() => null), agentId).catch(() => undefined);
   }
 });

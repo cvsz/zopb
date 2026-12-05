@@ -136,8 +136,7 @@ function shownColors(page: Page) {
 
 async function waitForCanvas(page: Page, canvas: string) {
   await page.waitForFunction(
-    (expected) =>
-      getComputedStyle(document.documentElement).getPropertyValue("--zopb-bg-canvas").trim() === expected,
+    (expected) => getComputedStyle(document.documentElement).getPropertyValue("--zopb-bg-canvas").trim() === expected,
     canvas,
   );
   return shownColors(page);
@@ -155,10 +154,7 @@ try {
   await waitForListed(page, true);
 
   await chooseTheme(page, PALETTE_NAME);
-  await page.waitForFunction(
-    async (id) => (await window.zopb.getAppAppearancePreference()).palette === id,
-    PALETTE_ID,
-  );
+  await page.waitForFunction(async (id) => (await window.zopb.getAppAppearancePreference()).palette === id, PALETTE_ID);
   let shown = await waitForCanvas(page, TOKYO_NIGHT.canvas);
   assert.equal(shown.attribute, "dark", "A dark palette did not give the dark base.");
   assert.equal(shown.accent, TOKYO_NIGHT.accent, "The palette accent is not on the window.");

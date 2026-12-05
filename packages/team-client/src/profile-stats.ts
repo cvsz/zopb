@@ -1,9 +1,4 @@
-import {
-  type AnalyticsModel,
-  analyticsTokens,
-  type ClientAgentSummary,
-  type HostAnalytics,
-} from "@zopb/contracts/ipc";
+import { type AnalyticsModel, analyticsTokens, type ClientAgentSummary, type HostAnalytics } from "@zopb/contracts/ipc";
 
 const DAY_MS = 86_400_000;
 

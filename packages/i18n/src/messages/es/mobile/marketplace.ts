@@ -120,8 +120,7 @@ export const messages = {
   "mobile.marketplace.app.linkInvalid": "Usa un enlace https de {hostname}.",
   "mobile.marketplace.app.docs": "Obtener clave",
   "mobile.marketplace.app.local": "Esta app se ejecuta en el ordenador con Zopb. Configúrala en ese ordenador.",
-  "mobile.marketplace.app.needsMac":
-    "Esta app solo funciona en un Mac que ejecuta Zopb, y este servidor no es un Mac.",
+  "mobile.marketplace.app.needsMac": "Esta app solo funciona en un Mac que ejecuta Zopb, y este servidor no es un Mac.",
   "mobile.marketplace.app.relayUnsupported":
     "Esta app pide iniciar sesión en el navegador. Actualiza Zopb en el servidor o conecta la app en el ordenador.",
   "mobile.marketplace.app.waiting": "Esperando la página de inicio de sesión…",

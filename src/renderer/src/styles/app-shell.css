@@ -395,8 +395,7 @@
 
 .global-search-status {
   min-height: var(--zopb-control-lg);
-  animation: global-search-fade-in var(--zopb-duration-normal) var(--zopb-ease-out) var(--zopb-duration-fast)
-    both;
+  animation: global-search-fade-in var(--zopb-duration-normal) var(--zopb-ease-out) var(--zopb-duration-fast) both;
 }
 
 .global-search-empty,
@@ -987,10 +986,10 @@ textarea {
 
   .app-frame-edge .remote-compatibility-screen {
     background:
-      linear-gradient(var(--zopb-border-strong), var(--zopb-border-strong)) 0
-      calc(var(--left-header-height) - 1px) / 100% 1px no-repeat,
-      linear-gradient(var(--zopb-bg-native-sidebar), var(--zopb-bg-native-sidebar)) 0 0 / 100%
-      var(--left-header-height) no-repeat;
+      linear-gradient(var(--zopb-border-strong), var(--zopb-border-strong)) 0 calc(var(--left-header-height) - 1px) /
+      100% 1px no-repeat,
+      linear-gradient(var(--zopb-bg-native-sidebar), var(--zopb-bg-native-sidebar)) 0 0 / 100% var(--left-header-height)
+      no-repeat;
   }
 
   .app-frame-edge .settings-panel,

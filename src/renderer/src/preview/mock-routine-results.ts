@@ -1,9 +1,9 @@
 import type {
-  ZopbDesktopApi,
   Routine,
   RoutineResultConnectionOption,
   RoutineResultDelivery,
   RoutineResultDestination,
+  ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 
 export interface MockRoutineResultsOptions {

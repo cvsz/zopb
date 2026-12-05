@@ -178,11 +178,7 @@ function MachineMetricRing({
   percent: number;
   tone: MachineMetricTone;
 }) {
-  const [muted, warning, danger] = useCSSVariable([
-    "--zopb-text-grouped-secondary",
-    "--zopb-warning",
-    "--zopb-danger",
-  ]);
+  const [muted, warning, danger] = useCSSVariable(["--zopb-text-grouped-secondary", "--zopb-warning", "--zopb-danger"]);
   const color = String(tone === "danger" ? danger : tone === "warning" ? warning : muted);
   const track = String(useThemeColor("foreground"));
   const Icon = METRIC_ICONS[metric];

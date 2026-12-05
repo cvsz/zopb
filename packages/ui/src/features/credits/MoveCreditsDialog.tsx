@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   type CreditServerWallet,
   type CreditsState,
@@ -6,7 +7,6 @@ import {
   creditTenths,
 } from "@zopb/contracts/credits";
 import { ArrowLeftRight, Button, Dialog, IconButton, Input, ServerPlushLogo, X } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { CreditIcon } from "./CreditIcon";

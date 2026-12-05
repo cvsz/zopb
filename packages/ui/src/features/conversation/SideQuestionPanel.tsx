@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { InstalledSkill } from "@zopb/contracts/ipc";
 import { ArrowUp, Button, MessageCircleQuestionMark, X } from "@zopb/ui";
 import type { AgentMessage, AgentProfile, ComposerMcpServer } from "@zopb/ui/data";
@@ -9,7 +10,6 @@ import { ComposerStackCard } from "@zopb/ui/features/conversation/ComposerStackC
 import { formatChatTimestamp } from "@zopb/ui/features/conversation/chat-timestamp";
 import { type ChatBubbleStyle, ownMessageAuthor } from "@zopb/ui/features/conversation/own-bubble";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { For, onSettled, Show } from "solid-js";
 import { createScrollFades } from "../../components/createScrollFades";
 import { createComposerRowsResize } from "./createComposerRowsResize";

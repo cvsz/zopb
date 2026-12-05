@@ -10,8 +10,8 @@ import {
   type MarketplaceSkillPage,
   type MarketplaceSkillQuery,
   type MarketplaceSkillSummary,
-  type ZopbDesktopApi,
   type SkillSubmission,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import {
   STORY_INSTALLED_SKILLS,

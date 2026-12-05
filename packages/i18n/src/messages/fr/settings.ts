@@ -438,8 +438,7 @@ export const messages = {
   "settings.tab.billing.title": "Facturation",
   "settings.tab.billing.description": "Licence, offres des serveurs, moyen de paiement et factures.",
   "settings.tab.hostedServers.title": "Serveurs hébergés",
-  "settings.tab.hostedServers.description":
-    "Créer des serveurs Zopb qui fonctionnent quand cet ordinateur est éteint.",
+  "settings.tab.hostedServers.description": "Créer des serveurs Zopb qui fonctionnent quand cet ordinateur est éteint.",
   "settings.tab.appearance.description": "Choisir le thème, les couleurs, la langue et les polices.",
   "settings.tab.appBehavior.description": "Choisir comment Zopb démarre et fonctionne sur cet ordinateur.",
   "settings.appearance.colorsTitle": "Couleurs",
@@ -926,8 +925,7 @@ export const messages = {
   "settings.voice.languages.description":
     "Les modèles qui connaissent bien ces langues s’affichent en premier, comme suggestions.",
   "settings.voice.languages.edit": "Modifier les langues préférées",
-  "settings.voice.languages.dialogDescription":
-    "Zopb suggère les modèles vocaux qui connaissent le mieux ces langues.",
+  "settings.voice.languages.dialogDescription": "Zopb suggère les modèles vocaux qui connaissent le mieux ces langues.",
   "settings.voice.languages.search": "Rechercher des langues",
   "settings.voice.languages.chosen": "Vos langues",
   "settings.voice.languages.all": "Toutes les langues",

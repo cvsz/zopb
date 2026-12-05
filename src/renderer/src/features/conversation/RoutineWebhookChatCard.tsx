@@ -4,12 +4,7 @@ import {
   eventFilterDraftsValid,
   eventFiltersFromDrafts,
 } from "@zopb/contracts/event-filter-value";
-import type {
-  EventFilter,
-  EventRoutine,
-  EventRoutineOwner,
-  RoutineWebhookTrigger,
-} from "@zopb/contracts/ipc-events";
+import type { EventFilter, EventRoutine, EventRoutineOwner, RoutineWebhookTrigger } from "@zopb/contracts/ipc-events";
 import {
   RoutineWebhookCard,
   type RoutineWebhookCardProps,

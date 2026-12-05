@@ -39,8 +39,7 @@ export const messages = {
   "marketplace.agents.yours": "Twoi agenci",
   "marketplace.agents.all": "Wszyscy agenci",
   "marketplace.agents.missing": "Tego agenta nie ma w Marketplace.",
-  "marketplace.agents.trust.reviewed":
-    "Utworzony przez innego użytkownika Zopb. Zopb sprawdził go przed publikacją.",
+  "marketplace.agents.trust.reviewed": "Utworzony przez innego użytkownika Zopb. Zopb sprawdził go przed publikacją.",
   "marketplace.agents.trust.reviewedBeforeAdd":
     "Utworzony przez innego użytkownika Zopb. Zopb sprawdził go przed publikacją. Po dodaniu może działać w Twoim imieniu.",
   "marketplace.agents.trust.pending": "Udostępniony przez autora, zanim Zopb go sprawdził.",

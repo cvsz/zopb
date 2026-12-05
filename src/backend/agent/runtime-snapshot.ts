@@ -15,8 +15,8 @@ import {
   ROUTINE_QUIET_ANSWER_ITEM_TYPE,
 } from "@zopb/contracts/ipc";
 import type { MailboxStore } from "../mailbox-store";
-import type { ZopbDatabase } from "../zopb-database";
 import { perfTimed } from "../perf-probe-hooks";
+import type { ZopbDatabase } from "../zopb-database";
 import type { AttentionRegistry } from "./attention-registry";
 import type { ConversationRuntime } from "./conversation-runtime";
 import type { TurnLifecycle } from "./turn-lifecycle";

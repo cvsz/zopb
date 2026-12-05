@@ -140,8 +140,7 @@ export const messages = {
   "mobile.agent.info.routinePaused": "Pausiert",
   "mobile.agent.info.noRoutines": "Noch keine Routinen.",
   "mobile.agent.info.addRoutine": "Routine hinzufügen",
-  "mobile.agent.info.skillsUnsupported":
-    "Dieser Host unterstützt keine Fähigkeiten. Aktualisiere Zopb auf dem Host.",
+  "mobile.agent.info.skillsUnsupported": "Dieser Host unterstützt keine Fähigkeiten. Aktualisiere Zopb auf dem Host.",
   "mobile.agent.info.noSkills": "Noch keine Fähigkeiten.",
   "mobile.agent.info.skillsManaged": "Die Fähigkeiten dieses Agenten werden auf dem Host verwaltet.",
   "mobile.agent.info.skillsAddOnComputer":
@@ -176,8 +175,7 @@ export const messages = {
   "mobile.agent.skill.replace": "Ersetzen",
   "mobile.agent.skill.enableFailed": "{name} konnte nicht aktiviert werden.",
   "mobile.agent.skill.disableFailed": "{name} konnte nicht deaktiviert werden.",
-  "mobile.agent.skill.manageUnsupported":
-    "Dieser Host kann keine Fähigkeiten ändern. Aktualisiere Zopb auf dem Host.",
+  "mobile.agent.skill.manageUnsupported": "Dieser Host kann keine Fähigkeiten ändern. Aktualisiere Zopb auf dem Host.",
   "mobile.agent.discard.title": "Änderungen verwerfen?",
   "mobile.agent.discard.body": "Deine Änderungen wurden nicht gespeichert.",
   "mobile.agent.discard.keepEditing": "Weiter bearbeiten",

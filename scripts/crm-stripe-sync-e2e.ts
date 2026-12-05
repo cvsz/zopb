@@ -33,8 +33,8 @@ import { CrmError } from "../src/backend/crm/crm-handle";
 import { stripeSource } from "../src/backend/crm/crm-stripe";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/crm-stripe-sync-e2e");

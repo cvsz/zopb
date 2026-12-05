@@ -188,8 +188,7 @@ export const messages = {
   "files.machine.saveFailed": "No se pudo guardar la configuración de alertas.",
   "files.cleanup.title": "Liberar espacio",
   "files.cleanup.canBeCleared": "Se pueden liberar {size}",
-  "files.cleanup.description.caches":
-    "Copias de archivos del servidor. Zopb los descarga de nuevo cuando los abres.",
+  "files.cleanup.description.caches": "Copias de archivos del servidor. Zopb los descarga de nuevo cuando los abres.",
   "files.cleanup.description.logs": "Registros de diagnóstico. Los nuevos registros se inician de inmediato.",
   "files.cleanup.description.runtimes":
     "Versiones anteriores de la CLI de proveedores que ningún agente usa. Zopb conserva la versión en uso.",

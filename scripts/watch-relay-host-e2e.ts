@@ -52,8 +52,8 @@ import { ChannelImages } from "../src/backend/channel-images";
 import { ChannelService } from "../src/backend/channel-service";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarPinStore } from "../src/main/sidebar-pin-store";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 

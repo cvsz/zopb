@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { sameSignInAddress, withOwnMcpAccount } from "@zopb/contracts/mcp-accounts";
 import {
   Button,
@@ -14,7 +15,6 @@ import {
 } from "@zopb/ui";
 import { McpSignInLinkCopy } from "@zopb/ui/features/settings/McpSignInDialog";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createStore, For, onCleanup, Show, untrack } from "solid-js";
 import { McpRelaySignIn } from "./McpRelaySignIn";
 import { McpSignInAppSection, type SaveMcpSignInAppDraft } from "./McpSignInAppSection";

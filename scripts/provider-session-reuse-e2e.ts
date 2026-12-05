@@ -7,12 +7,7 @@ import { createServer, type Socket } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import {
-  AGENT_PROVIDERS,
-  type AgentProviderId,
-  defaultProviderModel,
-  type McpServerConfig,
-} from "@zopb/contracts/ipc";
+import { AGENT_PROVIDERS, type AgentProviderId, defaultProviderModel, type McpServerConfig } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentClientFactory } from "../src/backend/agent/provider-runtime";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";

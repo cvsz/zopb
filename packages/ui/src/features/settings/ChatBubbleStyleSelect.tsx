@@ -1,5 +1,5 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@zopb/ui";
 import { useText } from "../../text";
 import { CHAT_BUBBLE_STYLE_LABEL, CHAT_BUBBLE_STYLES, type ChatBubbleStyle } from "../conversation/own-bubble";
 

@@ -597,8 +597,7 @@ export const messages = {
   "mobile.chat.queue.steerNeedsTurn": "การปรับทิศทางต้องมีรอบที่กำลังทำงาน",
   "mobile.chat.queue.sendNowNeedsTurn": "การส่งทันทีต้องมีรอบที่กำลังทำงาน",
   "mobile.chat.queue.stillHoldingTitle": "ยังคงพักข้อความไว้",
-  "mobile.chat.queue.stillHoldingMessage":
-    "Zopb ปล่อยข้อความนี้ไม่ได้ เอเจนต์จึงยังคงรอข้อความนี้ ลองอีกครั้งหลังจากโทรศัพท์เชื่อมต่อใหม่",
+  "mobile.chat.queue.stillHoldingMessage": "Zopb ปล่อยข้อความนี้ไม่ได้ เอเจนต์จึงยังคงรอข้อความนี้ ลองอีกครั้งหลังจากโทรศัพท์เชื่อมต่อใหม่",
   "mobile.chat.queue.keepEditing": "แก้ไขต่อ",
   "mobile.chat.queue.leaveAnyway": "ออกเลย",
   "mobile.chat.queue.discardTitle": "ละทิ้งการเปลี่ยนแปลงไหม",

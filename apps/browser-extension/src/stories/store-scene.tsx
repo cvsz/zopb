@@ -1,6 +1,6 @@
 import "./store-scene.css";
-import { ArrowLeft, ArrowRight, Lock, PanelRight, Pin, Plus, Puzzle, Search, Star, X } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { ArrowLeft, ArrowRight, Lock, PanelRight, Pin, Plus, Puzzle, Search, Star, X } from "@zopb/ui";
 import { For, Show } from "solid-js";
 import zopbIcon from "../../public/icons/icon-32.png";
 

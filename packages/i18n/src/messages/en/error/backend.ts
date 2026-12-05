@@ -248,8 +248,7 @@ export const messages = defineMessages("error.backend", {
   "error.backend.interruptSharedWork":
     "This agent's turn works on your message and also on a message from the user or another agent. Only the user can stop it, with Stop agent in that agent's chat.",
   "error.backend.interruptStarting": "This agent is still starting a turn. Try again after the turn starts.",
-  "error.backend.interruptNoSession":
-    "Zopb cannot interrupt this agent because its provider session is unavailable.",
+  "error.backend.interruptNoSession": "Zopb cannot interrupt this agent because its provider session is unavailable.",
   "error.backend.memoryTextRequired": "Memory text is required.",
   "error.backend.memoryTextTooLong": "Memory text is too long.",
   "error.backend.mcpServerGone": "This MCP server no longer exists.",
@@ -366,8 +365,7 @@ export const messages = defineMessages("error.backend", {
     "The MCP server {name} asked you to sign in on a web page. Zopb does not open this page for a server, so it declined. Open {name} in Marketplace, Apps, and sign in, then ask the agent again.",
   "error.backend.mcpServerRequestDeclined":
     "The MCP server {name} asked for something that Zopb cannot show, so Zopb declined it.",
-  "error.backend.mcpRequestDeclined":
-    "An MCP server asked for something that Zopb cannot show, so Zopb declined it.",
+  "error.backend.mcpRequestDeclined": "An MCP server asked for something that Zopb cannot show, so Zopb declined it.",
   "error.backend.mcpOAuthProxyUnavailable":
     "Zopb could not start its local sign-in connection for this server. Restart Zopb, then try again.",
   "error.backend.mcpOAuthSignInNeeded":

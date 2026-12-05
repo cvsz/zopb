@@ -67,8 +67,7 @@ export const messages = {
   "mobile.car.speech.tooLong": "يطلب {name} موافقة أطول من أن تُقرأ في السيارة. يبقى الطلب في قسم «يحتاج إليك».",
   "mobile.car.speech.question": "يسأل {name}: {question}",
   "mobile.car.speech.choose": "اضغط «إجابة» للاختيار.",
-  "mobile.car.speech.notInCar":
-    "ينتظر {name} خطوة لا يستطيع Zopb تنفيذها في السيارة. يبقى الطلب في قسم «يحتاج إليك».",
+  "mobile.car.speech.notInCar": "ينتظر {name} خطوة لا يستطيع Zopb تنفيذها في السيارة. يبقى الطلب في قسم «يحتاج إليك».",
   "mobile.car.speech.allowed": "تم السماح. يتابع {name} العمل.",
   "mobile.car.speech.denied": "تم الرفض.",
   "mobile.car.speech.answered": "أُرسلت الإجابة إلى {name}.",

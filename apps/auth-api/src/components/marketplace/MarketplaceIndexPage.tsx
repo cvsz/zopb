@@ -1,3 +1,5 @@
+import type { JSX } from "@solidjs/web";
+import { Link } from "@tanstack/solid-router";
 import type { MarketplaceAgentSummary, MarketplaceSkillSummary } from "@zopb/contracts/ipc";
 import { SKILL_CATEGORIES, type SkillCategory } from "@zopb/contracts/ipc-skills";
 import type { MarketplaceListingLink } from "@zopb/contracts/marketplace-links";
@@ -5,8 +7,6 @@ import type { AppTextKey, AppTranslate, TranslatedLocale } from "@zopb/i18n";
 import { CATEGORY_LABELS } from "@zopb/ui/features/marketplace/marketplace-listing";
 import { Search } from "@zopb/ui/icons";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
-import { Link } from "@tanstack/solid-router";
 import { createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
 import {

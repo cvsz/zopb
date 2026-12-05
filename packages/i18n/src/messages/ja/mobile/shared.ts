@@ -7,7 +7,6 @@ export const messages = {
   "mobile.shared.crop.hint": "ドラッグして写真を移動し、ピンチして拡大・縮小します。",
   "mobile.shared.splash.loading": "アカウントを読み込んでいます",
   "mobile.shared.photo.openFailed": "この写真を開けませんでした。もう一度お試しください。",
-  "mobile.shared.photo.tooLarge":
-    "Zopb はこの写真を十分に小さくできませんでした。よりシンプルな写真を選んでください。",
+  "mobile.shared.photo.tooLarge": "Zopb はこの写真を十分に小さくできませんでした。よりシンプルな写真を選んでください。",
   "mobile.shared.save.changes": "変更を保存",
 } as const satisfies PartialTranslation<typeof source>;

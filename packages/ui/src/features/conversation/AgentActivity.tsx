@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { AgentStepActivity, TurnRetryWait } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createUniqueId, Show } from "solid-js";
 import { Button } from "../../button";
 import type { AgentProfile } from "../../data";

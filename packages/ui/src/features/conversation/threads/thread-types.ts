@@ -1,5 +1,5 @@
-import type { SidebarWaitReason } from "@zopb/ui/features/sidebar/sidebar-types";
 import type { JSX } from "@solidjs/web";
+import type { SidebarWaitReason } from "@zopb/ui/features/sidebar/sidebar-types";
 
 export type ThreadStatus =
   | { kind: "idle" }

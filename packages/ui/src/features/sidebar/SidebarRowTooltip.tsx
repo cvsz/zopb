@@ -1,5 +1,5 @@
-import { Tooltip } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Tooltip } from "@zopb/ui";
 import { createSignal, Show } from "solid-js";
 
 type SidebarRowTooltipProps = {

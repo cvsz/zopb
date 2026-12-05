@@ -1,12 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import {
-  CHAT_CHART_TYPES,
-  type ChatChartType,
-  isChatChartLanguage,
-  parseChatChart,
-} from "@zopb/contracts/chat-chart";
+import { CHAT_CHART_TYPES, type ChatChartType, isChatChartLanguage, parseChatChart } from "@zopb/contracts/chat-chart";
 import type { ConversationMessage } from "@zopb/contracts/ipc";
 import { createZopbLogger } from "@zopb/logging";
 import { Schema } from "effect";

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { AttachmentSummary, ConversationNearPayment, NearPaymentState } from "@zopb/contracts/ipc";
 import { Button } from "@zopb/ui";
 import { ImageGeneration } from "@zopb/ui/features/conversation/ImageGeneration";
@@ -5,7 +6,6 @@ import { McpSignInCard, type McpSignInCardState } from "@zopb/ui/features/conver
 import { ResultWave } from "@zopb/ui/features/conversation/ResultWave";
 import { type MediaStep, mediaTransition } from "@zopb/ui/features/conversation/result-waves";
 import { NearPaymentRecordCard } from "@zopb/ui/features/vault/NearPaymentRecordCard";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

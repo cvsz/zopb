@@ -113,8 +113,7 @@ export const COMPARE_COLLECTION: ContentCollection<"compare"> = {
     {
       slug: "manus",
       title: "Zopb vs Manus: A Local Manus Alternative",
-      description:
-        "Compare Zopb and Manus on local and cloud work, model access, credits and how agents share tasks.",
+      description: "Compare Zopb and Manus on local and cloud work, model access, credits and how agents share tasks.",
       publishedAt: "2026-09-27",
       updatedAt: "2026-11-29",
       author: NEWS_AUTHOR,
@@ -148,8 +147,7 @@ export const COMPARE_COLLECTION: ContentCollection<"compare"> = {
     {
       slug: "grok-bot",
       title: "Zopb vs Grok Bot: A Local Grok Bot Alternative",
-      description:
-        "Compare Zopb and Grok Bot on where agents run, eligible plans, provider choices and collaboration.",
+      description: "Compare Zopb and Grok Bot on where agents run, eligible plans, provider choices and collaboration.",
       publishedAt: "2026-09-24",
       updatedAt: "2026-11-29",
       author: NEWS_AUTHOR,

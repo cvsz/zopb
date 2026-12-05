@@ -51,10 +51,7 @@ async function connection() {
     const [url, token] = await Promise.all([readFile(join(dir, "url"), "utf8"), readFile(join(dir, "token"), "utf8")]);
     return { url: url.trim(), token: token.trim() };
   } catch {
-    throw new CliError(
-      `Zopb is not running, or no agent has Local scripts on (no files in ${dir}).`,
-      EXIT.unreachable,
-    );
+    throw new CliError(`Zopb is not running, or no agent has Local scripts on (no files in ${dir}).`, EXIT.unreachable);
   }
 }
 

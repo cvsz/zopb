@@ -137,8 +137,7 @@ export const messages = {
   "marketplace.xApp.extensionStepAdd": "「Chrome に追加」をクリック",
   "marketplace.xApp.extensionStepSignIn": "Zopb のサイドパネルを開き、このサーバーにサインイン",
   "marketplace.xApp.agentStepTitle": "X エージェントを追加",
-  "marketplace.xApp.agentStepDescription":
-    "X は、X から送ったポストを受け取ります。Zopb がこのサーバーに追加します。",
+  "marketplace.xApp.agentStepDescription": "X は、X から送ったポストを受け取ります。Zopb がこのサーバーに追加します。",
   "marketplace.xApp.agentDoesReceive": "X で @zopb_ を付けて返信したポストをすべて受け取ります",
   "marketplace.xApp.agentDoesWork": "要約、翻訳、返信の下書き、メモの保存、リマインダーの設定",
   "marketplace.xApp.agentDoesNoPost": "X には投稿しません。回答はチャットに届きます",
@@ -192,8 +191,7 @@ export const messages = {
   "marketplace.app.automation.allowed": "Zopb はすべての Apple アプリを操作できるようになりました。",
   "marketplace.app.automation.refused":
     "macOS は {apps} へのアクセスを許可しませんでした。システム設定 › プライバシーとセキュリティ › オートメーション で Zopb を許可してください。",
-  "marketplace.app.automation.failed":
-    "Zopb は {apps} について macOS に確認できませんでした。もう一度お試しください。",
+  "marketplace.app.automation.failed": "Zopb は {apps} について macOS に確認できませんでした。もう一度お試しください。",
   "marketplace.app.automation.app.calendar": "カレンダー",
   "marketplace.app.automation.app.contacts": "連絡先",
   "marketplace.app.automation.app.mail": "メール",

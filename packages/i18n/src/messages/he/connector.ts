@@ -15,8 +15,7 @@ export const messages = {
   "connector.github.cancel": "ביטול",
   "connector.github.connectedAs": "מחובר בתור @{login}",
   "connector.github.repositoriesTitle": "מאגרים",
-  "connector.github.repositoriesDescription":
-    "סוכנים יכולים להשתמש רק במאגרים שבהם מותקנת אפליקציית Zopb GitHub App.",
+  "connector.github.repositoriesDescription": "סוכנים יכולים להשתמש רק במאגרים שבהם מותקנת אפליקציית Zopb GitHub App.",
   "connector.github.chooseRepositories": "בחירת מאגרים",
   "connector.github.repositoriesLoading": "קורא את המאגרים מ-GitHub",
   "connector.github.repositoriesFailed": "Zopb לא הצליח לקרוא את המאגרים מ-GitHub.",
@@ -114,8 +113,7 @@ export const messages = {
   "connector.slack.stepWorkspace": "סביבת עבודה",
   "connector.slack.stepAgent": "סוכן",
   "connector.slack.connectTitle": "חיבור סביבת עבודה של Slack",
-  "connector.slack.connectDescription":
-    "Zopb מתקין אפליקציה אחת בסביבת העבודה, בשם Zopb, והיא מצטרפת לכל ערוץ ציבורי.",
+  "connector.slack.connectDescription": "Zopb מתקין אפליקציה אחת בסביבת העבודה, בשם Zopb, והיא מצטרפת לכל ערוץ ציבורי.",
   "connector.slack.connectStepBrowser": "Slack נפתח בדפדפן",
   "connector.slack.connectStepAllow": "יש לבחור את סביבת העבודה בפינה הימנית העליונה ואז באפשר (Allow)",
   "connector.slack.connectStepReturn": "החלון הזה ממשיך כש-Slack מסיים",
@@ -153,8 +151,7 @@ export const messages = {
   },
 
   "connector.discord.title": "Discord",
-  "connector.discord.description":
-    "אפשר לתייג את @Zopb בערוץ של שרת Discord. מתזמר Discord פונה לסוכן המתאים ועונה.",
+  "connector.discord.description": "אפשר לתייג את @Zopb בערוץ של שרת Discord. מתזמר Discord פונה לסוכן המתאים ועונה.",
   "connector.discord.statusConnected": "מחובר",
   "connector.discord.statusAttention": "דורש תשומת לב",
   "connector.discord.summaryConnected": "{workspace} · מתזמר Discord עונה",
@@ -173,8 +170,7 @@ export const messages = {
   "connector.discord.disconnectWorkspace": "ניתוק",
   "connector.discord.disconnectAllTitle": "ניתוק Discord",
   "connector.discord.disconnectAllSummary": "כל השרתים מתנתקים. אי אפשר עוד להגיע לסוכנים שלך דרך @Zopb.",
-  "connector.discord.disconnectAllSummaryOrchestrator":
-    "כל השרתים מתנתקים. מתזמר Discord והשיחות שלו נמחקים מ-Zopb.",
+  "connector.discord.disconnectAllSummaryOrchestrator": "כל השרתים מתנתקים. מתזמר Discord והשיחות שלו נמחקים מ-Zopb.",
   "connector.discord.missingScopes":
     "אין ל-Zopb את ההרשאות האלה ב-Discord: {scopes}. יש לנתק את שרת Discord ולחבר אותו שוב.",
   "connector.discord.retryAt": "Discord ביקש מ-Zopb להמתין. הוא ינסה שוב ב-{time}.",
@@ -210,8 +206,7 @@ export const messages = {
   "connector.discord.done": "סיום",
   "connector.discord.disconnectTitle": "לנתק את {workspace}?",
   "connector.discord.disconnectDescription": "Zopb מפסיק לענות ב-{workspace} ומסיר את החיבור ל-Discord מהמחשב הזה.",
-  "connector.discord.disconnectDescriptionHost":
-    "Zopb מפסיק לענות ב-{workspace} ומסיר את החיבור ל-Discord מ-{host}.",
+  "connector.discord.disconnectDescriptionHost": "Zopb מפסיק לענות ב-{workspace} ומסיר את החיבור ל-Discord מ-{host}.",
   "connector.discord.disconnectEffect": "אנשים ב-{workspace} לא יוכלו עוד להגיע לסוכנים שלך דרך @Zopb.",
   "connector.discord.removeEffectKept": "השיחות ומתזמר Discord נשארים ב-Zopb.",
   "connector.discord.removeEffectDeleted": "מתזמר Discord והשיחות שלו נמחקים מ-Zopb.",
@@ -306,8 +301,7 @@ export const messages = {
   "connector.telegram.connectStepReturn": "החלון הזה ממשיך כשהצ'אט מקושר",
   "connector.telegram.connectWaiting": "ממתין ל-Telegram. יש לבחור את הצ'אט ב-Telegram.",
   "connector.telegram.agentStepTitle": "הוספת מתזמר Telegram",
-  "connector.telegram.agentStepDescription":
-    "הסוכן החדש הזה עונה על ההודעות ל-Zopb ב-{chat} ובכל צ'אט שיקושר בהמשך.",
+  "connector.telegram.agentStepDescription": "הסוכן החדש הזה עונה על ההודעות ל-Zopb ב-{chat} ובכל צ'אט שיקושר בהמשך.",
   "connector.telegram.orchestratorName": "מתזמר Telegram",
   "connector.telegram.orchestratorRole": "עונה ב-Telegram ופונה לצוות",
   "connector.telegram.orchestratorDoesReceive": "מקבל קודם כל הודעה ל-Zopb מ-Telegram",
@@ -355,8 +349,7 @@ export const messages = {
   "connector.whatsapp.helpLoggedOut": "WhatsApp הסיר את המחשב הזה מהמכשירים המקושרים. יש לקשר את המספר שוב.",
   "connector.whatsapp.helpLoggedOutHost": "WhatsApp הסיר את השרת הזה מהמכשירים המקושרים. יש לקשר את המספר שוב.",
   "connector.whatsapp.helpError": "Zopb לא מצליח להגיע ל-WhatsApp במספר הזה. יש לחבר מחדש או לנתק את המספר.",
-  "connector.whatsapp.helpKeysUnreadable":
-    "Zopb לא מצליח לקרוא את המפתחות השמורים של המספר הזה. יש לקשר את המספר שוב.",
+  "connector.whatsapp.helpKeysUnreadable": "Zopb לא מצליח לקרוא את המפתחות השמורים של המספר הזה. יש לקשר את המספר שוב.",
   "connector.whatsapp.retryAt": "WhatsApp ביקש מ-Zopb להמתין. הוא ינסה שוב ב-{time}.",
   "connector.whatsapp.pause": "השהיה",
   "connector.whatsapp.resume": "המשך",
@@ -422,8 +415,7 @@ export const messages = {
   "connector.whatsapp.failedUnavailable": "Zopb לא מצליח להגיע ל-WhatsApp. יש לבדוק את החיבור לאינטרנט.",
   "connector.whatsapp.tryAgain": "ניסיון חוזר",
   "connector.whatsapp.agentStepTitle": "הוספת מתזמר WhatsApp",
-  "connector.whatsapp.agentStepDescription":
-    "הסוכן החדש הזה עונה על ההודעות ל-Zopb ב-{number} ובכל מספר שיקושר בהמשך.",
+  "connector.whatsapp.agentStepDescription": "הסוכן החדש הזה עונה על ההודעות ל-Zopb ב-{number} ובכל מספר שיקושר בהמשך.",
   "connector.whatsapp.orchestratorName": "מתזמר WhatsApp",
   "connector.whatsapp.orchestratorRole": "עונה ב-WhatsApp ופונה לצוות",
   "connector.whatsapp.orchestratorDoesReceive": "מקבל קודם כל הודעה ל-Zopb מ-WhatsApp",

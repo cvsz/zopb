@@ -4,11 +4,11 @@ import { EveryAgentGetsAWorkspace } from "./every-agent-gets-a-workspace";
 import { IntroducingZopb } from "./introducing-zopb";
 import { NearIntentsPayments } from "./near-intents-payments";
 import { OneAgentManyProviders } from "./one-agent-many-providers";
-import { ZopbReferralProgram } from "./zopb-referral-program";
 import { RoutinesGiveAnAgentASchedule } from "./routines-give-an-agent-a-schedule";
 import { RunTheTeamServerYourself } from "./run-the-team-server-yourself";
 import { WhatGetsRedactedBeforeItLeaves } from "./what-gets-redacted-before-it-leaves";
 import { YourWorkStaysOnYourComputer } from "./your-work-stays-on-your-computer";
+import { ZopbReferralProgram } from "./zopb-referral-program";
 
 export const NEWS_ARTICLE_BODIES: Readonly<Record<string, ArticleBody>> = {
   "near-intents-payments": NearIntentsPayments,

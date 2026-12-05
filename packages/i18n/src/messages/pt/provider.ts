@@ -93,8 +93,7 @@ export const messages = {
   "provider.codeLogin.relayStarting": "Iniciando o login de {name} em {host}…",
   "provider.codeLogin.pageOpening": "Abrindo a página de login de {name} em {host}…",
   "provider.codeLogin.linkStep": "Entre em {name}. O Zopb continua sozinho.",
-  "provider.codeLogin.thisComputerDescription":
-    "Abra este link em um navegador neste computador. O Zopb espera aqui.",
+  "provider.codeLogin.thisComputerDescription": "Abra este link em um navegador neste computador. O Zopb espera aqui.",
   "provider.codeLogin.copyLink": "Copiar link",
   "provider.codeLogin.chatgptDeviceSetting":
     "No ChatGPT em um computador, abra as configurações de segurança e ative o login com código de dispositivo para o Codex. Em uma conta de trabalho, o administrador do workspace ativa isso.",
@@ -351,8 +350,7 @@ export const messages = {
   "provider.settings.modelsNoMatch": "Nenhum modelo corresponde à busca.",
   "provider.settings.modelsLoadFailed": "Não foi possível carregar os modelos deste servidor.",
   "provider.settings.deleteTitle": "Excluir {name}",
-  "provider.settings.deleteOn":
-    "Desativa {name} e exclui a CLI que o Zopb baixou. Contas, logins e agentes continuam.",
+  "provider.settings.deleteOn": "Desativa {name} e exclui a CLI que o Zopb baixou. Contas, logins e agentes continuam.",
   "provider.settings.deleteOff":
     "Exclui a CLI que o Zopb baixou para {name} ({size}). Contas, logins e agentes continuam.",
   "provider.settings.removeDownloadFailed": "Não foi possível remover o download.",

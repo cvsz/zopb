@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { BillingCurrency } from "@zopb/contracts/billing";
 import { type CreditMediaModel, creditEstimatesLive } from "@zopb/contracts/credit-media";
 import {
@@ -35,7 +36,6 @@ import {
   Text,
   TriangleAlert,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, Match, Show, Switch, untrack } from "solid-js";
 import { RollingPrice } from "../../rolling-price";
 import { useText } from "../../text";

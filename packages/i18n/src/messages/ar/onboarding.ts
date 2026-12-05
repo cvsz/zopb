@@ -3,8 +3,7 @@ import type { messages as source } from "../en/onboarding";
 
 export const messages = {
   "onboarding.readFailed.title": "تعذّر على Zopb قراءة إعدادك.",
-  "onboarding.readFailed.description":
-    "لم تتغير بياناتك المحلية. أعد المحاولة. إذا استمرت المشكلة، فأعد إعداد Zopb.",
+  "onboarding.readFailed.description": "لم تتغير بياناتك المحلية. أعد المحاولة. إذا استمرت المشكلة، فأعد إعداد Zopb.",
   "onboarding.readFailed.setUpAgain": "إعادة الإعداد",
   "onboarding.setup.saveFailed": "تعذّر على Zopb حفظ إعدادك المحلي.",
   "onboarding.setup.verifyFailed": "تعذّر على Zopb التحقق من هذه الدعوة.",

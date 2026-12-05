@@ -28,8 +28,8 @@ import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import type { NotificationRelayRequest } from "../src/main/push-notifications";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/desktop-notifications-e2e");

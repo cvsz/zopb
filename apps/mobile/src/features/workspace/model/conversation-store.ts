@@ -1,11 +1,10 @@
+import { replaceEqualDeep } from "@tanstack/react-query";
 import {
   type AgentEvent,
   type ConversationMessage,
   type ConversationPage,
   openExchangesOutside,
 } from "@zopb/contracts/ipc";
-
-import { replaceEqualDeep } from "@tanstack/react-query";
 
 type Delta = Extract<AgentEvent, { type: "conversation-delta" }>;
 export interface MobileConversation extends ConversationPage {

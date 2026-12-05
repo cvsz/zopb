@@ -1034,9 +1034,7 @@ interface WorkspaceLinkLookup {
 }
 
 function rootedLink(link: string): boolean {
-  return (
-    /^(?:[/\\]|~(?:[/\\]|$)|[A-Za-z]:|Zopb[/\\](?:Agents|Bots)[/\\])/u.test(link) || SHARED_FOLDER_PATH.test(link)
-  );
+  return /^(?:[/\\]|~(?:[/\\]|$)|[A-Za-z]:|Zopb[/\\](?:Agents|Bots)[/\\])/u.test(link) || SHARED_FOLDER_PATH.test(link);
 }
 
 function pageLinkPath(documentPath: string, link: string): string | null {

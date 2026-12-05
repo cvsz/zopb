@@ -1,7 +1,4 @@
-import {
-  BROWSER_VIEW_MAX_CLIPBOARD_TEXT,
-  type BrowserViewInput,
-} from "@zopb/contracts/team-protocol/browser-view-v1";
+import { BROWSER_VIEW_MAX_CLIPBOARD_TEXT, type BrowserViewInput } from "@zopb/contracts/team-protocol/browser-view-v1";
 import { graphemes } from "../../../shared/lib/graphemes";
 
 const HARDWARE_NAMED_KEYS = [

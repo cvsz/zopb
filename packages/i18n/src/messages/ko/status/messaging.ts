@@ -7,8 +7,7 @@ export const messages = {
   "status.messaging.busy": "대기 중인 요청이 너무 많아요. 나중에 다시 시도해 주세요.",
   "status.messaging.failed": "Zopb이 이 요청을 끝내지 못했어요. 자세한 내용은 Zopb 호스트에서 확인하세요.",
   "status.messaging.noAnswer": "Zopb이 텍스트 답변 없이 작업을 마쳤어요.",
-  "status.messaging.noAgent":
-    "아직 여기서 답변할 수 있는 에이전트가 없어요. Zopb에서 Slack Orchestrator를 추가하세요.",
+  "status.messaging.noAgent": "아직 여기서 답변할 수 있는 에이전트가 없어요. Zopb에서 Slack Orchestrator를 추가하세요.",
   "status.messaging.delegated": "팀원이 작업 중이에요. 답변은 여기에 올라와요.",
   "status.messaging.delegatedBehindOtherWork": "팀원이 지금 하는 작업을 마치면 시작해요. 답변은 여기에 올라와요.",
   "status.messaging.delegatedTo": "팀원 {agent}이(가) 작업 중이에요. 답변은 여기에 올라와요.",

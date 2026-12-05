@@ -97,17 +97,11 @@ import {
 } from "@zopb/contracts/team-protocol/agent-voices-v1";
 import { AGENT_WAITS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-waits-v1";
 import { ATTACHMENT_PREVIEW_CAPABILITY } from "@zopb/contracts/team-protocol/attachment-preview-v1";
-import {
-  ATTACHMENT_RANGES_CAPABILITY,
-  attachmentRangePath,
-} from "@zopb/contracts/team-protocol/attachment-ranges-v1";
+import { ATTACHMENT_RANGES_CAPABILITY, attachmentRangePath } from "@zopb/contracts/team-protocol/attachment-ranges-v1";
 import { BROWSER_EGRESS_CAPABILITY } from "@zopb/contracts/team-protocol/browser-egress-v1";
 import { BROWSER_PROXIES_ROUTES } from "@zopb/contracts/team-protocol/browser-proxies-v1";
 import { decodeBrowserViewSessionResponse } from "@zopb/contracts/team-protocol/browser-view-v1";
-import {
-  CHANNEL_PICTURE_CAPABILITY,
-  CHANNEL_PICTURE_ROUTES,
-} from "@zopb/contracts/team-protocol/channel-picture-v1";
+import { CHANNEL_PICTURE_CAPABILITY, CHANNEL_PICTURE_ROUTES } from "@zopb/contracts/team-protocol/channel-picture-v1";
 import { CHAT_COLORS_CAPABILITY, CHAT_COLORS_ROUTES } from "@zopb/contracts/team-protocol/chat-colors-v1";
 import {
   COMPUTER_ACTIVITY_CAPABILITY,

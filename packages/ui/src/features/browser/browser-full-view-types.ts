@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { BrowserControlSession, BrowserTab, BrowserTabAgent, BrowserTabLabel } from "@zopb/contracts/ipc";
 import type { AppTranslate } from "@zopb/i18n";
-import type { JSX } from "@solidjs/web";
 import type { BrowserViewRuntime } from "./BrowserLiveView";
 import type { BrowserPageMenu } from "./browser-page-cover";
 import type { BrowserHistoryEntry } from "./browser-suggestions";

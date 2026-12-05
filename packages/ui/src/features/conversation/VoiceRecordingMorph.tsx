@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { VOICE_AUDIO_LIMITS } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
 import { Button, Check, LoaderCircle, Mic, X } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createUniqueId, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { prefersReducedMotion } from "../../utils";

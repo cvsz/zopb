@@ -104,24 +104,6 @@ import type { MailboxStore, TeammateRequestSender } from "../mailbox-store";
 import { agentMcpServers, codexDeferredMcpServers, openCodeMcpServers } from "../mcp-provider-shapes";
 import { type MessagingThreads, PLATFORM_NAMES } from "../messaging/messaging-threads";
 import { isMessagingOutboundCall } from "../messaging/messaging-tools";
-import {
-  ACKNOWLEDGE_REQUEST_ACTIONS,
-  acknowledgeRequestToolSchema,
-  askUiToolSchema,
-  CHAT_VISUAL_PREVIEW_DEFAULT_WIDTH,
-  htmlPreviewToolSchema,
-  htmlRenderToolSchema,
-  MARKETPLACE_APP_IDS,
-  removeApiKeyToolSchema,
-  requestApiKeyToolSchema,
-  requestLocationToolSchema,
-  routineReportFailureToolSchema,
-  saveApiKeyToolSchema,
-  sendToChannelToolSchema,
-  serverInstallCommandToolSchema,
-  setBackdropToolSchema,
-  webSearchToolSchema,
-} from "../zopb-tools";
 import { PASSWORD_MANAGER_BRANDS } from "../password-vault";
 import {
   type AppServerRequest,
@@ -142,6 +124,24 @@ import {
   WORKFLOW_TOOL_NAMES,
   type WorkflowTools,
 } from "../workflows/workflow-tools";
+import {
+  ACKNOWLEDGE_REQUEST_ACTIONS,
+  acknowledgeRequestToolSchema,
+  askUiToolSchema,
+  CHAT_VISUAL_PREVIEW_DEFAULT_WIDTH,
+  htmlPreviewToolSchema,
+  htmlRenderToolSchema,
+  MARKETPLACE_APP_IDS,
+  removeApiKeyToolSchema,
+  requestApiKeyToolSchema,
+  requestLocationToolSchema,
+  routineReportFailureToolSchema,
+  saveApiKeyToolSchema,
+  sendToChannelToolSchema,
+  serverInstallCommandToolSchema,
+  setBackdropToolSchema,
+  webSearchToolSchema,
+} from "../zopb-tools";
 import {
   type AgentFolderGrants,
   type AgentFolderToolRequest,
@@ -1239,8 +1239,7 @@ export class ZopbToolRouter {
     const agentId = this.#conversation.agentForThread(params.threadId);
     if (!agentId) throw new Error("The calling Zopb agent is unknown.");
     const parsed = requestLocationToolSchema.safeParse(params.arguments);
-    if (!parsed.success)
-      return zopbToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+    if (!parsed.success) return zopbToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     const threadId = this.#conversation.publicThreadId(agentId, params.threadId);
     if (this.#messaging.store.linkForThread(threadId))
       return zopbToolFailure(
@@ -1285,8 +1284,7 @@ export class ZopbToolRouter {
       );
     if (params.tool === "remove_api_key") {
       const parsed = removeApiKeyToolSchema.safeParse(params.arguments);
-      if (!parsed.success)
-        return zopbToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+      if (!parsed.success) return zopbToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
       const { name } = parsed.data;
       return yield* apiKeys.remove(agentId, name).pipe(
         Effect.map((removed) => {
@@ -1302,8 +1300,7 @@ export class ZopbToolRouter {
     }
     if (params.tool === "save_api_key") return yield* this.#saveApiKey(apiKeys, agentId, params);
     const parsed = requestApiKeyToolSchema.safeParse(params.arguments);
-    if (!parsed.success)
-      return zopbToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+    if (!parsed.success) return zopbToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     if (this.#messaging.store.linkForThread(this.#conversation.publicThreadId(agentId, params.threadId))) {
       const keys = yield* apiKeys.list(agentId).pipe(Effect.catch(() => Effect.succeed<SavedApiKey[]>([])));
       const vaultKey = keys.find((key) => key.name === parsed.data.name && key.source === "vault");
@@ -1332,8 +1329,7 @@ export class ZopbToolRouter {
     const raw = secretKeyArgument.safeParse(params.arguments);
     if (raw.success) registerSecretValue(raw.data.key);
     const parsed = saveApiKeyToolSchema.safeParse(params.arguments);
-    if (!parsed.success)
-      return zopbToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
+    if (!parsed.success) return zopbToolFailure(`${z.prettifyError(parsed.error)}\nCorrect the arguments and retry.`);
     const { name, key, notes } = parsed.data;
     const threadId = this.#conversation.publicThreadId(agentId, params.threadId);
     if (this.#messaging.store.linkForThread(threadId))
@@ -2463,9 +2459,7 @@ export class ZopbToolRouter {
         this.#messaging.store.linkForThread(executionThreadId) ||
         this.#channels.store.channelForThread(executionThreadId)
       )
-        return zopbToolFailure(
-          "The CRM does not work in an external chat or a channel. Use it in your own Zopb chat.",
-        );
+        return zopbToolFailure("The CRM does not work in an external chat or a channel. Use it in your own Zopb chat.");
       const crmResult = yield* handleCrmTool(
         params.tool,
         params.arguments,

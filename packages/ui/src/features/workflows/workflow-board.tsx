@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   type AgentStepActivity,
   type RoutineSchedule,
@@ -16,7 +17,6 @@ import {
 import { ATTACHMENT_PREVIEW_EDGE } from "@zopb/contracts/team-protocol/attachment-preview-v1";
 import type { AppTextKey, AppTranslate } from "@zopb/i18n";
 import { Button, Kbd, LabelTooltip, Repeat, X } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import {
   createContext,
   createMemo,

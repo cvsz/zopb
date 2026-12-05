@@ -3,8 +3,8 @@ export function IntroducingZopb() {
     <>
       <p>
         Many of us already use an AI tool every day. It might be ChatGPT or Claude on our computers, or an AI search
-        feature in a browser. These models are useful, but they usually work as one assistant at a time. Zopb is
-        built around a different idea: several agents can work together in one shared space, each with its own role.
+        feature in a browser. These models are useful, but they usually work as one assistant at a time. Zopb is built
+        around a different idea: several agents can work together in one shared space, each with its own role.
       </p>
 
       <h2>What Is Zopb?</h2>
@@ -22,8 +22,8 @@ export function IntroducingZopb() {
         forward instead of starting from a blank chat every time.
       </p>
       <p>
-        Zopb does not replace the models behind the agents. It gives them one place to work together — and alongside
-        the people on your team.
+        Zopb does not replace the models behind the agents. It gives them one place to work together — and alongside the
+        people on your team.
       </p>
 
       <h2>From Single-Player to Multiplayer</h2>
@@ -41,9 +41,9 @@ export function IntroducingZopb() {
 
       <h2>How It Works</h2>
       <p>
-        Using Zopb starts with three steps: create an agent, give it a job, and let it keep working in its own
-        workspace and context. You give it a role and instructions, then return to the same conversation instead of
-        rebuilding the setup every time.
+        Using Zopb starts with three steps: create an agent, give it a job, and let it keep working in its own workspace
+        and context. You give it a role and instructions, then return to the same conversation instead of rebuilding the
+        setup every time.
       </p>
       <p>
         Once one agent is in place, you can add others and invite coworkers to the same space. They can follow the work,
@@ -69,19 +69,19 @@ export function IntroducingZopb() {
 
       <h2>Why Run Zopb Locally?</h2>
       <p>
-        One advantage of running Zopb locally is that it stays close to your files, tools, and everyday workspace.
-        You can host it on a Mac mini, leave it running, and access the same space from other devices.
+        One advantage of running Zopb locally is that it stays close to your files, tools, and everyday workspace. You
+        can host it on a Mac mini, leave it running, and access the same space from other devices.
       </p>
       <p>
-        That keeps your agents and projects in one place while still letting you check in from elsewhere. Zopb's
-        source code is public as well, so anyone can inspect the project and contribute to it.
+        That keeps your agents and projects in one place while still letting you check in from elsewhere. Zopb's source
+        code is public as well, so anyone can inspect the project and contribute to it.
       </p>
 
       <h2>Working With Multiple Agents</h2>
       <p>
-        Zopb brings the models you already use into one workspace. You can give different agents different roles,
-        keep their context with the project, and let them pass work to one another instead of starting a new chat for
-        every task.
+        Zopb brings the models you already use into one workspace. You can give different agents different roles, keep
+        their context with the project, and let them pass work to one another instead of starting a new chat for every
+        task.
       </p>
       <p>
         That is useful when a task needs more than one answer. Research, coding, writing, and review can be split

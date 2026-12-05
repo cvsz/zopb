@@ -146,8 +146,7 @@ export const messages = {
   "server.install.agentPrompt":
     'ثبّت Zopb على خادم Linux هذا وسجّل دخوله إلى حسابي في Zopb.\nشغّل هذا الأمر بصلاحيات root. لا يطرح أسئلة ويستغرق بضع دقائق:\n\n{command}\n\nينتهي بالسطر "Zopb is connected to your account." ورمز الخروج 0.\nيعمل الأمر مرة واحدة، لمدة 15 دقيقة. لا تحفظه في أي مكان.',
   "server.install.setUpWithAgent": "الإعداد باستخدام وكيل",
-  "server.install.sshAgentPrompt":
-    "اتصل عبر SSH بخادم Linux الخاص بي وثبّت Zopb عليه كخادم.\n\nعنوان SSH (user@host):",
+  "server.install.sshAgentPrompt": "اتصل عبر SSH بخادم Linux الخاص بي وثبّت Zopb عليه كخادم.\n\nعنوان SSH (user@host):",
   "server.add.limit.title": "لدى هذا الحساب الحد الأقصى من الخوادم",
   "server.add.limit.description": {
     zero: "لا يمكن أن يكون للحساب خوادم مدفوعة.",
@@ -277,8 +276,7 @@ export const messages = {
   "server.plan.status": "انتهت الخطة، يُحذف في {date}",
   "server.plan.deletedOn": "يُحذف في {date}",
   "server.plan.dialogTitle": "لا تدع وكلاءك يرحلون",
-  "server.plan.dialogDescription":
-    "توقّف {name} لأن خطته انتهت. في {date}، يحذف Zopb وكلاءه مع كل محادثاتهم وملفاتهم.",
+  "server.plan.dialogDescription": "توقّف {name} لأن خطته انتهت. في {date}، يحذف Zopb وكلاءه مع كل محادثاتهم وملفاتهم.",
   "server.plan.dialogDaysLeft": {
     zero: "لم يتبقَّ أي يوم",
     one: "بقي يوم واحد",
@@ -856,14 +854,12 @@ export const messages = {
   "server.update.managedTitle": "يتحكم Host Manager في التحديثات",
   "server.update.managedDescription": "يحدّث Zopb Host Manager الخادم {name}. تواصل مع مسؤول المضيف.",
   "server.update.unsupportedTitle": "لا يستطيع {name} تحديث نفسه",
-  "server.update.unsupportedDescription":
-    "لا يحتوي هذا الإصدار من Zopb على أداة تحديث. ثبّت إصدارًا جديدًا على {name}.",
+  "server.update.unsupportedDescription": "لا يحتوي هذا الإصدار من Zopb على أداة تحديث. ثبّت إصدارًا جديدًا على {name}.",
   "server.update.restarting": "جارٍ إعادة التشغيل…",
   "server.update.loadFailed": "لم تُحمَّل حالة تحديث {name}.",
   "server.update.hostAction": "تحديث المضيف",
   "server.update.dialog.offerTitle": "تحديث {name} إلى Zopb {version}",
-  "server.update.dialog.offerDescription":
-    "يستخدم {name} الإصدار Zopb {current}. ينزّل التحديث أولًا، ثم يُعاد تشغيله.",
+  "server.update.dialog.offerDescription": "يستخدم {name} الإصدار Zopb {current}. ينزّل التحديث أولًا، ثم يُعاد تشغيله.",
   "server.update.dialog.offerReadyDescription":
     "يستخدم {name} الإصدار Zopb {current}. تم تنزيل التحديث. يُعاد تشغيل {name} لتثبيته.",
   "server.update.dialog.progressTitle": "جارٍ تحديث {name}",

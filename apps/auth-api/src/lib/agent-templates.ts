@@ -1,6 +1,6 @@
+import { createServerFn } from "@tanstack/solid-start";
 import { isAgentTemplateId } from "@zopb/contracts/agent-template-links";
 import type { AgentTemplateDetail } from "@zopb/contracts/ipc";
-import { createServerFn } from "@tanstack/solid-start";
 import { runApiEffect } from "../server/effect-runtime";
 
 export const readAgentTemplate = createServerFn({ method: "GET" })

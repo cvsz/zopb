@@ -1,12 +1,3 @@
-import type { BillingCurrency } from "@zopb/contracts/billing";
-import {
-  CREDIT_CLIP_SECONDS,
-  type CreditEstimate,
-  type CreditStop,
-  creditRegularPrice,
-  creditStopPrice,
-  creditTenths,
-} from "@zopb/contracts/credits";
 import {
   BlurMask,
   Canvas,
@@ -20,6 +11,15 @@ import {
   Text as SkiaText,
   vec,
 } from "@shopify/react-native-skia";
+import type { BillingCurrency } from "@zopb/contracts/billing";
+import {
+  CREDIT_CLIP_SECONDS,
+  type CreditEstimate,
+  type CreditStop,
+  creditRegularPrice,
+  creditStopPrice,
+  creditTenths,
+} from "@zopb/contracts/credits";
 import { Typography } from "heroui-native";
 import Film from "lucide-react-native/icons/film";
 import ImageIcon from "lucide-react-native/icons/image";

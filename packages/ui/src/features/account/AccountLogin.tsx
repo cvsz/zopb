@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { AppLogo } from "@zopb/brand";
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type { AppVariant, CentralAuthIssue, CentralAuthState } from "@zopb/contracts/ipc";
@@ -7,7 +8,6 @@ import type { TranslatedLocale } from "@zopb/i18n";
 import { appLanguageOption } from "@zopb/i18n/languages";
 import { ArrowLeft, Button, Confetti, ErrorReference, Globe2, Input, Lock, RefreshCw } from "@zopb/ui";
 import { errorReference, type UserErrorDetails } from "@zopb/user-errors";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { InviteCorner } from "./InviteCorner";

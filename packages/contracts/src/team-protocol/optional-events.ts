@@ -36,7 +36,6 @@ import { type MessagePinsEvent, messagePinsEvent } from "./message-pins-v1";
 import { type ModelSwitchErrorEvent, modelSwitchErrorEvent } from "./model-switch-error-v1";
 import { type NearWalletEvent, nearWalletEvent } from "./near-wallet-v1";
 import { type NotificationRulesEvent, notificationRulesEvent } from "./notification-rules-v1";
-import { type ZopbCreditsEvent, zopbCreditsEvent } from "./zopb-credits-events-v1";
 import { withAgentTaskEventPromptMultiSelect } from "./prompt-multi-select-v1";
 import { type ProviderAccountsEvent, providerAccountsEvent } from "./provider-accounts-events-v1";
 import { type QuietTurnCompletedEvent, quietTurnEvent } from "./quiet-turn-v1";
@@ -56,6 +55,7 @@ import { type VaultEvent, vaultEvent } from "./vault-v1";
 import { type WorkflowFoldersEvent, workflowFoldersEvent } from "./workflow-folders-v1";
 import { type WorkflowSpotEvent, workflowSpotEvent } from "./workflow-presence-v1";
 import { type WorkflowsEvent, workflowsEvent } from "./workflows-v1";
+import { type ZopbCreditsEvent, zopbCreditsEvent } from "./zopb-credits-events-v1";
 
 export type OptionalTeamEvent =
   | AgentAccessEvent

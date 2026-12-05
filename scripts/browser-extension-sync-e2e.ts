@@ -6,10 +6,7 @@ import { resolve } from "node:path";
 import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
 import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
 import { AGENTS_SYNC_COLLECTION, CHANNELS_SYNC_COLLECTION } from "@zopb/contracts/team-protocol/sync-collections";
-import {
-  CHANNEL_MESSAGES_SYNC_LOG,
-  CHANNEL_PAGE_META_SYNC_COLLECTION,
-} from "@zopb/contracts/team-protocol/sync-logs";
+import { CHANNEL_MESSAGES_SYNC_LOG, CHANNEL_PAGE_META_SYNC_COLLECTION } from "@zopb/contracts/team-protocol/sync-logs";
 import { translateFor } from "@zopb/i18n";
 import { createZopbLogger } from "@zopb/logging";
 import { type RemoteRequestRecord, routeTemplate } from "@zopb/team-client/sync-profile";

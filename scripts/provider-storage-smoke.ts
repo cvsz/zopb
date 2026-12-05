@@ -9,7 +9,6 @@ import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { type GrokCliInfo, resolveClaudeCli, resolveCodexCli, resolveGrokCli } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { GrokAgentClient } from "../src/backend/grok-client";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import {
   decodeAccountReadResult,
   decodeModelListResponse,
@@ -19,6 +18,7 @@ import {
   getRecord,
   getString,
 } from "../src/backend/protocol";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
 const EXPECTED = "ZOPB_SQLITE_SMOKE_OK";
 const root = await mkdtemp(join(tmpdir(), "zopb-provider-storage-smoke-"));

@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { AppTextKey } from "@zopb/i18n";
 import { AudioLines, Play, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, onCleanup } from "solid-js";
 import { useText } from "../../text";
 import type { TaskSoundChoice } from "./app-settings";

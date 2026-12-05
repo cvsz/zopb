@@ -378,12 +378,7 @@ export function Gauge(props: GaugeProps) {
                 <g class={["zopb-chart-gauge-part", { "is-faded": hover.active() === REMAINING_PART }]}>
                   <For each={fills()} keyed={false}>
                     {(fill) => (
-                      <path
-                        class="zopb-chart-gauge-fill"
-                        d={fill().d}
-                        fill={fill().color}
-                        opacity={fill().opacity}
-                      />
+                      <path class="zopb-chart-gauge-fill" d={fill().d} fill={fill().color} opacity={fill().opacity} />
                     )}
                   </For>
                 </g>

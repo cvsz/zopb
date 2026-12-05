@@ -1,9 +1,4 @@
-import {
-  LICENSE_INCLUDED_USERS,
-  LICENSE_MAX_USERS,
-  type LicenseOrder,
-  licenseOrderFor,
-} from "@zopb/contracts/license";
+import { LICENSE_INCLUDED_USERS, LICENSE_MAX_USERS, type LicenseOrder, licenseOrderFor } from "@zopb/contracts/license";
 import type { AppTextKey } from "@zopb/i18n";
 import {
   Alert,

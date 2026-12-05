@@ -1,8 +1,4 @@
-import {
-  SIDEBAR_UNASSIGNED_SECTION_ID,
-  type SidebarLayoutAction,
-  type TeamPresenceMember,
-} from "@zopb/contracts/ipc";
+import { SIDEBAR_UNASSIGNED_SECTION_ID, type SidebarLayoutAction, type TeamPresenceMember } from "@zopb/contracts/ipc";
 import { currentText } from "../../../text";
 import { teamMemberName } from "../../team/TeamPersonAvatar";
 import type {

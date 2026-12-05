@@ -1,8 +1,5 @@
 import { parseBrowseChannelFoldersInput, parseChannelFolderInput } from "@zopb/contracts/ipc";
-import {
-  CHANNEL_FOLDERS_CAPABILITY,
-  CHANNEL_FOLDERS_ROUTES,
-} from "@zopb/contracts/team-protocol/channel-folders-v1";
+import { CHANNEL_FOLDERS_CAPABILITY, CHANNEL_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/channel-folders-v1";
 import type { TeamCurrentCapability } from "@zopb/contracts/team-protocol/current";
 import type { AppTranslate } from "@zopb/i18n";
 import { sourceText } from "@zopb/i18n/source";

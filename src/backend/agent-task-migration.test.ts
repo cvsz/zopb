@@ -141,9 +141,7 @@ describe("agent task migration", () => {
     insertTask(db);
     db.prepare("DELETE FROM projection_threads WHERE thread_id='zopb-thread-task'").run();
     expect(db.prepare("SELECT task_id FROM projection_agent_tasks").all()).toEqual([]);
-    expect(db.prepare("SELECT thread_id FROM projection_threads").all()).toEqual([
-      { thread_id: "zopb-thread-chief" },
-    ]);
+    expect(db.prepare("SELECT thread_id FROM projection_threads").all()).toEqual([{ thread_id: "zopb-thread-chief" }]);
     expect(db.prepare("PRAGMA foreign_key_check").all()).toEqual([]);
   });
 });

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { LIBRARY_FOLDER_LIMITS, type LibraryFolder } from "@zopb/contracts/ipc";
 import {
   Archive,
@@ -27,7 +28,6 @@ import {
 } from "@zopb/ui";
 import type { AgentProfile } from "@zopb/ui/data";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show, untrack } from "solid-js";
 import { AgentAvatar } from "../agents/AgentAvatar";
 import { AgentPicker } from "../agents/AgentPicker";

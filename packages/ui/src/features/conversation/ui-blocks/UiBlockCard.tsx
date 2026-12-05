@@ -1,17 +1,6 @@
-import type { UiBlockStatus } from "@zopb/contracts/ui-blocks";
-import {
-  Badge,
-  Bubble,
-  BubbleContent,
-  Button,
-  Check,
-  CircleCheck,
-  Clock3,
-  LoaderCircle,
-  Spinner,
-  X,
-} from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import type { UiBlockStatus } from "@zopb/contracts/ui-blocks";
+import { Badge, Bubble, BubbleContent, Button, Check, CircleCheck, Clock3, LoaderCircle, Spinner, X } from "@zopb/ui";
 import { children, createUniqueId, Match, Show, Switch, untrack } from "solid-js";
 import { useText } from "../../../text";
 import { cx } from "../../../utils";

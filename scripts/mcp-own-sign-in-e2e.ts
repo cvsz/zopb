@@ -10,8 +10,8 @@ import { McpGateway } from "../src/backend/agent/mcp-gateway";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { mcpOAuthAccountKey } from "../src/backend/mcp-oauth-provider";
 import { McpServerStore } from "../src/backend/mcp-server-store";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
 const OUTPUT = resolve(import.meta.dirname, "../.zopb-build/mcp-own-sign-in-e2e");
 const SHARED = "https://mcp.example.com/mcp";

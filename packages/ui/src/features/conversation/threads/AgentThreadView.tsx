@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { limitedQuoteText } from "@zopb/contracts/chat-tag-references";
 import type {
   AgentApproval,
@@ -43,10 +44,7 @@ import { branchPointIds } from "@zopb/ui/features/conversation/branch-points";
 import { type ChangeMarkerActions, ChatActionMarker } from "@zopb/ui/features/conversation/ChatActionMarker";
 import { type ChatMessageAuthor, ChatMessageRow } from "@zopb/ui/features/conversation/ChatMessageRow";
 import { ComposerAddMenu } from "@zopb/ui/features/conversation/ComposerAddMenu";
-import {
-  ComposerAttachmentRow,
-  type ComposerPendingImage,
-} from "@zopb/ui/features/conversation/ComposerAttachmentRow";
+import { ComposerAttachmentRow, type ComposerPendingImage } from "@zopb/ui/features/conversation/ComposerAttachmentRow";
 import {
   ComposerEditor,
   type ComposerPasteResult,
@@ -63,10 +61,7 @@ import { dayMarkerLabel } from "@zopb/ui/features/conversation/chat-day-markers"
 import { CHAT_TIME_GAP_MS, continuesSenderRun } from "@zopb/ui/features/conversation/chat-grouping";
 import type { ImageCopies } from "@zopb/ui/features/conversation/ImageLightbox";
 import type { MediaApprovalControls } from "@zopb/ui/features/conversation/MediaApprovalCard";
-import {
-  preferredMessageScrollBehavior,
-  ScrollToLatestButton,
-} from "@zopb/ui/features/conversation/MessageNavigation";
+import { preferredMessageScrollBehavior, ScrollToLatestButton } from "@zopb/ui/features/conversation/MessageNavigation";
 import {
   DeleteMessageDialog,
   MessageActions,
@@ -78,16 +73,12 @@ import { emptyEndedAnswerLabel } from "@zopb/ui/features/conversation/new-messag
 import { type ChatBubbleStyle, ownMessageAuthor } from "@zopb/ui/features/conversation/own-bubble";
 import { QueuePanel } from "@zopb/ui/features/conversation/QueuePanel";
 import { countOpenRequests, RequestsInbox } from "@zopb/ui/features/conversation/requests/RequestsInbox";
-import {
-  MessageSelectionActions,
-  type QuoteShortcutModifier,
-} from "@zopb/ui/features/conversation/SelectionActions";
+import { MessageSelectionActions, type QuoteShortcutModifier } from "@zopb/ui/features/conversation/SelectionActions";
 import { SubagentGroup } from "@zopb/ui/features/conversation/Subagents";
 import type { SendShortcut } from "@zopb/ui/features/conversation/send-shortcut";
 import { ComposerVoiceControls, type VoicePhase } from "@zopb/ui/features/conversation/VoiceRecordingMorph";
 import { type TextValue, useText } from "@zopb/ui/text";
 import { userErrorKeepsDetails } from "@zopb/user-errors";
-import type { JSX } from "@solidjs/web";
 import {
   children,
   createEffect,

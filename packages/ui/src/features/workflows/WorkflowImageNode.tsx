@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { type WorkflowMediaInput, workflowCatalogSource } from "@zopb/contracts/ipc";
 import type { AppTranslate } from "@zopb/i18n";
 import { Button, Download, Film, Image, Maximize2, Mic, RotateCcw, Square, Textarea, TriangleAlert } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { ImageLightbox, type ImageLightboxOpening } from "../conversation/ImageLightbox";

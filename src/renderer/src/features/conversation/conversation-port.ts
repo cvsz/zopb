@@ -1,4 +1,4 @@
-import type { DeleteSharedTableInput, ZopbDesktopApi, SharedTable } from "@zopb/contracts/ipc";
+import type { DeleteSharedTableInput, SharedTable, ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface ConversationPort {
   dynamicIsland: Pick<ZopbDesktopApi["dynamicIsland"], "openBrowserTakeover">;

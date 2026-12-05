@@ -122,8 +122,7 @@ export const messages = {
   "mobile.auth.extensionSignIn.blockedBody":
     "O número não correspondeu, então ninguém entrou. Se você não pediu isso, pode ignorar.",
   "mobile.auth.extensionSignIn.failedTitle": "Não foi possível responder",
-  "mobile.auth.extensionSignIn.failedBody":
-    "O Zopb não alcançou o serviço de contas. A extensão ainda está esperando.",
+  "mobile.auth.extensionSignIn.failedBody": "O Zopb não alcançou o serviço de contas. A extensão ainda está esperando.",
   "mobile.auth.extensionSignIn.expiredTitle": "Pedido expirado",
   "mobile.auth.extensionSignIn.expiredBody": "A extensão parou de esperar. Comece de novo na extensão.",
 } as const satisfies PartialTranslation<typeof source>;

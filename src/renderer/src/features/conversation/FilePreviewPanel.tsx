@@ -1,5 +1,5 @@
-import SharedFilePreviewPanel from "@zopb/ui/features/conversation/FilePreviewPanel";
 import type { ComponentProps } from "@solidjs/web";
+import SharedFilePreviewPanel from "@zopb/ui/features/conversation/FilePreviewPanel";
 import { readSidePanelWidth, resetSidePanelWidth, saveSidePanelWidth } from "../../components/side-panel-width";
 
 const WRAP_LINES_STORAGE_KEY = "zopb:file-preview-wrap-lines";

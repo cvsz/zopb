@@ -262,8 +262,7 @@ export const messages = {
   "files.cleanup.canBeCleared": "يمكن مسح {size}",
   "files.cleanup.description.caches": "نسخ من ملفات الخادم. ينزّلها Zopb مرة أخرى عند فتحها.",
   "files.cleanup.description.logs": "سجلات التشخيص. تبدأ سجلات جديدة فورًا.",
-  "files.cleanup.description.runtimes":
-    "إصدارات CLI قديمة للمزوّدين لا يستخدمها أي وكيل. يحتفظ Zopb بالإصدار المستخدم.",
+  "files.cleanup.description.runtimes": "إصدارات CLI قديمة للمزوّدين لا يستخدمها أي وكيل. يحتفظ Zopb بالإصدار المستخدم.",
   "files.cleanup.description.runtimeDownloads":
     "تنزيلات CLI لـ {providers}، وأي إصدارات CLI قديمة. لا يستخدمها أي وكيل: هؤلاء المزوّدون متوقفون أو يستخدمون CLI الذي ثبّته. ينزّل Zopb CLI مرة أخرى عندما يحتاجه مزوّد.",
   "files.cleanup.clear": "مسح",

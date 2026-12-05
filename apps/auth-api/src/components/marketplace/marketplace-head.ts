@@ -1,11 +1,11 @@
 import { isNotFound } from "@tanstack/solid-router";
 import {
+  type PageSocialImage,
+  pageSocialImageMeta,
   ZOPB_SOCIAL_IMAGE_ALT,
   ZOPB_SOCIAL_IMAGE_META,
   ZOPB_SOCIAL_IMAGE_URL,
   ZOPB_X_HANDLE,
-  type PageSocialImage,
-  pageSocialImageMeta,
 } from "../../lib/site-metadata";
 import { isMarketplaceMissingData } from "./MarketplaceMissingPage";
 import type { MarketplaceHeadText, MarketplaceListingHeadText } from "./marketplace-page-text";

@@ -693,7 +693,6 @@ export const messages = {
   "workflow.canvas.none.handoff": "각 단계가 결과를 다음 단계로 넘깁니다.",
   "workflow.canvas.none.open": "{name} 열기",
   "workflow.page.failed": "Zopb이 이 작업을 할 수 없었어요. 다시 시도해 주세요.",
-  "workflow.page.needsNewerApp":
-    "이 워크플로에는 최신 버전 Zopb의 단계가 있어요. 변경하려면 Zopb을 업데이트하세요.",
+  "workflow.page.needsNewerApp": "이 워크플로에는 최신 버전 Zopb의 단계가 있어요. 변경하려면 Zopb을 업데이트하세요.",
   "workflow.page.manageOnly": "이 워크플로를 변경하려면 각 에이전트에 대해 ‘관리 가능’ 권한이 있어야 해요.",
 } as const satisfies PartialTranslation<typeof source>;

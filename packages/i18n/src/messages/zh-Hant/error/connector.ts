@@ -61,8 +61,7 @@ export const messages = {
   "error.connector.onePasswordRequestLimit":
     "1Password 收到的服務帳號請求過多。請在 1 小時後重試。如果仍然失敗，說明你的 1Password 帳號已達到每日上限：請在 24 小時後重試。你帳號中的所有服務帳號都計入此上限。",
   "error.connector.onePasswordNoVault": "該服務帳號無法讀取任何保險庫。請授予其保險庫存取權限後重試。",
-  "error.connector.onePasswordReadFailed":
-    "Zopb 無法讀取你在 1Password 中的登入資訊。請斷開 1Password，然後重新連線。",
+  "error.connector.onePasswordReadFailed": "Zopb 無法讀取你在 1Password 中的登入資訊。請斷開 1Password，然後重新連線。",
   "error.connector.onePasswordFileUnreadable": "1Password 連線檔案無法讀取。",
   "error.connector.onePasswordFileTooLarge": "1Password 連線檔案過大。",
   "error.connector.bitwardenFailed":

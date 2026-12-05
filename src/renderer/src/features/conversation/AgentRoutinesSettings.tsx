@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   type EventFilterDraft,
   eventFilterDraft,
@@ -68,7 +69,6 @@ import {
   routineScheduleToDraft,
 } from "@zopb/ui/features/conversation/routine-schedule-saved";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, onCleanup, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { desktopAnalytics } from "../../analytics";

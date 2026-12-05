@@ -112,8 +112,7 @@ export const messages = defineMessages("settings", {
   "settings.useGpu.description":
     "Turn this off if the Dynamic Island or the agent dock shows black spots. Animations are less smooth without it.",
   "settings.useGpu.restartTitle": "Restart needed",
-  "settings.useGpu.restartDescription":
-    "Zopb uses this choice after a restart. It restarts when the agents are idle.",
+  "settings.useGpu.restartDescription": "Zopb uses this choice after a restart. It restarts when the agents are idle.",
   "settings.useGpu.restart": "Restart Zopb",
   "settings.externalLinks.title": "Open external links in",
   "settings.externalLinks.description":

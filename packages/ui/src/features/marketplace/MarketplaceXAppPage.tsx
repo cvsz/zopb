@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { X_AGENT_LISTING_ID } from "@zopb/contracts/browser-extension-x";
 import type { MarketplaceAgentDetail } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
@@ -24,7 +25,6 @@ import {
   Text,
 } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, Match, onSettled, Show, Switch, untrack } from "solid-js";
 import { AgentAvatar } from "../agents/AgentAvatar";
 import { XTile } from "../settings/brand-marks";

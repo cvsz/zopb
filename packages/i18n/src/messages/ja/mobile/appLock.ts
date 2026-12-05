@@ -18,8 +18,7 @@ export const messages = {
   "mobile.appLock.lockAfter.minutes": { other: "{count} 分後" },
   "mobile.appLock.lockAfter.hours": { other: "{count} 時間後" },
   "mobile.appLock.lockWithPhone": "スマートフォンのロック時",
-  "mobile.appLock.lockAfter.footer":
-    "Zopb を離れた時点から時間を計ります。Zopb は再起動すると必ずロックされます。",
+  "mobile.appLock.lockAfter.footer": "Zopb を離れた時点から時間を計ります。Zopb は再起動すると必ずロックされます。",
   "mobile.appLock.device.turnOnPrompt": "Zopb で {method} をオンにする",
   "mobile.appLock.device.failed": "{method} で確認できませんでした。もう一度お試しください。",
   "mobile.appLock.device.unavailable": "先にスマートフォンでパスコードを設定してください。",

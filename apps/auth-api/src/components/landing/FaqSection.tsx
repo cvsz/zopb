@@ -1,5 +1,5 @@
-import { AppLogo } from "@zopb/brand";
 import { Link } from "@tanstack/solid-router";
+import { AppLogo } from "@zopb/brand";
 import { For, Show } from "solid-js";
 import { COMPARE_COLLECTION } from "../../lib/compare";
 import { LANDING_COMPARISON_LINKS } from "../../lib/landing-content";

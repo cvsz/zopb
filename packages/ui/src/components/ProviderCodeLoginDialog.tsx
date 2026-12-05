@@ -1,16 +1,4 @@
-import {
-  Button,
-  CopyButton,
-  Dialog,
-  ExternalLink,
-  Field,
-  IconButton,
-  Input,
-  QrCode,
-  Spinner,
-  Text,
-  X,
-} from "@zopb/ui";
+import { Button, CopyButton, Dialog, ExternalLink, Field, IconButton, Input, QrCode, Spinner, Text, X } from "@zopb/ui";
 import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import {
   McpSignInPage,

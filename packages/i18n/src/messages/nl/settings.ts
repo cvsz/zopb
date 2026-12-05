@@ -167,8 +167,7 @@ export const messages = {
   "settings.agentDefaults.loadFailed": "De agents konden niet worden gelezen.",
   "settings.commitCoAuthor.sectionTitle": "Git-commits",
   "settings.commitCoAuthor.title": "Zopb vermelden in commits",
-  "settings.commitCoAuthor.description":
-    "Agents voegen Zopb toe als co-auteur van hun commits. Jij blijft de auteur.",
+  "settings.commitCoAuthor.description": "Agents voegen Zopb toe als co-auteur van hun commits. Jij blijft de auteur.",
   "settings.planStart.title": "Het werk starten",
   "settings.planStart.wait": "Als ik op Starten druk",
   "settings.planStart.after": "Na {time}",
@@ -628,8 +627,7 @@ export const messages = {
     "Dit apparaat wordt uitgelogd van je account. Het moet opnieuw inloggen om te verbinden.",
   "settings.updates.title": "Zopb-updates",
   "settings.updates.earlyAccess.title": "Vroege toegang",
-  "settings.updates.earlyAccess.description":
-    "Zopb krijgt elke release tijdens de uitrol, vóór de meeste computers.",
+  "settings.updates.earlyAccess.description": "Zopb krijgt elke release tijdens de uitrol, vóór de meeste computers.",
   "settings.updates.version": "Versie {version}",
   "settings.updates.versionUnknown": "Onbekend",
   "settings.updates.earlyAccess.unstable": "Mogelijk instabiel",

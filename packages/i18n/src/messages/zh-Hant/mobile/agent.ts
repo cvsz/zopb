@@ -414,8 +414,7 @@ export const messages = {
   "mobile.agent.notificationLevel.server": "跟隨伺服器",
   "mobile.agent.notificationLevel.serverValue": "跟隨伺服器（{level}）",
   "mobile.agent.notificationLevel.footer": "「通知我」只對你生效，並應用到你的所有裝置。",
-  "mobile.agent.notificationLevel.unsupported":
-    "此伺服器無法為助手儲存你自己的通知級別。請在執行它的電腦上更新 Zopb。",
+  "mobile.agent.notificationLevel.unsupported": "此伺服器無法為助手儲存你自己的通知級別。請在執行它的電腦上更新 Zopb。",
   "mobile.agent.newChat.title": "新對話",
   "mobile.agent.newChat.starting": "正在開始新對話…",
   "mobile.agent.newChat.footer": "助手會重新開始，需要時仍可查詢這段對話，其配置保持不變。",

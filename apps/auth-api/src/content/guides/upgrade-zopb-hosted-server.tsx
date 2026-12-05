@@ -12,8 +12,8 @@ export function UpgradeZopbHostedServer() {
     <>
       <p>
         If your team needs more room for files or more capacity for its agents, you can upgrade your existing hosted
-        server in Zopb. The plan changes after payment. If the upgrade needs a bigger machine, Zopb moves your
-        agents, chats and files for you.
+        server in Zopb. The plan changes after payment. If the upgrade needs a bigger machine, Zopb moves your agents,
+        chats and files for you.
       </p>
 
       <p>Here’s how to go from Standard to Pro. You can follow the same steps to upgrade from Starter.</p>
@@ -70,8 +70,8 @@ export function UpgradeZopbHostedServer() {
       <h2>4. Choose when to move</h2>
 
       <p>
-        If the upgrade needs a bigger machine, Zopb offers <strong>Move now</strong> and <strong>Later</strong>.
-        Choose <strong>Move now</strong> to request the move without waiting for the server to become idle. Choose{" "}
+        If the upgrade needs a bigger machine, Zopb offers <strong>Move now</strong> and <strong>Later</strong>. Choose{" "}
+        <strong>Move now</strong> to request the move without waiting for the server to become idle. Choose{" "}
         <strong>Later</strong> to keep working and let the move wait for an idle window and a machine to become
         available. The server is temporarily offline while its data is moved.
       </p>
@@ -84,8 +84,8 @@ export function UpgradeZopbHostedServer() {
       />
 
       <p>
-        While the move runs, Zopb shows whether it’s waiting, saving your data or copying it to the new machine. You
-        can close the dialog and check progress later through the server’s <strong>•••</strong> menu in Billing. Select{" "}
+        While the move runs, Zopb shows whether it’s waiting, saving your data or copying it to the new machine. You can
+        close the dialog and check progress later through the server’s <strong>•••</strong> menu in Billing. Select{" "}
         <strong>Show the move</strong> when it’s available.
       </p>
 
@@ -97,8 +97,8 @@ export function UpgradeZopbHostedServer() {
       />
 
       <p>
-        The move is complete when Zopb says that your server runs on the new machine. You can reopen it and pick up
-        with your existing agents, chats and files.
+        The move is complete when Zopb says that your server runs on the new machine. You can reopen it and pick up with
+        your existing agents, chats and files.
       </p>
 
       <ArticleImage

@@ -83,8 +83,8 @@ export function IsZopbOpenSource() {
 
       <p>
         Commercial use is use by a company or another legal entity, or by a person in the course of a business. This
-        includes employees who use Zopb for work, internal business operations, work for clients, and hosting Zopb
-        for other people.
+        includes employees who use Zopb for work, internal business operations, work for clients, and hosting Zopb for
+        other people.
       </p>
 
       <p>
@@ -98,8 +98,8 @@ export function IsZopbOpenSource() {
       <p>
         Zopb runs AI agents that can open files, use a browser and run commands on your computer or server. With the
         source code, you can check what the app does with your data and what it sends to the network. Your workspaces,
-        conversations and files stay on the computer that runs Zopb. The AI provider that you connect gets the
-        prompts it needs to do the work.
+        conversations and files stay on the computer that runs Zopb. The AI provider that you connect gets the prompts
+        it needs to do the work.
       </p>
 
       <h2>Where to find Zopb on GitHub</h2>
@@ -124,8 +124,8 @@ export function IsZopbOpenSource() {
 
       <p>
         Yes. Open an issue or a pull request on GitHub. Before your first pull request is merged, you sign the{" "}
-        <Link to="/cla">Zopb Contributor License Agreement</Link> one time. You keep the copyright in your work, and
-        you give the licensor the right to use it.
+        <Link to="/cla">Zopb Contributor License Agreement</Link> one time. You keep the copyright in your work, and you
+        give the licensor the right to use it.
       </p>
 
       <h2>Frequently asked questions</h2>

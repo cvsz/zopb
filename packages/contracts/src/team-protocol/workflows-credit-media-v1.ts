@@ -56,9 +56,6 @@ export const WORKFLOWS_CREDIT_MEDIA_CODECS: ReadonlyMap<string, OptionalRouteCod
   [WORKFLOWS_CREDIT_MEDIA_ROUTES.catalog, adminRoute(empty, fields({ models: list(model, 1000) }))],
   [
     WORKFLOWS_CREDIT_MEDIA_ROUTES.credits,
-    adminRoute(
-      empty,
-      fields({ zopb: nullable(fields({ available: creditAmount, quota: nullable(creditAmount) })) }),
-    ),
+    adminRoute(empty, fields({ zopb: nullable(fields({ available: creditAmount, quota: nullable(creditAmount) })) })),
   ],
 ]);

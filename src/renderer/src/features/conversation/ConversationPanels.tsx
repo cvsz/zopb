@@ -84,8 +84,8 @@ import { setVoiceTalkMode, useVoiceTalkMode } from "./voice-talk-mode";
 
 const loadAgentSettingsPanel = () => import("./AgentSettingsPanel");
 
-import { type HostFolderPick, HostFolderPicker } from "@zopb/ui/features/conversation/HostFolderPicker";
 import { type JSX, Portal } from "@solidjs/web";
+import { type HostFolderPick, HostFolderPicker } from "@zopb/ui/features/conversation/HostFolderPicker";
 import {
   createEffect,
   createMemo,

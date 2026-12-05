@@ -650,8 +650,7 @@ export const messages = {
   "marketplace.skills.origin.github": "Da GitHub · {repository}",
   "marketplace.skills.github.search": "Cerca o incolla un link di GitHub",
   "marketplace.skills.github.reading": "Ricerca delle skill nel repository",
-  "marketplace.skills.github.trust":
-    "Zopb non ha verificato le skill di GitHub. Leggi una skill prima di aggiungerla.",
+  "marketplace.skills.github.trust": "Zopb non ha verificato le skill di GitHub. Leggi una skill prima di aggiungerla.",
   "marketplace.skills.github.source": "GitHub · {repository} al commit {commit}",
   "marketplace.skills.github.open": "GitHub",
   "marketplace.skills.github.openName": "Apri {repository} su GitHub",

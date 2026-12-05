@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { WorkflowFolder } from "@zopb/contracts/ipc";
 import {
   buttonVariants,
@@ -22,7 +23,6 @@ import {
   Trash2,
   Upload,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import { useText } from "../../text";
 import { hudBarRect } from "./WorkflowCanvasHud";

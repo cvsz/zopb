@@ -579,8 +579,7 @@ export const messages = {
     "Die Anfrage steht in deinem Nachrichtenfeld. Vervollständige sie und sende sie dann.",
   "chat.feedbackSent.keep": "Behalten",
   "chat.feedbackSent.removing": "Wird entfernt…",
-  "chat.feedbackSent.removeFailed":
-    "Zopb konnte ihn nicht entfernen. Prüfe deine Verbindung und versuche es erneut.",
+  "chat.feedbackSent.removeFailed": "Zopb konnte ihn nicht entfernen. Prüfe deine Verbindung und versuche es erneut.",
   "chat.feedbackSent.removeSignedOut": "Melde dich bei Zopb an, um ihn zu entfernen.",
   "chat.feedbackSent.removeNotYours":
     "Zopb kann diesen Bericht nicht entfernen. Er wurde gesendet, bevor Berichte entfernt werden konnten, oder mit einem anderen Konto.",

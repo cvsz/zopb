@@ -2,8 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/error/email";
 
 export const messages = {
-  "error.email.serverTooOld":
-    "이 서버는 이메일을 지원하지 않아요. 서버를 실행하는 컴퓨터에서 Zopb을 업데이트하세요.",
+  "error.email.serverTooOld": "이 서버는 이메일을 지원하지 않아요. 서버를 실행하는 컴퓨터에서 Zopb을 업데이트하세요.",
   "error.email.tooLargeToSend": "이 이메일은 너무 커서 이 클라이언트로 보낼 수 없어요.",
   "error.email.auth": "메일 서버가 이 사용자 이름과 비밀번호를 받아들이지 않아요.",
   "error.email.appPassword":

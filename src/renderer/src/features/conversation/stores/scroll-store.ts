@@ -1,3 +1,4 @@
+import type { VirtualItem } from "@tanstack/virtual-core";
 import { isProgressBubbleItemId } from "@zopb/contracts/conversation-narration";
 import { createScrollFades } from "@zopb/ui/components/createScrollFades";
 import type { AgentMessage } from "@zopb/ui/data";
@@ -15,12 +16,8 @@ import {
   silentAgentAnswer,
   tallyNewMessages,
 } from "@zopb/ui/features/conversation/new-message-tally";
-import {
-  scrollToUnreadBoundary,
-  unreadMessagesDividerIsVisible,
-} from "@zopb/ui/features/conversation/UnreadMessages";
+import { scrollToUnreadBoundary, unreadMessagesDividerIsVisible } from "@zopb/ui/features/conversation/UnreadMessages";
 import { currentText } from "@zopb/ui/text";
-import type { VirtualItem } from "@tanstack/virtual-core";
 import { createEffect, createMemo, createSignal, onCleanup, untrack } from "solid-js";
 import { groupAgentMessageMarkers, markOpenAgentMessages, teammateTurnAnswers } from "../agent-message-timeline";
 import type { ConversationProps, ConversationTarget } from "../conversation-types";

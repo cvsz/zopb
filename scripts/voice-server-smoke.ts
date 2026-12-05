@@ -3,9 +3,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
   AUTOMATIC_VOICE_LANGUAGE,
-  type ZopbDesktopApi,
   type VoiceLanguage,
   type VoiceServerSettings,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
 import { translateFor } from "@zopb/i18n";
@@ -458,8 +458,7 @@ try {
 } finally {
   const open = page.getByRole("dialog").getByRole("button", { name: t("common.close"), exact: true });
   if (await open.isVisible().catch(() => false)) await open.click().catch(() => undefined);
-  if (saved !== null)
-    await page.evaluate(() => window.zopb.voice.setServer({ server: null })).catch(() => undefined);
+  if (saved !== null) await page.evaluate(() => window.zopb.voice.setServer({ server: null })).catch(() => undefined);
   await session.close();
   await fake.stop(true);
 }

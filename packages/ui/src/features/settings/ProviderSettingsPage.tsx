@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { ProviderLogo } from "@zopb/brand";
 import {
   isInstallerProvider,
@@ -80,7 +81,6 @@ import {
   UserRoundPlus,
   X,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, onCleanup, Show, untrack } from "solid-js";
 import { ProviderAccountRenameField } from "../../components/ProviderAccountList";
 import type { ProviderPickerOption } from "../../components/ProviderPicker";

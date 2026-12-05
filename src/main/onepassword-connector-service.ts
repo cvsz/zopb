@@ -637,15 +637,7 @@ export class OnePasswordConnectorService implements PasswordVault {
         signal,
       ).pipe(Effect.catch(explainRefusedCreate), Effect.flatMap(cliJson(vaultSchema)))).id;
     const token = (yield* this.#cli(
-      [
-        "service-account",
-        "create",
-        `Zopb on ${this.#hostName}`,
-        "--vault",
-        `${vaultId}:read_items`,
-        ...scope,
-        "--raw",
-      ],
+      ["service-account", "create", `Zopb on ${this.#hostName}`, "--vault", `${vaultId}:read_items`, ...scope, "--raw"],
       signal,
     ).pipe(Effect.catch(explainRefusedCreate))).trim();
     if (!token) return yield* connectFailure(sourceText("error.connector.onePasswordTokenRejected"));

@@ -1,9 +1,9 @@
+import type { JSX } from "@solidjs/web";
+import { render } from "@solidjs/web";
 import { BarChart } from "@zopb/charts/bar-chart";
 import { LineChart } from "@zopb/charts/line-chart";
 import type { ChartRow } from "@zopb/charts/types";
 import type { ConversationMessage, ConversationSnapshot } from "@zopb/contracts/ipc";
-import type { JSX } from "@solidjs/web";
-import { render } from "@solidjs/web";
 import { onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { App } from "../src/App";

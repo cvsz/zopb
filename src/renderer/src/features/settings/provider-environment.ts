@@ -2,9 +2,9 @@ import {
   type AgentProviderId,
   agentProviderName,
   isProviderEnvironmentProvider,
-  type ZopbDesktopApi,
   type ProviderEnvironment,
   type ProviderEnvironmentVariableInput,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import type { ProviderEnvironmentControl } from "@zopb/ui/features/settings/ProviderSettingsPage";
 import { useText } from "@zopb/ui/text";

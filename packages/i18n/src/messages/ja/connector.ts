@@ -165,8 +165,7 @@ export const messages = {
   "connector.discord.addAgent": "エージェントを追加",
   "connector.discord.actionFailed": "Discord は変更を受け付けませんでした",
   "connector.discord.workspaceTitle": "Discord サーバー",
-  "connector.discord.workspaceDescription":
-    "チャンネルで @Zopb をメンションします。続けるには Zopb に返信します。",
+  "connector.discord.workspaceDescription": "チャンネルで @Zopb をメンションします。続けるには Zopb に返信します。",
   "connector.discord.disconnectWorkspace": "切断",
   "connector.discord.disconnectAllTitle": "Discord を切断",
   "connector.discord.disconnectAllSummary":
@@ -353,8 +352,7 @@ export const messages = {
     "WhatsApp がこのコンピューターをリンク済みデバイスから削除しました。番号をもう一度リンクしてください。",
   "connector.whatsapp.helpLoggedOutHost":
     "WhatsApp がこのサーバーをリンク済みデバイスから削除しました。番号をもう一度リンクしてください。",
-  "connector.whatsapp.helpError":
-    "Zopb はこの番号で WhatsApp に接続できません。再接続するか、番号を切断してください。",
+  "connector.whatsapp.helpError": "Zopb はこの番号で WhatsApp に接続できません。再接続するか、番号を切断してください。",
   "connector.whatsapp.helpKeysUnreadable":
     "Zopb はこの番号の保存済みキーを読み取れません。番号をもう一度リンクしてください。",
   "connector.whatsapp.retryAt": "WhatsApp から待機するよう求められました。{time} に再試行します。",
@@ -424,8 +422,7 @@ export const messages = {
   "connector.whatsapp.failedTimeout": "スマートフォンで使われる前に、コードの有効期限が切れました。",
   "connector.whatsapp.failedRefused": "WhatsApp がリンクを拒否しました。数分待ってから、もう一度お試しください。",
   "connector.whatsapp.failedBusy": "別のリンクを実行中です。終わるのを待ってから、もう一度お試しください。",
-  "connector.whatsapp.failedUnavailable":
-    "Zopb は WhatsApp に接続できません。インターネット接続を確認してください。",
+  "connector.whatsapp.failedUnavailable": "Zopb は WhatsApp に接続できません。インターネット接続を確認してください。",
   "connector.whatsapp.tryAgain": "もう一度試す",
   "connector.whatsapp.agentStepTitle": "WhatsApp Orchestrator を追加",
   "connector.whatsapp.agentStepDescription":

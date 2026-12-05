@@ -1,5 +1,5 @@
-import type { CreditMediaCatalog, CreditMediaModel } from "@zopb/contracts/credit-media";
 import type { JSX } from "@solidjs/web";
+import type { CreditMediaCatalog, CreditMediaModel } from "@zopb/contracts/credit-media";
 import { createContext, createSignal, type ParentProps, useContext } from "solid-js";
 
 const CREDIT_MODELS_MAX_AGE_MS = 60 * 60 * 1000;

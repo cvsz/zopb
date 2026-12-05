@@ -26,10 +26,7 @@ import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
 import { AGENT_HIDDEN_ROUTES } from "@zopb/contracts/team-protocol/agent-hidden-v1";
 import { AGENT_TASKS_CAPABILITY, AGENT_TASKS_ROUTES } from "@zopb/contracts/team-protocol/agent-tasks-v1";
 import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
-import {
-  AGENT_HIDDEN_WORK_CAPABILITY,
-  TEAM_CHANNEL_ATTENTION_CAPABILITY,
-} from "@zopb/contracts/team-protocol/current";
+import { AGENT_HIDDEN_WORK_CAPABILITY, TEAM_CHANNEL_ATTENTION_CAPABILITY } from "@zopb/contracts/team-protocol/current";
 import type { MachineAlertEvent } from "@zopb/contracts/team-protocol/machine-resources-v1";
 import { NOTIFICATION_RULES_CAPABILITY } from "@zopb/contracts/team-protocol/notification-rules-v1";
 import type { AppFormat, AppTranslate } from "@zopb/i18n";
@@ -703,9 +700,7 @@ export function createRendererForwarders({
     for (const window of appWindows()) sendToRenderer(window, IPC_ENDPOINTS.nearWallet.changed, status);
   }
 
-  function forwardOnePasswordConnectorStatus(
-    status: import("@zopb/contracts/ipc").OnePasswordConnectorStatus,
-  ): void {
+  function forwardOnePasswordConnectorStatus(status: import("@zopb/contracts/ipc").OnePasswordConnectorStatus): void {
     for (const window of appWindows()) sendToRenderer(window, IPC_ENDPOINTS.onePasswordConnector.changed, status);
   }
 
@@ -745,10 +740,7 @@ export function createRendererForwarders({
     for (const target of appWindows()) sendToRenderer(target, IPC_ENDPOINTS.agent.syncChanged, { serverId, name });
   }
 
-  function forwardTeamPresence(
-    serverId: string,
-    snapshot: import("@zopb/contracts/ipc").TeamPresenceSnapshot,
-  ): void {
+  function forwardTeamPresence(serverId: string, snapshot: import("@zopb/contracts/ipc").TeamPresenceSnapshot): void {
     for (const target of appWindows()) {
       sendToRenderer(target, IPC_ENDPOINTS.servers.scopedPresence, { serverId, snapshot });
     }
@@ -763,10 +755,7 @@ export function createRendererForwarders({
     sendToRenderer(window, IPC_ENDPOINTS.servers.scopedDirectMessage, { serverId, event });
   }
 
-  function forwardDirectTyping(
-    serverId: string,
-    event: import("@zopb/contracts/ipc").DirectTypingRealtimeEvent,
-  ): void {
+  function forwardDirectTyping(serverId: string, event: import("@zopb/contracts/ipc").DirectTypingRealtimeEvent): void {
     const window = getMainWindow();
     if (!window || window.isDestroyed()) return;
     sendToRenderer(window, IPC_ENDPOINTS.servers.scopedDirectTyping, { serverId, event });

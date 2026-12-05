@@ -60,14 +60,8 @@ import {
 } from "@zopb/contracts/team-protocol/workflows-media-service-account-v1";
 import { WORKFLOWS_MEDIA_SIZE_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-media-size-v1";
 import { WORKFLOWS_MEDIA_TRANSPARENT_CAPABILITY } from "@zopb/contracts/team-protocol/workflows-media-transparent-v1";
-import {
-  WORKFLOWS_MEDIA_CAPABILITY,
-  WORKFLOWS_MEDIA_ROUTES,
-} from "@zopb/contracts/team-protocol/workflows-media-v1";
-import {
-  WORKFLOWS_PAUSE_CAPABILITY,
-  WORKFLOWS_PAUSE_ROUTES,
-} from "@zopb/contracts/team-protocol/workflows-pause-v1";
+import { WORKFLOWS_MEDIA_CAPABILITY, WORKFLOWS_MEDIA_ROUTES } from "@zopb/contracts/team-protocol/workflows-media-v1";
+import { WORKFLOWS_PAUSE_CAPABILITY, WORKFLOWS_PAUSE_ROUTES } from "@zopb/contracts/team-protocol/workflows-pause-v1";
 import {
   WORKFLOWS_PORTABLE_CAPABILITY,
   WORKFLOWS_PORTABLE_ROUTES,
@@ -76,10 +70,7 @@ import {
   WORKFLOWS_STEP_SETTINGS_CAPABILITY,
   WORKFLOWS_STEP_SETTINGS_ROUTES,
 } from "@zopb/contracts/team-protocol/workflows-step-settings-v1";
-import {
-  WORKFLOWS_SUNRA_CAPABILITY,
-  WORKFLOWS_SUNRA_ROUTES,
-} from "@zopb/contracts/team-protocol/workflows-sunra-v1";
+import { WORKFLOWS_SUNRA_CAPABILITY, WORKFLOWS_SUNRA_ROUTES } from "@zopb/contracts/team-protocol/workflows-sunra-v1";
 import { WORKFLOWS_CAPABILITY, WORKFLOWS_ROUTES } from "@zopb/contracts/team-protocol/workflows-v1";
 import { runTeamEffect } from "@zopb/team-client";
 import { base64ToBytes, bytesToBase64 } from "@zopb/team-client/base64";

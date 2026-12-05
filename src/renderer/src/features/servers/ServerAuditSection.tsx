@@ -1,10 +1,10 @@
-import type { ZopbDesktopApi, ServerAuditEntry } from "@zopb/contracts/ipc";
+import type { JSX } from "@solidjs/web";
+import type { ServerAuditEntry, ZopbDesktopApi } from "@zopb/contracts/ipc";
 import { SERVER_AUDIT_CAPABILITY } from "@zopb/contracts/team-protocol/server-audit-v1";
 import { Alert, AlertContent, AlertDescription } from "@zopb/ui";
 import { ServerAuditLogPanel } from "@zopb/ui/features/servers/ServerAuditLog";
 import type { RoleAgent } from "@zopb/ui/features/servers/ServerRoles";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, Show, untrack } from "solid-js";
 import { serverCanAdminister } from "./server-capabilities";
 import type { ServerSettingsSectionHost } from "./server-settings-section";

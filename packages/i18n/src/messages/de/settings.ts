@@ -169,8 +169,7 @@ export const messages = {
   "settings.agentDefaults.loadFailed": "Die Agenten konnten nicht gelesen werden.",
   "settings.commitCoAuthor.sectionTitle": "Git-Commits",
   "settings.commitCoAuthor.title": "Zopb in Commits nennen",
-  "settings.commitCoAuthor.description":
-    "Agenten tragen Zopb als Mitautor in ihre Commits ein. Du bleibst der Autor.",
+  "settings.commitCoAuthor.description": "Agenten tragen Zopb als Mitautor in ihre Commits ein. Du bleibst der Autor.",
   "settings.planStart.title": "Arbeit starten",
   "settings.planStart.wait": "Wenn ich auf Start drücke",
   "settings.planStart.after": "Nach {time}",

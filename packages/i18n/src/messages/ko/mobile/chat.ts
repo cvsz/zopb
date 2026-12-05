@@ -170,8 +170,7 @@ export const messages = {
   "mobile.chat.attachment.downloadStopped": "다운로드가 멈췄어요. 서버가 연결되면 다시 시작돼요.",
   "mobile.chat.attachment.openFailed": "첨부 파일을 열 수 없어요",
   "mobile.chat.attachment.photosNeedUpdate": "사진을 저장하려면 앱을 최신 버전으로 업데이트해야 해요.",
-  "mobile.chat.attachment.photosPermission":
-    "이 이미지를 저장하려면 설정에서 Zopb이 사진을 추가하도록 허용해 주세요.",
+  "mobile.chat.attachment.photosPermission": "이 이미지를 저장하려면 설정에서 Zopb이 사진을 추가하도록 허용해 주세요.",
   "mobile.chat.attachment.imageUnavailable": "이미지를 사용할 수 없어요. 다시 시도해 주세요.",
   "mobile.chat.attachment.saveImageFailed": "이미지를 저장할 수 없어요",
   "mobile.chat.attachment.copyImageFailed": "이미지를 복사할 수 없습니다",
@@ -295,8 +294,7 @@ export const messages = {
   "mobile.chat.sideQuestion.deleteTitle": "이 곁다리 질문을 삭제할까요?",
   "mobile.chat.sideQuestion.deleteBody": "질문과 답변은 이 휴대폰에만 있어요. 되돌릴 수 없어요.",
   "mobile.chat.sideQuestion.notFound": "이 에이전트는 더 이상 서버에 없어요.",
-  "mobile.chat.sideQuestion.unsupported":
-    "이 호스트는 곁다리 질문에 답할 수 없어요. 호스트의 Zopb을 업데이트하세요.",
+  "mobile.chat.sideQuestion.unsupported": "이 호스트는 곁다리 질문에 답할 수 없어요. 호스트의 Zopb을 업데이트하세요.",
   "mobile.chat.pins.title": "고정된 메시지",
   "mobile.chat.pins.emptyTitle": "고정된 메시지 없음",
   "mobile.chat.pins.emptyBody": "메시지를 길게 누르고 고정을 탭하면 여기에 표시됩니다.",
@@ -395,8 +393,7 @@ export const messages = {
   "mobile.chat.imageGallery.saveAll": "모두 저장",
   "mobile.chat.imageGallery.saved": "사진에 저장했어요",
   "mobile.chat.imageGallery.shareAll": "모두 공유",
-  "mobile.chat.imageGallery.photosPermission":
-    "이 이미지를 저장하려면 설정에서 Zopb이 사진을 추가하도록 허용하세요.",
+  "mobile.chat.imageGallery.photosPermission": "이 이미지를 저장하려면 설정에서 Zopb이 사진을 추가하도록 허용하세요.",
   "mobile.chat.imageGallery.saveFailed": "이미지를 저장할 수 없어요",
   "mobile.chat.imageGallery.shareFailed": "이미지를 공유할 수 없어요",
   "mobile.chat.imageGallery.shareNeedsUpdate": "여러 이미지를 공유하려면 앱을 최신 버전으로 업데이트해야 해요.",
@@ -669,8 +666,7 @@ export const messages = {
     "지금은 이 스레드의 이름을 바꿀 수 없습니다. 서버에 연결하거나 호스트의 Zopb을 업데이트하세요.",
   "mobile.chat.threads.delete.action": "삭제",
   "mobile.chat.threads.delete.title": "이 스레드를 삭제할까요?",
-  "mobile.chat.threads.delete.body":
-    "Zopb이 스레드와 메시지, 파일을 영구히 삭제합니다. 메인 채팅은 바뀌지 않습니다.",
+  "mobile.chat.threads.delete.body": "Zopb이 스레드와 메시지, 파일을 영구히 삭제합니다. 메인 채팅은 바뀌지 않습니다.",
   "mobile.chat.threads.filesUnsupported":
     "이 호스트는 스레드에서 파일을 받을 수 없어요. 호스트의 Zopb을 업데이트해 주세요.",
   "mobile.chat.threads.unsupported":

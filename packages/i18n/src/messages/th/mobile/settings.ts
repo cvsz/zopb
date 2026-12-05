@@ -315,8 +315,7 @@ export const messages = {
   "mobile.settings.notifications.mute.until": "จนถึง {time}",
   "mobile.settings.notifications.serverFooter":
     "เหตุการณ์ของเซิร์ฟเวอร์นี้ที่แจ้งเตือนไปยังโทรศัพท์เครื่องนี้ แอปเดสก์ท็อปมีการตั้งค่าของตนเอง",
-  "mobile.settings.notifications.serverUnsupported":
-    "เซิร์ฟเวอร์นี้ส่งการแจ้งเตือนไม่ได้ อัปเดต Zopb บนคอมพิวเตอร์ที่เรียกใช้เซิร์ฟเวอร์",
+  "mobile.settings.notifications.serverUnsupported": "เซิร์ฟเวอร์นี้ส่งการแจ้งเตือนไม่ได้ อัปเดต Zopb บนคอมพิวเตอร์ที่เรียกใช้เซิร์ฟเวอร์",
   "mobile.settings.notifications.thisPhone": "โทรศัพท์เครื่องนี้",
   "mobile.settings.notifications.whatYouHear": "สิ่งที่คุณได้รับแจ้ง",
   "mobile.settings.notifications.wholeServer": "ทั้งเซิร์ฟเวอร์",
@@ -820,8 +819,7 @@ export const messages = {
   "mobile.settings.voice.profile.needsProfile":
     "บันทึกเสียงของคุณก่อน จากนั้นในการสนทนาด้วยเสียง Zopb จะฟังเฉพาะคุณ ไม่ใช่ทีวีหรือคนอื่น",
   "mobile.settings.voice.profile.model": "โมเดลเสียง",
-  "mobile.settings.voice.profile.modelFooter":
-    "โมเดลเสียง ({size}) ทำงานบนโทรศัพท์เครื่องนี้ Zopb ดาวน์โหลดจาก Hugging Face",
+  "mobile.settings.voice.profile.modelFooter": "โมเดลเสียง ({size}) ทำงานบนโทรศัพท์เครื่องนี้ Zopb ดาวน์โหลดจาก Hugging Face",
   "mobile.settings.voice.profile.readTitle": "อ่านข้อความนี้ออกเสียง",
   "mobile.settings.voice.profile.text":
     "รถไฟเที่ยวเช้าออกจากสถานีตอนเจ็ดโมง เต็มไปด้วยผู้คน กระเป๋า และขนมปังสด ข้างนอก ท้องฟ้าเปลี่ยนจากสีเทาเป็นสีฟ้าสดใส และสุนัขตัวเล็กเห่าใส่นกบนสะพาน",

@@ -165,11 +165,7 @@ async function freePort(): Promise<number> {
 
 async function startThread(client: AgentClient, cwd: string): Promise<string> {
   const response = await runCauseEffect(
-    client.request(
-      "thread/start",
-      { cwd, model: `${ENDPOINT}/${MODEL}`, zopbAgentId: "agent-e2e" },
-      (value) => value,
-    ),
+    client.request("thread/start", { cwd, model: `${ENDPOINT}/${MODEL}`, zopbAgentId: "agent-e2e" }, (value) => value),
   );
   const id = getString(getRecord(response, "thread"), "id");
   if (!id) throw new Error("thread/start answers no thread id.");

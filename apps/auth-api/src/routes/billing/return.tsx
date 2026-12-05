@@ -1,7 +1,7 @@
+import { createFileRoute } from "@tanstack/solid-router";
 import { AppLogo } from "@zopb/brand";
 import { readFirstTouch } from "@zopb/contracts/first-touch";
 import { isDynamicRecord, isOneOf } from "@zopb/contracts/runtime-values";
-import { createFileRoute } from "@tanstack/solid-router";
 import { onSettled, Show } from "solid-js";
 import { billingReturnText } from "../../components/transactional/page-text";
 import { TransactionalPage } from "../../components/transactional/TransactionalPage";

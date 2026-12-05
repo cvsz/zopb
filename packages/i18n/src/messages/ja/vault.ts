@@ -38,8 +38,7 @@ export const messages = {
   "vault.near.backup.unknownDetail":
     "このパスキーにバックアップがあるかどうか、ブラウザーから情報がありませんでした。パスキー管理ツールで同期されていることを確認してください。",
   "vault.near.backup.notChecked": "バックアップ未確認",
-  "vault.near.backup.noCopy":
-    "Zopb はパスキーのコピーを保持しません。このウォレットに署名できるのはあなただけです。",
+  "vault.near.backup.noCopy": "Zopb はパスキーのコピーを保持しません。このウォレットに署名できるのはあなただけです。",
   "vault.near.backup.checked": "{date} に確認済み",
   "vault.near.backup.check": "バックアップを確認",
   "vault.near.backup.checkAgain": "再確認",

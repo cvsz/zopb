@@ -126,8 +126,7 @@ export const messages = {
   "connector.slack.orchestratorDoesAnswer": "Publica a resposta na conversa do Slack",
   "connector.slack.orchestratorModel": "Modelo",
   "connector.slack.doneTitle": "O Zopb está em {workspace}",
-  "connector.slack.doneDescription":
-    "Mencione @Zopb em qualquer canal público ou envie uma mensagem direta para ele.",
+  "connector.slack.doneDescription": "Mencione @Zopb em qualquer canal público ou envie uma mensagem direta para ele.",
   "connector.slack.done": "Concluir",
   "connector.slack.disconnectTitle": "Desconectar {workspace}?",
   "connector.slack.disconnectDescription":
@@ -431,8 +430,7 @@ export const messages = {
   "connector.whatsapp.failedTimeout": "O código expirou antes de o celular usá-lo.",
   "connector.whatsapp.failedRefused": "O WhatsApp recusou a vinculação. Aguarde alguns minutos e tente novamente.",
   "connector.whatsapp.failedBusy": "Outra vinculação está em andamento. Aguarde até que ela termine e tente novamente.",
-  "connector.whatsapp.failedUnavailable":
-    "O Zopb não consegue acessar o WhatsApp. Verifique a conexão com a internet.",
+  "connector.whatsapp.failedUnavailable": "O Zopb não consegue acessar o WhatsApp. Verifique a conexão com a internet.",
   "connector.whatsapp.tryAgain": "Tentar de novo",
   "connector.whatsapp.agentStepTitle": "Adicionar o Orquestrador do WhatsApp",
   "connector.whatsapp.agentStepDescription":

@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import {
   isNewerMobileVersion,
   MOBILE_CHANGELOG_PATH,
@@ -5,7 +6,6 @@ import {
   parseMobileReleaseNotes,
 } from "@zopb/contracts/mobile-features";
 import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
-import { useQuery } from "@tanstack/react-query";
 import * as SecureStore from "expo-secure-store";
 import * as Updates from "expo-updates";
 import { useEffect } from "react";

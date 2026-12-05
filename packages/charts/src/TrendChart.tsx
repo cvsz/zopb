@@ -723,13 +723,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                 </For>
               </g>
               <g class={["zopb-chart-hover", { "is-visible": isActive() }]}>
-                <line
-                  class="zopb-chart-crosshair"
-                  x1={hoverX()}
-                  x2={hoverX()}
-                  y1={layout().top}
-                  y2={layout().bottom}
-                />
+                <line class="zopb-chart-crosshair" x1={hoverX()} x2={hoverX()} y1={layout().top} y2={layout().bottom} />
                 <For each={shownPoints()} keyed={false}>
                   {(point) => {
                     const dotY = createSpring(() => point().y, isActive);
@@ -742,13 +736,7 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
                           r={HALO_RADIUS}
                           fill={point().color}
                         />
-                        <circle
-                          class="zopb-chart-dot"
-                          cx={hoverX()}
-                          cy={dotY()}
-                          r={DOT_RADIUS}
-                          fill={point().color}
-                        />
+                        <circle class="zopb-chart-dot" cx={hoverX()} cy={dotY()} r={DOT_RADIUS} fill={point().color} />
                       </>
                     );
                   }}

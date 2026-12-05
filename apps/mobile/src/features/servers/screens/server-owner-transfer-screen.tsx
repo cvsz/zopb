@@ -1,7 +1,7 @@
+import { useQuery } from "@tanstack/react-query";
 import type { OwnerTransfer } from "@zopb/contracts/owner-transfer";
 import { normalizeEmailAddress } from "@zopb/contracts/validation";
 import { runTeamEffect } from "@zopb/team-client";
-import { useQuery } from "@tanstack/react-query";
 import { useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useState } from "react";

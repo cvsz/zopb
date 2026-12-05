@@ -1,5 +1,5 @@
-import { appLanguageOption } from "@zopb/i18n/languages";
 import { useLocation, useRouter } from "@tanstack/solid-router";
+import { appLanguageOption } from "@zopb/i18n/languages";
 import { createSignal, createUniqueId, For, Match, onSettled, Show, Switch } from "solid-js";
 import {
   type EnglishPagePath,

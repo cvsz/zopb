@@ -246,8 +246,7 @@ export const messages = {
     "ほかの Zopb ユーザーが作りました。公開前に Zopb が確認しています。追加すると、あなたの代わりに操作できます。",
   "sitePage.marketplace.trust.agentPending":
     "Zopb が確認する前に作成者が共有しました。追加すると、あなたの代わりに操作できます。",
-  "sitePage.marketplace.trust.skillReviewed":
-    "ほかの Zopb ユーザーが作りました。公開前に Zopb が確認しています。",
+  "sitePage.marketplace.trust.skillReviewed": "ほかの Zopb ユーザーが作りました。公開前に Zopb が確認しています。",
   "sitePage.marketplace.source.verified": "Zopb が検証済み",
   "sitePage.marketplace.source.reviewed": "Zopb が確認済み",
   "sitePage.marketplace.source.pending": "未確認",

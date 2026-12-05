@@ -1,9 +1,9 @@
+import { render } from "@solidjs/web";
 import type { XReplyPayload } from "@zopb/contracts/browser-extension-x";
 import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import { formatLocale, loadLocale, resolveLocale } from "@zopb/i18n";
 import type { RemoteTeamHost } from "@zopb/team-client/remote-directory";
 import { currentText, TextProvider } from "@zopb/ui/text";
-import { render } from "@solidjs/web";
 import { type ClientBrowserLink, createClientBrowserLink } from "./client-browser-link";
 import {
   BROWSER_HOLD_MESSAGE,

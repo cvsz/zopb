@@ -1,7 +1,7 @@
+import { render } from "@solidjs/web";
 import { AppLogo } from "@zopb/brand";
 import { AGENT_TEMPLATE_CARD, type AgentTemplatePreview } from "@zopb/contracts/ipc";
 import { bloubAvatarProfile } from "@zopb/ui/bloub-avatar";
-import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 import { loadImage, loadSvg } from "../../avatar-canvas";
 import { type FeltCardArt, loadFeltCardArt } from "./felt-card-art";

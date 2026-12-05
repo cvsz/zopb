@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   UiBlockResponse,
   UiBlockSpec,
@@ -11,7 +12,6 @@ import { UI_API_KEY_SCOPE_FIELD_ID, uiBlockOutcomeText } from "@zopb/contracts/u
 import { UiChoiceBlock } from "@zopb/ui/features/conversation/ui-blocks/UiChoiceBlock";
 import { UiConfirmBlock } from "@zopb/ui/features/conversation/ui-blocks/UiConfirmBlock";
 import { UiFormBlock } from "@zopb/ui/features/conversation/ui-blocks/UiFormBlock";
-import type { JSX } from "@solidjs/web";
 import { createSignal } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

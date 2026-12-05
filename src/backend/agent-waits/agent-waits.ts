@@ -140,8 +140,7 @@ export class AgentWaits {
     if (!request) return zopbToolFailure(sourceText("error.backend.agentWaitNoRequest"));
     if (routineId && !this.#hooks.ownsRoutine(caller.agentId, routineId))
       return zopbToolFailure(sourceText("error.backend.agentWaitRoutineGone"));
-    if (!this.#hooks.hasRoutine(caller.agentId))
-      return zopbToolFailure(sourceText("error.backend.agentWaitNoRoutine"));
+    if (!this.#hooks.hasRoutine(caller.agentId)) return zopbToolFailure(sourceText("error.backend.agentWaitNoRoutine"));
     let wait: AgentWait;
     try {
       wait = this.#store.open({

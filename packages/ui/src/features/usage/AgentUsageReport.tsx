@@ -1,9 +1,4 @@
-import {
-  type AnalyticsTotals,
-  analyticsCacheHitRate,
-  analyticsTokens,
-  type HostAnalytics,
-} from "@zopb/contracts/ipc";
+import { type AnalyticsTotals, analyticsCacheHitRate, analyticsTokens, type HostAnalytics } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
 import { Button, SlidingTabs } from "@zopb/ui";
 import { createMemo, createStore, For, onSettled, Show } from "solid-js";

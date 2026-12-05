@@ -794,8 +794,7 @@ export const messages = {
   "server.update.loadFailed": "מצב העדכון של {name} לא נטען.",
   "server.update.hostAction": "עדכון המארח",
   "server.update.dialog.offerTitle": "עדכון {name} ל-Zopb {version}",
-  "server.update.dialog.offerDescription":
-    "{name} משתמש ב-Zopb {current}. הוא מוריד קודם את העדכון, ואז מופעל מחדש.",
+  "server.update.dialog.offerDescription": "{name} משתמש ב-Zopb {current}. הוא מוריד קודם את העדכון, ואז מופעל מחדש.",
   "server.update.dialog.offerReadyDescription":
     "{name} משתמש ב-Zopb {current}. העדכון הורד. {name} מופעל מחדש כדי להתקין אותו.",
   "server.update.dialog.progressTitle": "מעדכן את {name}",

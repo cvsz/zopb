@@ -103,8 +103,7 @@ export const messages = {
   "provider.codeLogin.relayStarting": "Empezando el inicio de sesión de {name} en {host}…",
   "provider.codeLogin.pageOpening": "Abriendo la página de inicio de sesión de {name} en {host}…",
   "provider.codeLogin.linkStep": "Inicia sesión en {name}. Zopb continúa automáticamente.",
-  "provider.codeLogin.thisComputerDescription":
-    "Abre este enlace en un navegador de este ordenador. Zopb espera aquí.",
+  "provider.codeLogin.thisComputerDescription": "Abre este enlace en un navegador de este ordenador. Zopb espera aquí.",
   "provider.codeLogin.copyLink": "Copiar enlace",
   "provider.codeLogin.chatgptDeviceSetting":
     "En ChatGPT en un ordenador, abre la configuración de seguridad y activa el inicio de sesión con código de dispositivo para Codex. En una cuenta de trabajo, lo activa el administrador del espacio de trabajo.",

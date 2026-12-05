@@ -1,5 +1,5 @@
-import type { AgentMessage, AgentProfile } from "@zopb/ui/data";
 import type { JSX } from "@solidjs/web";
+import type { AgentMessage, AgentProfile } from "@zopb/ui/data";
 import { QuestionPromptBubble, UiBlockPrompt } from "./conversation-cards";
 
 interface ThreadQuestionCardOptions {

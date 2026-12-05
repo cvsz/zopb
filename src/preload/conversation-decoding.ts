@@ -52,10 +52,7 @@ import {
   requiredString,
 } from "@zopb/contracts/ipc-decoding";
 import { isDynamicRecord, isNumber, isOneOf, isString } from "@zopb/contracts/runtime-values";
-import {
-  type AgentActiveQueues,
-  decodeAgentActiveQueues,
-} from "@zopb/contracts/team-protocol/agent-active-queues-v1";
+import { type AgentActiveQueues, decodeAgentActiveQueues } from "@zopb/contracts/team-protocol/agent-active-queues-v1";
 
 export function decodeAttachmentDownloadProgress(value: unknown): AttachmentDownloadProgress {
   const progress = decodeRecord(value, "attachment download progress");

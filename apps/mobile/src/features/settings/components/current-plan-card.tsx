@@ -1,5 +1,5 @@
-import { BILLING_PLANS, type BillingServerPlan } from "@zopb/contracts/billing";
 import { Canvas, RadialGradient, Rect } from "@shopify/react-native-skia";
+import { BILLING_PLANS, type BillingServerPlan } from "@zopb/contracts/billing";
 import { Image } from "expo-image";
 import { Typography } from "heroui-native";
 import type { LucideIcon } from "lucide-react-native";

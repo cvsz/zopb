@@ -16,10 +16,7 @@ import { currentText } from "@zopb/ui/text";
 import { createEffect, createStore, onCleanup } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 
-export type ServerTransferCalls = Omit<
-  ZopbDesktopApi["instanceTransfer"],
-  "showExport" | "copy" | "onUploadProgress"
-> &
+export type ServerTransferCalls = Omit<ZopbDesktopApi["instanceTransfer"], "showExport" | "copy" | "onUploadProgress"> &
   Partial<Pick<ZopbDesktopApi["instanceTransfer"], "showExport" | "onUploadProgress">>;
 
 interface ServerTransferState {

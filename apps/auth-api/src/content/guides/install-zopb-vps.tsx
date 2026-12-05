@@ -23,8 +23,8 @@ export function InstallZopbVPS() {
       </p>
 
       <p>
-        Have your SSH login details ready, plus access to the email address you use for Zopb. You will also need
-        access to an AI provider when you create an agent. The server installation does not include an AI subscription.
+        Have your SSH login details ready, plus access to the email address you use for Zopb. You will also need access
+        to an AI provider when you create an agent. The server installation does not include an AI subscription.
       </p>
 
       <p>
@@ -83,16 +83,13 @@ export function InstallZopbVPS() {
 
       <pre>
         <code>
-          {
-            "curl -fsSL \\\n  https://raw.githubusercontent.com/cvsz/zopb/main/scripts/install-server.sh |\n  sudo bash"
-          }
+          {"curl -fsSL \\\n  https://raw.githubusercontent.com/cvsz/zopb/main/scripts/install-server.sh |\n  sudo bash"}
         </code>
       </pre>
 
       <p>
-        The installer downloads the latest released Linux build, verifies its checksum and sets up the Zopb service.
-        On a fresh installation, it creates a separate <code>zopb</code> service user and starts Zopb in the
-        background.
+        The installer downloads the latest released Linux build, verifies its checksum and sets up the Zopb service. On
+        a fresh installation, it creates a separate <code>zopb</code> service user and starts Zopb in the background.
       </p>
 
       <p>Sign in and give the server a name you will recognize in the app:</p>
@@ -102,8 +99,8 @@ export function InstallZopbVPS() {
       </pre>
 
       <p>
-        Enter the email address for your Zopb account, then the code sent to it. Use the same account when you open
-        the app later.
+        Enter the email address for your Zopb account, then the code sent to it. Use the same account when you open the
+        app later.
       </p>
 
       <p>Check the result:</p>
@@ -140,9 +137,9 @@ export function InstallZopbVPS() {
       </pre>
 
       <p>
-        Use another new folder name if <code>zopb-vps</code> already exists. The official Compose file uses the
-        latest release image and a persistent data volume. It also includes the security profile and shared-memory
-        setting required by the container.
+        Use another new folder name if <code>zopb-vps</code> already exists. The official Compose file uses the latest
+        release image and a persistent data volume. It also includes the security profile and shared-memory setting
+        required by the container.
       </p>
 
       <p>
@@ -155,15 +152,12 @@ export function InstallZopbVPS() {
 
       <pre>
         <code>
-          {
-            'sudo docker compose exec zopb zopb login --name "Zopb VPS"\nsudo docker compose exec zopb zopb status'
-          }
+          {'sudo docker compose exec zopb zopb login --name "Zopb VPS"\nsudo docker compose exec zopb zopb status'}
         </code>
       </pre>
 
       <p>
-        Enter your Zopb account email and its sign-in code. Run later Compose commands from this same deployment
-        folder.
+        Enter your Zopb account email and its sign-in code. Run later Compose commands from this same deployment folder.
       </p>
 
       <p>
@@ -174,13 +168,13 @@ export function InstallZopbVPS() {
       <h2>3. Open the server in Zopb</h2>
 
       <p>
-        Open the Zopb desktop app or <Link to="/app">Zopb in your browser</Link> and sign in to the same account.
-        Find <strong>Zopb VPS</strong> in the server list and select it.
+        Open the Zopb desktop app or <Link to="/app">Zopb in your browser</Link> and sign in to the same account. Find{" "}
+        <strong>Zopb VPS</strong> in the server list and select it.
       </p>
 
       <p>
-        The standard setup connects through Zopb's existing account and remote-access services. You use the app to
-        reach the VPS; the Zopb container publishes no web port of its own.
+        The standard setup connects through Zopb's existing account and remote-access services. You use the app to reach
+        the VPS; the Zopb container publishes no web port of its own.
       </p>
 
       <p>
@@ -196,8 +190,8 @@ export function InstallZopbVPS() {
       </p>
 
       <p>
-        If this is a new server with no agents, Zopb offers provider setup before the first-agent form. Once
-        connected, create an agent, give it clear instructions and start with a small task.
+        If this is a new server with no agents, Zopb offers provider setup before the first-agent form. Once connected,
+        create an agent, give it clear instructions and start with a small task.
       </p>
 
       <p>For example:</p>
@@ -297,9 +291,9 @@ export function InstallZopbVPS() {
       </table>
 
       <p>
-        An update restarts Zopb, so run it when an interruption is acceptable. Back up the server data first. The
-        native service also checks for updates and can stage them for installation; <code>zopb status</code> shows a
-        staged update.
+        An update restarts Zopb, so run it when an interruption is acceptable. Back up the server data first. The native
+        service also checks for updates and can stage them for installation; <code>zopb status</code> shows a staged
+        update.
       </p>
 
       <p>For Docker Compose, use these commands from your deployment folder:</p>
@@ -311,9 +305,7 @@ export function InstallZopbVPS() {
       <p>To upgrade after checking the release notes and making a backup:</p>
 
       <pre>
-        <code>
-          {"sudo docker compose pull\nsudo docker compose up -d\nsudo docker compose exec zopb zopb status"}
-        </code>
+        <code>{"sudo docker compose pull\nsudo docker compose up -d\nsudo docker compose exec zopb zopb status"}</code>
       </pre>
 
       <p>
@@ -336,9 +328,9 @@ export function InstallZopbVPS() {
       </p>
 
       <p>
-        Zopb also keeps a root-only copy of the keyring at <code>/srv/zopb-keyring</code>, and restores it if
-        something on the server damages the keyring. Your backup does not need it. Before you restore a backup from
-        another server onto this VPS, delete <code>/srv/zopb-keyring</code>.
+        Zopb also keeps a root-only copy of the keyring at <code>/srv/zopb-keyring</code>, and restores it if something
+        on the server damages the keyring. Your backup does not need it. Before you restore a backup from another server
+        onto this VPS, delete <code>/srv/zopb-keyring</code>.
       </p>
 
       <p>Stop Zopb before making a consistent copy, then start it again when the copy is complete:</p>
@@ -372,8 +364,8 @@ export function InstallZopbVPS() {
       </p>
 
       <p>
-        For the native install, read <code>sudo zopb status</code> and <code>sudo zopb logs -f</code>. For Docker,
-        check <code>sudo docker compose ps</code> and the container logs. Follow any reported errors before trying to
+        For the native install, read <code>sudo zopb status</code> and <code>sudo zopb logs -f</code>. For Docker, check{" "}
+        <code>sudo docker compose ps</code> and the container logs. Follow any reported errors before trying to
         reinstall.
       </p>
 
@@ -394,13 +386,13 @@ export function InstallZopbVPS() {
       <h2>Frequently asked questions</h2>
 
       <p>
-        <strong>Will agents keep working when I close my laptop?</strong> Yes, while Zopb is running on the VPS and
-        the required services remain available. Your laptop is the client; the VPS runs the agents.
+        <strong>Will agents keep working when I close my laptop?</strong> Yes, while Zopb is running on the VPS and the
+        required services remain available. Your laptop is the client; the VPS runs the agents.
       </p>
 
       <p>
-        <strong>Do I need a domain for this setup?</strong> The standard setup uses Zopb's existing account services
-        and app. A custom domain is not required for this installation.
+        <strong>Do I need a domain for this setup?</strong> The standard setup uses Zopb's existing account services and
+        app. A custom domain is not required for this installation.
       </p>
 
       <p>

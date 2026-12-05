@@ -13,8 +13,7 @@ export const messages = {
   "error.provider.acpRefusedUntilRestart":
     "{provider} ha rifiutato un messaggio, quindi Zopb ha terminato il suo processo. Invia di nuovo il messaggio.",
   "error.provider.acpServerLost": "{provider} ha perso la connessione. Invia di nuovo il messaggio.",
-  "error.provider.acpServerLostEnded":
-    "{provider} ha perso la connessione, quindi Zopb ha terminato il suo processo.",
+  "error.provider.acpServerLostEnded": "{provider} ha perso la connessione, quindi Zopb ha terminato il suo processo.",
   "error.provider.acpSettingsTimedOut": "{provider} non ha risposto in tempo. Riprova tra un momento.",
   "error.provider.acpPlanUsedUp":
     "{provider} segnala che il tuo piano è esaurito. Scegli un altro modello o passa a un piano {provider} superiore.",
@@ -156,8 +155,7 @@ export const messages = {
     "La CLI ACP non ha annunciato nessun modello ACP. Zopb non sceglierà un modello di ripiego a caso.",
   "error.provider.endpointRemoveBusy":
     "Attendi che il turno attivo e la coda finiscano prima di rimuovere questo endpoint.",
-  "error.provider.codexOutdated":
-    "La CLI di Codex {version} è troppo vecchia. Zopb richiede la 0.156.0 o successiva.",
+  "error.provider.codexOutdated": "La CLI di Codex {version} è troppo vecchia. Zopb richiede la 0.156.0 o successiva.",
   "error.provider.codexNotStarted": "La CLI di Codex è stata trovata ma non è stato possibile avviarla.",
   "error.provider.codexNotStartedHint":
     "La CLI di Codex è stata trovata ma non è stato possibile avviarla. Esegui `codex --version` in un nuovo terminale.",
@@ -423,8 +421,7 @@ export const messages = {
   "error.provider.clineChecksum": "Checksum del runtime di Cline non corrispondente.",
   "error.provider.clineLicenseChecksum": "Checksum della licenza di Cline non corrispondente.",
   "error.provider.clineMissing": "Cline non è scaricato. Scaricalo in Zopb per continuare.",
-  "error.provider.clineOutdated":
-    "La CLI di Cline {version} è troppo vecchia. Zopb richiede la 3.0.68 o successiva.",
+  "error.provider.clineOutdated": "La CLI di Cline {version} è troppo vecchia. Zopb richiede la 3.0.68 o successiva.",
   "error.provider.clineNotStarted": "Impossibile avviare Cline. Esegui `cline --version` in un terminale.",
   "error.provider.clineVersionUnreadable": "Impossibile leggere la versione della CLI di Cline.",
   "error.provider.clineSignIn": "Accedi con Cline o imposta CLINE_API_KEY per usare Cline.",

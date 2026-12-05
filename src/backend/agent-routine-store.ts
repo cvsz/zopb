@@ -5,7 +5,6 @@ import type {
   RoutineRunStatus,
   UpdateRoutineInput,
 } from "@zopb/contracts/ipc";
-import type { ZopbDatabase } from "./zopb-database";
 import {
   type DueRoutine,
   type ImportedRoutineRun,
@@ -18,6 +17,7 @@ import {
   type WebhookReceiveResult,
 } from "./routine-store";
 import { ROUTINE_TABLES } from "./routine-tables";
+import type { ZopbDatabase } from "./zopb-database";
 
 const HIDDEN_AGENT_ROUTINE_PAUSE_COMMAND_ID = "routine:hidden-agent-pause:v1";
 

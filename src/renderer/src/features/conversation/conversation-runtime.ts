@@ -5,7 +5,6 @@ import type {
   AttachmentSummary,
   FilePreview,
   NearWalletDesktopApi,
-  ZopbDesktopApi,
   ResetAgentSessionSettingInput,
   RetryTurnInput,
   SaveSkillSuggestionInput,
@@ -13,6 +12,7 @@ import type {
   SetAgentSessionSettingInput,
   TestRoutineInput,
   WithdrawFeedbackResult,
+  ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import type { AttachmentMediaSource } from "@zopb/ui/features/conversation/AttachmentCards";
 import type { ImageCopies } from "@zopb/ui/features/conversation/ImageLightbox";

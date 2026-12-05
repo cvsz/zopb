@@ -1,16 +1,5 @@
-import {
-  Button,
-  Download,
-  Maximize2,
-  Minimize2,
-  Pause,
-  Play,
-  SeekSlider,
-  Spinner,
-  Volume2,
-  VolumeX,
-} from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Button, Download, Maximize2, Minimize2, Pause, Play, SeekSlider, Spinner, Volume2, VolumeX } from "@zopb/ui";
 import { createStore, onCleanup, Show } from "solid-js";
 import { useText } from "../../text";
 import { mediaCrossOrigin } from "./media-origin";

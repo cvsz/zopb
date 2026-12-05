@@ -1,3 +1,4 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   type AgentDefaultChoice,
   type AgentDefaultSetting,
@@ -7,7 +8,6 @@ import {
   type UpdateAgentDefaultsInput,
 } from "@zopb/contracts/ipc";
 import type { MobileTextKey } from "@zopb/i18n/mobile";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useRef, useState } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import {

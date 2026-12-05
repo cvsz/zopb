@@ -140,8 +140,7 @@ export const messages = {
   "import.hermes.item.history": "이전 세션",
   "import.hermes.reason.defaultSoul": "Hermes의 기본 텍스트라서 에이전트는 Zopb의 지침을 유지해요.",
   "import.hermes.reason.scripts": "자체 스크립트를 실행해요. 코드를 신뢰할 때만 허용하세요.",
-  "import.hermes.reason.unsafeFile":
-    "비밀 파일, 개인 키 또는 압축 파일이 있어요. Zopb은 이런 파일을 복사하지 않아요.",
+  "import.hermes.reason.unsafeFile": "비밀 파일, 개인 키 또는 압축 파일이 있어요. Zopb은 이런 파일을 복사하지 않아요.",
   "import.hermes.reason.invalidSkill": "SKILL.md에 올바른 이름과 설명이 없어요.",
   "import.hermes.reason.duplicateSkill": "이 프로필의 다른 스킬과 이름이 같아요.",
   "import.hermes.reason.builtIn": "Hermes에 기본 제공되는 스킬이에요. Zopb에는 자체 스킬이 있어요.",

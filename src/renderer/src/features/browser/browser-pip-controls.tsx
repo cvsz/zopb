@@ -1,6 +1,6 @@
+import { render } from "@solidjs/web";
 import { IconButton, PanelRight, X } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import { render } from "@solidjs/web";
 import { createSignal } from "solid-js";
 import "../../styles.css";
 import { syncAppearance } from "../../appearance-choice";

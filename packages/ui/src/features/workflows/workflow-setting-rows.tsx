@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { MessagingPlatform } from "@zopb/contracts/ipc";
 import { Bot, ChevronDown, DropdownMenu, Hash, Input } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { For, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { DiscordMark, SlackMark, TelegramMark, WhatsAppMark } from "../settings/brand-marks";

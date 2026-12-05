@@ -222,8 +222,7 @@ export const messages = {
     "O estado da caixa de mensagens está corrompido ou é de uma versão mais recente do Zopb; ele não será sobrescrito.",
   "error.backend.recipientDeleting": "O destinatário está sendo excluído. Tente novamente quando a exclusão terminar.",
   "error.backend.recipientHidden": "Este agente está oculto. Restaure-o para enviar mensagens.",
-  "error.backend.agentIdUnknown":
-    "Nenhum agente tem o ID {id}. Obtenha os IDs com zopb.list_agents e tente novamente.",
+  "error.backend.agentIdUnknown": "Nenhum agente tem o ID {id}. Obtenha os IDs com zopb.list_agents e tente novamente.",
   "error.backend.agentIdNear":
     "Nenhum agente tem o ID {id}. O agente {name} tem o ID {nearId}, quase igual. Se você quer esse agente, tente novamente com o ID dele.",
   "error.backend.attachBetween": "Anexe de 1 a {limit} arquivos.",

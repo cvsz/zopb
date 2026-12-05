@@ -163,8 +163,7 @@ export const messages = {
   "marketplace.xApp.stepAgent": "الوكيل",
   "marketplace.xApp.next": "التالي",
   "marketplace.xApp.extensionStepTitle": "أضف Zopb إلى Chrome",
-  "marketplace.xApp.extensionStepDescription":
-    "تقرأ الإضافة المنشور في X عندما تردّ مع @zopb_ وترسله إلى هذا الخادم.",
+  "marketplace.xApp.extensionStepDescription": "تقرأ الإضافة المنشور في X عندما تردّ مع @zopb_ وترسله إلى هذا الخادم.",
   "marketplace.xApp.extensionStepStore": "افتح صفحة Zopb في Chrome Web Store",
   "marketplace.xApp.extensionStepAdd": "انقر على «إضافة إلى Chrome»",
   "marketplace.xApp.extensionStepSignIn": "افتح اللوحة الجانبية لـ Zopb وسجّل الدخول إلى هذا الخادم",

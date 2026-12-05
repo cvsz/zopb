@@ -184,8 +184,7 @@ export const messages = {
   "files.cleanup.canBeCleared": "אפשר לפנות {size}",
   "files.cleanup.description.caches": "עותקים של קבצי שרת. Zopb מוריד אותם שוב כשפותחים אותם.",
   "files.cleanup.description.logs": "יומני אבחון. יומנים חדשים מתחילים מיד.",
-  "files.cleanup.description.runtimes":
-    "גרסאות CLI ישנות של ספקים שאף סוכן לא משתמש בהן. Zopb שומר את הגרסה שבשימוש.",
+  "files.cleanup.description.runtimes": "גרסאות CLI ישנות של ספקים שאף סוכן לא משתמש בהן. Zopb שומר את הגרסה שבשימוש.",
   "files.cleanup.description.runtimeDownloads":
     "הורדות ה-CLI של {providers} וכל גרסאות ה-CLI הישנות. אף סוכן לא משתמש בהן: הספקים האלה כבויים או משתמשים ב-CLI שהתקנת. Zopb מוריד CLI שוב כשספק צריך אותו.",
   "files.cleanup.clear": "ניקוי",

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/solid-router";
 import { For, Show } from "solid-js";
 import { ZOPB_PLANS, type ZopbPlan } from "../../content/compare/comparison";
-import { ZOPB_ADDS, type ProviderPage } from "../../content/providers/provider-page";
+import { type ProviderPage, ZOPB_ADDS } from "../../content/providers/provider-page";
 import { COMPARE_COLLECTION } from "../../lib/compare";
 import {
   type CollectionArticle,
@@ -24,10 +24,7 @@ export interface ProviderArticlePageProps {
 
 export function ProviderArticlePage(props: ProviderArticlePageProps) {
   const isThisProvider = (plan: ZopbPlan) => plan.provider === props.page.provider;
-  const plans = () => [
-    ...ZOPB_PLANS.filter(isThisProvider),
-    ...ZOPB_PLANS.filter((plan) => !isThisProvider(plan)),
-  ];
+  const plans = () => [...ZOPB_PLANS.filter(isThisProvider), ...ZOPB_PLANS.filter((plan) => !isThisProvider(plan))];
   const adds = () => [
     ...props.page.adds,
     ...ZOPB_ADDS.map((add) => ({ ...add, ...props.page.sharedAddOverrides?.[add.icon] })),
@@ -89,8 +86,8 @@ export function ProviderArticlePage(props: ProviderArticlePageProps) {
           <li class="provider-step">
             <h3 class="provider-step-title">Give your agent a job</h3>
             <p class="provider-step-text">
-              Create an agent on {props.page.name}, choose its model, and give it a task. Zopb makes a workspace
-              folder for it. When the work grows, add agents on other providers to the same channel.
+              Create an agent on {props.page.name}, choose its model, and give it a task. Zopb makes a workspace folder
+              for it. When the work grows, add agents on other providers to the same channel.
             </p>
           </li>
         </ol>

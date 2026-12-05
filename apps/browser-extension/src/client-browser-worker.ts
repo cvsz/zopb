@@ -26,11 +26,11 @@ import {
   decodeSharingEnabled,
   decodeSharingGroupId,
   decodeSites,
-  ZOPB_GROUP_TITLE,
   SHARING_ENABLED_KEY,
   SHARING_KEY,
   SITES_KEY,
   sanitizePresenceUrl,
+  ZOPB_GROUP_TITLE,
 } from "./client-browser-messages";
 import { readSession, readSharingEnabled, SESSION_KEY } from "./extension-storage";
 

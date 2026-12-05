@@ -516,8 +516,7 @@ export const messages = {
   "mobile.server.settings.timezoneSaveFailed": "Не удалось сохранить часовой пояс. Повторите попытку.",
   "mobile.server.settings.timezoneUnavailable":
     "Подключитесь к этому серверу как владелец или администратор, чтобы изменить его часовой пояс.",
-  "mobile.server.settings.timezoneUnsupported":
-    "Обновите Zopb на этом сервере, чтобы изменить здесь его часовой пояс.",
+  "mobile.server.settings.timezoneUnsupported": "Обновите Zopb на этом сервере, чтобы изменить здесь его часовой пояс.",
   "mobile.server.settings.signalHomeAutomatic": "Автоматически",
   "mobile.server.settings.signalHomeNearest": "Ближайший сервер Signal",
   "mobile.server.settings.signalHomeInUse": "Используется: {name}",
@@ -996,8 +995,7 @@ export const messages = {
     other: "Можно подключить не более {count} сервера Discord.",
   },
   "mobile.server.connectors.discord.workspaceTitle": "Сервер Discord",
-  "mobile.server.connectors.discord.workspaceDescription":
-    "Упомяните @Zopb в канале. Ответьте Zopb, чтобы продолжить.",
+  "mobile.server.connectors.discord.workspaceDescription": "Упомяните @Zopb в канале. Ответьте Zopb, чтобы продолжить.",
   "mobile.server.connectors.discord.missingScopes":
     "У Zopb нет этих разрешений в Discord: {scopes}. Отключите сервер Discord и подключите его снова.",
   "mobile.server.connectors.discord.retryAt": "Discord попросил Zopb подождать. Следующая попытка в {time}.",
@@ -1419,8 +1417,7 @@ export const messages = {
   "mobile.server.mcp.unsupported": "Обновите Zopb на этом сервере, чтобы управлять его серверами MCP здесь.",
   "mobile.server.mcp.unavailable":
     "Подключитесь к этому серверу как владелец или администратор, чтобы управлять его серверами MCP.",
-  "mobile.server.mcp.accessUnsupported":
-    "Обновите Zopb на этом сервере, чтобы выбирать, кто получает его серверы MCP.",
+  "mobile.server.mcp.accessUnsupported": "Обновите Zopb на этом сервере, чтобы выбирать, кто получает его серверы MCP.",
   "mobile.server.mcp.loading": "Загрузка серверов MCP…",
   "mobile.server.mcp.gone": "Этого сервера MCP больше нет на этом сервере.",
   "mobile.server.mcp.addTitle": "Добавить сервер MCP",
@@ -1595,8 +1592,7 @@ export const messages = {
   "mobile.server.update.requestedBy": "Это обновление запросил(а) {member}.",
   "mobile.server.update.automatic": "{name} устанавливает обновления автоматически.",
   "mobile.server.update.autoDownloadTitle": "Скачивать обновления автоматически",
-  "mobile.server.update.autoDownloadDescription":
-    "{name} скачивает каждую новую версию Zopb, как только она выходит.",
+  "mobile.server.update.autoDownloadDescription": "{name} скачивает каждую новую версию Zopb, как только она выходит.",
   "mobile.server.update.autoInstallTitle": "Устанавливать обновления автоматически",
   "mobile.server.update.autoInstallDescription":
     "{name} перезапустится со скачанным обновлением, когда его агенты простаивают. Участники ненадолго отключатся и подключатся снова автоматически.",
@@ -1608,8 +1604,7 @@ export const messages = {
   "mobile.server.update.disabledDescription":
     "Пользователь {name} отключил обновления от участников сервера. Попросите его обновить Zopb или открыть на своём компьютере «Настройки» > «Обновления» и включить «Разрешить обновления от участников сервера».",
   "mobile.server.update.managedTitle": "Обновлениями управляет Host Manager",
-  "mobile.server.update.managedDescription":
-    "Zopb Host Manager обновляет {name}. Обратитесь к администратору хоста.",
+  "mobile.server.update.managedDescription": "Zopb Host Manager обновляет {name}. Обратитесь к администратору хоста.",
   "mobile.server.update.unsupportedTitle": "{name} не может обновляться сам",
   "mobile.server.update.unsupportedDescription":
     "В этой сборке Zopb нет средства обновления. Установите новую версию на {name}.",

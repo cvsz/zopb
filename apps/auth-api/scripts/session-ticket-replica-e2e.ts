@@ -320,9 +320,7 @@ function ticketRequest(
 
 function sessionRequest(client: "me" | "browser", bookmark: string | null) {
   const headers: Record<string, string> = {
-    ...(client === "me"
-      ? { Authorization: `Bearer ${accountToken}` }
-      : { Cookie: `__Host-zopb-web=${accountToken}` }),
+    ...(client === "me" ? { Authorization: `Bearer ${accountToken}` } : { Cookie: `__Host-zopb-web=${accountToken}` }),
     ...(bookmark ? { [ACCOUNT_BOOKMARK_HEADER]: bookmark } : {}),
   };
   return send(client === "me" ? "/v1/me" : "/api/browser/session", { headers });

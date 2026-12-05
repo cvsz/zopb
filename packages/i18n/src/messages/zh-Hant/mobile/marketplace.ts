@@ -65,8 +65,7 @@ export const messages = {
   "mobile.marketplace.facts.accessNone": "無需登入",
   "mobile.marketplace.facts.accessMac": "僅限 Mac",
   "mobile.marketplace.permission.admin": "只有所有者和管理員可以從市場安裝。",
-  "mobile.marketplace.permission.unavailable":
-    "該伺服器已離線，或其 Zopb 版本過舊。請更新執行它的電腦上的 Zopb。",
+  "mobile.marketplace.permission.unavailable": "該伺服器已離線，或其 Zopb 版本過舊。請更新執行它的電腦上的 Zopb。",
   "mobile.marketplace.error.agentUnsupported": "請更新伺服器上的 Zopb，才能從市場新增助手。",
   "mobile.marketplace.error.agentUpdateUnsupported": "請更新伺服器上的 Zopb，才能從市場更新助手。",
   "mobile.marketplace.error.signInUnsupported": "請更新伺服器上的 Zopb，才能在手機上登入應用。",
@@ -115,8 +114,7 @@ export const messages = {
   "mobile.marketplace.app.docs": "取得金鑰",
   "mobile.marketplace.app.local": "該應用執行在裝有 Zopb 的電腦上。請在那台電腦上設定。",
   "mobile.marketplace.app.needsMac": "此應用僅在執行 Zopb 的 Mac 上可用，而此伺服器不是 Mac。",
-  "mobile.marketplace.app.relayUnsupported":
-    "該應用需要在瀏覽器中登入。請更新伺服器上的 Zopb，或在電腦上連線該應用。",
+  "mobile.marketplace.app.relayUnsupported": "該應用需要在瀏覽器中登入。請更新伺服器上的 Zopb，或在電腦上連線該應用。",
   "mobile.marketplace.app.waiting": "正在等待登入頁面…",
   "mobile.marketplace.app.openAgain": "重新開啟登入頁面",
   "mobile.marketplace.app.pasteLabel": "登入後的地址",

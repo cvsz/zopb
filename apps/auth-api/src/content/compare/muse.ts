@@ -80,8 +80,7 @@ export const MUSE_COMPARISON: Comparison = {
     {
       icon: "users",
       topic: "Teams",
-      zopb:
-        "Many agents, each with its own job. They give work to each other in shared channels, and coworkers can join one team host. Roles set which agents each member can view, chat with or manage.",
+      zopb: "Many agents, each with its own job. They give work to each other in shared channels, and coworkers can join one team host. Roles set which agents each member can view, chat with or manage.",
       rival: "One personal agent, with side chats for separate topics. Meta states no team or multi-agent features.",
       better: "zopb",
     },
@@ -96,8 +95,7 @@ export const MUSE_COMPARISON: Comparison = {
     {
       icon: "tag",
       topic: "Price and account",
-      zopb:
-        "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
+      zopb: "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
       rival:
         "Free with a weekly usage limit. Power costs $20 a month and Maximum $100 a month. An account is required. Availability depends on where you live.",
       better: "zopb",
@@ -150,8 +148,7 @@ export const MUSE_COMPARISON: Comparison = {
     },
     {
       title: "One assistant or a team",
-      zopb:
-        "In Zopb, each agent has a name, a job and its own workspace. A lead agent can give parts of a task to other agents in a shared channel. You follow their work and step in when a decision needs you. For a team of people, one computer runs the host and the others join it; the chats and files stay on the host. Roles set which agents each member can view, chat with or manage.",
+      zopb: "In Zopb, each agent has a name, a job and its own workspace. A lead agent can give parts of a task to other agents in a shared channel. You follow their work and step in when a decision needs you. For a team of people, one computer runs the host and the others join it; the chats and files stay on the host. Roles set which agents each member can view, chat with or manage.",
       rival:
         "Muse is one personal agent for each person. Side chats keep separate topics apart. Meta describes no way to run several agents, to let agents work together, or to share an agent with coworkers.",
       better: "zopb",

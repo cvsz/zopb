@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { Button, buttonVariants, ChevronDown, Folder, X } from "@zopb/ui";
 import type { AgentProfile } from "@zopb/ui/data";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { onSettled, Show } from "solid-js";
 import { createScrollFades } from "../../components/createScrollFades";
 import { AgentPicker, type AgentPickerAgent } from "../agents/AgentPicker";

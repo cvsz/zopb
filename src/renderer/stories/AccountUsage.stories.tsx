@@ -1,8 +1,5 @@
 import { AccountUsageDetails } from "@zopb/ui/features/account/AccountUsageDetails";
-import {
-  type AccountUsageProviderRow,
-  accountUsageProviderRows,
-} from "@zopb/ui/features/account/account-usage-view";
+import { type AccountUsageProviderRow, accountUsageProviderRows } from "@zopb/ui/features/account/account-usage-view";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

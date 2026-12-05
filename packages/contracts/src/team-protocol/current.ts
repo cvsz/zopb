@@ -185,7 +185,6 @@ import { TEAM_NEAR_PAYMENT_CAPABILITY } from "./near-payment-v1";
 import { NEAR_WALLET_CAPABILITY } from "./near-wallet-v1";
 import { NOTIFICATION_RULES_CAPABILITY } from "./notification-rules-v1";
 import { ONEPASSWORD_CONNECTOR_CAPABILITY } from "./onepassword-connector-v1";
-import { ZOPB_CREDITS_EVENTS_CAPABILITY } from "./zopb-credits-events-v1";
 import { OWNER_TRANSFER_CAPABILITY } from "./owner-transfer-v1";
 import { PASSWORD_MANAGERS_CAPABILITY } from "./password-managers-v1";
 import { PENDING_APPROVAL_CAPABILITY } from "./pending-approval-v1";
@@ -337,6 +336,7 @@ import { WORKFLOWS_SUNRA_CAPABILITY } from "./workflows-sunra-v1";
 import { WORKFLOWS_CAPABILITY } from "./workflows-v1";
 import { WORKSPACE_DIRECTORY_CAPABILITY } from "./workspace-directory-v1";
 import { WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY } from "./workspace-only-process-limit-v1";
+import { ZOPB_CREDITS_EVENTS_CAPABILITY } from "./zopb-credits-events-v1";
 
 export const TEAM_SEMANTIC_TAGS_CAPABILITY = "installed-skills";
 export const TEAM_AGENT_ACTIVITY_CAPABILITY = "agent-activity";
@@ -490,7 +490,6 @@ export {
   MODEL_VISIBILITY_CAPABILITY,
   NEAR_WALLET_CAPABILITY,
   ONEPASSWORD_CONNECTOR_CAPABILITY,
-  ZOPB_CREDITS_EVENTS_CAPABILITY,
   PASSWORD_MANAGERS_CAPABILITY,
   PENDING_APPROVAL_CAPABILITY,
   PHONE_FEEDBACK_CAPABILITY,
@@ -614,6 +613,7 @@ export {
   WORKFLOWS_SUNRA_CAPABILITY,
   WORKSPACE_DIRECTORY_CAPABILITY,
   WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY,
+  ZOPB_CREDITS_EVENTS_CAPABILITY,
 };
 
 interface TeamCapabilityPlacement {
@@ -1029,8 +1029,7 @@ export function isConversationRoute(method: string, path: string): boolean {
 
 export function isAgentProfileRoute(method: string, path: string): boolean {
   return (
-    method === "POST" &&
-    /^\/v1\/agents\/profile\/(generate|save)$/u.test(new URL(path, "http://zopb.invalid").pathname)
+    method === "POST" && /^\/v1\/agents\/profile\/(generate|save)$/u.test(new URL(path, "http://zopb.invalid").pathname)
   );
 }
 

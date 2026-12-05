@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   githubSkillUrl,
   type InstalledSkill,
@@ -26,7 +27,6 @@ import {
 } from "@zopb/ui";
 import { SkillGradient } from "@zopb/ui/skill-gradient";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createStore, For, Match, onCleanup, Show, Switch, untrack } from "solid-js";
 import { DialogAgents, type DialogSkill } from "./MarketplaceAgentsDialog";
 import { useInstalls } from "./MarketplaceCards";

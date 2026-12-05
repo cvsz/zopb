@@ -1,10 +1,10 @@
+import type { JSX } from "@solidjs/web";
 import type { AppTextKey } from "@zopb/i18n";
 import { Clock3, Hourglass, Split, X } from "@zopb/ui";
 import { TypingDots } from "@zopb/ui/components/TypingDots";
 import { SidebarWaitIcon } from "@zopb/ui/features/sidebar/SidebarAgentIndicator";
 import type { SidebarWaitReason } from "@zopb/ui/features/sidebar/sidebar-types";
 import { type TextValue, useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 import type { ThreadStatus } from "./thread-types";
 

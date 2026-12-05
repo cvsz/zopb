@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   type AgentDefaultChoice,
   type AgentDefaultSetting,
@@ -6,9 +7,9 @@ import {
   type AgentVoiceChange,
   type AgentVoiceChanges,
   agentDefaultChoiceValues,
-  type ZopbDesktopApi,
   type UpdateAgentDefaultsInput,
   withAgentVoiceChange,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { Alert, AlertContent, AlertDescription, ItemGroup, SettingsSection } from "@zopb/ui";
 import type { RoleAgent } from "@zopb/ui/features/servers/ServerRoles";
@@ -19,7 +20,6 @@ import {
   SettingsAgentsTab,
 } from "@zopb/ui/features/settings/SettingsAgentsTab";
 import { currentText, useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, onSettled, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { ServerAgentLimitSetting } from "./ServerAgentLimitSetting";

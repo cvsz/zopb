@@ -1,9 +1,9 @@
 import { isManagedRuntimeProvider, type ManagedProviderId } from "@zopb/contracts/agent-providers";
 import type {
   AgentProviderId,
-  ZopbDesktopApi,
   ProviderRuntimeSnapshot,
   ProviderRuntimeStatus,
+  ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { clone, type Listener, type MockRuntime } from "./mock-support";
 

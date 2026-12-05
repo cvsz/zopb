@@ -364,11 +364,7 @@ html.panel-resizing .tasks-page-side {
   opacity: 0.6;
   pointer-events: none;
   user-select: none;
-  mask-image: radial-gradient(
-    ellipse 80% 100% at 50% 45%,
-    var(--zopb-text-primary) 45%,
-    var(--zopb-transparent) 100%
-  );
+  mask-image: radial-gradient(ellipse 80% 100% at 50% 45%, var(--zopb-text-primary) 45%, var(--zopb-transparent) 100%);
 }
 
 .tasks-page-empty-section.tasks-page-section {

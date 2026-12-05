@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { parseChatChart } from "@zopb/contracts/chat-chart";
 import {
   DASHBOARD_LIMITS,
@@ -27,7 +28,6 @@ import {
 import { useChatChartView } from "@zopb/ui/features/conversation/chat-chart-view";
 import { PageHeader } from "@zopb/ui/features/window/PageHeader";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, flush, Show } from "solid-js";
 
 export type DashboardViewProps = Readonly<{

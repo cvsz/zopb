@@ -1,7 +1,7 @@
+import { render } from "@solidjs/web";
 import type { BrowserTab, BrowserWindowAction, BrowserWindowModel } from "@zopb/contracts/ipc";
 import BrowserFullView from "@zopb/ui/features/browser/BrowserFullView";
 import { useText } from "@zopb/ui/text";
-import { render } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, onCleanup } from "solid-js";
 import "../../styles.css";
 import { syncAppearance } from "../../appearance-choice";

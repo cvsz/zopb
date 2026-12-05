@@ -1,6 +1,6 @@
+import { createFileRoute } from "@tanstack/solid-router";
 import { isSignalHomeId } from "@zopb/contracts/ipc-host-signal-home";
 import { isBoolean, isString } from "@zopb/contracts/runtime-values";
-import { createFileRoute } from "@tanstack/solid-router";
 import { Effect } from "effect";
 import { runApiResponse } from "../../../../../server/effect-runtime";
 import { readJsonObject } from "../../../../../server/json-body";

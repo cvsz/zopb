@@ -235,8 +235,7 @@ export const messages = {
   "mobile.chat.attachment.downloadStopped": "Скачивание остановилось. Оно начнётся снова, когда сервер подключится.",
   "mobile.chat.attachment.openFailed": "Не удалось открыть вложение",
   "mobile.chat.attachment.photosNeedUpdate": "Для сохранения фото нужна последняя версия приложения.",
-  "mobile.chat.attachment.photosPermission":
-    "Чтобы сохранить изображение, разрешите Zopb добавлять фото в настройках.",
+  "mobile.chat.attachment.photosPermission": "Чтобы сохранить изображение, разрешите Zopb добавлять фото в настройках.",
   "mobile.chat.attachment.imageUnavailable": "Изображение недоступно. Повторите попытку.",
   "mobile.chat.attachment.saveImageFailed": "Не удалось сохранить изображение",
   "mobile.chat.attachment.copyImageFailed": "Не удалось скопировать изображение",
@@ -809,8 +808,7 @@ export const messages = {
   "mobile.chat.locationRequest.declined": "Не отправлено",
   "mobile.chat.locationRequest.unavailable": "Телефону не удалось определить местоположение. Попробуйте ещё раз.",
   "mobile.chat.locationRequest.deniedTitle": "Доступ к геопозиции выключен",
-  "mobile.chat.locationRequest.denied":
-    "Чтобы поделиться местоположением, разрешите Zopb доступ к нему в Настройках.",
+  "mobile.chat.locationRequest.denied": "Чтобы поделиться местоположением, разрешите Zopb доступ к нему в Настройках.",
   "mobile.chat.locationRequest.openSettings": "Открыть Настройки",
   "mobile.chat.appSuggestion.skip": "Пропустить",
   "mobile.chat.appSuggestion.skipNamed": "Пропустить {name}",

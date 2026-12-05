@@ -22,7 +22,7 @@ import {
   type LandingSceneStep,
 } from "./landing-demo-scripts";
 import { LANDING_CONTEXT_TOKENS, LANDING_LEAD_AGENT_ID, landingRuntimeSnapshot } from "./landing-fixtures";
-import type { MockZopbControls, MockSentMessage } from "./mock-zopb";
+import type { MockSentMessage, MockZopbControls } from "./mock-zopb";
 
 interface LandingDemoControllerOptions {
   agents: readonly ClientAgentSummary[];

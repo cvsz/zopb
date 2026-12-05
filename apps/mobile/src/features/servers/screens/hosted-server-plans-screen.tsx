@@ -1,6 +1,6 @@
+import { skipToken, useQuery } from "@tanstack/react-query";
 import type { HostedServerCatalogPlan, HostedServerList, HostedServerSummary } from "@zopb/contracts/hosted-servers";
 import type { MobileTextKey } from "@zopb/i18n/mobile";
-import { skipToken, useQuery } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import { Button, Skeleton, Typography } from "heroui-native";
@@ -338,11 +338,7 @@ function OwnedServerRow({ server, listed }: { server: HostedServerSummary; liste
         : t("mobile.server.hosted.serverPlan", { plan, interval });
   const inSetup = hostedServerInSetup(server, listed);
   const tone = state === "running" ? "active" : state === "failed" || state === "planEnded" ? "danger" : "muted";
-  const dotColors = useCSSVariable([
-    "--zopb-credit-basic",
-    "--zopb-danger-text",
-    "--zopb-text-grouped-secondary",
-  ]);
+  const dotColors = useCSSVariable(["--zopb-credit-basic", "--zopb-danger-text", "--zopb-text-grouped-secondary"]);
   const dot = String(dotColors[tone === "active" ? 0 : tone === "danger" ? 1 : 2]);
   const label = (
     <View className="flex-row items-center gap-1.5">

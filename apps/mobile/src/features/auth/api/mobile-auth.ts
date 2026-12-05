@@ -788,8 +788,8 @@ function decodeStoredMobileCredential(value: unknown): MobileCredential {
 
 function normalizeAccountApiUrl(value: string): string | null {
   return (
-    parseMobileConnectUrl(`zopb://mobile-connect?api=${encodeURIComponent(value)}&ticket=${"x".repeat(32)}`)
-      ?.apiUrl ?? null
+    parseMobileConnectUrl(`zopb://mobile-connect?api=${encodeURIComponent(value)}&ticket=${"x".repeat(32)}`)?.apiUrl ??
+    null
   );
 }
 

@@ -1,3 +1,4 @@
+import { Dynamic, type JSX } from "@solidjs/web";
 import { AppLogo, type AppLogoVariant, ProviderLogo } from "@zopb/brand";
 import type { CreditMediaModel } from "@zopb/contracts/credit-media";
 import { usagePaceRemainingPercent, usageTone } from "@zopb/team-client/plan-limits";
@@ -35,7 +36,6 @@ import {
   accountUsageRowKey,
 } from "@zopb/ui/features/account/account-usage-view";
 import { useText } from "@zopb/ui/text";
-import { Dynamic, type JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { CreditIcon } from "../credits/CreditIcon";
 import { CreditsRailChip } from "../credits/CreditsRailChip";

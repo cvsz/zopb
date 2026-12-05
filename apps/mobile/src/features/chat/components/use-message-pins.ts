@@ -1,5 +1,5 @@
-import type { PinnedMessage, PinnedMessagesSnapshot } from "@zopb/contracts/ipc";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import type { PinnedMessage, PinnedMessagesSnapshot } from "@zopb/contracts/ipc";
 import { useCallback, useMemo } from "react";
 import { useMobileSession, useQueryScope } from "@/features/auth/context/mobile-session-context";
 import {

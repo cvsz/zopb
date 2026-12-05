@@ -1,3 +1,4 @@
+import { Portal } from "@solidjs/web";
 import { agentProviderDescriptor, isKnownAgentProvider } from "@zopb/contracts/agent-providers";
 import { DEFAULT_AGENT_ACCESS } from "@zopb/contracts/ipc";
 import { ConfirmDialog } from "@zopb/ui";
@@ -5,7 +6,6 @@ import { AgentFolderDropOverlay, createAgentFolders } from "@zopb/ui/features/co
 import { MessageSelectionActions } from "@zopb/ui/features/conversation/SelectionActions";
 import { CoveredVoiceRecording } from "@zopb/ui/features/conversation/VoiceRecordingMorph";
 import { useText } from "@zopb/ui/text";
-import { Portal } from "@solidjs/web";
 import { createEffect, Show } from "solid-js";
 import { deviceQuoteShortcut } from "../../send-shortcut-preference";
 import { agentFolderCalls } from "./agent-folders-port";

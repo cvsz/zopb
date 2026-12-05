@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, join, resolve } from "node:path";
-import { LOCAL_SERVER_LIMIT, type ZopbDesktopApi, type ServerSummary } from "@zopb/contracts/ipc";
+import { LOCAL_SERVER_LIMIT, type ServerSummary, type ZopbDesktopApi } from "@zopb/contracts/ipc";
 import { en } from "@zopb/i18n";
 import { createZopbLogger } from "@zopb/logging";
 import type { Page } from "playwright-core";

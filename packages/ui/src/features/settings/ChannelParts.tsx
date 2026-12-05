@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   AgentModelId,
   AgentProviderId,
@@ -32,7 +33,6 @@ import {
   Trash2,
   TriangleAlert,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { For, Match, Show, Switch } from "solid-js";
 import { ProviderModelPicker } from "../../components/ProviderModelPicker";
 import { useText } from "../../text";

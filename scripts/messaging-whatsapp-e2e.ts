@@ -47,10 +47,10 @@ import {
   WhatsAppSession,
   type WhatsAppSocket,
 } from "../src/backend/messaging/whatsapp/whatsapp-session";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { RoutineResultStore } from "../src/backend/routine-results/routine-result-store";
 import { createRoutineResults, resultText } from "../src/backend/routine-results/routine-results";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { parseStartWhatsAppLinkInput, parseWhatsAppSenderInput } from "../src/main/ipc/messaging-inputs";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/messaging-whatsapp-e2e");

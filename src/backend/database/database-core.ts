@@ -4,12 +4,8 @@ import { chmod, copyFile, mkdir, readFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { DatabaseSync, type StatementSync } from "node:sqlite";
 import { Effect, Result } from "effect";
-import {
-  assertQuickCheckResult,
-  migrateZopbDatabase,
-  zopbDatabaseNeedsMigration,
-} from "../zopb-database-schema";
 import { storedIO, storedSync } from "../stored-state-effects";
+import { assertQuickCheckResult, migrateZopbDatabase, zopbDatabaseNeedsMigration } from "../zopb-database-schema";
 import { databaseRow, databaseRows, errorCode, requiredNumberColumn, requiredStringColumn } from "./database-rows";
 import { withTransaction } from "./sqlite-transaction";
 import { cachedStatement, forgetStatements } from "./statement-cache";

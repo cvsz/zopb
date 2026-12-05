@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/solid-router";
 import { TermsPage } from "../components/legal/TermsPage";
-import { ZOPB_LEGAL_SOCIAL_IMAGE, ZOPB_X_HANDLE, pageSocialImageMeta } from "../lib/site-metadata";
+import { pageSocialImageMeta, ZOPB_LEGAL_SOCIAL_IMAGE, ZOPB_X_HANDLE } from "../lib/site-metadata";
 import { TERMS_META, TERMS_ROUTE } from "../lib/terms";
 
 export const Route = createFileRoute("/terms")({

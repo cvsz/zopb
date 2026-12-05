@@ -1,10 +1,10 @@
+import type { JSX } from "@solidjs/web";
 import { type ChatTagKind, chatTagReferences } from "@zopb/contracts/chat-tag-references";
 import type { AttachmentSummary } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
 import { AppWindow, Blocks, Button, Puzzle, Split, TextQuote } from "@zopb/ui";
 import { ReferenceChip } from "@zopb/ui/reference-chip";
 import { usesTouchLayout } from "@zopb/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 import type { ComposerAgent, ComposerSkill, MessageCitation } from "../../data";
 import { useText } from "../../text";

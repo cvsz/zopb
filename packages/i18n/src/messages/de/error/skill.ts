@@ -71,8 +71,7 @@ export const messages = {
   "error.skill.pathSymlink": "Fähigkeitspfade dürfen keine symbolischen Links enthalten.",
   "error.skill.folderNotRead": "{provider} liest {folder} nicht. Kopiere diesen Ordner nach {target}.",
   "error.skill.githubLinkInvalid": "Füge einen Link zu einem GitHub-Repository oder -Ordner ein.",
-  "error.skill.githubNotFound":
-    "Zopb kann {repository} nicht öffnen. Das Repository ist privat oder existiert nicht.",
+  "error.skill.githubNotFound": "Zopb kann {repository} nicht öffnen. Das Repository ist privat oder existiert nicht.",
   "error.skill.githubNoSkills": "In {folder} gibt es keine SKILL.md.",
   "error.skill.githubUnavailable": "Zopb kann GitHub gerade nicht lesen. Versuche es später erneut.",
   "error.skill.githubRateLimited":

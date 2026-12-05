@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   expandAttachmentReferences,
   removeAttachmentReferences,
@@ -29,7 +30,6 @@ import { TaskAnswerCard, TaskPanel } from "@zopb/ui/features/tasks/TaskPanel";
 import { TASKS_SIDE_DEFAULT, TASKS_SIDE_MIN, TasksPage, type TasksVoice } from "@zopb/ui/features/tasks/TasksPage";
 import { currentText } from "@zopb/ui/text";
 import { appendVoiceTranscript } from "@zopb/ui/voice-recording";
-import type { JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

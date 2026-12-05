@@ -191,10 +191,8 @@ export const messages = {
   "error.team.mcpServerNotYours": "この MCP サーバーを変更できるのは、追加した人か管理者だけです。",
   "error.team.ownerRequired": "この操作ができるのはこのサーバーのオーナーだけです。",
   "error.team.requestTooLarge": "リクエストの本文が大きすぎます。",
-  "error.team.signInRelayUnsupported":
-    "このサーバーはサインインを中継できません。ホストの Zopb を更新してください。",
-  "error.team.connectorsUnsupported":
-    "このサーバーの接続はここから管理できません。ホストの Zopb を更新してください。",
+  "error.team.signInRelayUnsupported": "このサーバーはサインインを中継できません。ホストの Zopb を更新してください。",
+  "error.team.connectorsUnsupported": "このサーバーの接続はここから管理できません。ホストの Zopb を更新してください。",
   "error.team.discordAccessUnsupported":
     "このサーバーでは Discord のロールを設定できません。サーバーの Zopb を更新してください。",
   "error.team.connectorPageRefused": "サーバーが Zopb で開かないページを送信しました。",

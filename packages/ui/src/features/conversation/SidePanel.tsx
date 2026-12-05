@@ -1,3 +1,4 @@
+import { type JSX, Portal } from "@solidjs/web";
 import type { AppTextKey } from "@zopb/i18n";
 import {
   Archive,
@@ -31,15 +32,11 @@ import {
   Workflow,
   X,
 } from "@zopb/ui";
-import {
-  AttachmentReferenceVisual,
-  attachmentReferenceTone,
-} from "@zopb/ui/features/conversation/AttachmentReference";
+import { AttachmentReferenceVisual, attachmentReferenceTone } from "@zopb/ui/features/conversation/AttachmentReference";
 import { ComputerIcon } from "@zopb/ui/features/conversation/ConversationIcons";
 import { TabShape } from "@zopb/ui/features/conversation/TabShape";
 import { type ThreadItem, threadBusy } from "@zopb/ui/features/conversation/threads/thread-types";
 import { type TextValue, useText } from "@zopb/ui/text";
-import { type JSX, Portal } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, flush, onSettled, Show, untrack } from "solid-js";
 import { createTabRow } from "../../components/createTabRow";
 import { useBrowserPageCover } from "../browser/browser-page-cover";

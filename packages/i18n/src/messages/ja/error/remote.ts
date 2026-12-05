@@ -76,8 +76,7 @@ export const messages = {
   "error.remote.inviteAcceptedOtherHost": "アカウントサービスが別のホストを承認しました。",
   "error.remote.inviteIdentityChanged": "招待の承認中に、ホストの ID が変わりました。",
   "error.remote.localServerRemove": "ローカルサーバーは削除できません。",
-  "error.remote.desktopSetupHostUpdate":
-    "リモートデスクトップの設定を確認するには、ホストの Zopb を更新してください。",
+  "error.remote.desktopSetupHostUpdate": "リモートデスクトップの設定を確認するには、ホストの Zopb を更新してください。",
   "error.remote.desktopTestHostUpdate":
     "リモートデスクトップの設定をテストするには、ホストの Zopb を更新してください。",
   "error.remote.viewerProxyUnavailable": "リモートビューアーのローカルプロキシを利用できません。",

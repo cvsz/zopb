@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { attachmentMimeTypeForName } from "@zopb/contracts/attachment-files";
 import {
   type StoredFileRow,
@@ -7,7 +8,6 @@ import {
 } from "@zopb/contracts/ipc";
 import { TEAM_PROTOCOL_V2_MAX_FILE_BYTES } from "@zopb/contracts/team-protocol/v2";
 import { MOBILE_ATTACHMENT_BYTES, type RemoteFileUpload } from "@zopb/team-client/remote-peer";
-import { useQueryClient } from "@tanstack/react-query";
 import { File } from "expo-file-system";
 import * as ImagePicker from "expo-image-picker";
 import { Typography } from "heroui-native";

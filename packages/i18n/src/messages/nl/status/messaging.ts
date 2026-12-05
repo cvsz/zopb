@@ -32,8 +32,7 @@ export const messages = {
   "status.messaging.filesSkipped": "Sommige bestanden zijn niet verstuurd: {names}.",
   "status.messaging.orchestratorName": "Slack-orchestrator",
   "status.messaging.orchestratorTitle": "Antwoordt in Slack en vraagt het team",
-  "status.messaging.discordNoAgent":
-    "Er kan hier nog geen agent antwoorden. Voeg de Discord-orchestrator toe in Zopb.",
+  "status.messaging.discordNoAgent": "Er kan hier nog geen agent antwoorden. Voeg de Discord-orchestrator toe in Zopb.",
   "status.messaging.discordOrchestratorName": "Discord-orchestrator",
   "status.messaging.discordOrchestratorTitle": "Antwoordt in Discord en vraagt het team",
   "status.messaging.integrationsSection": "Integraties",

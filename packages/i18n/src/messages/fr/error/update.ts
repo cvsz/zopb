@@ -33,8 +33,7 @@ export const messages = {
     "Une autre session Zopb utilise encore cette application. Quittez d’abord Zopb dans tous les autres comptes utilisateur macOS, puis installez de nouveau la mise à jour.",
   "error.update.siblingSessionSameAccount":
     "Un autre processus Zopb est toujours en cours d’exécution dans ce compte utilisateur. Quittez-le, puis installez à nouveau la mise à jour.",
-  "error.update.siblingCheckFailed":
-    "Impossible de vérifier les autres sessions Zopb. Réessayez avant l’installation.",
+  "error.update.siblingCheckFailed": "Impossible de vérifier les autres sessions Zopb. Réessayez avant l’installation.",
   "error.update.readOnlyLocation":
     "Zopb ne peut pas installer de mises à jour depuis cet emplacement. Quittez Zopb. Dans le Finder, faites glisser Zopb dans le dossier Applications (s’il y est déjà, sortez-le puis remettez-le). Ouvrez ensuite Zopb et installez de nouveau la mise à jour.",
   "error.update.appImageMissing":

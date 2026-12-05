@@ -13,8 +13,8 @@ import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
 import { type MessagingCredentials, MessagingService } from "../src/backend/messaging/messaging-service";
 import type { MessagingIngress } from "../src/backend/messaging/messaging-types";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/messaging-disconnect-orchestrator-e2e");
 const root = await mkdtemp(join(tmpdir(), "zopb-messaging-disconnect-"));

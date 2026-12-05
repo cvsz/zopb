@@ -476,8 +476,7 @@ export const messages = {
   "mobile.settings.voice.elevenLabs.removeBody": "Supertonic 3 lit de nouveau les réponses.",
   "mobile.settings.voice.elevenLabs.saveKey": "Enregistrer la clé",
   "mobile.settings.voice.elevenLabs.testing": "Test de la clé",
-  "mobile.settings.voice.elevenLabs.keyHint":
-    "Zopb teste les deux premières autorisations avant d’enregistrer la clé.",
+  "mobile.settings.voice.elevenLabs.keyHint": "Zopb teste les deux premières autorisations avant d’enregistrer la clé.",
   "mobile.settings.voice.elevenLabs.testFailed": "ElevenLabs n’a pas répondu. Réessayez.",
   "mobile.settings.voice.elevenLabs.refused": "ElevenLabs a refusé la demande : {reason}",
   "mobile.settings.voice.elevenLabs.getKey": "Obtenir une clé d’API",

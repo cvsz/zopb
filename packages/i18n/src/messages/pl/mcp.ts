@@ -149,8 +149,7 @@ export const messages = {
   "mcp.panel.removeApp": "Usuń aplikację",
   "mcp.panel.appSaved": "Aplikacja zapisana. Zaloguj się, aby jej użyć.",
   "mcp.panel.appRemoved": "Aplikacja usunięta.",
-  "mcp.signIn.relayDescription":
-    "Zaloguj się na {page} w przeglądarce. Gdy skończysz, Zopb wyśle logowanie do {host}.",
+  "mcp.signIn.relayDescription": "Zaloguj się na {page} w przeglądarce. Gdy skończysz, Zopb wyśle logowanie do {host}.",
   "mcp.signIn.relayOpenDescription":
     "Zaloguj się na {page} w przeglądarce. Gdy skończysz, wklej tutaj wyświetlany adres. Zopb wyśle wtedy logowanie do {host}.",
   "mcp.signIn.relayDeviceDescription":

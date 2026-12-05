@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import type { AvatarMood } from "@zopb/brand/bloub-avatar-motion";
 import type { AttachmentSummary } from "@zopb/contracts/ipc";
 import { markdownPreviewText } from "@zopb/contracts/markdown-preview-text";
@@ -9,7 +10,6 @@ import {
   isAttentionQueueKind,
 } from "@zopb/contracts/team-protocol/attention-queue-v1";
 import type { MobileTextKey } from "@zopb/i18n/mobile";
-import { useQueryClient } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { type Href, Link, router } from "expo-router";
 import { Button, Skeleton, Spinner, Typography } from "heroui-native";

@@ -27,8 +27,7 @@ export const messages = {
   "startup.recoveryWindowTitle": "Zopb の復旧",
   "startup.recoveryTitle": "Zopb を開けませんでした",
   "startup.recoveryBody": {
-    other:
-      "Zopb {version} は開く前に {count} 回続けて停止しました。ローカルデータはリセットも上書きもされていません。",
+    other: "Zopb {version} は開く前に {count} 回続けて停止しました。ローカルデータはリセットも上書きもされていません。",
   },
   "startup.recoveryHint":
     "もう一度試すか、最後に開けたバージョンをインストールしてください。サポートが必要な場合は、診断情報を書き出し、そのファイルをレポートと一緒に送ってください。",

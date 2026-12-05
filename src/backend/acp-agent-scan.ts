@@ -1,11 +1,6 @@
 import { homedir } from "node:os";
 import { join } from "node:path";
-import {
-  ACP_AGENT_PRESETS,
-  type AcpAgentPreset,
-  type DetectedAcpAgent,
-  isNewCustomAgentId,
-} from "@zopb/contracts/ipc";
+import { ACP_AGENT_PRESETS, type AcpAgentPreset, type DetectedAcpAgent, isNewCustomAgentId } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import { resolveAgentCommand } from "./acp-agent-command";
 

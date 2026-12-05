@@ -1,3 +1,4 @@
+import { type JSX, Portal } from "@solidjs/web";
 import type { QueueDelivery } from "@zopb/contracts/ipc";
 import { Button } from "@zopb/ui";
 import { ComposerErrorBanner } from "@zopb/ui/features/conversation/ComposerErrorBanner";
@@ -11,7 +12,6 @@ import { ComposerStackCard } from "@zopb/ui/features/conversation/ComposerStackC
 import { ComposerCompactionNotice } from "@zopb/ui/features/conversation/ContextUsage";
 import { type OpenWaitItem, OpenWaits } from "@zopb/ui/features/conversation/OpenWaits";
 import { useText } from "@zopb/ui/text";
-import { type JSX, Portal } from "@solidjs/web";
 import { createSignal, createStore, For, onSettled, Show } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import type { MockZopbControls } from "../src/preview/mock-zopb";

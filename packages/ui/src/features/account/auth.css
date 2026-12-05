@@ -1440,12 +1440,7 @@ textarea:not(.ui-textarea):focus-visible {
     var(--zopb-text-primary) 18px,
     var(--zopb-text-primary) 100%
   );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    var(--zopb-text-primary) 18px,
-    var(--zopb-text-primary) 100%
-  );
+  mask-image: linear-gradient(to bottom, transparent 0, var(--zopb-text-primary) 18px, var(--zopb-text-primary) 100%);
 }
 
 .scroll-fade-bottom:not(.scroll-fade-top) {

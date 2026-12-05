@@ -10,8 +10,7 @@ export const messages = {
   "sitePage.join.title": "Bir Zopb sunucusuna katıl",
   "sitePage.join.description": "Özel bir sunucu davetini Zopb'ta açın.",
   "sitePage.join.eyebrow": "Özel davet",
-  "sitePage.join.intro":
-    "Bu daveti Zopb'ta açın. Uygulama sunucuyu kontrol eder ve bağlanmadan önce onayınızı ister.",
+  "sitePage.join.intro": "Bu daveti Zopb'ta açın. Uygulama sunucuyu kontrol eder ve bağlanmadan önce onayınızı ister.",
   "sitePage.join.invalid": "Bu davet bağlantısı geçerli değil veya eksik. Sunucu sahibinden yeni bir davet isteyin.",
   "sitePage.join.open": "Zopb'u aç",
   "sitePage.join.browser": "Tarayıcıda aç",
@@ -82,8 +81,7 @@ export const messages = {
   "sitePage.nearSign.failure.noPasskey":
     "Bu tarayıcı geçiş anahtarlarını kullanamıyor. Bağlantıyı başka bir tarayıcıda açın.",
   "sitePage.nearSign.failure.wrongSite": "Bu geçiş anahtarı isteği başka bir site için. Zopb'ta yeniden başlatın.",
-  "sitePage.nearSign.failure.keyType":
-    "Zopb bu tür geçiş anahtarını kullanamıyor. Başka bir geçiş anahtarı deneyin.",
+  "sitePage.nearSign.failure.keyType": "Zopb bu tür geçiş anahtarını kullanamıyor. Başka bir geçiş anahtarı deneyin.",
   "sitePage.nearSign.failure.tooLarge": "İmza, Zopb'a gönderilemeyecek kadar büyük.",
   "sitePage.nearSign.failure.failed": "İmza tamamlanmadı. Tekrar deneyin.",
   "sitePage.report.pageTitle": "Barındırılan siteyi bildir — Zopb",
@@ -247,8 +245,7 @@ export const messages = {
     "Başka bir Zopb kullanıcısı yaptı. Zopb yayınlanmadan önce inceledi. Eklendiğinde senin adına işlem yapabilir.",
   "sitePage.marketplace.trust.agentPending":
     "Yapan kişi, Zopb incelemeden önce paylaştı. Eklendiğinde senin adına işlem yapabilir.",
-  "sitePage.marketplace.trust.skillReviewed":
-    "Başka bir Zopb kullanıcısı yaptı. Zopb yayınlanmadan önce inceledi.",
+  "sitePage.marketplace.trust.skillReviewed": "Başka bir Zopb kullanıcısı yaptı. Zopb yayınlanmadan önce inceledi.",
   "sitePage.marketplace.source.verified": "Zopb tarafından doğrulandı",
   "sitePage.marketplace.source.reviewed": "Zopb tarafından incelendi",
   "sitePage.marketplace.source.pending": "Henüz incelenmedi",
@@ -374,8 +371,7 @@ export const messages = {
     "Tek bir şirket sunucusu, her çalışana bir sunucu ya da ikisi birden.",
   "sitePage.landing.teams.integrations.label": "Özel entegrasyonlar",
   "sitePage.landing.teams.integrations.title": "Sizin araçlarınız",
-  "sitePage.landing.teams.integrations.description":
-    "Zopb'u sistemlerinize, API'lerinize ve iş akışlarınıza bağlarız.",
+  "sitePage.landing.teams.integrations.description": "Zopb'u sistemlerinize, API'lerinize ve iş akışlarınıza bağlarız.",
   "sitePage.landing.teams.support.label": "Uygulama ve destek",
   "sitePage.landing.teams.support.title": "Sizinle birlikte başlatırız",
   "sitePage.landing.teams.support.description": "Kurulum, test, ekibe alıştırma ve sürekli destek.",

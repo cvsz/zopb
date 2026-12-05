@@ -24,15 +24,15 @@ export function WtfIsZopb() {
         Zopb to a model and handle the communication, authentication, and provider-specific parts of the process.
       </p>
       <p>
-        Zopb is the workspace around that process. It gives agents a role, a workspace, a conversation, a queue, and
-        a way to keep context, exchange files, and work with other agents.
+        Zopb is the workspace around that process. It gives agents a role, a workspace, a conversation, a queue, and a
+        way to keep context, exchange files, and work with other agents.
       </p>
 
       <h2>Model, Provider, Agent: What’s the Difference?</h2>
       <p>A model generates the response.</p>
       <p>
-        A provider integration or runtime connects that model to Zopb. It can be Codex, Claude Code, Grok CLI,
-        OpenCode, or another configured runtime.
+        A provider integration or runtime connects that model to Zopb. It can be Codex, Claude Code, Grok CLI, OpenCode,
+        or another configured runtime.
       </p>
       <p>
         An agent is the persistent setup built around that connection. It has its own role, instructions, workspace,
@@ -77,8 +77,8 @@ export function WtfIsZopb() {
         network.
       </p>
       <p>
-        Local-first describes where Zopb keeps your project and agent state. It does not mean that the entire setup
-        has to work offline.
+        Local-first describes where Zopb keeps your project and agent state. It does not mean that the entire setup has
+        to work offline.
       </p>
       <p>
         You can also keep Zopb running on one computer, such as a Mac mini, and connect to it from other devices. The
@@ -110,9 +110,9 @@ export function WtfIsZopb() {
       </p>
       <p>Instead of asking one assistant to change roles constantly, you can give each agent a more focused job.</p>
       <p>
-        Zopb lets agents exchange messages and files, pass work between their conversations, and work together in
-        shared channels. A research agent can gather information, a writing agent can turn it into a draft, and a review
-        agent can check the result.
+        Zopb lets agents exchange messages and files, pass work between their conversations, and work together in shared
+        channels. A research agent can gather information, a writing agent can turn it into a draft, and a review agent
+        can check the result.
       </p>
       <p>
         More agents do not automatically make a task better. For a quick question, one agent may be enough. A larger
@@ -145,9 +145,9 @@ export function WtfIsZopb() {
         files, conversations, and tasks connected.
       </p>
       <p>
-        The model provides the responses. The provider integration connects it to Zopb. The agent keeps the work
-        around the task. Zopb brings these pieces together so you can keep working instead of starting from a blank
-        chat each time.
+        The model provides the responses. The provider integration connects it to Zopb. The agent keeps the work around
+        the task. Zopb brings these pieces together so you can keep working instead of starting from a blank chat each
+        time.
       </p>
       <p>That is the idea behind Zopb: turning separate AI tools into persistent teammates for real work.</p>
       <p>

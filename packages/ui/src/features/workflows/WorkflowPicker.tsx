@@ -1,5 +1,5 @@
-import { Check, DropdownMenu, Input, Search } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Check, DropdownMenu, Input, Search } from "@zopb/ui";
 import { createMemo, createSignal, For, onCleanup, Show } from "solid-js";
 import { createScrollFades } from "../../components/createScrollFades";
 import { useText } from "../../text";

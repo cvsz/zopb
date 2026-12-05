@@ -1,3 +1,4 @@
+import { Portal } from "@solidjs/web";
 import {
   heatLevel,
   heatmapMonths,
@@ -6,7 +7,6 @@ import {
   type ProfileStats,
 } from "@zopb/team-client/profile-stats";
 import { Button, ErrorReference, SettingsSection, Text } from "@zopb/ui";
-import { Portal } from "@solidjs/web";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { DigitRuns } from "../../digit-runs";
 import { useText } from "../../text";

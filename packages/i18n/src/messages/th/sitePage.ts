@@ -40,8 +40,7 @@ export const messages = {
     "แท็บ Zopb ที่เริ่มการเชื่อมต่อ {name} ไม่ตอบสนอง เปิด Zopb ในเบราว์เซอร์แล้วเชื่อมต่อ {name} อีกครั้ง",
   "sitePage.connect.failure.failed": "{name} เชื่อมต่อไม่สำเร็จ ลองอีกครั้ง",
   "sitePage.connect.restartHint": "ใน Zopb ให้เปิด {marketplace} แล้ว {apps} แล้ว {name} จากนั้นเลือก {connect}",
-  "sitePage.connect.notOpened":
-    "เปิด Zopb แล้วลองอีกครั้ง หากไม่มี Zopb ในคอมพิวเตอร์เครื่องนี้ ให้ดาวน์โหลดแล้วเชื่อมต่อ {name} จากแอป",
+  "sitePage.connect.notOpened": "เปิด Zopb แล้วลองอีกครั้ง หากไม่มี Zopb ในคอมพิวเตอร์เครื่องนี้ ให้ดาวน์โหลดแล้วเชื่อมต่อ {name} จากแอป",
   "sitePage.openApp.title": "ไม่มีอะไรเปิดขึ้นมาใช่ไหม",
   "sitePage.openApp.dismiss": "ไว้ทีหลัง",
   "sitePage.billing.pageTitle": "การเรียกเก็บเงินของ Zopb",
@@ -218,13 +217,11 @@ export const messages = {
   "sitePage.contact.sentBody": "เราจะตอบกลับที่ {email}",
   "sitePage.contact.sendAnother": "ส่งข้อความอื่น",
   "sitePage.marketplace.agents.title": "เอเจนต์ — มาร์เก็ตเพลส Zopb",
-  "sitePage.marketplace.agents.description":
-    "เอเจนต์ที่ผู้คนสร้างใน Zopb เพิ่มเอเจนต์ลงใน Zopb พร้อมสกิลและงานประจำของเอเจนต์นั้น",
+  "sitePage.marketplace.agents.description": "เอเจนต์ที่ผู้คนสร้างใน Zopb เพิ่มเอเจนต์ลงใน Zopb พร้อมสกิลและงานประจำของเอเจนต์นั้น",
   "sitePage.marketplace.skills.title": "สกิล — มาร์เก็ตเพลส Zopb",
   "sitePage.marketplace.skills.description": "สกิลที่เอเจนต์ Zopb ใช้ได้ เพิ่มสกิลลงใน Zopb",
   "sitePage.marketplace.apps.title": "แอป — มาร์เก็ตเพลส Zopb",
-  "sitePage.marketplace.apps.description":
-    "แอปและเครื่องมือที่เอเจนต์ Zopb ใช้ได้ เปิดแอปใน Zopb แล้วเลือกที่นั่นว่าจะให้เชื่อมต่อกับอะไร",
+  "sitePage.marketplace.apps.description": "แอปและเครื่องมือที่เอเจนต์ Zopb ใช้ได้ เปิดแอปใน Zopb แล้วเลือกที่นั่นว่าจะให้เชื่อมต่อกับอะไร",
   "sitePage.marketplace.agentTitle": "{name} — เอเจนต์ Zopb",
   "sitePage.marketplace.skillTitle": "{name} — สกิล Zopb",
   "sitePage.marketplace.agentImageAlt": "{name} เอเจนต์ Zopb โดย {creator}",
@@ -254,8 +251,7 @@ export const messages = {
   "sitePage.marketplace.downloadFor": "ดาวน์โหลดสำหรับ {platform}",
   "sitePage.marketplace.copyLink": "คัดลอกลิงก์",
   "sitePage.marketplace.copied": "คัดลอกแล้ว",
-  "sitePage.marketplace.trust.agentReviewed":
-    "สร้างโดยผู้ใช้ Zopb คนอื่น Zopb ตรวจสอบแล้วก่อนเผยแพร่ เมื่อเพิ่มแล้วจะทำงานแทนคุณได้",
+  "sitePage.marketplace.trust.agentReviewed": "สร้างโดยผู้ใช้ Zopb คนอื่น Zopb ตรวจสอบแล้วก่อนเผยแพร่ เมื่อเพิ่มแล้วจะทำงานแทนคุณได้",
   "sitePage.marketplace.trust.agentPending": "ผู้สร้างแชร์ไว้ก่อนที่ Zopb จะตรวจสอบ เมื่อเพิ่มแล้วจะทำงานแทนคุณได้",
   "sitePage.marketplace.trust.skillReviewed": "สร้างโดยผู้ใช้ Zopb คนอื่น Zopb ตรวจสอบแล้วก่อนเผยแพร่",
   "sitePage.marketplace.source.verified": "ยืนยันโดย Zopb",

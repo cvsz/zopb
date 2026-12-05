@@ -606,10 +606,7 @@ export function BarChart(props: BarChartProps) {
               <For each={categoryLabels()} keyed={false}>
                 {(label) => (
                   <span
-                    class={[
-                      "zopb-chart-tick zopb-chart-category",
-                      { "is-active": activeBand() === label().band },
-                    ]}
+                    class={["zopb-chart-tick zopb-chart-category", { "is-active": activeBand() === label().band }]}
                     style={label().style}
                   >
                     {label().text}

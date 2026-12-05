@@ -1,3 +1,5 @@
+import type { JSX } from "@solidjs/web";
+import { Dynamic } from "@solidjs/web";
 import type { AgentProviderId } from "@zopb/contracts/agent-providers";
 import type { QueueDeliveryStatus, WithdrawFeedbackStatus } from "@zopb/contracts/ipc";
 import type { AppFormat, AppTextKey, AppTranslate } from "@zopb/i18n";
@@ -21,8 +23,6 @@ import {
   TriangleAlert,
   X,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
-import { Dynamic } from "@solidjs/web";
 import { createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 import { avatarHeadColor } from "../../bloub-avatar";
 import type {

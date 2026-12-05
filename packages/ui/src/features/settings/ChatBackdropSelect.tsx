@@ -1,5 +1,5 @@
-import { Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Button, Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@zopb/ui";
 import { createMemo, Show } from "solid-js";
 import { useText } from "../../text";
 import {

@@ -8,13 +8,13 @@ import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import type { MessagingDiscordMention, MessagingDiscordSend } from "../src/backend/messaging/messaging-threads";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { EXTERNAL_EVENT_START } from "../src/backend/webhook-trigger";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/workflow-discord-e2e");
 const CONNECTION = "messaging-discord-e2e";

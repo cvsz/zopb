@@ -12,8 +12,7 @@ export const messages = {
   "error.workflow.duplicateEdge": "이 두 단계에는 이미 이 연결이 있어요.",
   "error.workflow.serverTooOld":
     "이 서버는 워크플로를 지원하지 않아요. 서버를 실행하는 컴퓨터에서 Zopb을 업데이트하세요.",
-  "error.workflow.newerSteps":
-    "이 워크플로에는 최신 버전 Zopb의 단계가 있어요. 변경하려면 Zopb을 업데이트하세요.",
+  "error.workflow.newerSteps": "이 워크플로에는 최신 버전 Zopb의 단계가 있어요. 변경하려면 Zopb을 업데이트하세요.",
   "error.workflow.nodeUnsupported": "이 버전의 Zopb은 아직 이미지, 파일, 메시지 단계를 실행할 수 없어요.",
   "error.workflow.approvalAlone":
     "승인 단계는 단독으로 실행할 수 없습니다. 워크플로를 실행하거나 이 단계부터 실행하세요.",
@@ -104,8 +103,7 @@ export const messages = {
   "error.workflow.githubNotConnected": "이 워크플로를 실행하는 컴퓨터에서 GitHub를 연결하세요.",
   "error.workflow.githubNoAccess":
     "Zopb GitHub App이 이 저장소나 항목을 볼 수 없어요. GitHub를 열고 액세스 권한을 주세요.",
-  "error.workflow.githubNoWrite":
-    "Zopb GitHub App이 이 저장소를 변경할 수 없어요. GitHub를 열고 액세스 권한을 주세요.",
+  "error.workflow.githubNoWrite": "Zopb GitHub App이 이 저장소를 변경할 수 없어요. GitHub를 열고 액세스 권한을 주세요.",
   "error.workflow.githubLocked": "이 대화는 GitHub에서 잠겨 있어요.",
   "error.workflow.githubRefused": "GitHub가 변경을 거부했어요: {detail}",
   "error.workflow.githubUnreachable": "Zopb이 GitHub에 연결하지 못했어요. 단계를 다시 실행해 주세요.",

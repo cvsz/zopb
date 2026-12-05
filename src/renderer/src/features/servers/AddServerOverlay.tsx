@@ -1,3 +1,4 @@
+import { Portal } from "@solidjs/web";
 import {
   type BillingCurrency,
   type BillingInterval,
@@ -38,7 +39,6 @@ import {
 } from "@zopb/ui/features/servers/HostedServerPricing";
 import { currentText, useText } from "@zopb/ui/text";
 import type { UserErrorDetails } from "@zopb/user-errors";
-import { Portal } from "@solidjs/web";
 import { createEffect, createSignal, createStore, Loading, onSettled, type ParentProps, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { type DesktopAnalyticsProperties, desktopAnalytics } from "../../analytics";

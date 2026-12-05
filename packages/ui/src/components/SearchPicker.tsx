@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { ActiveCurrentRow, Check, Combobox, Popover, Search } from "@zopb/ui";
 import { createScrollFades } from "@zopb/ui/components/createScrollFades";
 import { ContentExitMotion } from "@zopb/ui/menu-motion";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
 import { cx } from "../utils";
 import { MatchedName, matchByName } from "./name-match";

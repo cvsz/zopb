@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { EMAIL_LIMITS, type EmailAccount, type EmailFolder, type EmailTag } from "@zopb/contracts/ipc";
 import {
   Archive,
@@ -26,7 +27,6 @@ import {
 } from "@zopb/ui";
 import { PanelResizer } from "@zopb/ui/components/PanelResizer";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, Show, untrack } from "solid-js";
 import { FolderMark, MenuMark, MoreMenu, SideMenu, SideRow, TagMark } from "./EmailParts";
 import { EmailRulesDialog, emailRuleCount } from "./EmailRules";

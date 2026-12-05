@@ -1,9 +1,6 @@
 import type { McpConnectFlow } from "@zopb/contracts/mcp-connect-flows";
 import { type AppTextKey, type AppTranslate, translateFor } from "@zopb/i18n";
-import type {
-  MarketplacePluginDetail,
-  MarketplacePluginServer,
-} from "@zopb/ui/features/settings/marketplace-plugins";
+import type { MarketplacePluginDetail, MarketplacePluginServer } from "@zopb/ui/features/settings/marketplace-plugins";
 
 interface PluginTextKeys {
   tagline: AppTextKey;

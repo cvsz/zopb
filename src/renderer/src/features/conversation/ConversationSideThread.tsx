@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { canPreviewAttachment, LOCAL_SERVER_ID } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
 import { classifyFailure } from "@zopb/telemetry";
@@ -8,7 +9,6 @@ import { AgentThreadView } from "@zopb/ui/features/conversation/threads/AgentThr
 import type { AgentThreadBranchSource } from "@zopb/ui/features/conversation/threads/BranchDivider";
 import { TaskAnswerCard } from "@zopb/ui/features/tasks/TaskPanel";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createProjection, createSignal, onSettled, Show, untrack } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { useShowAgentSteps } from "../../agent-steps-preference";

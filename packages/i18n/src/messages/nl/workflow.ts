@@ -681,7 +681,6 @@ export const messages = {
   "workflow.canvas.none.handoff": "Elke stap geeft zijn resultaat door aan de volgende.",
   "workflow.canvas.none.open": "{name} openen",
   "workflow.page.failed": "Zopb kan dit niet doen. Probeer het opnieuw.",
-  "workflow.page.needsNewerApp":
-    "Deze workflow heeft stappen uit een nieuwere Zopb. Werk Zopb bij om hem te wijzigen.",
+  "workflow.page.needsNewerApp": "Deze workflow heeft stappen uit een nieuwere Zopb. Werk Zopb bij om hem te wijzigen.",
   "workflow.page.manageOnly": "Om deze workflow te wijzigen, heb je “Kan beheren” nodig voor elk van de agents ervan.",
 } as const satisfies PartialTranslation<typeof source>;

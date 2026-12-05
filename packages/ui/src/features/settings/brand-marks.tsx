@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   DISCORD_MARK_PATH,
   GITHUB_MARK_PATH,
@@ -8,7 +9,6 @@ import {
   TELEGRAM_MARK_PATH,
   WHATSAPP_MARK_PATH,
 } from "@zopb/brand/connector-mark-shape";
-import type { JSX } from "@solidjs/web";
 
 export function GitHubMark(props: { class?: string | undefined }) {
   return (

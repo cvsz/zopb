@@ -1,12 +1,6 @@
 import type { LinkAccountState, LinkAccountStatus } from "@zopb/contracts/ipc";
 import { sourceText } from "@zopb/i18n/source";
-import {
-  createZopbLogger,
-  redactText,
-  registerSecretValue,
-  registerSecretValues,
-  toLogValue,
-} from "@zopb/logging";
+import { createZopbLogger, redactText, registerSecretValue, registerSecretValues, toLogValue } from "@zopb/logging";
 import { Duration, Effect, Exit, Result, Scope, Semaphore } from "effect";
 import { z } from "zod";
 import {

@@ -74,10 +74,8 @@ export const messages = {
   "error.remote.inviteAcceptedOtherHost": "Der Kontodienst hat einen anderen Host akzeptiert.",
   "error.remote.inviteIdentityChanged": "Die Identität des Einladungshosts wurde während der Annahme geändert.",
   "error.remote.localServerRemove": "Der lokale Server kann nicht entfernt werden.",
-  "error.remote.desktopSetupHostUpdate":
-    "Aktualisiere Zopb auf dem Host, um die Remote-Desktop-Einrichtung zu prüfen.",
-  "error.remote.desktopTestHostUpdate":
-    "Aktualisiere Zopb auf dem Host, um die Remote-Desktop-Einrichtung zu testen.",
+  "error.remote.desktopSetupHostUpdate": "Aktualisiere Zopb auf dem Host, um die Remote-Desktop-Einrichtung zu prüfen.",
+  "error.remote.desktopTestHostUpdate": "Aktualisiere Zopb auf dem Host, um die Remote-Desktop-Einrichtung zu testen.",
   "error.remote.viewerProxyUnavailable": "Der lokale Proxy der Fernanzeige ist nicht verfügbar.",
   "error.remote.viewerTransportInvalid": "Der Transport der Fernanzeige ist ungültig.",
   "error.remote.viewerProxyNoPort": "Der lokale Proxy der Fernanzeige hat keinen Port erhalten.",

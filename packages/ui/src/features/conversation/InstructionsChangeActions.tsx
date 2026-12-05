@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { AgentInstructionsChange } from "@zopb/contracts/ipc";
 import { Button, FileText, MarkerIcon, Undo2 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, onSettled, Show } from "solid-js";
 import { useText } from "../../text";
 import type { AgentInstructionsFileCalls } from "./AgentInstructionsView";

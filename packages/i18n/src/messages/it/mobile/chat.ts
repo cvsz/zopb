@@ -413,8 +413,7 @@ export const messages = {
   "mobile.chat.video.loading": "Caricamento di {name}",
   "mobile.chat.video.share": "Condividi {name}",
   "mobile.chat.video.save": "Salva {name} in Foto",
-  "mobile.chat.video.photosPermission":
-    "Consenti a Zopb di aggiungere foto in Impostazioni per salvare questo video.",
+  "mobile.chat.video.photosPermission": "Consenti a Zopb di aggiungere foto in Impostazioni per salvare questo video.",
   "mobile.chat.video.saveFailed": "Impossibile salvare il video",
   "mobile.chat.video.pause": "Metti in pausa {name}",
   "mobile.chat.video.mute": "Disattiva audio",

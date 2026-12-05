@@ -502,8 +502,7 @@ export function parseServerClaim(value: unknown): ServerClaim | null {
   return { claim: value.claim, expiresAt: value.expiresAt };
 }
 
-export const INSTALL_SERVER_SCRIPT_URL =
-  "https://raw.githubusercontent.com/cvsz/zopb/main/scripts/install-server.sh";
+export const INSTALL_SERVER_SCRIPT_URL = "https://raw.githubusercontent.com/cvsz/zopb/main/scripts/install-server.sh";
 
 function shellWord(value: string): string {
   return `'${value.replaceAll("'", "'\\''")}'`;

@@ -120,13 +120,13 @@ export function AIAgentsExamples() {
 
       <p>
         Pick a task whose answer you can check in a few minutes. Vendor research, an article update or a report from a
-        small export are good starts. Give the Zopb agent the input, the result you want, the sources it may use and
-        the actions it must leave to you. Ask it to save a file and mark anything it cannot confirm.
+        small export are good starts. Give the Zopb agent the input, the result you want, the sources it may use and the
+        actions it must leave to you. Ask it to save a file and mark anything it cannot confirm.
       </p>
 
       <p>
-        Start with one agent. If you later need a second opinion, another Zopb agent can review the saved file or
-        take a separate writing task. Your review remains the final step for important facts, messages, code changes and
+        Start with one agent. If you later need a second opinion, another Zopb agent can review the saved file or take a
+        separate writing task. Your review remains the final step for important facts, messages, code changes and
         publishing.
       </p>
 

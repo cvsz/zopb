@@ -670,8 +670,7 @@ export const messages = {
   "mobile.settings.voice.profile.recording": "Opnemen… {seconds} s",
   "mobile.settings.voice.profile.stopHint": "Tik opnieuw als je de tekst af hebt.",
   "mobile.settings.voice.profile.saving": "Opslaan…",
-  "mobile.settings.voice.profile.saved":
-    "Je stemprofiel staat alleen op deze telefoon. Zopb stuurt het nergens heen.",
+  "mobile.settings.voice.profile.saved": "Je stemprofiel staat alleen op deze telefoon. Zopb stuurt het nergens heen.",
   "mobile.settings.voice.profile.delete": "Stemprofiel verwijderen",
   "mobile.settings.voice.profile.deleteTitle": "Je stemprofiel verwijderen?",
   "mobile.settings.voice.profile.deleteBody": "‘Alleen mijn stem’ staat uit tot je je stem opnieuw opneemt.",

@@ -1,5 +1,5 @@
-import type { AgentTasksSnapshot } from "@zopb/contracts/ipc";
 import { useQuery } from "@tanstack/react-query";
+import type { AgentTasksSnapshot } from "@zopb/contracts/ipc";
 import type { Href } from "expo-router";
 import { useCallback } from "react";
 import { agentChatHref } from "@/features/agents/components/agent-context-menu";

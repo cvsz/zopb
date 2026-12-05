@@ -448,8 +448,7 @@ export const messages = {
   "mobile.chat.browserSecret.ended": "Cette demande de connexion est terminée. Demandez à l’agent de réessayer.",
   "mobile.chat.browserSecret.oneTimeCode": "Code à usage unique",
   "mobile.chat.browserSecret.takeoverTitle": "Prise de contrôle du navigateur",
-  "mobile.chat.browserSecret.takeoverBody":
-    "Terminez cette étape dans le navigateur de l’ordinateur qui exécute Zopb.",
+  "mobile.chat.browserSecret.takeoverBody": "Terminez cette étape dans le navigateur de l’ordinateur qui exécute Zopb.",
   "mobile.chat.browserSecret.signInBlockedTitle": "Connectez-vous sur votre ordinateur",
   "mobile.chat.browserSecret.signInBlockedBody":
     "Ce site n’accepte pas de connexion depuis le serveur. Ouvrez ce chat dans l’application de bureau Zopb sur votre ordinateur, et connectez-vous là.",

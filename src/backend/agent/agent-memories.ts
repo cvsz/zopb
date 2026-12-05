@@ -295,8 +295,7 @@ export class AgentMemories {
         const memory = this.#memories.get(senderAgentId, change.memoryId);
         if (!selection || !memory || selection.revision !== change.expectedRevision || ids.has(change.memoryId))
           return zopbToolFailure(sourceText("error.backend.memorySelectionConflict"));
-        if (selection.userControlled)
-          return zopbToolFailure(sourceText("error.backend.memorySelectionUserControlled"));
+        if (selection.userControlled) return zopbToolFailure(sourceText("error.backend.memorySelectionUserControlled"));
         ids.add(change.memoryId);
         if (change.inclusion === "essential") essentials.set(memory.id, planned.all.get(memory.id) ?? memory);
         else essentials.delete(memory.id);

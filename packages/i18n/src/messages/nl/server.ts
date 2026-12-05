@@ -760,8 +760,7 @@ export const messages = {
   "server.update.managedDescription":
     "Zopb Host Manager werkt {name} bij. Neem contact op met de beheerder van de host.",
   "server.update.unsupportedTitle": "{name} kan zichzelf niet bijwerken",
-  "server.update.unsupportedDescription":
-    "Deze Zopb-build heeft geen updater. Installeer een nieuwe versie op {name}.",
+  "server.update.unsupportedDescription": "Deze Zopb-build heeft geen updater. Installeer een nieuwe versie op {name}.",
   "server.update.restarting": "Herstarten…",
   "server.update.loadFailed": "De updatestatus van {name} is niet geladen.",
   "server.update.hostAction": "Host bijwerken",

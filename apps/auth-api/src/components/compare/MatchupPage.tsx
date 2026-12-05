@@ -1,11 +1,6 @@
 import { Link } from "@tanstack/solid-router";
 import { For, Show } from "solid-js";
-import {
-  comparisonScore,
-  type MatchupComparison,
-  ZOPB_PLANS,
-  type ZopbPlan,
-} from "../../content/compare/comparison";
+import { comparisonScore, type MatchupComparison, ZOPB_PLANS, type ZopbPlan } from "../../content/compare/comparison";
 import { PROVIDER_PAGES, providerPageSlug } from "../../content/providers";
 import { type CollectionArticle, type ContentCollection, formatArticleDate } from "../../lib/content-collection";
 import { ArticleGradient } from "../content/ArticleGradient";
@@ -39,8 +34,7 @@ export function MatchupPage(props: MatchupPageProps) {
   const names = () => props.matchup.products.map((product) => product.name);
   const score = () => comparisonScore(props.matchup.rows, ["a", "b"]);
   const topics = () => props.matchup.rows.length;
-  const isCompared = (plan: ZopbPlan) =>
-    props.matchup.products.some((product) => product.provider === plan.provider);
+  const isCompared = (plan: ZopbPlan) => props.matchup.products.some((product) => product.provider === plan.provider);
   const plans = () => [...ZOPB_PLANS.filter(isCompared), ...ZOPB_PLANS.filter((plan) => !isCompared(plan))];
   const setups = () =>
     props.matchup.products.flatMap((product) => {

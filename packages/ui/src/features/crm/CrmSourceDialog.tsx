@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { CRM_SOURCE_KINDS, type CrmSource, type CrmSourceKind } from "@zopb/contracts/ipc";
 import {
   ArrowLeft,
@@ -15,7 +16,6 @@ import {
 import { FileSearch } from "@zopb/ui/features/files/FileList";
 import { StripeTile } from "@zopb/ui/features/settings/brand-marks";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, Show } from "solid-js";
 import { SOURCE_ERROR_KEY, SOURCE_KEY, timeAgo } from "./crm-model";
 import type { CrmViewModel } from "./crm-state";

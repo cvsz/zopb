@@ -1,5 +1,5 @@
-import type { MarketplaceAgentSummary } from "@zopb/contracts/ipc";
 import type { JSX } from "@solidjs/web";
+import type { MarketplaceAgentSummary } from "@zopb/contracts/ipc";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import "../../styles.css";
 import "./MarketplaceShareCardPrototype.css";

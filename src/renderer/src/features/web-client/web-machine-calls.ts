@@ -8,10 +8,7 @@ import {
   type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { DASHBOARD_CAPABILITY, DASHBOARD_ROUTES } from "@zopb/contracts/team-protocol/dashboard-v1";
-import {
-  LIBRARY_FOLDERS_CAPABILITY,
-  LIBRARY_FOLDERS_ROUTES,
-} from "@zopb/contracts/team-protocol/library-folders-v1";
+import { LIBRARY_FOLDERS_CAPABILITY, LIBRARY_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/library-folders-v1";
 import {
   MACHINE_RESOURCES_CAPABILITY,
   MACHINE_RESOURCES_ROUTES,

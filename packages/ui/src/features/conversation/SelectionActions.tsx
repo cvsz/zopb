@@ -1,3 +1,4 @@
+import { Portal } from "@solidjs/web";
 import { fileQuoteId, fileQuoteTarget } from "@zopb/contracts/chat-tag-references";
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
@@ -7,7 +8,6 @@ import {
 } from "@zopb/contracts/selection-instruction";
 import { Button, Input, TextQuote } from "@zopb/ui";
 import { clamp } from "@zopb/ui/utils";
-import { Portal } from "@solidjs/web";
 import type { Element as SolidElement } from "solid-js";
 import { createEffect, createMemo, createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { useText } from "../../text";

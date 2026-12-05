@@ -14,7 +14,6 @@ import { CodexAppServerClient } from "../src/backend/app-server-client";
 import type { CodexCliInfo } from "../src/backend/cli";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { codexDisabledServers, toMcpShapeFailed } from "../src/backend/mcp-provider-shapes";
-import { webSearchToolSchema } from "../src/backend/zopb-tools";
 import {
   type DynamicToolCallParams,
   decodeRecordResponse,
@@ -22,6 +21,7 @@ import {
   getString,
   isRecord,
 } from "../src/backend/protocol";
+import { webSearchToolSchema } from "../src/backend/zopb-tools";
 
 export const DEVELOPER_INSTRUCTIONS = "You are Ada, a careful assistant in an end-to-end benchmark.";
 

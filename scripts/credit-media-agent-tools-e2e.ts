@@ -1,10 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import type {
-  CreditMediaGenerationKind,
-  CreditMediaJobRequest,
-  CreditMediaModel,
-} from "@zopb/contracts/credit-media";
+import type { CreditMediaGenerationKind, CreditMediaJobRequest, CreditMediaModel } from "@zopb/contracts/credit-media";
 import type { MediaApprovalChoice, MediaApprovalOffer } from "@zopb/contracts/ipc";
 import { sourceText } from "@zopb/i18n/source";
 import { Deferred, Effect, Exit, Fiber, Scope } from "effect";
@@ -19,7 +15,6 @@ import {
   CreditMediaTools,
   DEFAULT_MEDIA_APPROVAL_CREDITS,
 } from "../src/backend/agent/credit-media-tools";
-import { ZOPB_TOOL_DEFINITIONS } from "../src/backend/zopb-tools";
 import type { DynamicToolResult } from "../src/backend/protocol";
 import {
   type CreditMediaGateway,
@@ -27,6 +22,7 @@ import {
   type CreditMediaUpload,
   CreditMediaWorkflows,
 } from "../src/backend/workflows/credit-media";
+import { ZOPB_TOOL_DEFINITIONS } from "../src/backend/zopb-tools";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/credit-media-agent-tools-e2e");
 const PNG = new Uint8Array([

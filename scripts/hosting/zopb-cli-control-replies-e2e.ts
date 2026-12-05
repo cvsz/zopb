@@ -167,10 +167,7 @@ async function runRootCasesInNamespace(): Promise<RootResult[]> {
       name: "root: without unix_diag, ss shows no socket owner, so the command stops and names the service user command",
       exitCode: 3,
       stdout: [],
-      stderr: [
-        "This computer cannot show which program holds the Zopb control socket",
-        "sudo -u zopb -H zopb status",
-      ],
+      stderr: ["This computer cannot show which program holds the Zopb control socket", "sudo -u zopb -H zopb status"],
       absent: ["Real server", "Memory:", "Zopb does not answer"],
     });
     rmSync(fakeSs);

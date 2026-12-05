@@ -7,8 +7,7 @@ export const messages = {
   "extension.browser.shareTabsDescription":
     "Ajanların açık sekme başlıklarını ve sorgu parametreleri olmadan sayfa adreslerini görmesine ve sekme kullanmadan önce sormasına izin verir.",
   "extension.signIn.withApp": "Zopb uygulamalarıma gönder",
-  "extension.signIn.appDescription":
-    "Bilgisayarınızdaki ve telefonunuzdaki Zopb'a bir oturum açma isteği göndeririz.",
+  "extension.signIn.appDescription": "Bilgisayarınızdaki ve telefonunuzdaki Zopb'a bir oturum açma isteği göndeririz.",
   "extension.signIn.email": "E-posta",
   "extension.signIn.approveTitle": "Cihazınızda onaylayın",
   "extension.signIn.approveBody": "Cihazlarınızdan birinde Zopb'u açın ve bu sayıyı seçin.",

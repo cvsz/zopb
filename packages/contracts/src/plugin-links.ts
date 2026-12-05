@@ -47,9 +47,7 @@ export function parsePluginUrl(value: string): string {
   }
 
   const canonical =
-    url.protocol === "https:" &&
-    url.origin === ZOPB_PLUGIN_ORIGIN &&
-    url.pathname.startsWith(ZOPB_PLUGIN_PATH_PREFIX);
+    url.protocol === "https:" && url.origin === ZOPB_PLUGIN_ORIGIN && url.pathname.startsWith(ZOPB_PLUGIN_PATH_PREFIX);
   const customScheme = url.protocol === "zopb:" && url.hostname === ZOPB_PLUGIN_HOST;
   if (
     (!canonical && !customScheme) ||

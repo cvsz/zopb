@@ -189,9 +189,8 @@ try {
     ).status,
     logout: (await fetch(`${origin}/api/logout`, { method: "POST", headers: { "x-zopb-setup": "1" } })).status,
     claim: (await fetch(`${origin}/api/login/claim`, { method: "POST", headers: { "x-zopb-setup": "1" } })).status,
-    mobileConnect: (
-      await fetch(`${origin}/api/mobile-connect`, { method: "POST", headers: { "x-zopb-setup": "1" } })
-    ).status,
+    mobileConnect: (await fetch(`${origin}/api/mobile-connect`, { method: "POST", headers: { "x-zopb-setup": "1" } }))
+      .status,
     pathEscape: (await fetch(`${origin}/assets/..%2F..%2Fpackage.json`)).status,
     sourceFile: (await fetch(`${origin}/index.html`)).status,
   };

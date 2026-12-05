@@ -57,8 +57,7 @@ export const messages = {
   "error.connector.nearRulesFull": "กระเป๋าเงินมีกฎการชำระเงินได้สูงสุด {limit} ข้อ",
   "error.connector.onePasswordCliMissing":
     "Zopb หา 1Password CLI ไม่พบ ติดตั้งและเปิดการผสานรวมในแอป 1Password หรือใช้โทเค็นบัญชีบริการ",
-  "error.connector.onePasswordCliInstallFailed":
-    "Zopb ติดตั้ง 1Password CLI ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง",
+  "error.connector.onePasswordCliInstallFailed": "Zopb ติดตั้ง 1Password CLI ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง",
   "error.connector.onePasswordCliSignedOut":
     "1Password CLI ยังไม่ได้ลงชื่อเข้าใช้ เปิดการผสานรวมในแอป 1Password แล้วเชื่อมต่ออีกครั้ง",
   "error.connector.onePasswordAppUnreachable":

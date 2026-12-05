@@ -54,8 +54,7 @@ export const messages = {
   "error.backend.browserSignInOpenFailed": "Zopb 無法開啟登入視窗。",
   "error.backend.browserSignInLoadFailed": "Zopb 無法在登入視窗中載入頁面。請檢查網路連線，然後再次開啟登入視窗。",
   "error.backend.browserSignInReadFailed": "Zopb 無法從視窗讀取登入資訊。",
-  "error.backend.browserSignInSitePrompt":
-    "此網站要求輸入它自己的使用者名稱和密碼。Zopb 無法從這台電腦傳送這種登入。",
+  "error.backend.browserSignInSitePrompt": "此網站要求輸入它自己的使用者名稱和密碼。Zopb 無法從這台電腦傳送這種登入。",
   "error.backend.browserStopUnsupported": "該遠端主機無法停止頁面載入。",
   "error.backend.browserLocationFailed": "無法為頁面設定位置。",
   "error.backend.browserPermissionsUnsupported": "此遠端主機無法回應位置請求。",
@@ -261,8 +260,7 @@ export const messages = {
     "伺服器未接受此次登入。請重新登入。如果問題仍然存在，請確認你的帳號與此應用位於同一站點或區域。",
   "error.backend.mcpSignInAccountRefused":
     "伺服器拒絕了你登入所用的帳號。請確認該帳號可以使用此服務。要使用其他帳號，請先登出，再重新登入。",
-  "error.backend.mcpSignInClientRefused":
-    "完成登入時，登入伺服器未接受 Zopb。請重新登入，Zopb 會重新向伺服器註冊。",
+  "error.backend.mcpSignInClientRefused": "完成登入時，登入伺服器未接受 Zopb。請重新登入，Zopb 會重新向伺服器註冊。",
   "error.backend.mcpSignInAppRefused":
     "登入伺服器未接受該伺服器的登入應用。請檢查登入應用的用戶端 ID 和用戶端金鑰，然後重新登入。",
   "error.backend.mcpSignInAppSecretMissing":

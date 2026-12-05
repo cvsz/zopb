@@ -139,8 +139,7 @@ export const messages = {
   "mcp.panel.removeApp": "App verwijderen",
   "mcp.panel.appSaved": "App opgeslagen. Log in om hem te gebruiken.",
   "mcp.panel.appRemoved": "App verwijderd.",
-  "mcp.signIn.relayDescription":
-    "Log in je browser in op {page}. Als je klaar bent, stuurt Zopb de login naar {host}.",
+  "mcp.signIn.relayDescription": "Log in je browser in op {page}. Als je klaar bent, stuurt Zopb de login naar {host}.",
   "mcp.signIn.relayOpenDescription":
     "Log in je browser in op {page}. Als je klaar bent, plak je hier het adres dat de browser toont. Zopb stuurt de login daarna naar {host}.",
   "mcp.signIn.relayDeviceDescription":

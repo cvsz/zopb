@@ -39,8 +39,7 @@ export const messages = {
   "sitePage.connect.failure.tabClosed":
     "发起 {name} 连接的 Zopb 标签页没有响应。请在浏览器中打开 Zopb，再次连接 {name}。",
   "sitePage.connect.failure.failed": "{name} 未完成连接。请重试。",
-  "sitePage.connect.restartHint":
-    "在 Zopb 中打开“{marketplace}”，再打开“{apps}”，然后打开“{name}”并选择“{connect}”。",
+  "sitePage.connect.restartHint": "在 Zopb 中打开“{marketplace}”，再打开“{apps}”，然后打开“{name}”并选择“{connect}”。",
   "sitePage.connect.notOpened": "请启动 Zopb，然后重试。如果这台电脑上没有 Zopb，请下载并在应用中连接 {name}。",
   "sitePage.openApp.title": "没有打开？",
   "sitePage.openApp.dismiss": "暂不",
@@ -116,8 +115,7 @@ export const messages = {
   "sitePage.pricing.consent.earlyStart":
     "我要求在 14 天撤回期结束前开始提供托管服务。我知悉：如果我在服务完全履行前撤回合同，我需要支付截至撤回时已提供的服务费用；服务完全履行后，我将失去撤回合同的权利。",
   "sitePage.teams.title": "Zopb 团队版",
-  "sitePage.teams.description":
-    "在托管基础设施上运行 Zopb，或由我们围绕你的团队、工作流和现有系统，为你设计定制部署。",
+  "sitePage.teams.description": "在托管基础设施上运行 Zopb，或由我们围绕你的团队、工作流和现有系统，为你设计定制部署。",
   "sitePage.teams.imageAlt": "宏图大计，携手更好。两个 Zopb 助手由一座纸桥相连",
   "sitePage.teams.hero.heading": "把一支 {team} AI 同事团队带进你的公司",
   "sitePage.teams.setups.heading": "选择适合你团队的方案",
@@ -192,8 +190,7 @@ export const messages = {
   "sitePage.contact.sentBody": "我们会回复到 {email}。",
   "sitePage.contact.sendAnother": "再发一条消息",
   "sitePage.marketplace.agents.title": "助手 — Zopb 市场",
-  "sitePage.marketplace.agents.description":
-    "其他人在 Zopb 中创建的助手。将助手连同技能和自动化任务一起添加到 Zopb。",
+  "sitePage.marketplace.agents.description": "其他人在 Zopb 中创建的助手。将助手连同技能和自动化任务一起添加到 Zopb。",
   "sitePage.marketplace.skills.title": "技能 — Zopb 市场",
   "sitePage.marketplace.skills.description": "Zopb 助手可以使用的技能。将技能添加到 Zopb。",
   "sitePage.marketplace.apps.title": "应用 — Zopb 市场",
@@ -228,8 +225,7 @@ export const messages = {
   "sitePage.marketplace.downloadFor": "下载 {platform} 版",
   "sitePage.marketplace.copyLink": "复制链接",
   "sitePage.marketplace.copied": "已复制",
-  "sitePage.marketplace.trust.agentReviewed":
-    "由其他 Zopb 用户创建。Zopb 在发布前审核过。添加后，它可以代表你操作。",
+  "sitePage.marketplace.trust.agentReviewed": "由其他 Zopb 用户创建。Zopb 在发布前审核过。添加后，它可以代表你操作。",
   "sitePage.marketplace.trust.agentPending": "创建者在 Zopb 审核前分享了它。添加后，它可以代表你操作。",
   "sitePage.marketplace.trust.skillReviewed": "由其他 Zopb 用户创建。Zopb 在发布前审核过。",
   "sitePage.marketplace.source.verified": "由 Zopb 验证",

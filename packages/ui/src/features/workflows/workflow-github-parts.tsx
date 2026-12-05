@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   WORKFLOW_GITHUB_ACTIONS,
   WORKFLOW_GITHUB_CLOSE_REASONS,
@@ -50,7 +51,6 @@ import {
   WifiOff,
   Zap,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { GitHubMark } from "../settings/brand-marks";

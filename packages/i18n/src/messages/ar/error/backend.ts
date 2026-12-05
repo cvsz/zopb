@@ -197,8 +197,7 @@ export const messages = {
   "error.backend.mailboxStateCorrupt": "حالة صندوق البريد تالفة أو من إصدار أحدث من Zopb؛ تم رفض الكتابة فوقها.",
   "error.backend.recipientDeleting": "يتم حذف المستلم. أعد المحاولة بعد انتهاء الحذف.",
   "error.backend.recipientHidden": "هذا الوكيل مخفي. استعده لإرسال الرسائل.",
-  "error.backend.agentIdUnknown":
-    "لا يوجد وكيل بالمعرّف {id}. احصل على المعرّفات من zopb.list_agents، ثم حاول مرة أخرى.",
+  "error.backend.agentIdUnknown": "لا يوجد وكيل بالمعرّف {id}. احصل على المعرّفات من zopb.list_agents، ثم حاول مرة أخرى.",
   "error.backend.agentIdNear":
     "لا يوجد وكيل بالمعرّف {id}. للوكيل {name} المعرّف {nearId}، وهو مشابه جدًا. إذا كنت تقصد هذا الوكيل، فحاول مرة أخرى بمعرّفه.",
   "error.backend.attachBetween": "أرفق من 1 إلى {limit} ملفات.",
@@ -232,8 +231,7 @@ export const messages = {
   "error.backend.routineDeletionBusy": "يجري بالفعل حذف مهمة دورية أخرى لهذا الوكيل.",
   "error.backend.routineWaitForAgent": "انتظر حتى تنتهي عملية الوكيل قبل تشغيل مهمة دورية.",
   "error.backend.routineRunStarting": "لا يزال تشغيل هذه المهمة الدورية قيد البدء. حاول مرة أخرى بعد بدء دورها.",
-  "error.backend.routineRunNoSession":
-    "لا يمكن لـ Zopb مقاطعة تشغيل المهمة الدورية النشط لأن جلسة المزوّد غير متاحة.",
+  "error.backend.routineRunNoSession": "لا يمكن لـ Zopb مقاطعة تشغيل المهمة الدورية النشط لأن جلسة المزوّد غير متاحة.",
   "error.backend.interruptSelf": "لا يمكن للوكيل مقاطعة نفسه.",
   "error.backend.interruptOtherWork":
     "يعمل هذا الوكيل على مهمة لم تبدأها رسالتك. يمكن للمستخدم أو لمرسل تلك المهمة فقط إيقافها.",

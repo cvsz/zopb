@@ -1,5 +1,5 @@
-import { Button, type ButtonProps } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Button, type ButtonProps } from "@zopb/ui";
 import { createSignal, onCleanup } from "solid-js";
 
 export interface UiHoldButtonProps {

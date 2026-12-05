@@ -1,5 +1,5 @@
 import { isDynamicRecord } from "@zopb/contracts/runtime-values";
-import { ZOPB_SITE_URL, ZOPB_X_HANDLE, type PageSocialImage, pageSocialImageMeta } from "./site-metadata";
+import { type PageSocialImage, pageSocialImageMeta, ZOPB_SITE_URL, ZOPB_X_HANDLE } from "./site-metadata";
 
 export const CHANGELOG_ROUTE = "/changelog";
 const CHANGELOG_TITLE = "Zopb Changelog: Release Notes for Every Version";

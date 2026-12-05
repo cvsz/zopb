@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { ProviderLogo } from "@zopb/brand";
 import { agentProviderDescriptor } from "@zopb/contracts/agent-providers";
 import type {
@@ -28,7 +29,6 @@ import {
   UserRoundPlus,
   X,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createStore, createUniqueId, For, Show } from "solid-js";
 import { useText } from "../text";
 import { MoreProvidersDialog } from "./MoreProvidersDialog";

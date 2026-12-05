@@ -377,10 +377,7 @@ import { HOST_UPDATE_EARLY_ACCESS_ROUTES } from "@zopb/contracts/team-protocol/h
 import { HOST_UPDATE_ROUTES } from "@zopb/contracts/team-protocol/host-update-v1";
 import { HOST_VOICE_MODEL_ROUTES } from "@zopb/contracts/team-protocol/host-voice-model-v1";
 import { HOSTED_SITES_ROUTES } from "@zopb/contracts/team-protocol/hosted-sites-v1";
-import {
-  decodeLiveVoiceAccount,
-  LIVE_VOICE_ACCOUNT_ROUTES,
-} from "@zopb/contracts/team-protocol/live-voice-account-v1";
+import { decodeLiveVoiceAccount, LIVE_VOICE_ACCOUNT_ROUTES } from "@zopb/contracts/team-protocol/live-voice-account-v1";
 import { LOCAL_SERVERS_ROUTES } from "@zopb/contracts/team-protocol/local-servers-v1";
 import { MCP_ACCESS_ROUTES } from "@zopb/contracts/team-protocol/mcp-access-v1";
 import { MCP_SIGN_IN_APP_ROUTES } from "@zopb/contracts/team-protocol/mcp-sign-in-app-v1";

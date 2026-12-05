@@ -431,15 +431,13 @@ export const messages = {
   "mobile.chat.browserSecret.submitFailed": "無法完成該請求，請檢查網路後重試。",
   "mobile.chat.browserSecret.vaultSkip.agentScript":
     "由於助手在此頁面上執行了指令碼，Zopb 沒有使用你儲存的登入資訊。如需使用，請讓助手重新載入頁面後再試一次。",
-  "mobile.chat.browserSecret.vaultSkip.fieldKind":
-    "由於助手在頁面上選擇了錯誤的欄位，Zopb 沒有使用你儲存的登入資訊。",
+  "mobile.chat.browserSecret.vaultSkip.fieldKind": "由於助手在頁面上選擇了錯誤的欄位，Zopb 沒有使用你儲存的登入資訊。",
   "mobile.chat.browserSecret.vaultSkip.loginChoice":
     "由於助手沒有選擇此網站已儲存的任何一個登入資訊，Zopb 沒有使用已儲存的登入資訊。請告訴助手要使用哪個帳戶。",
   "mobile.chat.browserSecret.vaultSkip.noPassword": "由於你儲存的登入資訊中沒有此網站的密碼，Zopb 沒有使用它。",
   "mobile.chat.browserSecret.vaultSkip.noAuthenticatorKey":
     "由於你儲存的登入資訊中沒有身份驗證器金鑰，Zopb 沒有使用它。",
-  "mobile.chat.browserSecret.vaultSkip.vaultUnreadable":
-    "由於無法讀取你的密碼管理器，Zopb 沒有使用已儲存的登入資訊。",
+  "mobile.chat.browserSecret.vaultSkip.vaultUnreadable": "由於無法讀取你的密碼管理器，Zopb 沒有使用已儲存的登入資訊。",
   "mobile.chat.browserSecret.submit": "提交",
   "mobile.chat.browserSecret.takeOver": "接管",
   "mobile.chat.starter.title": "我們先一起做什麼？",

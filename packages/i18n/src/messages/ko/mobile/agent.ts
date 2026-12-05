@@ -142,8 +142,7 @@ export const messages = {
   "mobile.agent.info.skillsManaged": "이 에이전트의 스킬은 호스트에서 관리해요.",
   "mobile.agent.info.skillsAddOnComputer":
     "+를 눌러 이 에이전트와 함께 스킬을 만들 수 있어요. 마켓플레이스 스킬은 컴퓨터의 Zopb 또는 웹 앱에서 추가해 주세요.",
-  "mobile.agent.info.filesUnsupported":
-    "이 호스트는 파일 관리를 지원하지 않아요. 호스트의 Zopb을 업데이트해 주세요.",
+  "mobile.agent.info.filesUnsupported": "이 호스트는 파일 관리를 지원하지 않아요. 호스트의 Zopb을 업데이트해 주세요.",
   "mobile.agent.info.memoryGone": "이 메모리는 더 이상 사용할 수 없어요.",
   "mobile.agent.info.routineGone": "이 루틴은 더 이상 사용할 수 없어요.",
   "mobile.agent.skill.workspaceFolder": "워크스페이스 폴더",
@@ -678,8 +677,7 @@ export const messages = {
   "mobile.agent.folders.inWorkspace": "{folder}은(는) 워크스페이스 안에 있어서 {agent}이(가) 이미 변경할 수 있어요",
   "mobile.agent.folders.inShared": "{folder}은(는) 공유 폴더 안에 있어서 {agent}이(가) 이미 변경할 수 있어요",
   "mobile.agent.folders.inFolder": "{folder}은(는) 이미 추가된 {parent} 안에 있어요",
-  "mobile.agent.folders.protected":
-    "{folder}은(는) 추가할 수 없어요. Zopb 데이터나 다른 에이전트의 파일이 들어 있어요",
+  "mobile.agent.folders.protected": "{folder}은(는) 추가할 수 없어요. Zopb 데이터나 다른 에이전트의 파일이 들어 있어요",
   "mobile.agent.folders.missing": "{folder}은(는) 호스트 컴퓨터의 폴더가 아니에요",
   "mobile.agent.folders.limit": { other: "폴더는 최대 {count}개까지 추가할 수 있어요" },
   "mobile.agent.folders.failed": "폴더를 변경하지 못했어요",

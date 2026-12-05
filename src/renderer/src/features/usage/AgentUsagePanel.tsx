@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   analyticsRange,
   type ClientAgentSummary,
@@ -31,7 +32,6 @@ import {
 import { PageHeader } from "@zopb/ui/features/window/PageHeader";
 import { useText } from "@zopb/ui/text";
 import { errorReference } from "@zopb/user-errors";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, onSettled, Show } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { createPageHeaderFrame } from "../window/page-header-frame";

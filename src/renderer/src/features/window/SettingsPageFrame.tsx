@@ -1,9 +1,9 @@
+import type { JSX } from "@solidjs/web";
 import type { CentralAuthUser, ServerSummary } from "@zopb/contracts/ipc";
 import { Button, ChevronRight, Input, Search, UserAvatar, UserRound, X } from "@zopb/ui";
 import { ServerMark } from "@zopb/ui/features/servers/ServerRail";
 import type { SettingsPagePlacement } from "@zopb/ui/features/settings/SettingsDialogShell";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { flush, onSettled, Show } from "solid-js";
 
 export function SettingsPageFrame(props: {

@@ -275,8 +275,7 @@ export const messages = {
   "mobile.server.settings.removeLogo": "로고 삭제",
   "mobile.server.settings.identitySaveFailed": "서버 이름과 로고를 저장하지 못했어요. 다시 시도해 주세요.",
   "mobile.server.settings.identityNotAllowed": "서버 이름과 로고는 소유자나 관리자만 변경할 수 있어요.",
-  "mobile.server.settings.identityUnsupported":
-    "여기에서 이름과 로고를 변경하려면 이 서버의 Zopb을 업데이트해 주세요.",
+  "mobile.server.settings.identityUnsupported": "여기에서 이름과 로고를 변경하려면 이 서버의 Zopb을 업데이트해 주세요.",
   "mobile.server.settings.identityOffline": "서버 이름과 로고를 변경하려면 이 서버에 연결하세요.",
   "mobile.server.settings.appearance": "모양과 색상",
   "mobile.server.settings.appearanceShape": "모양",
@@ -475,8 +474,7 @@ export const messages = {
   "mobile.server.settings.voiceModelLoading": "음성 인식을 불러오는 중…",
   "mobile.server.settings.voiceModelLoadFailed": "서버의 음성 인식 모델을 불러오지 못했어요.",
   "mobile.server.settings.voiceModelSaveFailed": "음성 인식 모델을 변경하지 못했어요. 다시 시도해 주세요.",
-  "mobile.server.settings.voiceModelUnsupported":
-    "여기에서 음성 인식을 변경하려면 이 서버의 Zopb을 업데이트해 주세요.",
+  "mobile.server.settings.voiceModelUnsupported": "여기에서 음성 인식을 변경하려면 이 서버의 Zopb을 업데이트해 주세요.",
   "mobile.server.settings.voiceModelReady": "준비됨",
   "mobile.server.settings.voiceModelDownloading": "다운로드 중: {percent}",
   "mobile.server.settings.voiceModelSize": "{size} 다운로드",
@@ -574,8 +572,7 @@ export const messages = {
   "mobile.server.settings.agentsUnavailable": "에이전트 설정을 변경하려면 소유자나 관리자로 이 서버에 연결하세요.",
   "mobile.server.route.browserProfiles": "브라우저 프로필",
   "mobile.server.browserProfiles.unavailable": "온라인 서버의 소유자나 관리자만 브라우저 프로필을 관리할 수 있습니다.",
-  "mobile.server.browserProfiles.unsupported":
-    "여기서 브라우저 프로필을 관리하려면 이 서버의 Zopb을 업데이트하세요.",
+  "mobile.server.browserProfiles.unsupported": "여기서 브라우저 프로필을 관리하려면 이 서버의 Zopb을 업데이트하세요.",
   "mobile.server.browserProfiles.loading": "브라우저 프로필을 불러오는 중…",
   "mobile.server.browserProfiles.loadFailed": "Zopb이 브라우저 프로필을 불러오지 못했습니다.",
   "mobile.server.browserProfiles.saveFailed": "Zopb이 브라우저 프로필을 변경하지 못했습니다.",
@@ -718,8 +715,7 @@ export const messages = {
   "mobile.server.connectors.github.accountTitle": "계정",
   "mobile.server.connectors.github.connectedAs": "@{login}(으)로 연결됨",
   "mobile.server.connectors.github.chooseRepositories": "저장소 선택",
-  "mobile.server.connectors.github.repositoriesFooter":
-    "에이전트는 Zopb GitHub 앱이 설치된 저장소만 사용할 수 있어요.",
+  "mobile.server.connectors.github.repositoriesFooter": "에이전트는 Zopb GitHub 앱이 설치된 저장소만 사용할 수 있어요.",
   "mobile.server.connectors.github.repositoriesTitle": "저장소",
   "mobile.server.connectors.github.repositoriesLoading": "GitHub에서 저장소를 읽는 중",
   "mobile.server.connectors.github.repositoriesFailed": "Zopb에서 GitHub의 저장소를 읽지 못했어요.",
@@ -920,8 +916,7 @@ export const messages = {
     "Telegram Orchestrator를 추가하지 않으면 Telegram에서 답변을 받을 수 없어요.",
   "mobile.server.connectors.telegram.addAgent": "Telegram Orchestrator 추가",
   "mobile.server.connectors.telegram.disconnectTitle": "{chat} 연결을 해제할까요?",
-  "mobile.server.connectors.telegram.disconnectBody":
-    "Zopb 봇이 {chat}에서 나가고, Zopb이 그곳에서 답변을 중지해요.",
+  "mobile.server.connectors.telegram.disconnectBody": "Zopb 봇이 {chat}에서 나가고, Zopb이 그곳에서 답변을 중지해요.",
   "mobile.server.connectors.telegram.disconnectKept": "대화와 Telegram Orchestrator는 Zopb에 그대로 남아 있어요.",
   "mobile.server.connectors.telegram.disconnectDeleted":
     "마지막 채팅이므로 Telegram Orchestrator와 해당 대화가 Zopb에서 삭제돼요.",
@@ -1424,8 +1419,7 @@ export const messages = {
   "mobile.server.update.managedDescription":
     "Zopb Host Manager가 {name}을(를) 업데이트해요. 호스트 관리자에게 문의하세요.",
   "mobile.server.update.unsupportedTitle": "{name}은(는) 스스로 업데이트할 수 없어요",
-  "mobile.server.update.unsupportedDescription":
-    "이 Zopb 빌드에는 업데이터가 없어요. {name}에 새 버전을 설치하세요.",
+  "mobile.server.update.unsupportedDescription": "이 Zopb 빌드에는 업데이터가 없어요. {name}에 새 버전을 설치하세요.",
   "mobile.server.update.restarting": "다시 시작 중…",
   "mobile.server.update.loadFailed": "{name}의 업데이트 상태를 불러오지 못했어요.",
   "mobile.server.update.dialog.offerTitle": "{name}을(를) Zopb {version}(으)로 업데이트",

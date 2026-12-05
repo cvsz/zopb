@@ -282,8 +282,7 @@ export const messages = {
   "mobile.server.settings.identitySaveFailed": "Kan de servernaam en het logo niet opslaan. Probeer het opnieuw.",
   "mobile.server.settings.identityNotAllowed":
     "Alleen een eigenaar of beheerder kan de servernaam en het logo wijzigen.",
-  "mobile.server.settings.identityUnsupported":
-    "Werk Zopb bij op deze server om de naam en het logo hier te wijzigen.",
+  "mobile.server.settings.identityUnsupported": "Werk Zopb bij op deze server om de naam en het logo hier te wijzigen.",
   "mobile.server.settings.identityOffline": "Maak verbinding met deze server om de naam en het logo te wijzigen.",
   "mobile.server.settings.appearance": "Vorm en kleur",
   "mobile.server.settings.appearanceShape": "Vorm",
@@ -370,8 +369,7 @@ export const messages = {
   "mobile.server.storage.clearCategory": "{category} wissen",
   "mobile.server.storage.clearTitle.caches": "Gecachete serverbestanden wissen?",
   "mobile.server.storage.clearTitle.logs": "Logs wissen?",
-  "mobile.server.storage.clearBody.caches":
-    "Kopieën van serverbestanden. Zopb downloadt ze opnieuw als je ze opent.",
+  "mobile.server.storage.clearBody.caches": "Kopieën van serverbestanden. Zopb downloadt ze opnieuw als je ze opent.",
   "mobile.server.storage.clearBody.logs": "Diagnostische logs. Nieuwe logs beginnen direct.",
   "mobile.server.storage.clearFailed": "Kan de gegevens niet wissen",
   "mobile.server.storage.clearFailedBody": "Zopb kan deze gegevens op de server niet wissen.",
@@ -473,8 +471,7 @@ export const messages = {
   "mobile.server.settings.signalHomeSaveFailed": "Kan de Signal-server niet wijzigen. Probeer het opnieuw.",
   "mobile.server.settings.signalHomeUnavailable":
     "Maak als eigenaar of beheerder verbinding met deze server om de Signal-server te wijzigen.",
-  "mobile.server.settings.signalHomeUnsupported":
-    "Werk Zopb op deze server bij om de Signal-server hier te wijzigen.",
+  "mobile.server.settings.signalHomeUnsupported": "Werk Zopb op deze server bij om de Signal-server hier te wijzigen.",
   "mobile.server.settings.signalHomeDescription":
     "Leden maken via deze Signal-server verbinding met deze server. Een Signal-server met een lagere latentie geeft snellere verbindingen.",
   "mobile.server.settings.signalHomeFallback":
@@ -529,8 +526,7 @@ export const messages = {
   "mobile.server.settings.turnLimitUnlimited": "Geen limiet",
   "mobile.server.settings.turnLimitsLoadFailed": "Kan de threadlimieten van deze server niet laden.",
   "mobile.server.settings.turnLimitsSaveFailed": "Kan de threadlimiet niet opslaan. Probeer het opnieuw.",
-  "mobile.server.settings.turnLimitsUnsupported":
-    "Werk Zopb bij op deze server om de threadlimiet hier te wijzigen.",
+  "mobile.server.settings.turnLimitsUnsupported": "Werk Zopb bij op deze server om de threadlimiet hier te wijzigen.",
   "mobile.server.settings.agentTaskLimit": "Parallelle threads per agent",
   "mobile.server.settings.agentTaskLimitDescription":
     "Hoeveel threads elke agent zonder eigen limiet tegelijk kan draaien.",
@@ -592,15 +588,13 @@ export const messages = {
   "mobile.server.settings.responseStyleClassic": "Klassiek",
   "mobile.server.settings.personalityLoadFailed": "Kan de persoonlijkheid van de server niet laden.",
   "mobile.server.settings.personalitySaveFailed": "Kan de antwoordstijl niet opslaan. Probeer het opnieuw.",
-  "mobile.server.settings.personalityUnsupported":
-    "Werk Zopb bij op deze server om de antwoordstijl hier te wijzigen.",
+  "mobile.server.settings.personalityUnsupported": "Werk Zopb bij op deze server om de antwoordstijl hier te wijzigen.",
   "mobile.server.settings.agentsUnavailable":
     "Maak verbinding met deze server als eigenaar of beheerder om de agentinstellingen te wijzigen.",
   "mobile.server.route.browserProfiles": "Browserprofielen",
   "mobile.server.browserProfiles.unavailable":
     "Alleen een eigenaar of beheerder van een online server kan de browserprofielen beheren.",
-  "mobile.server.browserProfiles.unsupported":
-    "Werk Zopb op deze server bij om de browserprofielen hier te beheren.",
+  "mobile.server.browserProfiles.unsupported": "Werk Zopb op deze server bij om de browserprofielen hier te beheren.",
   "mobile.server.browserProfiles.loading": "Browserprofielen laden…",
   "mobile.server.browserProfiles.loadFailed": "Zopb kon de browserprofielen niet laden.",
   "mobile.server.browserProfiles.saveFailed": "Zopb kon het browserprofiel niet wijzigen.",
@@ -731,8 +725,7 @@ export const messages = {
   "mobile.server.connectors.github.repositoriesTitle": "Repository’s",
   "mobile.server.connectors.github.repositoriesLoading": "Repository’s van GitHub lezen",
   "mobile.server.connectors.github.repositoriesFailed": "Zopb kan de repository’s van GitHub niet lezen.",
-  "mobile.server.connectors.github.noRepositories":
-    "De Zopb GitHub App is nog niet op een repository geïnstalleerd.",
+  "mobile.server.connectors.github.noRepositories": "De Zopb GitHub App is nog niet op een repository geïnstalleerd.",
   "mobile.server.connectors.github.moreRepositories": {
     one: "En nog {count} repository",
     other: "En nog {count} repository’s",
@@ -939,8 +932,7 @@ export const messages = {
     "Voeg de Telegram Orchestrator toe, anders krijgt Telegram geen antwoord.",
   "mobile.server.connectors.telegram.addAgent": "Telegram Orchestrator toevoegen",
   "mobile.server.connectors.telegram.disconnectTitle": "{chat} ontkoppelen?",
-  "mobile.server.connectors.telegram.disconnectBody":
-    "De Zopb-bot verlaat {chat} en Zopb stopt daar met antwoorden.",
+  "mobile.server.connectors.telegram.disconnectBody": "De Zopb-bot verlaat {chat} en Zopb stopt daar met antwoorden.",
   "mobile.server.connectors.telegram.disconnectKept": "De gesprekken en de Telegram Orchestrator blijven in Zopb.",
   "mobile.server.connectors.telegram.disconnectDeleted":
     "Dit is de laatste chat, dus de Telegram Orchestrator en zijn gesprekken worden uit Zopb verwijderd.",

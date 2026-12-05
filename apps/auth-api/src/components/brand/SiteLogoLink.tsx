@@ -1,6 +1,6 @@
 import { ContextMenu } from "@kobalte/core/context-menu";
-import { AppLogo } from "@zopb/brand";
 import { Link, useRouter } from "@tanstack/solid-router";
+import { AppLogo } from "@zopb/brand";
 import { BRAND_ROUTE } from "../../lib/brand-page";
 import { localizedPath } from "../../lib/site-paths";
 import { LandingIcon } from "../landing/LandingIcon";

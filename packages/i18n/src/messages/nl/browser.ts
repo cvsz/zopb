@@ -186,8 +186,7 @@ export const messages = {
   "browser.signIn.reopen": "Inlogvenster openen",
   "browser.signIn.sending": "Versturen naar {server}…",
   "browser.signIn.sent": "Login voor {site} verstuurd naar {server}",
-  "browser.signIn.notFound":
-    "Zopb heeft geen login voor {site} gevonden. Log in in het venster en kies daarna Klaar.",
+  "browser.signIn.notFound": "Zopb heeft geen login voor {site} gevonden. Log in in het venster en kies daarna Klaar.",
   "browser.signIn.failed": "Zopb kon de login niet versturen.",
   "browser.httpSignIn.title": "Inloggen bij {site}",
   "browser.httpSignIn.description": "Deze site vraagt om een eigen gebruikersnaam en wachtwoord.",

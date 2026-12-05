@@ -36,8 +36,7 @@ export const messages = {
     "Crie um servidor hospedado para conversar com seus agentes neste navegador. Você também pode executar o Zopb no seu computador ou entrar em um servidor com um convite.",
   "webClient.connect.stepInstall": "Instale e abra o Zopb no seu computador.",
   "webClient.connect.stepSignIn": "Entre com seu e-mail.",
-  "webClient.connect.stepRemote":
-    "No Zopb, abra Configurações do servidor > Membros e ative Publicar este servidor.",
+  "webClient.connect.stepRemote": "No Zopb, abra Configurações do servidor > Membros e ative Publicar este servidor.",
   "webClient.notice.download": "Baixar Zopb",
   "webClient.notice.createServer": "Criar servidor hospedado",
   "webClient.notice.join": "Entrar com convite",
@@ -84,8 +83,7 @@ export const messages = {
   "webClient.error.connectionChanging": "A conexão com o servidor está mudando.",
   "webClient.error.identityChanged": "A identidade do servidor mudou. Conexão recusada.",
   "webClient.error.connectionUnavailable": "A conexão com o servidor está indisponível.",
-  "webClient.error.incompatible":
-    "Este servidor não é compatível com o Zopb web. Atualize-o e recarregue esta página.",
+  "webClient.error.incompatible": "Este servidor não é compatível com o Zopb web. Atualize-o e recarregue esta página.",
   "webClient.error.sendUnconfirmed": "A entrega da mensagem não foi confirmada. Atualize antes de enviá-la novamente.",
   "webClient.error.fileType": "Atualize o servidor para anexar este tipo de arquivo.",
   "webClient.error.uploadCancelled": "O envio do anexo foi cancelado.",

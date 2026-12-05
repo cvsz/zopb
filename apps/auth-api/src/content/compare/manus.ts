@@ -99,8 +99,7 @@ export const MANUS_COMPARISON: Comparison = {
     {
       icon: "tag",
       topic: "Price and account",
-      zopb:
-        "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
+      zopb: "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
       rival:
         "On Free, claim up to 300 credits a day by signing in, up to 1,500 per month, for Lite mode. Pro plans start at $20 a month and Team starts at $20 a seat.",
       better: "zopb",

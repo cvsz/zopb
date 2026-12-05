@@ -35,14 +35,8 @@ import {
   WORKFLOWS_MEDIA_SERVICE_ACCOUNT_CAPABILITY,
   WORKFLOWS_MEDIA_SERVICE_ACCOUNT_ROUTES,
 } from "@zopb/contracts/team-protocol/workflows-media-service-account-v1";
-import {
-  WORKFLOWS_MEDIA_CAPABILITY,
-  WORKFLOWS_MEDIA_ROUTES,
-} from "@zopb/contracts/team-protocol/workflows-media-v1";
-import {
-  WORKFLOWS_PAUSE_CAPABILITY,
-  WORKFLOWS_PAUSE_ROUTES,
-} from "@zopb/contracts/team-protocol/workflows-pause-v1";
+import { WORKFLOWS_MEDIA_CAPABILITY, WORKFLOWS_MEDIA_ROUTES } from "@zopb/contracts/team-protocol/workflows-media-v1";
+import { WORKFLOWS_PAUSE_CAPABILITY, WORKFLOWS_PAUSE_ROUTES } from "@zopb/contracts/team-protocol/workflows-pause-v1";
 import {
   WORKFLOWS_PORTABLE_CAPABILITY,
   WORKFLOWS_PORTABLE_ROUTES,
@@ -51,10 +45,7 @@ import {
   WORKFLOWS_STEP_SETTINGS_CAPABILITY,
   WORKFLOWS_STEP_SETTINGS_ROUTES,
 } from "@zopb/contracts/team-protocol/workflows-step-settings-v1";
-import {
-  WORKFLOWS_SUNRA_CAPABILITY,
-  WORKFLOWS_SUNRA_ROUTES,
-} from "@zopb/contracts/team-protocol/workflows-sunra-v1";
+import { WORKFLOWS_SUNRA_CAPABILITY, WORKFLOWS_SUNRA_ROUTES } from "@zopb/contracts/team-protocol/workflows-sunra-v1";
 import {
   WORKFLOW_RUN_STEP_LIMIT,
   WORKFLOW_STEP_TEXT_LIMIT,

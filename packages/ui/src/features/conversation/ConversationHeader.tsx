@@ -1,3 +1,4 @@
+import type { ComponentProps, JSX } from "@solidjs/web";
 import { Badge, Button, Clock3, Lock } from "@zopb/ui";
 import { ProviderModelPicker } from "@zopb/ui/components/ProviderModelPicker";
 import type { AgentProfile } from "@zopb/ui/data";
@@ -7,7 +8,6 @@ import { RemoteDesktopIcon } from "@zopb/ui/features/conversation/ConversationIc
 import { PinnedMessages, type PinnedMessagesProps } from "@zopb/ui/features/conversation/PinnedMessages";
 import { TabShape } from "@zopb/ui/features/conversation/TabShape";
 import { useText } from "@zopb/ui/text";
-import type { ComponentProps, JSX } from "@solidjs/web";
 import { createEffect, onSettled, Show } from "solid-js";
 import { modelPickerFit } from "./model-picker-fit";
 

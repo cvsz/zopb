@@ -16,11 +16,7 @@ import {
   savedCustomModelId,
 } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
-import {
-  type ProviderConnection,
-  ProviderPicker,
-  type ProviderPickerOption,
-} from "@zopb/ui/components/ProviderPicker";
+import { type ProviderConnection, ProviderPicker, type ProviderPickerOption } from "@zopb/ui/components/ProviderPicker";
 import { freeModelsReady, servesCustomProvider } from "@zopb/ui/components/provider-row";
 import {
   CustomProviderDialog,

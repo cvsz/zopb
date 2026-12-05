@@ -38,8 +38,7 @@ export const messages = {
   "vault.near.backup.unknownDetail":
     "Dein Browser hat uns nicht mitgeteilt, ob dieser Passkey ein Backup hat. Prüfe, ob dein Passkey-Manager ihn synchronisiert.",
   "vault.near.backup.notChecked": "Backup nicht geprüft",
-  "vault.near.backup.noCopy":
-    "Zopb speichert keine Kopie deines Passkeys. Nur du kannst für diese Wallet signieren.",
+  "vault.near.backup.noCopy": "Zopb speichert keine Kopie deines Passkeys. Nur du kannst für diese Wallet signieren.",
   "vault.near.backup.checked": "Geprüft am {date}",
   "vault.near.backup.check": "Backup prüfen",
   "vault.near.backup.checkAgain": "Erneut prüfen",

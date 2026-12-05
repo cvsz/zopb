@@ -120,9 +120,7 @@ describe("migration guards", () => {
     db.prepare("DELETE FROM schema_migrations WHERE version = ?").run(missing);
     const schemaBefore = db.prepare("SELECT type, name, sql FROM sqlite_master ORDER BY type, name").all();
 
-    expect(() => migrateZopbDatabase(db)).toThrow(
-      `Zopb database migration history is missing version ${missing}.`,
-    );
+    expect(() => migrateZopbDatabase(db)).toThrow(`Zopb database migration history is missing version ${missing}.`);
     expect(versions(db)).toEqual(range(8, 74).filter((version) => version !== missing));
     expect(db.prepare("SELECT type, name, sql FROM sqlite_master ORDER BY type, name").all()).toEqual(schemaBefore);
   });

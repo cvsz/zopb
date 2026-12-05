@@ -189,8 +189,7 @@ export const messages = {
   "files.machine.saveFailed": "Die Warneinstellungen konnten nicht gespeichert werden.",
   "files.cleanup.title": "Speicher freigeben",
   "files.cleanup.canBeCleared": "{size} können freigegeben werden",
-  "files.cleanup.description.caches":
-    "Kopien von Serverdateien. Zopb lädt sie erneut herunter, wenn du sie öffnest.",
+  "files.cleanup.description.caches": "Kopien von Serverdateien. Zopb lädt sie erneut herunter, wenn du sie öffnest.",
   "files.cleanup.description.logs": "Diagnoseprotokolle. Neue Protokolle werden sofort begonnen.",
   "files.cleanup.description.runtimes":
     "Ältere Anbieter-CLI-Versionen, die kein Agent verwendet. Zopb behält die verwendete Version.",

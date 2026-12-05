@@ -191,10 +191,7 @@ try {
   const commitStart = (await savedDefaults()).commitCoAuthor;
   for (const next of [!commitStart, commitStart]) {
     await commitSwitch.click({ force: true });
-    await page.waitForFunction(
-      async (value) => (await window.zopb.getAgentDefaults()).commitCoAuthor === value,
-      next,
-    );
+    await page.waitForFunction(async (value) => (await window.zopb.getAgentDefaults()).commitCoAuthor === value, next);
     assert.equal(await commitSwitch.isChecked(), next, "The commit co-author switch does not show the saved value.");
     steps.push({
       setting: "commitCoAuthor",

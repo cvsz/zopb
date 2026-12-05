@@ -1,7 +1,7 @@
+import { Canvas, Picture } from "@shopify/react-native-skia";
 import { avatarHeadColor, avatarStyleForSeed } from "@zopb/brand/bloub-avatar";
 import { type AvatarMood, avatarMoodIsBusy, avatarMoodPresentation } from "@zopb/brand/bloub-avatar-motion";
 import type { AvatarColor, AvatarHue } from "@zopb/contracts/ipc";
-import { Canvas, Picture } from "@shopify/react-native-skia";
 import { Image } from "expo-image";
 import { memo, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PixelRatio, StyleSheet, View } from "react-native";

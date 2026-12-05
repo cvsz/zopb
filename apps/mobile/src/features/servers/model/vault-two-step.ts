@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import type { VaultTwoStepCodes } from "@zopb/contracts/ipc";
 import {
   parseTwoStepKey,
@@ -7,7 +8,6 @@ import {
   twoStepMessage,
   twoStepRemainingMs,
 } from "@zopb/contracts/two-step-code";
-import { useQuery } from "@tanstack/react-query";
 import { CryptoDigestAlgorithm, digest } from "expo-crypto";
 import { useIsFocused } from "expo-router/react-navigation";
 import { useEffect, useMemo, useRef, useState } from "react";

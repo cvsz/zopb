@@ -9,10 +9,7 @@ import {
   isOneOf,
   isString,
 } from "@zopb/contracts/runtime-values";
-import {
-  optionalServerAppearanceField,
-  type ServerAppearance,
-} from "@zopb/contracts/team-protocol/host-appearance-v1";
+import { optionalServerAppearanceField, type ServerAppearance } from "@zopb/contracts/team-protocol/host-appearance-v1";
 
 export interface StoredRemoteServer {
   id: string;

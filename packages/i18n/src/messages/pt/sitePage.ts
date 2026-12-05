@@ -45,8 +45,7 @@ export const messages = {
   "sitePage.connect.failure.tabClosed":
     "A aba do Zopb que iniciou a conexão com {name} não respondeu. Abra o Zopb no navegador e conecte o {name} novamente.",
   "sitePage.connect.failure.failed": "O {name} não concluiu a conexão. Tente novamente.",
-  "sitePage.connect.restartHint":
-    "No Zopb, abra {marketplace}, depois {apps}, depois {name}, e selecione {connect}.",
+  "sitePage.connect.restartHint": "No Zopb, abra {marketplace}, depois {apps}, depois {name}, e selecione {connect}.",
   "sitePage.connect.notOpened":
     "Inicie o Zopb e tente novamente. Se o Zopb não estiver neste computador, baixe-o e conecte o {name} pelo app.",
   "sitePage.openApp.title": "Nada abriu?",
@@ -249,8 +248,7 @@ export const messages = {
     "Criado por outro usuário do Zopb. O Zopb revisou antes da publicação. Depois de adicionado, ele pode agir em seu nome.",
   "sitePage.marketplace.trust.agentPending":
     "Compartilhado pelo criador antes da revisão do Zopb. Depois de adicionado, ele pode agir em seu nome.",
-  "sitePage.marketplace.trust.skillReviewed":
-    "Criado por outro usuário do Zopb. O Zopb revisou antes da publicação.",
+  "sitePage.marketplace.trust.skillReviewed": "Criado por outro usuário do Zopb. O Zopb revisou antes da publicação.",
   "sitePage.marketplace.source.verified": "Verificado pelo Zopb",
   "sitePage.marketplace.source.reviewed": "Revisado pelo Zopb",
   "sitePage.marketplace.source.pending": "Ainda não revisado",
@@ -377,8 +375,7 @@ export const messages = {
   "sitePage.landing.teams.environments.description": "Um servidor para a empresa, um por funcionário ou os dois.",
   "sitePage.landing.teams.integrations.label": "Integrações sob medida",
   "sitePage.landing.teams.integrations.title": "Suas ferramentas",
-  "sitePage.landing.teams.integrations.description":
-    "Conectamos o Zopb aos seus sistemas, APIs e fluxos de trabalho.",
+  "sitePage.landing.teams.integrations.description": "Conectamos o Zopb aos seus sistemas, APIs e fluxos de trabalho.",
   "sitePage.landing.teams.support.label": "Implementação e suporte",
   "sitePage.landing.teams.support.title": "Lançamos com você",
   "sitePage.landing.teams.support.description": "Configuração, testes, integração da equipe e suporte contínuo.",

@@ -1,8 +1,4 @@
-import {
-  isKeyOnlyProvider,
-  type ManagedProviderId,
-  pasteCodeSignInSupported,
-} from "@zopb/contracts/agent-providers";
+import { isKeyOnlyProvider, type ManagedProviderId, pasteCodeSignInSupported } from "@zopb/contracts/agent-providers";
 import { providerCliSource } from "@zopb/contracts/cli-version";
 import {
   type AgentProviderId,
@@ -26,10 +22,7 @@ import {
 } from "@zopb/contracts/team-protocol/provider-account-keys-v1";
 import { PROVIDER_ACCOUNT_POOL_STRATEGY_CAPABILITY } from "@zopb/contracts/team-protocol/provider-account-pool-strategy-v1";
 import { PROVIDER_ACCOUNT_POOL_CAPABILITY } from "@zopb/contracts/team-protocol/provider-account-pool-v1";
-import {
-  type ProviderAccountRelay,
-  providerAccountRelay,
-} from "@zopb/contracts/team-protocol/provider-account-relays";
+import { type ProviderAccountRelay, providerAccountRelay } from "@zopb/contracts/team-protocol/provider-account-relays";
 import { PROVIDER_ACCOUNTS_CAPABILITY } from "@zopb/contracts/team-protocol/provider-accounts-v1";
 import { peerProviderAccountLimit } from "@zopb/contracts/team-protocol/provider-many-accounts-v2";
 import { PROVIDER_SIGN_OUT_CAPABILITY } from "@zopb/contracts/team-protocol/provider-sign-out-v1";

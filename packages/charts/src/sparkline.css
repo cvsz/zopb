@@ -95,14 +95,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .zopb-chart-sparkline
-    :is(.zopb-chart-sparkline-draw, .zopb-chart-sparkline-wipe, .zopb-chart-sparkline-grow) {
+  .zopb-chart-sparkline :is(.zopb-chart-sparkline-draw, .zopb-chart-sparkline-wipe, .zopb-chart-sparkline-grow) {
     stroke-dasharray: none;
     animation: zopb-chart-fade-in var(--zopb-duration-overlay) var(--zopb-ease-out) both;
   }
 
-  .zopb-chart-sparkline
-    :is(.zopb-chart-sparkline-marks, .zopb-chart-sparkline-highlight, .zopb-chart-sparkline-focus) {
+  .zopb-chart-sparkline :is(.zopb-chart-sparkline-marks, .zopb-chart-sparkline-highlight, .zopb-chart-sparkline-focus) {
     transition: none;
   }
 }

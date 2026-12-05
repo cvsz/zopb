@@ -3,7 +3,7 @@ import { createPluginShareUrl } from "@zopb/contracts/plugin-links";
 import { type DynamicRecord, isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
 import { MARKETPLACE_APPS_ROUTE } from "./marketplace-routes";
 import { PLUGIN_CATALOG_DETAILS, PLUGIN_CATALOG_INDEX, type PluginCatalogDetail } from "./plugin-catalog.generated";
-import { ZOPB_SITE_URL, type PageSocialImage } from "./site-metadata";
+import { type PageSocialImage, ZOPB_SITE_URL } from "./site-metadata";
 
 export interface SitePlugin extends PluginCatalogDetail {
   featured: boolean;

@@ -1,8 +1,8 @@
+import type { JSX } from "@solidjs/web";
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type { AgentInstructionsFile } from "@zopb/contracts/ipc";
 import { Button, FileText, FolderOpen, IconButton, Textarea } from "@zopb/ui";
 import { SettingsPanelContent, SettingsPanelHeader } from "@zopb/ui/components/SettingsPanel";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, onSettled, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { InstructionsLimit, instructionsTooLong } from "../agents/InstructionsLimit";

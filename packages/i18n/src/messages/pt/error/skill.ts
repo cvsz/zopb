@@ -46,8 +46,7 @@ export const messages = {
   "error.skill.tooManySkills": "Um agente pode ter até {limit} habilidades.",
   "error.skill.ownSkillExists":
     "Este agente já tem uma habilidade própria chamada {slug}. Peça ao agente para renomear ou excluir essa habilidade e depois adicione esta habilidade de novo.",
-  "error.skill.managedSlug":
-    "O Zopb dá a cada agente sua própria habilidade {slug}. Dê outro nome a esta habilidade.",
+  "error.skill.managedSlug": "O Zopb dá a cada agente sua própria habilidade {slug}. Dê outro nome a esta habilidade.",
   "error.skill.templateMarkdownTooLarge": "{name}: SKILL.md tem mais de 64 KB. Encurte o texto antes de publicar.",
   "error.skill.localNoRevisions": "A habilidade local não tem revisões publicadas.",
   "error.skill.localNotFound": "Esta habilidade local não existe. Confira o ID dela na lista de habilidades locais.",

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { type AppLanguage, DEFAULT_APP_LANGUAGE } from "@zopb/contracts/app-language";
 import type { HourCycle } from "@zopb/contracts/ipc";
 import {
@@ -11,7 +12,6 @@ import {
   translateFor,
 } from "@zopb/i18n";
 import { TextProvider } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import {
   createContext,
   createEffect,

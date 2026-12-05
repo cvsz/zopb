@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { AppLogo } from "@zopb/brand";
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type { CentralAuthState } from "@zopb/contracts/ipc";
@@ -6,7 +7,6 @@ import { AccountLogin } from "@zopb/ui/features/account/AccountLogin";
 import { ResultWave } from "@zopb/ui/features/conversation/ResultWave";
 import { FAILED, type ResultWaveTransition, SUCCEEDED } from "@zopb/ui/features/conversation/result-waves";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, Match, onCleanup, Show, Switch } from "solid-js";
 import { APP_SIGN_IN_NUMBER, AppSignInFailed, type AppSignInResult, AppSignInWaiting } from "./AppSignInCard";
 import { endSession, SignInIssue, signInOutcome, signInWithWeb } from "./account";

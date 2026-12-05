@@ -1,6 +1,6 @@
+import { skipToken, useQuery } from "@tanstack/react-query";
 import type { BillingCurrency, BillingPlanId } from "@zopb/contracts/billing";
 import type { HostedServerCatalogPlan } from "@zopb/contracts/hosted-servers";
-import { skipToken, useQuery } from "@tanstack/react-query";
 import { MobileSessionExpiredError } from "@/features/auth/api/mobile-auth";
 import { useMobileSession, useQueryScope } from "@/features/auth/context/mobile-session-context";
 import { hostedServerCalls } from "@/features/servers/api/hosted-servers";

@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import { Button } from "@zopb/ui/button";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, For, Match, Show, Switch } from "solid-js";
 import { formatValue as defaultFormatValue, numericCell, titleFormat } from "./chart-format";
 import { xCell } from "./chart-scales";

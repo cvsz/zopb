@@ -4,8 +4,8 @@ export function YourWorkStaysOnYourComputer() {
   return (
     <>
       <p>
-        Zopb keeps your workspaces, conversations, attachments, browser data and team data on the computer that runs
-        it. They go into a SQLite database in your own home directory. There is no copy on our side, because there is no
+        Zopb keeps your workspaces, conversations, attachments, browser data and team data on the computer that runs it.
+        They go into a SQLite database in your own home directory. There is no copy on our side, because there is no
         place on our side to put one.
       </p>
 

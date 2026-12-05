@@ -28,10 +28,7 @@ if (childModule && childDatabase) {
   const source = await readFile(childModule, "utf8");
   const schema: { migrateZopbDatabase: (db: DatabaseSync, options: unknown) => void } = await import(childModule);
   const db = new DatabaseSync(childDatabase);
-  schema.migrateZopbDatabase(
-    db,
-    source.includes("ZopbMigrationOptions") ? { appliedAt: APPLIED_AT } : APPLIED_AT,
-  );
+  schema.migrateZopbDatabase(db, source.includes("ZopbMigrationOptions") ? { appliedAt: APPLIED_AT } : APPLIED_AT);
   const shadowTables = new Set(
     db
       .prepare("SELECT name FROM pragma_table_list WHERE type = 'shadow'")

@@ -221,15 +221,15 @@ export function AIAgentWorkflows() {
       </p>
 
       <p>
-        Once you are happy with the process, you can set it up on Zopb's Workflows page. Choose which agent handles
-        each step, pass its result to the next step, and add an <strong>Approval</strong> step wherever you want the
-        process to wait for your decision. A workflow can run on a schedule. For a single task repeated by one agent,
-        use a scheduled routine.
+        Once you are happy with the process, you can set it up on Zopb's Workflows page. Choose which agent handles each
+        step, pass its result to the next step, and add an <strong>Approval</strong> step wherever you want the process
+        to wait for your decision. A workflow can run on a schedule. For a single task repeated by one agent, use a
+        scheduled routine.
       </p>
 
       <p>
-        Try the full process with your own files and accounts before scheduling it. The computer or server running
-        Zopb needs to be available when the work runs.
+        Try the full process with your own files and accounts before scheduling it. The computer or server running Zopb
+        needs to be available when the work runs.
       </p>
 
       <p>

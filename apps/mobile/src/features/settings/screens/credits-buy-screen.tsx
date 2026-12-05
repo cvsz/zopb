@@ -1,6 +1,6 @@
+import { useFont } from "@shopify/react-native-skia";
 import type { BillingCurrency } from "@zopb/contracts/billing";
 import { CREDIT_PACK_INDEXES, CREDIT_POPULAR_INDEX, creditEstimates, creditStopAt } from "@zopb/contracts/credits";
-import { useFont } from "@shopify/react-native-skia";
 import { Typography } from "heroui-native";
 import { useMemo, useState } from "react";
 import { View } from "react-native";

@@ -29,14 +29,8 @@ import {
 } from "@zopb/contracts/team-protocol/agent-notification-levels-v1";
 import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
 import { CRM_CAPABILITY, CRM_ROUTES } from "@zopb/contracts/team-protocol/crm-v1";
-import {
-  encodeTeamCapabilitiesV10,
-  TEAM_CONVERSATION_UNREAD_CAPABILITY,
-} from "@zopb/contracts/team-protocol/current";
-import {
-  SIDEBAR_FOLDERS_CAPABILITY,
-  SIDEBAR_FOLDERS_ROUTES,
-} from "@zopb/contracts/team-protocol/sidebar-folders-v1";
+import { encodeTeamCapabilitiesV10, TEAM_CONVERSATION_UNREAD_CAPABILITY } from "@zopb/contracts/team-protocol/current";
+import { SIDEBAR_FOLDERS_CAPABILITY, SIDEBAR_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-folders-v1";
 import { SIDEBAR_PINS_CAPABILITY, SIDEBAR_PINS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-pins-v1";
 import {
   AGENTS_SYNC_COLLECTION,
@@ -69,13 +63,13 @@ import { AgentStore } from "../src/backend/agent-store";
 import { type CrmHandle, createCrm } from "../src/backend/crm/crm";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import type { AgentAccessState } from "../src/main/agent-access-store";
 import { AgentNotificationLevelStore } from "../src/main/agent-notification-level-store";
 import { SidebarPinStore } from "../src/main/sidebar-pin-store";

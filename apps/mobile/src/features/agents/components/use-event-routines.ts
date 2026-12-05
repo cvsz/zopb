@@ -1,5 +1,5 @@
-import type { EventRoutineOwner } from "@zopb/contracts/ipc-events";
 import { type QueryKey, useQuery } from "@tanstack/react-query";
+import type { EventRoutineOwner } from "@zopb/contracts/ipc-events";
 import {
   useMobileWorkspaceActions,
   useMobileWorkspaceSelector,

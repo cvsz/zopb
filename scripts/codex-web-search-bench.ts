@@ -10,7 +10,6 @@ import {
   answerCatalogTool,
   makeCodexHome,
   makeGitWorkspace,
-  zopbConfig,
   promptContents,
   type RequestUsage,
   removeRun,
@@ -18,6 +17,7 @@ import {
   sideSearch,
   startCodexAgent,
   toolCallParams,
+  zopbConfig,
 } from "./codex-agent-harness";
 
 const argument = (name: string) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(`--${name}=`.length);

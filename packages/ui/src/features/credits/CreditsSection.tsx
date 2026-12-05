@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   CreditExpiring,
   CreditServerRole,
@@ -23,7 +24,6 @@ import {
   SettingsSection,
   Text,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { CreditIcon } from "./CreditIcon";

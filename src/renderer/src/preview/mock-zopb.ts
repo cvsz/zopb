@@ -156,7 +156,6 @@ import {
   nextBrowserProfileHue,
   normalizeMcpConfig,
   type OpenAttachmentInput,
-  type ZopbDesktopApi,
   type OpenSharedFileInput,
   type OpenWorkspaceFileInput,
   type PinnedMessage,
@@ -209,6 +208,7 @@ import {
   type UpdateStatus,
   type WorkspaceDirectory,
   withAgentVoiceChange,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { ACTIVE_QUEUE_STATUSES } from "@zopb/contracts/team-protocol/agent-active-queues-v1";
 import { sourceText } from "@zopb/i18n/source";

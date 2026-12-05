@@ -8,8 +8,8 @@ import { Duration, Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
 import { compactedItemJson } from "../src/backend/database/provider-history-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { ZopbDatabase, type ProviderHistoryCompactionBatch } from "../src/backend/zopb-database";
 import { compactImportedProviderHistory } from "../src/backend/provider-history-import";
+import { type ProviderHistoryCompactionBatch, ZopbDatabase } from "../src/backend/zopb-database";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/provider-history-compaction-large");
 const GIB = 1024 ** 3;

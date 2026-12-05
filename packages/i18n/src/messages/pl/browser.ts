@@ -185,8 +185,7 @@ export const messages = {
   "browser.signIn.reopen": "Otwórz okno logowania",
   "browser.signIn.sending": "Wysyłanie na {server}…",
   "browser.signIn.sent": "Wysłano logowanie do {site} na {server}",
-  "browser.signIn.notFound":
-    "Zopb nie znalazł logowania do {site}. Zaloguj się w oknie, a następnie wybierz Gotowe.",
+  "browser.signIn.notFound": "Zopb nie znalazł logowania do {site}. Zaloguj się w oknie, a następnie wybierz Gotowe.",
   "browser.signIn.failed": "Zopb nie mógł wysłać logowania.",
   "browser.httpSignIn.title": "Zaloguj się do {site}",
   "browser.httpSignIn.description": "Ta strona prosi o własną nazwę użytkownika i hasło.",

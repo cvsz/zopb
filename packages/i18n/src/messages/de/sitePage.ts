@@ -85,14 +85,12 @@ export const messages = {
     "Dieser Browser kann keine Passkeys verwenden. Öffne den Link in einem anderen Browser.",
   "sitePage.nearSign.failure.wrongSite":
     "Diese Passkey-Anfrage ist für eine andere Website. Starte sie in Zopb erneut.",
-  "sitePage.nearSign.failure.keyType":
-    "Zopb kann diesen Passkey-Typ nicht verwenden. Versuche einen anderen Passkey.",
+  "sitePage.nearSign.failure.keyType": "Zopb kann diesen Passkey-Typ nicht verwenden. Versuche einen anderen Passkey.",
   "sitePage.nearSign.failure.tooLarge": "Die Signatur ist zu groß, um sie an Zopb zu senden.",
   "sitePage.nearSign.failure.failed": "Die Signatur wurde nicht abgeschlossen. Versuche es erneut.",
   "sitePage.report.pageTitle": "Gehostete Website melden — Zopb",
   "sitePage.report.title": "Gehostete Website melden",
-  "sitePage.report.intro":
-    "Sende eine Meldung über schädliche oder rechtswidrige Inhalte auf einer zopb.site-Adresse.",
+  "sitePage.report.intro": "Sende eine Meldung über schädliche oder rechtswidrige Inhalte auf einer zopb.site-Adresse.",
   "sitePage.report.hostnameLabel": "Website-Adresse",
   "sitePage.report.hostnameMissing": "Gib die Website-Adresse ein",
   "sitePage.report.reasonLabel": "Grund",
@@ -214,8 +212,7 @@ export const messages = {
   "sitePage.marketplace.agents.description":
     "Agenten, die andere in Zopb erstellt haben. Füge einen mit seinen Fähigkeiten und Routinen zu Zopb hinzu.",
   "sitePage.marketplace.skills.title": "Fähigkeiten — Zopb Marketplace",
-  "sitePage.marketplace.skills.description":
-    "Fähigkeiten, die ein Zopb-Agent nutzen kann. Füge eine zu Zopb hinzu.",
+  "sitePage.marketplace.skills.description": "Fähigkeiten, die ein Zopb-Agent nutzen kann. Füge eine zu Zopb hinzu.",
   "sitePage.marketplace.apps.title": "Apps — Zopb Marketplace",
   "sitePage.marketplace.apps.description":
     "Apps und Tools, die ein Zopb-Agent nutzen kann. Öffne eine App in Zopb und entscheide dort, womit sie sich verbindet.",
@@ -244,8 +241,7 @@ export const messages = {
   "sitePage.marketplace.emptyApps": "Keine App passt.",
   "sitePage.marketplace.breadcrumb": "Brotkrümelnavigation",
   "sitePage.marketplace.addToZopb": "Zu Zopb hinzufügen",
-  "sitePage.marketplace.addFromApp":
-    "{name} wird in Zopb hinzugefügt. Lade die App und öffne diesen Link dann erneut.",
+  "sitePage.marketplace.addFromApp": "{name} wird in Zopb hinzugefügt. Lade die App und öffne diesen Link dann erneut.",
   "sitePage.marketplace.downloadFor": "Für {platform} laden",
   "sitePage.marketplace.copyLink": "Link kopieren",
   "sitePage.marketplace.copied": "Kopiert",

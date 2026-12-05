@@ -1,5 +1,5 @@
-import type { ConnectorMessagingPlatform } from "@zopb/contracts/ipc";
 import { useQuery } from "@tanstack/react-query";
+import type { ConnectorMessagingPlatform } from "@zopb/contracts/ipc";
 import { useIsFocused } from "expo-router";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import type { MobileConnectorId } from "@/features/servers/model/connectors";

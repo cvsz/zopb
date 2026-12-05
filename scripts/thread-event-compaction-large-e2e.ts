@@ -9,8 +9,8 @@ import { type DynamicRecord, isDynamicRecord, isNumber } from "@zopb/contracts/r
 import { Duration, Effect } from "effect";
 import { AgentStore } from "../src/backend/agent-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { ZopbDatabase, type ThreadEventCompactionBatch } from "../src/backend/zopb-database";
 import { compactThreadEvents } from "../src/backend/thread-event-compaction-run";
+import { type ThreadEventCompactionBatch, ZopbDatabase } from "../src/backend/zopb-database";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/thread-event-compaction-large");
 const GIB = 1024 ** 3;

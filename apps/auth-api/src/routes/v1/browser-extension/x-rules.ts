@@ -1,5 +1,5 @@
-import { xPageRulesHash } from "@zopb/contracts/browser-extension-x";
 import { createFileRoute } from "@tanstack/solid-router";
+import { xPageRulesHash } from "@zopb/contracts/browser-extension-x";
 import { X_PAGE_RULES_CURRENT } from "../../../server/browser-extension-x-rules";
 
 const currentHash = xPageRulesHash(X_PAGE_RULES_CURRENT);

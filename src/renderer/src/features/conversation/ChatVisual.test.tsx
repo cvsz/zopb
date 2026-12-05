@@ -1,3 +1,4 @@
+import { render, screen, waitFor } from "@solidjs/testing-library";
 import {
   CHAT_VISUAL_CONTEXT_LIMIT,
   CHAT_VISUAL_FRAME_SANDBOX,
@@ -7,7 +8,6 @@ import {
 } from "@zopb/contracts/chat-visual";
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import { ChatVisual } from "@zopb/ui/features/conversation/ChatVisual";
-import { render, screen, waitFor } from "@solidjs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 describe("ChatVisual from HTML", () => {

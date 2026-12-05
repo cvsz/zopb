@@ -138,8 +138,7 @@ export const messages = {
   "error.agent.saveOtherAgent": "該儲存操作屬於另一個助手。",
   "error.agent.savedGone": "已儲存的助手已不存在。",
   "error.agent.storedProfileUnreadable": "某個已儲存的助手資料中「{field}」的值無法讀取，請先更新資料再啟動 Zopb。",
-  "error.agent.storedProfileUnreadableId":
-    "已儲存的助手資料 {id} 中「{field}」的值無法讀取，請先更新資料再啟動 Zopb。",
+  "error.agent.storedProfileUnreadableId": "已儲存的助手資料 {id} 中「{field}」的值無法讀取，請先更新資料再啟動 Zopb。",
   "error.agent.queueEditRejected": "佇列編輯被拒絕：{reason}",
   "error.agent.computerUseLocalOnly": "Computer Use 只能在執行該助手的電腦上更改。",
   "error.agent.automationLocalOnly": "本機指令碼只能在執行該助手的電腦上允許。",

@@ -7,8 +7,8 @@ import type { AgentStore } from "../agent-store";
 import type { AgentTasks } from "../agent-tasks/agent-tasks";
 import { type StoredStateFailure, storedSync } from "../stored-state-effects";
 import type { ConversationRuntime } from "./conversation-runtime";
-import type { AgentFeedback, FeedbackWithdrawResult } from "./zopb-tool-router";
 import type { ToolOperationFailed } from "./tool-operation";
+import type { AgentFeedback, FeedbackWithdrawResult } from "./zopb-tool-router";
 
 export interface FeedbackWithdrawalOptions {
   store: AgentStore;

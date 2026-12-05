@@ -7,7 +7,6 @@ export const messages = {
   "mobile.shared.crop.hint": "Faites glisser pour déplacer la photo. Pincez pour la redimensionner.",
   "mobile.shared.splash.loading": "Chargement du compte",
   "mobile.shared.photo.openFailed": "Impossible d’ouvrir cette photo. Réessayez.",
-  "mobile.shared.photo.tooLarge":
-    "Zopb n’a pas pu réduire suffisamment cette photo. Choisissez une photo plus simple.",
+  "mobile.shared.photo.tooLarge": "Zopb n’a pas pu réduire suffisamment cette photo. Choisissez une photo plus simple.",
   "mobile.shared.save.changes": "Enregistrer les modifications",
 } as const satisfies PartialTranslation<typeof source>;

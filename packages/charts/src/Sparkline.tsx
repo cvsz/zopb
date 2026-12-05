@@ -262,11 +262,7 @@ export function Sparkline(props: SparklineProps) {
               </g>
               <Show when={highlights()}>
                 <path
-                  class={[
-                    "zopb-chart-sparkline-line",
-                    "zopb-chart-sparkline-highlight",
-                    { "is-visible": isActive() },
-                  ]}
+                  class={["zopb-chart-sparkline-line", "zopb-chart-sparkline-highlight", { "is-visible": isActive() }]}
                   d={paths().line}
                   stroke={color()}
                   stroke-width={strokeWidth()}

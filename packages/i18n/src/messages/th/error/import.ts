@@ -41,8 +41,7 @@ export const messages = {
   "error.import.hostBusy": "เซิร์ฟเวอร์กำลังอ่านไฟล์ส่งออกอื่น ลองอีกครั้งในอีกไม่กี่นาที",
   "error.import.uploadDiskSpace":
     "ไฟล์ส่งออกต้องใช้พื้นที่ดิสก์ว่างบนเซิร์ฟเวอร์ {size} GB แต่มีว่าง {free} GB เพิ่มพื้นที่ว่างบนเซิร์ฟเวอร์ แล้วเลือกไฟล์ส่งออกอีกครั้ง",
-  "error.import.remoteZipTooLargeOldHost":
-    "เซิร์ฟเวอร์นี้รับไฟล์ส่งออกได้ไม่เกิน 100 MB อัปเดต Zopb บนเซิร์ฟเวอร์เพื่อนำเข้าไฟล์ที่ใหญ่กว่า",
+  "error.import.remoteZipTooLargeOldHost": "เซิร์ฟเวอร์นี้รับไฟล์ส่งออกได้ไม่เกิน 100 MB อัปเดต Zopb บนเซิร์ฟเวอร์เพื่อนำเข้าไฟล์ที่ใหญ่กว่า",
   "error.import.skillKept": "{name}: เซิร์ฟเวอร์มีสกิล “{skill}” อยู่แล้ว เอเจนต์จึงใช้สกิลนั้น ขอให้ผู้ดูแลอัปเดตสกิล",
   "error.import.skillRenamed": "{name}: ชื่อของสกิล “{skill}” คล้ายกับชื่อสกิลอื่นมากเกินไป จึงบันทึกเป็น “{renamed}”",
   "error.import.hermesNoProfiles": "โฟลเดอร์นี้ไม่มีโปรไฟล์ Hermes เลือกโฟลเดอร์ Hermes ที่มี config.yaml หรือ SOUL.md",
@@ -52,8 +51,7 @@ export const messages = {
     "{name}: SOUL.md ยาวเกิน {limit} อักขระ คำสั่งจึงเก็บเฉพาะส่วนต้น ไฟล์ฉบับเต็มอยู่ที่ imported/hermes/SOUL.md",
   "error.import.hermesSkillSkipped": "{name}: ข้ามสกิล “{skill}” {reason}",
   "error.import.hermesSkillCodeAdded": "สกิลนี้มีโค้ดที่ไม่มีอยู่ตอนอ่านโปรไฟล์ อ่านอีกครั้งเพื่ออนุญาต",
-  "error.import.hermesLinkNotSaved":
-    "{name}: Zopb บันทึกไม่ได้ว่าเอเจนต์ใดมาจากโปรไฟล์นี้ การนำเข้าครั้งถัดไปจึงจะเพิ่มเป็นเอเจนต์ใหม่",
+  "error.import.hermesLinkNotSaved": "{name}: Zopb บันทึกไม่ได้ว่าเอเจนต์ใดมาจากโปรไฟล์นี้ การนำเข้าครั้งถัดไปจึงจะเพิ่มเป็นเอเจนต์ใหม่",
   "error.import.transferRemoteTooLarge":
     "ไฟล์ย้ายข้อมูลสำหรับเซิร์ฟเวอร์ที่เข้าร่วมต้องเล็กกว่า 100 MB ปิดไฟล์เวิร์กสเปซ หรือส่งออกเอเจนต์ให้น้อยลง",
   "error.import.transferNotFile": "ไฟล์นี้ไม่ใช่ไฟล์ย้ายข้อมูลของ Zopb",

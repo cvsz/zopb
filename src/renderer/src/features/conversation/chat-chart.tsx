@@ -1,5 +1,5 @@
-import { type ChatChartViewProps, ChatChartViewProvider } from "@zopb/ui/features/conversation/chat-chart-view";
 import type { JSX } from "@solidjs/web";
+import { type ChatChartViewProps, ChatChartViewProvider } from "@zopb/ui/features/conversation/chat-chart-view";
 import { Loading, lazy, type ParentProps } from "solid-js";
 
 const ChatChart = lazy(() => import("@zopb/charts/chat-chart").then((module) => ({ default: module.ChatChart })));

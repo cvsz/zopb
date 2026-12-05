@@ -2,11 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type {
-  CreditMediaFailureReason,
-  CreditMediaJobRequest,
-  CreditMediaModel,
-} from "@zopb/contracts/credit-media";
+import type { CreditMediaFailureReason, CreditMediaJobRequest, CreditMediaModel } from "@zopb/contracts/credit-media";
 import {
   isWorkflowMediaCatalogModel,
   type WorkflowMediaKind,

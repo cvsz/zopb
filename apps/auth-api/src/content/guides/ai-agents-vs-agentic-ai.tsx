@@ -102,8 +102,8 @@ export function AIAgentsVsAgenticAI() {
       </p>
 
       <p>
-        In Zopb, the agent's workspace and conversation stay on the computer running Zopb. A connected AI provider
-        may still receive the prompts needed to carry out the task, and the browser and other tools may use the network.
+        In Zopb, the agent's workspace and conversation stay on the computer running Zopb. A connected AI provider may
+        still receive the prompts needed to carry out the task, and the browser and other tools may use the network.
         Those details matter more than whether a product calls itself “agentic.”
       </p>
 
@@ -122,9 +122,9 @@ export function AIAgentsVsAgenticAI() {
       <h2>Do you need several agents?</h2>
 
       <p>
-        No. One Zopb agent can research and save the comparison. If the work grows, you can ask a second agent to
-        review the evidence or turn the approved notes into a report. Zopb supports messages, shared files and
-        handoffs between agents, but adding more agents does not automatically improve the answer.
+        No. One Zopb agent can research and save the comparison. If the work grows, you can ask a second agent to review
+        the evidence or turn the approved notes into a report. Zopb supports messages, shared files and handoffs between
+        agents, but adding more agents does not automatically improve the answer.
       </p>
 
       <p>
@@ -139,9 +139,9 @@ export function AIAgentsVsAgenticAI() {
       <h2>A small task to try</h2>
 
       <p>
-        Give one Zopb agent a narrow request: “Compare these three approved product pages. Save a table with the
-        price, team limit and a link for each fact. If a detail is missing, mark it as unknown. Do not send or publish
-        the result.”
+        Give one Zopb agent a narrow request: “Compare these three approved product pages. Save a table with the price,
+        team limit and a link for each fact. If a detail is missing, mark it as unknown. Do not send or publish the
+        result.”
       </p>
 
       <p>

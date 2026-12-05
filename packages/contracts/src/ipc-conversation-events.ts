@@ -241,9 +241,7 @@ export function isHostedSiteConversationEventUrl(value: unknown, hostname: unkno
     if (parsed.protocol !== "http:" || !parsed.port) return false;
     const port = Number(parsed.port);
     const label = hostname.slice(0, -".zopb.site".length);
-    return (
-      Number.isInteger(port) && port >= 1_024 && port <= 65_535 && parsed.hostname === `${label}.zopb.localhost`
-    );
+    return Number.isInteger(port) && port >= 1_024 && port <= 65_535 && parsed.hostname === `${label}.zopb.localhost`;
   } catch {
     return false;
   }

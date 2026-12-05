@@ -572,9 +572,7 @@ export class AgentTasks implements TaskLanes {
       );
     if (task.closedAt !== null) {
       if (this.#store.openTaskIds(caller.agentId).length >= INPUT_LIMITS.agentTasks)
-        return zopbToolFailure(
-          sourceText("error.backend.threadOpenLimitReached", { count: INPUT_LIMITS.agentTasks }),
-        );
+        return zopbToolFailure(sourceText("error.backend.threadOpenLimitReached", { count: INPUT_LIMITS.agentTasks }));
       this.reopen(task);
     }
     const queued = yield* this.#mailbox

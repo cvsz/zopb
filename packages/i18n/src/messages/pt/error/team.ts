@@ -204,8 +204,7 @@ export const messages = {
     "Este servidor não pode retransmitir logins. Atualize o Zopb no computador anfitrião.",
   "error.team.connectorsUnsupported":
     "As conexões deste servidor não podem ser gerenciadas daqui. Atualize o Zopb no computador anfitrião.",
-  "error.team.discordAccessUnsupported":
-    "Este servidor não consegue definir funções do Discord. Atualize o Zopb nele.",
+  "error.team.discordAccessUnsupported": "Este servidor não consegue definir funções do Discord. Atualize o Zopb nele.",
   "error.team.connectorPageRefused": "O servidor enviou uma página que o Zopb não abre.",
   "error.team.signInRelayUnknown": "Este login terminou ou não existe.",
   "error.team.signInRelayUsed": "Este login já foi enviado.",

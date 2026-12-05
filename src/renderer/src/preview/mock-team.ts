@@ -11,7 +11,6 @@ import type {
   HostStatus,
   InviteSummary,
   JoinServerInput,
-  ZopbDesktopApi,
   RemoteControlPolicy,
   RemoteDesktopSession,
   SendDirectMessageInput,
@@ -23,6 +22,7 @@ import type {
   TeamPresenceSnapshot,
   TeamSessionSummary,
   UpdateTeamMemberInput,
+  ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { DEFAULT_REMOTE_CONTROL_POLICY } from "@zopb/contracts/ipc";
 import type { OwnerTransfer } from "@zopb/contracts/owner-transfer";

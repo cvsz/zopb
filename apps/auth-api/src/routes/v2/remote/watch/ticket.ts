@@ -1,5 +1,5 @@
-import { decodeWatchTicketRequest } from "@zopb/contracts/signal-protocol/watch-relay";
 import { createFileRoute } from "@tanstack/solid-router";
+import { decodeWatchTicketRequest } from "@zopb/contracts/signal-protocol/watch-relay";
 import { Effect } from "effect";
 import { runApiResponse } from "../../../../server/effect-runtime";
 import { readJsonObject } from "../../../../server/json-body";

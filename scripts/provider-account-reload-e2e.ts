@@ -13,8 +13,8 @@ import { AgentStore } from "../src/backend/agent-store";
 import { CodexAppServerClient } from "../src/backend/app-server-client";
 import { ClaudeAgentClient } from "../src/backend/claude-client";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { BUILT_IN_PROVIDER_DRIVERS, NO_PROVIDER_CREDENTIALS } from "../src/backend/provider-drivers";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
 export async function checkProviderAccountReload(): Promise<void> {
   const OUT = resolve(import.meta.dirname, "../.zopb-build/provider-update-busy-e2e");

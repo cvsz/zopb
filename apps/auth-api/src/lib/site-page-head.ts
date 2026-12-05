@@ -1,5 +1,5 @@
 import { SITE_OPEN_GRAPH_LOCALES } from "./site-locale";
-import { ZOPB_X_HANDLE, type PageSocialImage, pageSocialImageMeta } from "./site-metadata";
+import { type PageSocialImage, pageSocialImageMeta, ZOPB_X_HANDLE } from "./site-metadata";
 import { type EnglishPagePath, pagePaths, SITE_LOCALES, type SiteLocale, siteHreflang } from "./site-paths";
 
 export interface SitePageHead {

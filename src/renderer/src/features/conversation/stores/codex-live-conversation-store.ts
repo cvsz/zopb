@@ -1,4 +1,4 @@
-import type { ZopbDesktopApi, VoiceLiveEvent } from "@zopb/contracts/ipc";
+import type { VoiceLiveEvent, ZopbDesktopApi } from "@zopb/contracts/ipc";
 import { toast } from "@zopb/ui";
 import type { VoicePhase, VoiceTalkMode } from "@zopb/ui/features/conversation/VoicePill";
 import { currentText } from "@zopb/ui/text";

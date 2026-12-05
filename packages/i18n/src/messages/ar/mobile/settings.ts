@@ -777,8 +777,7 @@ export const messages = {
   "mobile.settings.voice.profile.needsProfile":
     "سجّل صوتك أولاً. بعد ذلك، في المحادثة الصوتية، يستمع Zopb إليك فقط وليس إلى التلفاز أو الآخرين.",
   "mobile.settings.voice.profile.model": "نموذج الصوت",
-  "mobile.settings.voice.profile.modelFooter":
-    "يعمل نموذج الصوت ({size}) على هذا الهاتف. ينزّله Zopb من Hugging Face.",
+  "mobile.settings.voice.profile.modelFooter": "يعمل نموذج الصوت ({size}) على هذا الهاتف. ينزّله Zopb من Hugging Face.",
   "mobile.settings.voice.profile.readTitle": "اقرأ هذا النص بصوت عالٍ",
   "mobile.settings.voice.profile.text":
     "غادر القطار الأول المحطة في السابعة، مليئًا بالناس والحقائب والخبز الطازج. في الخارج، تحولت السماء من الرمادي إلى الأزرق الصافي، وكان كلب صغير ينبح على الطيور فوق الجسر.",

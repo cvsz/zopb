@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   AvatarColor,
   AvatarHue,
@@ -9,7 +10,6 @@ import type {
   TeamPresenceMember,
 } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
-import type { JSX } from "@solidjs/web";
 import type { AvatarMood } from "../../bloub-avatar";
 import type { AgentProfile } from "../../data";
 import type { ThreadItem } from "../conversation/threads/thread-types";

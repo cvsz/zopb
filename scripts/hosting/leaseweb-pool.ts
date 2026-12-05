@@ -1365,9 +1365,7 @@ echo "containers=$(find /var/lib/docker/containers -mindepth 1 -maxdepth 1 -type
     );
     this.#remote(
       machine,
-      running.length > 0
-        ? "rm -f /run/zopb-pre-stop && systemctl start zopb.service"
-        : "rm -f /run/zopb-pre-stop",
+      running.length > 0 ? "rm -f /run/zopb-pre-stop && systemctl start zopb.service" : "rm -f /run/zopb-pre-stop",
     );
   }
 
@@ -1804,8 +1802,7 @@ command -v age >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -
       if (unknown)
         logger.info(`${id}: its state is not known; erase the disk, install Zopb ${release.version}, and restart.`);
       else if (erase) logger.info(`${id}: erase the disk, install Zopb ${release.version}, and restart.`);
-      else if (upgrade)
-        logger.info(`${id}: install Zopb ${release.version} over ${state?.version}${bootstrapAgain}.`);
+      else if (upgrade) logger.info(`${id}: install Zopb ${release.version} over ${state?.version}${bootstrapAgain}.`);
       else if (state?.user) {
         if (this.#isReady(id)) {
           logger.info(`${id} has Zopb ${state.version || "of no known version"} and is ready for a new server.`);

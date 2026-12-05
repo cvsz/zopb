@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { isOpenBillingStatus } from "@zopb/contracts/billing";
 import { DEFAULT_TEAM_MEMBER_LIMIT, INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type { InviteSummary, TeamInviteSummary, TeamPresenceMember, TeamRole } from "@zopb/contracts/ipc";
@@ -55,7 +56,6 @@ import { MemberRoleMenu } from "@zopb/ui/features/servers/ServerRoles";
 import { teamMemberName } from "@zopb/ui/features/team/TeamPersonAvatar";
 import { useText } from "@zopb/ui/text";
 import { prefersReducedMotion } from "@zopb/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, onCleanup, Show, untrack } from "solid-js";
 import { desktopAnalytics } from "../../analytics";
 import { ServerInvitesEmpty } from "./ServerInvitesEmpty";

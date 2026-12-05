@@ -326,8 +326,7 @@ export const messages = {
   "routine.webhook.howToSign": "如何為請求籤名",
   "routine.webhook.howToSignHint": "在傳送方把金鑰儲存在 ZOPB_WEBHOOK_SECRET 中，不要寫進程式碼。",
   "routine.webhook.stepTest": "傳送測試事件",
-  "routine.webhook.stepTestHint":
-    "Zopb 會為匹配該自動化任務的事件簽名，並像真實請求一樣接收它。自動化任務會執行一次。",
+  "routine.webhook.stepTestHint": "Zopb 會為匹配該自動化任務的事件簽名，並像真實請求一樣接收它。自動化任務會執行一次。",
   "routine.webhook.sendTest": "傳送測試事件",
   "routine.webhook.sendingTest": "正在傳送…",
   "routine.webhook.testStarted": "測試事件 {eventType} 已啟動一次執行，可在執行歷史中檢視。",

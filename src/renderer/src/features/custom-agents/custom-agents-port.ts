@@ -6,8 +6,8 @@ import {
   type CustomAgentUsage,
   type DeleteCustomAgentInput,
   LOCAL_SERVER_ID,
-  type ZopbDesktopApi,
   type SaveCustomAgentInput,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 
 interface CustomAgentsPort {

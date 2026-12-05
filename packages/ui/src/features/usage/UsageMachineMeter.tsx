@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   DEFAULT_MACHINE_ALERT_SETTINGS,
   type MachineMetric,
@@ -9,7 +10,6 @@ import {
 } from "@zopb/contracts/ipc";
 import { Button, buttonVariants, ChevronRight, Popover, Progress, RadialProgress } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, Show } from "solid-js";
 import { MACHINE_METRIC_ICONS, MACHINE_METRIC_LABELS, useMachineMetricDetail } from "../files/machine-metric";
 

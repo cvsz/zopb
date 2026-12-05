@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   DynamicIslandAction,
   DynamicIslandAgentIdentity,
@@ -6,7 +7,6 @@ import type {
 } from "@zopb/contracts/ipc";
 import type { DynamicIslandViewState } from "@zopb/ui";
 import { ZopbDynamicIsland } from "@zopb/ui/features/dynamic-island/ZopbDynamicIsland";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

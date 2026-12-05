@@ -1,6 +1,6 @@
+import type { VirtualItem } from "@tanstack/virtual-core";
 import type { ConversationSubagent } from "@zopb/contracts/ipc";
 import type { AgentMessage } from "@zopb/ui/data";
-import type { VirtualItem } from "@tanstack/virtual-core";
 import { createEffect, createMemo, createSignal, untrack } from "solid-js";
 
 export interface SubagentDockDeps {

@@ -114,8 +114,7 @@ export const planAgentFolderGrant = Effect.fn("AgentFoldersTool.plan")(function*
   request: AgentFolderToolRequest,
 ): Effect.fn.Return<FolderGrantPlan, ToolOperationFailed> {
   const folders = request.folders;
-  if (!folders)
-    return { kind: "answer", response: zopbToolFailure("This Zopb cannot give agents folders.") } as const;
+  if (!folders) return { kind: "answer", response: zopbToolFailure("This Zopb cannot give agents folders.") } as const;
   const refusal = requestRefusal(request);
   if (refusal) return { kind: "answer", response: zopbToolFailure(refusal) } as const;
   const checks = yield* Effect.tryPromise({

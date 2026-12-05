@@ -30,8 +30,7 @@ export const messages = {
   "sitePage.connect.openApp": "Ouvrir Zopb",
   "sitePage.connect.tryAgainApp": "Réessayer dans Zopb",
   "sitePage.connect.tryAgainBrowser": "Réessayer dans le navigateur",
-  "sitePage.connect.doneInWebClient":
-    "Votre onglet Zopb termine la connexion à {name}. Vous pouvez fermer cet onglet.",
+  "sitePage.connect.doneInWebClient": "Votre onglet Zopb termine la connexion à {name}. Vous pouvez fermer cet onglet.",
   "sitePage.connect.doneInApp": "Zopb termine la connexion à {name} sur votre ordinateur.",
   "sitePage.connect.failure.cancelled": "La connexion à {name} a été annulée. Rien n’a changé.",
   "sitePage.connect.failure.expired": "La connexion à {name} a expiré. Relancez la connexion.",
@@ -41,8 +40,7 @@ export const messages = {
     "Un autre serveur Zopb répond déjà dans cet espace de travail Slack. Déconnectez-le sur ce serveur, puis réessayez.",
   "sitePage.connect.failure.takenDiscord":
     "Un autre serveur Zopb répond déjà sur ce serveur Discord. Déconnectez-le sur ce serveur, puis réessayez.",
-  "sitePage.connect.failure.unavailable":
-    "Zopb ne peut pas se connecter à {name} pour le moment. Réessayez plus tard.",
+  "sitePage.connect.failure.unavailable": "Zopb ne peut pas se connecter à {name} pour le moment. Réessayez plus tard.",
   "sitePage.connect.failure.tabClosed":
     "L’onglet Zopb qui a lancé la connexion à {name} n’a pas répondu. Ouvrez Zopb dans votre navigateur et connectez de nouveau {name}.",
   "sitePage.connect.failure.failed": "{name} n’a pas terminé la connexion. Réessayez.",
@@ -216,8 +214,7 @@ export const messages = {
   "sitePage.marketplace.agents.description":
     "Des agents créés par d’autres personnes dans Zopb. Ajoutez-en un à Zopb avec ses compétences et ses routines.",
   "sitePage.marketplace.skills.title": "Compétences — Zopb Marketplace",
-  "sitePage.marketplace.skills.description":
-    "Des compétences qu’un agent Zopb peut utiliser. Ajoutez-en une à Zopb.",
+  "sitePage.marketplace.skills.description": "Des compétences qu’un agent Zopb peut utiliser. Ajoutez-en une à Zopb.",
   "sitePage.marketplace.apps.title": "Apps — Zopb Marketplace",
   "sitePage.marketplace.apps.description":
     "Des apps et des outils qu’un agent Zopb peut utiliser. Ouvrez une app dans Zopb et choisissez-y ce à quoi elle se connecte.",
@@ -268,8 +265,7 @@ export const messages = {
   "sitePage.marketplace.skillVersion": "Version {version}",
   "sitePage.marketplace.routineOff": "Désactivée au départ",
   "sitePage.marketplace.missing.title": "Absent du Marketplace",
-  "sitePage.marketplace.missing.body":
-    "Son créateur l’a retiré, Zopb ne l’a pas approuvé, ou le lien est incorrect.",
+  "sitePage.marketplace.missing.body": "Son créateur l’a retiré, Zopb ne l’a pas approuvé, ou le lien est incorrect.",
   "sitePage.marketplace.missing.open": "Ouvrir le Marketplace",
   "sitePage.landing.title": "Zopb : une équipe d’agents IA sur votre ordinateur",
   "sitePage.landing.description":

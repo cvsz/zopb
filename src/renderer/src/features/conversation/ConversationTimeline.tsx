@@ -1,3 +1,4 @@
+import { Portal } from "@solidjs/web";
 import type { AgentProviderId } from "@zopb/contracts/agent-providers";
 import { chatVisualReply } from "@zopb/contracts/chat-visual";
 import {
@@ -15,11 +16,7 @@ import type { AgentMessage, ChatActionMarkerModel, MessageKind } from "@zopb/ui/
 import { ChannelActivityIndicator, type ChannelWorker } from "@zopb/ui/features/channels/ChannelActivityIndicator";
 import { AgentActivityIndicator, nextAgentActivityLabel } from "@zopb/ui/features/conversation/AgentActivity";
 import { AgentChatEmptyState } from "@zopb/ui/features/conversation/AgentChatEmptyState";
-import {
-  type AgentStep,
-  AgentStepsDisclosure,
-  type AgentStepsTrace,
-} from "@zopb/ui/features/conversation/AgentSteps";
+import { type AgentStep, AgentStepsDisclosure, type AgentStepsTrace } from "@zopb/ui/features/conversation/AgentSteps";
 import { AttachmentCards } from "@zopb/ui/features/conversation/AttachmentCards";
 import { agentActivityExitDelay, agentActivityExitDuration } from "@zopb/ui/features/conversation/activity-timing";
 import { UsageLimitAskCard } from "@zopb/ui/features/conversation/BackupModels";
@@ -52,7 +49,6 @@ import { VoicePlayer } from "@zopb/ui/features/conversation/VoicePlayer";
 import { teamMemberName } from "@zopb/ui/features/team/TeamPersonAvatar";
 import { NearPaymentRecordCard } from "@zopb/ui/features/vault/NearPaymentRecordCard";
 import { useText } from "@zopb/ui/text";
-import { Portal } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, Loading, onSettled, Show, untrack } from "solid-js";
 import { useShowAgentSteps } from "../../agent-steps-preference";
 import { planItems, planTitle, replacedPlanIds } from "../../app-message-projection";

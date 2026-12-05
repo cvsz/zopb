@@ -7,8 +7,7 @@ export const messages = {
   "error.provider.computerUseConfig":
     "Zopb konnte die Computersteuerung nicht in der Codex-Konfiguration registrieren. Prüfe, ob deine Codex-Datei config.toml gültig und beschreibbar ist, und starte Zopb neu. Du kannst die Computersteuerung in den Agenteneinstellungen ausschalten, um ohne sie fortzufahren.",
   "error.provider.codexUnresponsive": "Codex hat nicht mehr geantwortet, daher hat Zopb den Prozess beendet.",
-  "error.provider.acpUnresponsive":
-    "{provider} hat nicht rechtzeitig geantwortet, daher hat Zopb den Prozess beendet.",
+  "error.provider.acpUnresponsive": "{provider} hat nicht rechtzeitig geantwortet, daher hat Zopb den Prozess beendet.",
   "error.provider.acpSignInLost":
     "{provider} hat seine Anmeldung verloren, daher hat Zopb den Prozess beendet. Sende deine Nachricht erneut.",
   "error.provider.acpRefusedUntilRestart":
@@ -177,8 +176,7 @@ export const messages = {
   "error.provider.grokMissing": "Grok wurde nicht heruntergeladen. Lade es in Zopb herunter, um fortzufahren.",
   "error.provider.opencodeNotStarted":
     "OpenCode konnte nicht starten. Führe `opencode --version` in einem Terminal aus.",
-  "error.provider.opencodeMissing":
-    "OpenCode wurde nicht heruntergeladen. Lade es in Zopb herunter, um fortzufahren.",
+  "error.provider.opencodeMissing": "OpenCode wurde nicht heruntergeladen. Lade es in Zopb herunter, um fortzufahren.",
   "error.provider.codexVersionUnreadable": "Die Version von Codex CLI konnte nicht gelesen werden.",
   "error.provider.claudeVersionUnreadable": "Die Version von Claude CLI konnte nicht gelesen werden.",
   "error.provider.grokVersionUnreadable": "Die Version von Grok CLI konnte nicht gelesen werden.",
@@ -283,8 +281,7 @@ export const messages = {
     "OpenCode konnte diesen Durchlauf nicht abschließen, da sein lokaler Dienst fehlgeschlagen ist. Versuche es erneut. Falls der Fehler weiter auftritt, verbinde OpenCode in den Einstellungen erneut.",
   "error.provider.opencodeEventTooLarge":
     "OpenCode wurde angehalten, weil ein Agent eine Datei geöffnet hat, die für OpenCode zu groß ist. Dadurch wurde die Arbeit aller OpenCode-Agenten gleichzeitig beendet. Sende deine Nachricht erneut. Sag deinen Agenten, dass sie keine Dateien über etwa 7 MB öffnen sollen.",
-  "error.provider.opencodeStillStarting":
-    "OpenCode wurde nicht rechtzeitig fertig geladen. Zopb versucht es erneut.",
+  "error.provider.opencodeStillStarting": "OpenCode wurde nicht rechtzeitig fertig geladen. Zopb versucht es erneut.",
   "error.provider.opencodeRateLimited":
     "Der Modellanbieter hat die Anfrage wegen seiner Ratenbegrenzung abgelehnt. Warte einige Minuten oder wähle ein anderes Modell und versuche es erneut.\n{detail}",
   "error.provider.opencodeBilling":
@@ -367,8 +364,7 @@ export const messages = {
   "error.provider.stoppedBeforeAgentProcess": "{provider} wurde gestoppt, bevor der Agentenprozess gestartet wurde.",
   "error.provider.archiveUnreadable":
     "Das Laufzeitarchiv kann nicht gelesen werden oder verwendet ein nicht unterstütztes Format.",
-  "error.provider.antigravityMissing":
-    "Gemini wurde nicht heruntergeladen. Lade es in Zopb herunter, um fortzufahren.",
+  "error.provider.antigravityMissing": "Gemini wurde nicht heruntergeladen. Lade es in Zopb herunter, um fortzufahren.",
   "error.provider.antigravityNotStarted":
     "Der Gemini-Server wurde gefunden, aber seine Version kann nicht gelesen werden.",
   "error.provider.antigravityOverrideInvalid":
@@ -581,12 +577,10 @@ export const messages = {
     "Ein Argument darf keinen Zeilenumbruch enthalten. Verwende höchstens 32 Argumente.",
   "error.provider.customAgentWindowsScript":
     "Ein .cmd- oder .bat-Befehl erlaubt in seinen Argumenten nur Buchstaben, Zahlen und - _ . , : = @ + / \\.",
-  "error.provider.customAgentNotFound":
-    "Zopb kann {command} nicht finden. Gib den vollständigen Pfad des Befehls ein.",
+  "error.provider.customAgentNotFound": "Zopb kann {command} nicht finden. Gib den vollständigen Pfad des Befehls ein.",
   "error.provider.customAgentCheckTimedOut": "Der Agent hat innerhalb von 20 Sekunden nicht geantwortet.",
   "error.provider.customAgentCheckStopped": "Der Agent wurde gestoppt, bevor er geantwortet hat.",
-  "error.provider.customAgentProtocolVersion":
-    "Der Agent verwendet ACP-Version {version}. Zopb verwendet Version 1.",
+  "error.provider.customAgentProtocolVersion": "Der Agent verwendet ACP-Version {version}. Zopb verwendet Version 1.",
   "error.provider.customAgentCheckFailed": "Der Agent hat nicht als ACP-Agent geantwortet.",
   "error.provider.customAgentRemoveBusy":
     "Warte, bis der aktive Durchlauf und die Warteschlange abgeschlossen sind, bevor du diesen benutzerdefinierten Agenten entfernst.",

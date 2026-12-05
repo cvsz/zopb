@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   decodeWorkflowFile,
   isWorkflowStepKind,
@@ -61,7 +62,6 @@ import {
   Undo2,
   Ungroup,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

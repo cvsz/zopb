@@ -154,16 +154,13 @@ export const messages = {
   "error.provider.codexNotStarted": "Codex CLI를 찾았지만 시작할 수 없었어요.",
   "error.provider.codexNotStartedHint":
     "Codex CLI를 찾았지만 시작할 수 없었어요. 새 터미널에서 `codex --version`을 실행해 보세요.",
-  "error.provider.codexManagedNotStarted":
-    "ChatGPT를 다운로드했지만 시작할 수 없었어요. Zopb에서 다시 다운로드하세요.",
+  "error.provider.codexManagedNotStarted": "ChatGPT를 다운로드했지만 시작할 수 없었어요. Zopb에서 다시 다운로드하세요.",
   "error.provider.codexMissing": "ChatGPT가 다운로드되지 않았어요. 계속하려면 Zopb에서 다운로드하세요.",
-  "error.provider.claudeOutdated":
-    "Claude Code {version}이(가) 너무 오래되었어요. Zopb에는 2.1.232 이상이 필요해요.",
+  "error.provider.claudeOutdated": "Claude Code {version}이(가) 너무 오래되었어요. Zopb에는 2.1.232 이상이 필요해요.",
   "error.provider.claudeNotStarted": "Claude CLI를 찾았지만 시작할 수 없었어요.",
   "error.provider.claudeNotStartedHint":
     "Claude CLI를 찾았지만 시작할 수 없었어요. 새 터미널에서 `claude --version`을 실행해 보세요.",
-  "error.provider.claudeManagedNotStarted":
-    "Claude를 다운로드했지만 시작할 수 없었어요. Zopb에서 다시 다운로드하세요.",
+  "error.provider.claudeManagedNotStarted": "Claude를 다운로드했지만 시작할 수 없었어요. Zopb에서 다시 다운로드하세요.",
   "error.provider.claudeMissing": "Claude가 다운로드되지 않았어요. 계속하려면 Zopb에서 다운로드하세요.",
   "error.provider.grokOutdated": "Grok CLI {version}이(가) 너무 오래되었어요. Zopb에는 1.0.5 이상이 필요해요.",
   "error.provider.grokNotStarted": "Grok CLI를 찾았지만 시작할 수 없었어요.",

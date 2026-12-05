@@ -114,7 +114,6 @@ import { slackDriver } from "../backend/messaging/slack/slack-driver";
 import { telegramDriver } from "../backend/messaging/telegram/telegram-driver";
 import { whatsAppDriver } from "../backend/messaging/whatsapp/whatsapp-driver";
 import { WhatsAppRuntime } from "../backend/messaging/whatsapp/whatsapp-runtime";
-import { ZopbDatabase } from "../backend/zopb-database";
 import { PASSWORD_MANAGER_BRANDS } from "../backend/password-vault";
 import { passwordVaultRouter } from "../backend/password-vault-router";
 import { perfTime } from "../backend/perf-probe-hooks";
@@ -147,6 +146,7 @@ import {
   type WorkflowsHandle,
   workflowNoticeEvent,
 } from "../backend/workflows/workflows";
+import { ZopbDatabase } from "../backend/zopb-database";
 import { ACCOUNT_ACTIVITY_PATH, HostAccountActivity } from "./account-activity-reporter";
 import { type AccountLiveConnection, createAccountLiveConnection } from "./account-live-connection";
 import { centralAuthApiUrl, createCentralAuthManager, safeStorageCipher } from "./account-service-access";
@@ -1920,9 +1920,7 @@ export async function createApplicationServices({
   );
   const mcpOAuthProxyLoadError = await Effect.runPromise(mcpOAuthProxySettings.load());
   if (mcpOAuthProxyLoadError) {
-    logger.warn(
-      `Zopb could not read the MCP sign-in proxy file (${mcpOAuthProxyLoadError.name}). A new port is used.`,
-    );
+    logger.warn(`Zopb could not read the MCP sign-in proxy file (${mcpOAuthProxyLoadError.name}). A new port is used.`);
   }
   let mcpOAuthAuthority: McpOAuth | null = null;
   const mcpOAuthDeepLink = () =>
@@ -4682,9 +4680,7 @@ export async function createApplicationServices({
                 Effect.sync(() => {
                   if (siblings.length === 0) return;
                   const list = siblings.map(({ pid, uid }) => `pid ${pid} (uid ${uid})`).join(", ");
-                  logger.warn(
-                    `Zopb update install refused: other Zopb processes run from this application: ${list}`,
-                  );
+                  logger.warn(`Zopb update install refused: other Zopb processes run from this application: ${list}`);
                 }),
               ),
             ),

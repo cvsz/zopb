@@ -1,6 +1,5 @@
 import {
   LOCAL_SERVER_ID,
-  type ZopbDesktopApi,
   type RoutineFields,
   type RoutineLimitPolicy,
   type RoutineMissedPolicy,
@@ -13,6 +12,7 @@ import {
   type RoutineSchedule,
   type SetRoutineResultDestinationInput,
   type TestRoutineInput,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import type { EventRoutine, EventRoutineOwner, EventRoutineTriggerInput } from "@zopb/contracts/ipc-events";
 import { ROUTINES_SYNC_COLLECTION } from "@zopb/contracts/team-protocol/sync-collections";

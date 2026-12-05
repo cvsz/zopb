@@ -1,5 +1,5 @@
-import { Button, Check, Copy } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Button, Check, Copy } from "@zopb/ui";
 import { createSignal, For, onCleanup } from "solid-js";
 import { ScrollEdges } from "../../components/ScrollEdges";
 import { firstTextDirection } from "../../content-direction";

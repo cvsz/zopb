@@ -1,6 +1,5 @@
 import {
   decodeWorkflowSummary,
-  isZopbCreditBalance,
   isWorkflowDetail,
   isWorkflowFields,
   isWorkflowFileHostExport,
@@ -22,6 +21,7 @@ import {
   isWorkflowSummary,
   isWorkflowVersion,
   isWorkflowWebhookSecret,
+  isZopbCreditBalance,
   WORKFLOW_GITHUB_DELIVERY_OUTCOMES,
   WORKFLOW_GITHUB_EVENTS,
   WORKFLOW_GITHUB_SKIP_REASONS,

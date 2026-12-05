@@ -1084,8 +1084,7 @@ export const messages = {
   "mobile.server.connectors.discord.addAgent": "เพิ่ม Discord Orchestrator",
   "mobile.server.connectors.discord.note": "Zopb จะเห็นช่องที่บทบาทของ Zopb ดูได้",
   "mobile.server.connectors.discord.disconnectTitle": "ยกเลิกการเชื่อมต่อ {workspace} ไหม",
-  "mobile.server.connectors.discord.disconnectBody":
-    "Zopb จะหยุดตอบใน {workspace} และนำการเชื่อมต่อ Discord ออกจาก {host}",
+  "mobile.server.connectors.discord.disconnectBody": "Zopb จะหยุดตอบใน {workspace} และนำการเชื่อมต่อ Discord ออกจาก {host}",
   "mobile.server.connectors.discord.disconnectKept": "บทสนทนาและ Discord Orchestrator ยังคงอยู่ใน Zopb",
   "mobile.server.connectors.discord.disconnectDeleted": "Discord Orchestrator และบทสนทนาจะถูกลบออกจาก Zopb",
   "mobile.server.connectors.discord.agentPromptTitle": "เพิ่ม Discord Orchestrator ไหม",

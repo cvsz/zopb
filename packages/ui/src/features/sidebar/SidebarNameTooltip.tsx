@@ -1,5 +1,5 @@
-import { Badge } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Badge } from "@zopb/ui";
 import { Show } from "solid-js";
 import { SidebarRowTooltip } from "./SidebarRowTooltip";
 import { useSidebarScope } from "./sidebar-scope";

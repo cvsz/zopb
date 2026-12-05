@@ -4,10 +4,7 @@ import { EventEmitter } from "node:events";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import {
-  decodeTeamProtocolV2FileChunk,
-  decodeTeamProtocolV2FileControlFrame,
-} from "@zopb/contracts/team-protocol/v2";
+import { decodeTeamProtocolV2FileChunk, decodeTeamProtocolV2FileControlFrame } from "@zopb/contracts/team-protocol/v2";
 import { Effect, Result } from "effect";
 import { RemoteWorkflowError } from "../src/main/remote-service-effects";
 import type { TeamWebRtcBridge } from "../src/main/team-webrtc-bridge";

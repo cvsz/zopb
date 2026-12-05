@@ -5,10 +5,7 @@ import {
   type UnloadedHistory,
 } from "@zopb/ui/features/conversation/ChatScrollRail";
 import { dayMarkerLabel } from "@zopb/ui/features/conversation/chat-day-markers";
-import {
-  calculateChatScrollMargin,
-  createChatVirtualizer,
-} from "@zopb/ui/features/conversation/createChatVirtualizer";
+import { calculateChatScrollMargin, createChatVirtualizer } from "@zopb/ui/features/conversation/createChatVirtualizer";
 import { useText } from "@zopb/ui/text";
 import { createSignal, For, Show } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

@@ -195,9 +195,7 @@ try {
   for (let index = 0; index < OPEN_SOCKETS; index += 1) {
     sockets.push(new WebSocket(`ws://127.0.0.1:${signalPort}/v1/signal`));
   }
-  await waitForMetrics(signalMetricsUrl, signal, (page) =>
-    page.includes(`zopb_remote_signal_sockets ${OPEN_SOCKETS}`),
-  );
+  await waitForMetrics(signalMetricsUrl, signal, (page) => page.includes(`zopb_remote_signal_sockets ${OPEN_SOCKETS}`));
 
   const reporterEnvironment = {
     PATH: process.env.PATH ?? "",

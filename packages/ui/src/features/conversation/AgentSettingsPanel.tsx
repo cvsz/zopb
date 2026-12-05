@@ -1,4 +1,5 @@
 import type { ExpressionId } from "@norbert_bodziony/bloub";
+import type { JSX } from "@solidjs/web";
 import {
   agentProviderDescriptor,
   agentProviderName,
@@ -105,7 +106,6 @@ import {
   type BrowserProfileSelectProfile,
 } from "@zopb/ui/features/browser/BrowserProfileSelect";
 import { errorReference } from "@zopb/user-errors";
-import type { JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

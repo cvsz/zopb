@@ -11,13 +11,13 @@ import { ImportGrokBotAgents } from "./import-grok-bot-agents";
 import { ImportHermesAgents } from "./import-hermes-agents";
 import { InstallZopbVPS } from "./install-zopb-vps";
 import { IsZopbOpenSource } from "./is-zopb-open-source";
-import { Zopb101 } from "./zopb-101";
-import { ZopbHostedServers } from "./zopb-hosted-servers";
-import { ZopbMarketplace } from "./zopb-marketplace";
 import { UpgradeZopbHostedServer } from "./upgrade-zopb-hosted-server";
 import { WhatAreAIAgents } from "./what-are-ai-agents";
 import { WhatsAppAIAgent } from "./whatsapp-ai-agent";
 import { WtfIsZopb } from "./wtf-is-zopb";
+import { Zopb101 } from "./zopb-101";
+import { ZopbHostedServers } from "./zopb-hosted-servers";
+import { ZopbMarketplace } from "./zopb-marketplace";
 
 export const GUIDE_BODIES: Readonly<Record<string, ArticleBody>> = {
   "whatsapp-ai-agent": WhatsAppAIAgent,

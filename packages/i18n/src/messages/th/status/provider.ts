@@ -17,8 +17,7 @@ export const messages = {
   "status.provider.endpointRetryRefused": "“{provider}” ที่ {host} ไม่ยอมรับการเชื่อมต่อ Zopb กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
   "status.provider.endpointRetryCertificate":
     "ใบรับรองความปลอดภัยของ “{provider}” ที่ {host} ไม่น่าเชื่อถือ Zopb กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
-  "status.provider.endpointRetryUnreachable":
-    "Zopb เชื่อมต่อกับ “{provider}” ที่ {host} ไม่ได้ กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
+  "status.provider.endpointRetryUnreachable": "Zopb เชื่อมต่อกับ “{provider}” ที่ {host} ไม่ได้ กำลังลองอีกครั้ง: ครั้งที่ {attempt}",
   "status.provider.modelRetryRecovered": "ผู้ให้บริการโมเดลตอบกลับอีกครั้งแล้ว",
   "status.provider.modelAttemptRetried": "โมเดลหยุดก่อนทำงานเสร็จ {provider} ลองอีกครั้งแล้ว",
   "status.provider.retryRecovered": "{provider} ได้รับคำตอบจากเซิร์ฟเวอร์ของตนอีกครั้งแล้ว",

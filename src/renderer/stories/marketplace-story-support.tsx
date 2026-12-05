@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { X_AGENT_LISTING_ID, X_EXTENSION_URL } from "@zopb/contracts/browser-extension-x";
 import {
   AVATAR_HUES,
@@ -37,7 +38,6 @@ import { McpConnectDialog } from "@zopb/ui/features/settings/McpConnectDialog";
 import type { McpConnectSubject } from "@zopb/ui/features/settings/McpConnectShell";
 import type { MarketplacePluginApp } from "@zopb/ui/features/settings/marketplace-plugins";
 import { currentText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, createStore, onSettled, Show, untrack } from "solid-js";
 import { fn } from "storybook/test";
 import { McpServerControls } from "../src/features/servers/McpServerControls";

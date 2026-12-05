@@ -1,7 +1,4 @@
-import {
-  SIGNAL_GO_AWAY_WITHIN_MS_LIMIT,
-  SIGNAL_NO_READY_CLOSE_CODE,
-} from "@zopb/contracts/signal-protocol/messages";
+import { SIGNAL_GO_AWAY_WITHIN_MS_LIMIT, SIGNAL_NO_READY_CLOSE_CODE } from "@zopb/contracts/signal-protocol/messages";
 import { ticketNamesSignalHome, ticketSignalHome } from "@zopb/contracts/signal-protocol/ticket";
 import { sourceText } from "@zopb/i18n/source";
 import { createZopbLogger } from "@zopb/logging";

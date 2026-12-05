@@ -1,3 +1,4 @@
+import { Dynamic, type JSX, Portal } from "@solidjs/web";
 import { rankAgentMentions } from "@zopb/contracts/agent-mention-rank";
 import { attachmentReferenceIds, expandAttachmentReferences } from "@zopb/contracts/attachment-references";
 import {
@@ -9,7 +10,6 @@ import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type { DraftAttachment } from "@zopb/contracts/ipc";
 import { AppWindow, Badge, Blocks, Listbox, Puzzle, Split, UsersRound } from "@zopb/ui";
 import { usesTouchLayout } from "@zopb/ui/utils";
-import { Dynamic, type JSX, Portal } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

@@ -1,6 +1,6 @@
+import { createFileRoute } from "@tanstack/solid-router";
 import { decodeHostKeyHandover, type HostKeyHandover } from "@zopb/contracts/host-key-handover";
 import { isString } from "@zopb/contracts/runtime-values";
-import { createFileRoute } from "@tanstack/solid-router";
 import { Effect } from "effect";
 import { runApiResponse } from "../../../../../server/effect-runtime";
 import { readJsonObject } from "../../../../../server/json-body";

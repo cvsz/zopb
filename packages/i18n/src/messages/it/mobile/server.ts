@@ -281,8 +281,7 @@ export const messages = {
   "mobile.server.settings.identitySaveFailed": "Impossibile salvare il nome e il logo del server. Riprova.",
   "mobile.server.settings.identityNotAllowed":
     "Solo un proprietario o un amministratore può cambiare il nome e il logo del server.",
-  "mobile.server.settings.identityUnsupported":
-    "Aggiorna Zopb su questo server per cambiarne qui il nome e il logo.",
+  "mobile.server.settings.identityUnsupported": "Aggiorna Zopb su questo server per cambiarne qui il nome e il logo.",
   "mobile.server.settings.identityOffline": "Connettiti a questo server per cambiarne il nome e il logo.",
   "mobile.server.settings.appearance": "Forma e colore",
   "mobile.server.settings.appearanceShape": "Forma",
@@ -468,8 +467,7 @@ export const messages = {
   "mobile.server.settings.signalHomeSaveFailed": "Impossibile cambiare il server Signal. Riprova.",
   "mobile.server.settings.signalHomeUnavailable":
     "Connettiti a questo server come proprietario o amministratore per cambiarne il server Signal.",
-  "mobile.server.settings.signalHomeUnsupported":
-    "Aggiorna Zopb su questo server per cambiarne qui il server Signal.",
+  "mobile.server.settings.signalHomeUnsupported": "Aggiorna Zopb su questo server per cambiarne qui il server Signal.",
   "mobile.server.settings.signalHomeDescription":
     "I membri si connettono a questo server tramite questo server Signal. Un server Signal con latenza più bassa dà connessioni più veloci.",
   "mobile.server.settings.signalHomeFallback":
@@ -582,8 +580,7 @@ export const messages = {
     "Mostra immagini e icone di altri siti web nelle chat. Se è disattivato, appaiono come link, e diagrammi e pagine si caricano solo quando li tocchi. Vale per tutti su questo server.",
   "mobile.server.settings.remoteChatContentLoadFailed": "Impossibile caricare l'impostazione dei contenuti esterni.",
   "mobile.server.settings.learningSaveFailed": "Impossibile salvare questa impostazione. Riprova.",
-  "mobile.server.settings.learningUnsupported":
-    "Aggiorna Zopb su questo server per cambiare qui questa impostazione.",
+  "mobile.server.settings.learningUnsupported": "Aggiorna Zopb su questo server per cambiare qui questa impostazione.",
   "mobile.server.settings.responseStyleDescription":
     "Naturale: gli agenti inviano brevi aggiornamenti mentre lavorano e la chat li mostra. Classico: gli agenti rispondono una sola volta, alla fine.",
   "mobile.server.settings.responseStyleNatural": "Naturale",
@@ -943,8 +940,7 @@ export const messages = {
     "Zopb non riesce a raggiungere questa chat. Riconnettiti, oppure disconnetti la chat.",
   "mobile.server.connectors.telegram.helpNotLinked":
     "Questa chat non è collegata a {host}. Tocca Riconnetti per collegarla.",
-  "mobile.server.connectors.telegram.retryAt":
-    "Telegram ha chiesto a Zopb di aspettare. Nuovo tentativo alle {time}.",
+  "mobile.server.connectors.telegram.retryAt": "Telegram ha chiesto a Zopb di aspettare. Nuovo tentativo alle {time}.",
   "mobile.server.connectors.telegram.linkTitle": "Collega una chat",
   "mobile.server.connectors.telegram.linkAnother": "Collega un'altra chat",
   "mobile.server.connectors.telegram.linkFooter":
@@ -962,8 +958,7 @@ export const messages = {
     "Aggiungi il Telegram Orchestrator, altrimenti Telegram non riceve risposta.",
   "mobile.server.connectors.telegram.addAgent": "Aggiungi il Telegram Orchestrator",
   "mobile.server.connectors.telegram.disconnectTitle": "Disconnettere {chat}?",
-  "mobile.server.connectors.telegram.disconnectBody":
-    "Il bot Zopb esce da {chat} e Zopb smette di rispondere lì.",
+  "mobile.server.connectors.telegram.disconnectBody": "Il bot Zopb esce da {chat} e Zopb smette di rispondere lì.",
   "mobile.server.connectors.telegram.disconnectKept": "Le conversazioni e il Telegram Orchestrator restano in Zopb.",
   "mobile.server.connectors.telegram.disconnectDeleted":
     "È l’ultima chat, quindi il Telegram Orchestrator e le sue conversazioni vengono eliminati da Zopb.",
@@ -986,8 +981,7 @@ export const messages = {
     "Zopb non riesce a raggiungere WhatsApp su questo numero. Riconnettiti, oppure disconnetti il numero.",
   "mobile.server.connectors.whatsapp.helpKeysUnreadable":
     "Zopb non riesce a leggere le chiavi salvate di questo numero. Collega di nuovo il numero.",
-  "mobile.server.connectors.whatsapp.retryAt":
-    "WhatsApp ha chiesto a Zopb di aspettare. Nuovo tentativo alle {time}.",
+  "mobile.server.connectors.whatsapp.retryAt": "WhatsApp ha chiesto a Zopb di aspettare. Nuovo tentativo alle {time}.",
   "mobile.server.connectors.whatsapp.linkAgain": "Ricollega",
   "mobile.server.connectors.whatsapp.ownNumber": "Numero personale",
   "mobile.server.connectors.whatsapp.ownNumberDescription":
@@ -1046,8 +1040,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.disconnectBody":
     "Zopb esce da WhatsApp su {number}. Se Zopb era spento, rimuovi anche il dispositivo in WhatsApp > Dispositivi collegati.",
   "mobile.server.connectors.whatsapp.disconnectEffect": "Nessuno può più raggiungere i tuoi agenti tramite {number}.",
-  "mobile.server.connectors.whatsapp.removeEffectKept":
-    "Le conversazioni e il WhatsApp Orchestrator restano in Zopb.",
+  "mobile.server.connectors.whatsapp.removeEffectKept": "Le conversazioni e il WhatsApp Orchestrator restano in Zopb.",
   "mobile.server.connectors.whatsapp.removeEffectDeleted":
     "È l'ultimo numero, quindi il WhatsApp Orchestrator e le sue conversazioni vengono eliminati da Zopb.",
   "mobile.server.connectors.whatsapp.keep": "Resta collegato",
@@ -1309,8 +1302,7 @@ export const messages = {
   "mobile.server.mcp.unsupported": "Aggiorna Zopb su questo server per gestire qui i suoi server MCP.",
   "mobile.server.mcp.unavailable":
     "Connettiti a questo server come proprietario o amministratore per gestire i suoi server MCP.",
-  "mobile.server.mcp.accessUnsupported":
-    "Aggiorna Zopb su questo server per scegliere chi riceve i suoi server MCP.",
+  "mobile.server.mcp.accessUnsupported": "Aggiorna Zopb su questo server per scegliere chi riceve i suoi server MCP.",
   "mobile.server.mcp.loading": "Caricamento dei server MCP…",
   "mobile.server.mcp.gone": "Questo server MCP non è più su questo server.",
   "mobile.server.mcp.addTitle": "Aggiungi server MCP",
@@ -1482,8 +1474,7 @@ export const messages = {
   "mobile.server.update.disabledDescription":
     "L'utente di {name} ha disattivato gli aggiornamenti dai membri del server. Chiedigli di aggiornare Zopb o di aprire Impostazioni > Aggiornamenti sul suo computer e attivare «Consenti aggiornamenti dai membri del server».",
   "mobile.server.update.managedTitle": "Gli aggiornamenti sono controllati da un Host Manager",
-  "mobile.server.update.managedDescription":
-    "Zopb Host Manager aggiorna {name}. Contatta l'amministratore dell'host.",
+  "mobile.server.update.managedDescription": "Zopb Host Manager aggiorna {name}. Contatta l'amministratore dell'host.",
   "mobile.server.update.unsupportedTitle": "{name} non può aggiornarsi da solo",
   "mobile.server.update.unsupportedDescription":
     "Questa build di Zopb non ha un sistema di aggiornamento. Installa una nuova versione su {name}.",

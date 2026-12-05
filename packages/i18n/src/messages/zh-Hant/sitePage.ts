@@ -117,8 +117,7 @@ export const messages = {
   "sitePage.pricing.consent.earlyStart":
     "我要求在 14 天收回期結束前開始提供託管服務。我知悉：如果我在服務完全履行前收回合同，我需要支付截至收回時已提供的服務費用；服務完全履行後，我將失去收回合同的權利。",
   "sitePage.teams.title": "Zopb 團隊版",
-  "sitePage.teams.description":
-    "在託管基礎設施上執行 Zopb，或由我們圍繞你的團隊、工作流和現有系統，為你設計定製部署。",
+  "sitePage.teams.description": "在託管基礎設施上執行 Zopb，或由我們圍繞你的團隊、工作流和現有系統，為你設計定製部署。",
   "sitePage.teams.imageAlt": "宏圖大計，攜手更好。兩個 Zopb 助手由一座紙橋相連",
   "sitePage.teams.hero.heading": "把一支 {team} AI 同事團隊帶進你的公司",
   "sitePage.teams.setups.heading": "選擇適合你團隊的方案",
@@ -193,8 +192,7 @@ export const messages = {
   "sitePage.contact.sentBody": "我們會回覆到 {email}。",
   "sitePage.contact.sendAnother": "再發一條訊息",
   "sitePage.marketplace.agents.title": "助手 — Zopb 市場",
-  "sitePage.marketplace.agents.description":
-    "其他人在 Zopb 中建立的助手。將助手連同技能和自動化任務一起新增到 Zopb。",
+  "sitePage.marketplace.agents.description": "其他人在 Zopb 中建立的助手。將助手連同技能和自動化任務一起新增到 Zopb。",
   "sitePage.marketplace.skills.title": "技能 — Zopb 市場",
   "sitePage.marketplace.skills.description": "Zopb 助手可以使用的技能。將技能新增到 Zopb。",
   "sitePage.marketplace.apps.title": "應用 — Zopb 市場",
@@ -229,8 +227,7 @@ export const messages = {
   "sitePage.marketplace.downloadFor": "下載 {platform} 版",
   "sitePage.marketplace.copyLink": "複製連結",
   "sitePage.marketplace.copied": "已複製",
-  "sitePage.marketplace.trust.agentReviewed":
-    "由其他 Zopb 使用者建立。Zopb 在發布前審核過。新增後，它可以代表你操作。",
+  "sitePage.marketplace.trust.agentReviewed": "由其他 Zopb 使用者建立。Zopb 在發布前審核過。新增後，它可以代表你操作。",
   "sitePage.marketplace.trust.agentPending": "建立者在 Zopb 審核前分享了它。新增後，它可以代表你操作。",
   "sitePage.marketplace.trust.skillReviewed": "由其他 Zopb 使用者建立。Zopb 在發布前審核過。",
   "sitePage.marketplace.source.verified": "由 Zopb 驗證",

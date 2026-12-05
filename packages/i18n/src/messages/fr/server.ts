@@ -308,8 +308,7 @@ export const messages = {
   "server.settings.desktopTitle": "Bureau distant",
   "server.settings.desktopDescription": "Configurez le bureau de ce serveur ou connectez-vous à celui-ci.",
   "server.settings.storageTitle": "Stockage",
-  "server.settings.storageDescription":
-    "Voyez ce qu’Zopb conserve sur le disque de ce serveur et libérez de l’espace.",
+  "server.settings.storageDescription": "Voyez ce qu’Zopb conserve sur le disque de ce serveur et libérez de l’espace.",
   "server.settings.hostedSitesTitle": "Sites",
   "server.settings.hostedSitesDescription":
     "Les sites statiques que les agents de ce serveur ont publiés sur zopb.site.",

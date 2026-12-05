@@ -103,11 +103,7 @@
 
   .web-app-window:has(> .web-app-frame[data-web-mobile-pane="workspace"]) > .window-rail {
     display: flex;
-    padding-bottom: calc(
-      var(--web-mobile-navigation-height) +
-      env(safe-area-inset-bottom, 0px) +
-      var(--zopb-space-3)
-    );
+    padding-bottom: calc(var(--web-mobile-navigation-height) + env(safe-area-inset-bottom, 0px) + var(--zopb-space-3));
   }
 
   .web-app-frame {

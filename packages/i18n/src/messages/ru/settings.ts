@@ -360,8 +360,7 @@ export const messages = {
   "settings.agentDock.show.title": "Показывать док агентов",
   "settings.agentDock.show.description": "Показывает ваших агентов у края экрана, чтобы быстро начать чат.",
   "settings.agentDock.placement.title": "Положение",
-  "settings.agentDock.placement.description":
-    "«Поверх других приложений» оставляет док на экране, когда Zopb в фоне.",
+  "settings.agentDock.placement.description": "«Поверх других приложений» оставляет док на экране, когда Zopb в фоне.",
   "settings.agentDock.placement.screen": "Поверх других приложений",
   "settings.agentDock.placement.window": "В окне Zopb",
   "settings.agentDock.xwayland.title": "Нужен перезапуск",
@@ -937,8 +936,7 @@ export const messages = {
   "settings.voice.languages.description":
     "Модели, которые хорошо знают эти языки, показываются первыми как рекомендуемые.",
   "settings.voice.languages.edit": "Изменить предпочтительные языки",
-  "settings.voice.languages.dialogDescription":
-    "Zopb предлагает речевые модели, которые лучше всего знают эти языки.",
+  "settings.voice.languages.dialogDescription": "Zopb предлагает речевые модели, которые лучше всего знают эти языки.",
   "settings.voice.languages.search": "Поиск языков",
   "settings.voice.languages.chosen": "Ваши языки",
   "settings.voice.languages.all": "Все языки",

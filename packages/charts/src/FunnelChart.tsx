@@ -1,5 +1,5 @@
-import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
+import { useText } from "@zopb/ui/text";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { formatValue as defaultFormatValue } from "./chart-format";
 import { createChartHover } from "./chart-hover";

@@ -311,9 +311,7 @@ async function verifyLaunch(executable: string): Promise<void> {
 
   const launchExit = new Promise<never>((_, reject) => {
     child.once("exit", (code, signal) => {
-      reject(
-        new Error(`Packaged Zopb exited during launch (${signal ?? `code ${String(code)}`}): ${stderr.trim()}`),
-      );
+      reject(new Error(`Packaged Zopb exited during launch (${signal ?? `code ${String(code)}`}): ${stderr.trim()}`));
     });
   });
 

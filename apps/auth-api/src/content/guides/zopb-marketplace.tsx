@@ -45,10 +45,10 @@ export function ZopbMarketplace() {
         caption="Read the agent’s instructions and check its included skills and routines before installing."
       />
       <p>
-        If the setup fits, select <strong>Install agent</strong>. Zopb adds a copy of the agent setup, not the
-        creator’s conversations, memories, model settings, or workspace files. Choose the provider you want to use and
-        adjust the instructions for your project. Check its routines too: ones marked active in the shared setup stay
-        active when installed.
+        If the setup fits, select <strong>Install agent</strong>. Zopb adds a copy of the agent setup, not the creator’s
+        conversations, memories, model settings, or workspace files. Choose the provider you want to use and adjust the
+        instructions for your project. Check its routines too: ones marked active in the shared setup stay active when
+        installed.
       </p>
 
       <h2>Add a Plugin or Skill to an Agent</h2>

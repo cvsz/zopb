@@ -10,8 +10,8 @@ export function ImportHermesAgents() {
   return (
     <>
       <p>
-        You can move your Hermes Agent setup into Zopb without rebuilding every agent from scratch. Each Hermes
-        profile becomes an Zopb agent, with its own instructions, saved memories and custom skills where available.
+        You can move your Hermes Agent setup into Zopb without rebuilding every agent from scratch. Each Hermes profile
+        becomes an Zopb agent, with its own instructions, saved memories and custom skills where available.
       </p>
 
       <p>
@@ -86,8 +86,8 @@ export function ImportHermesAgents() {
 
       <p>
         For the computer running the desktop app, select <strong>Read this computer</strong>. For a joined server
-        running Zopb 0.67.0 or later, its owner or an admin can select <strong>Read the server</strong> in the
-        desktop or browser app. Zopb reads the folder on the selected machine.
+        running Zopb 0.67.0 or later, its owner or an admin can select <strong>Read the server</strong> in the desktop
+        or browser app. Zopb reads the folder on the selected machine.
       </p>
       <ArticleImage
         src={readFolder}
@@ -142,8 +142,8 @@ export function ImportHermesAgents() {
       <h3>Option 3: Set it up yourself</h3>
 
       <p>
-        Use this option if you prefer to add the export skill as a file. On the Hermes Agent import page in Zopb,
-        choose <strong>Set it up yourself</strong>.
+        Use this option if you prefer to add the export skill as a file. On the Hermes Agent import page in Zopb, choose{" "}
+        <strong>Set it up yourself</strong>.
       </p>
       <ArticleImage
         src={manualSetup}
@@ -159,8 +159,8 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        Save it at <code>~/.hermes/skills/zopb-export/SKILL.md</code>. If your Hermes installation uses a different
-        home folder, put it in that folder under <code>skills/zopb-export/SKILL.md</code>. Create the{" "}
+        Save it at <code>~/.hermes/skills/zopb-export/SKILL.md</code>. If your Hermes installation uses a different home
+        folder, put it in that folder under <code>skills/zopb-export/SKILL.md</code>. Create the{" "}
         <code>zopb-export</code> folder if needed.
       </p>
 
@@ -192,22 +192,22 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        Return to Zopb, select <strong>Choose export file</strong>, and choose the completed ZIP without unzipping
-        it. Zopb opens a preview. Continue to step 3 to review it before importing.
+        Return to Zopb, select <strong>Choose export file</strong>, and choose the completed ZIP without unzipping it.
+        Zopb opens a preview. Continue to step 3 to review it before importing.
       </p>
 
       <h2>3. Review what will move</h2>
 
       <p>
-        You can review the import before Zopb adds the agents. The preview depends on whether you read the Hermes
-        folder or selected a ZIP.
+        You can review the import before Zopb adds the agents. The preview depends on whether you read the Hermes folder
+        or selected a ZIP.
       </p>
 
       <h3>If you read the Hermes folder</h3>
 
       <p>
-        Use the checkbox beside each profile to choose which agents you want in Zopb. You can start with one profile
-        and bring over the others later. The default profile appears as <strong>Hermes</strong>; named profiles appear
+        Use the checkbox beside each profile to choose which agents you want in Zopb. You can start with one profile and
+        bring over the others later. The default profile appears as <strong>Hermes</strong>; named profiles appear
         separately.
       </p>
 
@@ -249,9 +249,8 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        Supported scheduled jobs become Zopb routines. Check their schedules and enabled state before importing:
-        enabled routines can remain enabled. Jobs that only run a script and unsupported schedules are left out with a
-        reason.
+        Supported scheduled jobs become Zopb routines. Check their schedules and enabled state before importing: enabled
+        routines can remain enabled. Jobs that only run a script and unsupported schedules are left out with a reason.
       </p>
 
       <p>
@@ -268,8 +267,8 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        A ZIP import creates separate agents. If a name already exists, Zopb asks you to confirm the duplicate when
-        you start the import. It does not offer the folder method's linked-profile update.
+        A ZIP import creates separate agents. If a name already exists, Zopb asks you to confirm the duplicate when you
+        start the import. It does not offer the folder method's linked-profile update.
       </p>
 
       <h2>4. Import the selected agents</h2>
@@ -280,8 +279,8 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        When the process finishes, Zopb shows <strong>Import finished</strong> and lists the imported agents. Read
-        any warnings or <strong>Not imported</strong> results, then open an agent from the list or select{" "}
+        When the process finishes, Zopb shows <strong>Import finished</strong> and lists the imported agents. Read any
+        warnings or <strong>Not imported</strong> results, then open an agent from the list or select{" "}
         <strong>Done</strong>.
       </p>
       <ArticleImage
@@ -311,9 +310,9 @@ export function ImportHermesAgents() {
       </p>
 
       <p>
-        If you allowed MCP settings, check them in Zopb in Marketplace, Apps, supply any required values and enable
-        the connection when ready. Messaging connections and Hermes terminal backends also need to be set up for the way
-        you work in Zopb.
+        If you allowed MCP settings, check them in Zopb in Marketplace, Apps, supply any required values and enable the
+        connection when ready. Messaging connections and Hermes terminal backends also need to be set up for the way you
+        work in Zopb.
       </p>
 
       <p>
@@ -333,8 +332,8 @@ export function ImportHermesAgents() {
       <h2>What stays in Hermes?</h2>
 
       <p>
-        Full chat history stays in Hermes. Zopb brings over saved memory entries, subject to its memory limits. Read
-        any warnings to see what could not be included.
+        Full chat history stays in Hermes. Zopb brings over saved memory entries, subject to its memory limits. Read any
+        warnings to see what could not be included.
       </p>
 
       <p>

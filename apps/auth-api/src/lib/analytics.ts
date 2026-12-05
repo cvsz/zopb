@@ -1,3 +1,4 @@
+import { OpenPanel, OpenPanelBase, type OpenPanelOptions, type TrackProperties } from "@openpanel/web";
 import {
   type FIRST_TOUCH_CAMPAIGN_FIELDS,
   FIRST_TOUCH_CAMPAIGN_VALUE,
@@ -8,7 +9,6 @@ import {
   rememberFirstTouch,
 } from "@zopb/contracts/first-touch";
 import { isBoolean, isOneOf } from "@zopb/contracts/runtime-values";
-import { OpenPanel, OpenPanelBase, type OpenPanelOptions, type TrackProperties } from "@openpanel/web";
 import { BRAND_ROUTE } from "./brand-page";
 import { CHROME_EXTENSION } from "./browser-extension";
 import { CLA_ROUTE } from "./cla";

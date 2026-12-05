@@ -31,8 +31,7 @@ export const VIKTOR_COMPARISON: Comparison = {
     {
       icon: "tag",
       topic: "Price",
-      zopb:
-        "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for, with optional Zopb services priced separately.",
+      zopb: "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for, with optional Zopb services priced separately.",
       rival:
         "Viktor gives new workspaces starter credits. Published plan examples include $25 a month for 10,000 credits and $50 for 20,000. The tiers you can buy depend on your workspace, and scheduled tasks use credits too.",
       better: "zopb",
@@ -55,16 +54,14 @@ export const VIKTOR_COMPARISON: Comparison = {
     {
       icon: "users",
       topic: "Teams",
-      zopb:
-        "Each agent is a full coding agent with its own job, model and workspace. They give work to each other in shared channels, and coworkers can join one team host. Roles set which agents each member can view, chat with or manage.",
+      zopb: "Each agent is a full coding agent with its own job, model and workspace. They give work to each other in shared channels, and coworkers can join one team host. Roles set which agents each member can view, chat with or manage.",
       rival: "One shared AI coworker for the whole workspace, with one pool of credits.",
       better: "zopb",
     },
     {
       icon: "check",
       topic: "Who approves an action",
-      zopb:
-        "You do. An agent shows a draft and waits for your approval before it sends a message for you, unless you or a routine that you set up tells it to send. It asks you to confirm the item, price and total before a payment.",
+      zopb: "You do. An agent shows a draft and waits for your approval before it sends a message for you, unless you or a routine that you set up tells it to send. It asks you to confirm the item, price and total before a payment.",
       rival:
         "An admin chooses which tools need approval. Under Viktor's terms, you are responsible for every message and action that it sends or takes for you.",
     },
@@ -78,8 +75,7 @@ export const VIKTOR_COMPARISON: Comparison = {
     {
       icon: "phone",
       topic: "How you talk to it",
-      zopb:
-        "The desktop app, and apps for iPhone and Android over an encrypted connection between your devices. Agents can also answer in Slack, Discord, Telegram and WhatsApp.",
+      zopb: "The desktop app, and apps for iPhone and Android over an encrypted connection between your devices. Agents can also answer in Slack, Discord, Telegram and WhatsApp.",
       rival:
         "In Slack, Microsoft Teams, Discord, by email or on the web. Viktor has apps for macOS, Windows, Linux and Android. On iPhone you can use the web, email or a supported chat app.",
     },
@@ -146,23 +142,20 @@ export const VIKTOR_COMPARISON: Comparison = {
     },
     {
       title: "How agents work as a team",
-      zopb:
-        "In Zopb, each agent is a full coding agent: Codex, Claude Code, Gemini, Grok CLI, Cursor CLI, Cline, OpenCode, Pi, Muse Code or an agent of your own, each with its own job, model and workspace. A lead agent can give parts of a task to other agents in a shared channel. You follow their work and step in when a decision needs you. When you move an agent to a different provider, it keeps its role, workspace and conversation. For a team of people, one computer runs the host and the others join it; the chats and files stay on the host. Roles set which agents each member can view, chat with or manage.",
+      zopb: "In Zopb, each agent is a full coding agent: Codex, Claude Code, Gemini, Grok CLI, Cursor CLI, Cline, OpenCode, Pi, Muse Code or an agent of your own, each with its own job, model and workspace. A lead agent can give parts of a task to other agents in a shared channel. You follow their work and step in when a decision needs you. When you move an agent to a different provider, it keeps its role, workspace and conversation. For a team of people, one computer runs the host and the others join it; the chats and files stay on the host. Roles set which agents each member can view, chat with or manage.",
       rival:
         "Viktor is one AI coworker for the whole workspace. Everyone on the team mentions the same Viktor, it keeps one shared memory of the team, and every request uses the same pool of credits.",
       better: "zopb",
     },
     {
       title: "Approvals and responsibility",
-      zopb:
-        "Zopb agents show a draft before they send a message for you. They send it after you approve it, or when you or a routine that you set up tells them to send. Before a payment, an agent reads back the item, price and total and asks you to confirm. In agent settings, choose Workspace only, Ask first or Full access. The level and provider determine which actions require approval.",
+      zopb: "Zopb agents show a draft before they send a message for you. They send it after you approve it, or when you or a routine that you set up tells them to send. Before a payment, an agent reads back the item, price and total and asks you to confirm. In agent settings, choose Workspace only, Ask first or Full access. The level and provider determine which actions require approval.",
       rival:
         "Some built-in actions, such as joining a Slack channel, always need approval in Viktor. For each integration tool, an admin chooses if it runs on its own, needs approval, or never runs, and a user who can edit that tool can click Always approve (not in Microsoft Teams). Viktor's terms make you responsible for all messages and actions sent or taken through your account, and you must defend Viktor against third-party claims that come from any action it takes through a connected app under the permissions you set.",
     },
     {
       title: "Integrations and company controls",
-      zopb:
-        "Zopb agents use MCP servers, plugins from the Zopb catalog, and the tools on the computer that runs them. They can also answer in Slack, Discord and Telegram. Zopb has no SOC 2 report. On your own computer, your own security controls apply to your data.",
+      zopb: "Zopb agents use MCP servers, plugins from the Zopb catalog, and the tools on the computer that runs them. They can also answer in Slack, Discord and Telegram. Zopb has no SOC 2 report. On your own computer, your own security controls apply to your data.",
       rival:
         "Viktor connects to more than 9,800 apps and builds a custom integration for one it does not have. It has a SOC 2 Type 1 report; SOC 2 Type 2 and ISO 27001 are in progress. Enterprise adds SAML single sign-on, role-based access, audit logs and a DPA.",
       better: "rival",

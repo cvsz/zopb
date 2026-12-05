@@ -1,10 +1,5 @@
 import { createInviteUrl, selfHostedApiOrigin } from "@zopb/contracts/invite-links";
-import type {
-  InviteSummary,
-  TeamInviteSummary,
-  TeamMemberSummary,
-  UpdateTeamMemberInput,
-} from "@zopb/contracts/ipc";
+import type { InviteSummary, TeamInviteSummary, TeamMemberSummary, UpdateTeamMemberInput } from "@zopb/contracts/ipc";
 import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
 import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";

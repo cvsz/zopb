@@ -306,11 +306,7 @@
   height: 20px;
   border-radius: var(--zopb-radius-xs);
   background:
-    radial-gradient(
-      60% 90% at 25% 100%,
-      color-mix(in srgb, var(--zopb-logo-production) 90%, transparent),
-      transparent
-    ),
+    radial-gradient(60% 90% at 25% 100%, color-mix(in srgb, var(--zopb-logo-production) 90%, transparent), transparent),
     color-mix(in srgb, var(--zopb-logo-production) 40%, var(--zopb-paper));
 }
 

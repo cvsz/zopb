@@ -66,10 +66,7 @@ import {
   AGENT_MEMORY_LIMIT_CAPABILITY,
   AGENT_MEMORY_LIMIT_ROUTES,
 } from "@zopb/contracts/team-protocol/agent-memory-limit-v1";
-import {
-  BROWSING_MEMORY_CAPABILITY,
-  BROWSING_MEMORY_ROUTES,
-} from "@zopb/contracts/team-protocol/browsing-memory-v1";
+import { BROWSING_MEMORY_CAPABILITY, BROWSING_MEMORY_ROUTES } from "@zopb/contracts/team-protocol/browsing-memory-v1";
 import {
   CACHE_EXPIRY_COMPACTION_CAPABILITY,
   CACHE_EXPIRY_COMPACTION_ROUTES,
@@ -100,10 +97,7 @@ import {
   HOST_KEY_ROTATION_CAPABILITY,
   HOST_KEY_ROTATION_ROUTES,
 } from "@zopb/contracts/team-protocol/host-key-rotation-v1";
-import {
-  HOST_MEMBER_UPDATE_CAPABILITY,
-  memberUpdateRoute,
-} from "@zopb/contracts/team-protocol/host-member-update-v1";
+import { HOST_MEMBER_UPDATE_CAPABILITY, memberUpdateRoute } from "@zopb/contracts/team-protocol/host-member-update-v1";
 import {
   HOST_PERSONALITY_CAPABILITY,
   HOST_PERSONALITY_ROUTES,

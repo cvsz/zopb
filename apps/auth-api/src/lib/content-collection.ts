@@ -1,4 +1,4 @@
-import { ZOPB_SITE_URL, type PageSocialImage } from "./site-metadata";
+import { type PageSocialImage, ZOPB_SITE_URL } from "./site-metadata";
 
 export type CollectionId = "news" | "guides" | "compare" | "providers";
 export type ProseCollectionId = Exclude<CollectionId, "compare" | "providers">;

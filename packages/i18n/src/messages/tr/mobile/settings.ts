@@ -765,8 +765,7 @@ export const messages = {
   "mobile.settings.voice.profile.recording": "Kaydediliyor… {seconds} sn",
   "mobile.settings.voice.profile.stopHint": "Metni bitirince tekrar dokun.",
   "mobile.settings.voice.profile.saving": "Kaydediliyor…",
-  "mobile.settings.voice.profile.saved":
-    "Ses profilin yalnızca bu telefonda kayıtlı. Zopb onu hiçbir yere göndermez.",
+  "mobile.settings.voice.profile.saved": "Ses profilin yalnızca bu telefonda kayıtlı. Zopb onu hiçbir yere göndermez.",
   "mobile.settings.voice.profile.delete": "Ses profilini sil",
   "mobile.settings.voice.profile.deleteTitle": "Ses profilin silinsin mi?",
   "mobile.settings.voice.profile.deleteBody": 'Sesini yeniden kaydedene kadar "Yalnızca benim sesim" kapalı olur.',

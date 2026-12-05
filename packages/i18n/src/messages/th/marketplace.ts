@@ -119,8 +119,7 @@ export const messages = {
   "marketplace.xApp.howReplyTitle": "ตอบกลับบน X",
   "marketplace.xApp.howReply": "ตอบกลับโพสต์ใดก็ได้และกล่าวถึง @zopb_ พร้อมสิ่งที่คุณต้องการ เช่น “@zopb_ summarize this”",
   "marketplace.xApp.howSendTitle": "ส่วนขยายจะส่งให้",
-  "marketplace.xApp.howSend":
-    "Zopb for Chrome จะอ่านโพสต์และโพสต์ที่อยู่ด้านบน แล้วส่งไปยังเอเจนต์ X และ X จะโพสต์คำตอบของคุณตามปกติ",
+  "marketplace.xApp.howSend": "Zopb for Chrome จะอ่านโพสต์และโพสต์ที่อยู่ด้านบน แล้วส่งไปยังเอเจนต์ X และ X จะโพสต์คำตอบของคุณตามปกติ",
   "marketplace.xApp.howWorkTitle": "X ทำงานให้",
   "marketplace.xApp.howWork": "คำตอบจะรออยู่ในแชท X ใน Zopb ไม่มีสิ่งใดจาก Zopb แสดงบน X",
   "marketplace.xApp.agentTitle": "เอเจนต์",
@@ -179,8 +178,7 @@ export const messages = {
   "marketplace.app.setup.desktop": "ทำงานในแอปเดสก์ท็อป {name} ที่ {address}",
   "marketplace.app.setup.desktopConnected": "เชื่อมต่อกับ {address} แล้ว",
   "marketplace.app.setup.open": "ไม่ต้องลงชื่อเข้าใช้หรือใช้คีย์",
-  "marketplace.app.blocked.update":
-    "{host} ใช้ Zopb เวอร์ชันเก่าที่เชื่อมต่อแอปไม่ได้ อัปเดต Zopb บน {host} หรือขอให้เจ้าของอัปเดต",
+  "marketplace.app.blocked.update": "{host} ใช้ Zopb เวอร์ชันเก่าที่เชื่อมต่อแอปไม่ได้ อัปเดต Zopb บน {host} หรือขอให้เจ้าของอัปเดต",
   "marketplace.app.blocked.member":
     "เฉพาะเจ้าของหรือผู้ดูแลของ {host} เท่านั้นที่เชื่อมต่อแอปที่นั่นได้ ขอให้หนึ่งในนั้นเชื่อมต่อ {name} หรืออัปเดต Zopb บน {host} เพื่อให้สมาชิกเชื่อมต่อแอปได้",
   "marketplace.app.blocked.mac": "{name} ใช้ได้เฉพาะบน Mac ที่เรียกใช้ Zopb เท่านั้น",

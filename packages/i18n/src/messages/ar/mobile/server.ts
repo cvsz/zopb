@@ -126,8 +126,7 @@ export const messages = {
   "mobile.server.local.open": "فتح الخادم",
   "mobile.server.local.ownerOnly": "يمكن للمالك فقط إنشاء خادم على هذا الحاسوب.",
   "mobile.server.local.unsupported": "حدّث Zopb على هذا الحاسوب لإنشاء خادم هنا.",
-  "mobile.server.local.deleteOffline":
-    "يمكن لحاسوب هذا الخادم فقط حذفه. افتح Zopb على ذلك الحاسوب، ثم أعد المحاولة.",
+  "mobile.server.local.deleteOffline": "يمكن لحاسوب هذا الخادم فقط حذفه. افتح Zopb على ذلك الحاسوب، ثم أعد المحاولة.",
   "mobile.server.hosted.intro.title": "وكلاؤك يعملون دائمًا",
   "mobile.server.hosted.intro.description":
     "يشغّل الخادم السحابي وكلاءك ومهامك الدورية عندما يكون حاسوبك مطفأً. يُعدّه Zopb ويُبقيه قيد التشغيل.",
@@ -1208,8 +1207,7 @@ export const messages = {
   "mobile.server.connectors.discord.addAgent": "إضافة Discord Orchestrator",
   "mobile.server.connectors.discord.note": "يرى Zopb القنوات التي يستطيع دوره عرضها.",
   "mobile.server.connectors.discord.disconnectTitle": "هل تريد قطع اتصال {workspace}؟",
-  "mobile.server.connectors.discord.disconnectBody":
-    "يتوقف Zopb عن الرد في {workspace} ويزيل اتصال Discord من {host}.",
+  "mobile.server.connectors.discord.disconnectBody": "يتوقف Zopb عن الرد في {workspace} ويزيل اتصال Discord من {host}.",
   "mobile.server.connectors.discord.disconnectKept": "تبقى المحادثات وDiscord Orchestrator في Zopb.",
   "mobile.server.connectors.discord.disconnectDeleted": "يُحذف Discord Orchestrator ومحادثاته من Zopb.",
   "mobile.server.connectors.discord.agentPromptTitle": "هل تريد إضافة Discord Orchestrator؟",
@@ -1329,8 +1327,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.failedTimeout": "انتهت صلاحية الرمز قبل أن يستخدمه الهاتف.",
   "mobile.server.connectors.whatsapp.failedRefused": "رفض WhatsApp الربط. انتظر بضع دقائق، ثم أعد المحاولة.",
   "mobile.server.connectors.whatsapp.failedBusy": "هناك عملية ربط أخرى قيد التنفيذ. انتظر حتى تنتهي، ثم أعد المحاولة.",
-  "mobile.server.connectors.whatsapp.failedUnavailable":
-    "لا يستطيع Zopb الوصول إلى WhatsApp. تحقق من اتصال الإنترنت.",
+  "mobile.server.connectors.whatsapp.failedUnavailable": "لا يستطيع Zopb الوصول إلى WhatsApp. تحقق من اتصال الإنترنت.",
   "mobile.server.connectors.whatsapp.tryAgain": "أعد المحاولة",
   "mobile.server.connectors.whatsapp.agentStepDescription":
     "يجيب هذا الوكيل الجديد عن الرسائل الموجّهة إلى Zopb على {number} وعلى كل رقم تربطه لاحقًا.",
@@ -1969,8 +1966,7 @@ export const messages = {
   "mobile.server.update.managedTitle": "يتحكم Host Manager في التحديثات",
   "mobile.server.update.managedDescription": "يحدّث Zopb Host Manager {name}. اتصل بمسؤول المضيف.",
   "mobile.server.update.unsupportedTitle": "لا يستطيع {name} تحديث نفسه",
-  "mobile.server.update.unsupportedDescription":
-    "لا يحتوي إصدار Zopb هذا على أداة تحديث. ثبّت إصدارًا جديدًا على {name}.",
+  "mobile.server.update.unsupportedDescription": "لا يحتوي إصدار Zopb هذا على أداة تحديث. ثبّت إصدارًا جديدًا على {name}.",
   "mobile.server.update.restarting": "جارٍ إعادة التشغيل…",
   "mobile.server.update.loadFailed": "لم تُحمّل حالة التحديث لـ {name}.",
   "mobile.server.update.dialog.offerTitle": "تحديث {name} إلى Zopb {version}",

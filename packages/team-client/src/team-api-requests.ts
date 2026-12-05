@@ -56,7 +56,6 @@ import {
   type ListArchivedAgentTasksInput,
   type LocalBrowserSecretResponse,
   type MarkAgentTaskReadInput,
-  type ZopbDesktopApi,
   type PinnedMessagesSnapshot,
   type QueuedMessageReceipt,
   type ReadAgentTaskAroundInput,
@@ -76,6 +75,7 @@ import {
   type StartAgentTaskInput,
   type SteerQueuedMessageInput,
   type UpdateQueuedMessageInput,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { guardedDecoder, guardedListDecoder } from "@zopb/contracts/ipc-decoding";
 import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";

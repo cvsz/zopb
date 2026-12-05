@@ -375,8 +375,7 @@ export const messages = {
   "mobile.chat.video.loading": "{name} laden",
   "mobile.chat.video.share": "Deel {name}",
   "mobile.chat.video.save": "Bewaar {name} in Foto’s",
-  "mobile.chat.video.photosPermission":
-    "Sta Zopb in Instellingen toe foto’s toe te voegen om deze video te bewaren.",
+  "mobile.chat.video.photosPermission": "Sta Zopb in Instellingen toe foto’s toe te voegen om deze video te bewaren.",
   "mobile.chat.video.saveFailed": "Kan video niet bewaren",
   "mobile.chat.video.pause": "{name} pauzeren",
   "mobile.chat.video.mute": "Dempen",
@@ -655,8 +654,7 @@ export const messages = {
     "Zopb verwijdert de thread, de berichten en de bestanden ervan voorgoed. De hoofdchat verandert niet.",
   "mobile.chat.threads.filesUnsupported":
     "Deze host kan geen bestanden in een thread ontvangen. Werk Zopb op de host bij.",
-  "mobile.chat.threads.unsupported":
-    "Deze host kan threads niet hernoemen of verwijderen. Werk Zopb op de host bij.",
+  "mobile.chat.threads.unsupported": "Deze host kan threads niet hernoemen of verwijderen. Werk Zopb op de host bij.",
   "mobile.chat.threads.error.rename": "Kon de thread niet hernoemen.",
   "mobile.chat.threads.error.delete": "Kon de thread niet verwijderen.",
   "mobile.chat.channelWork.working": "Bezig in {channel}",

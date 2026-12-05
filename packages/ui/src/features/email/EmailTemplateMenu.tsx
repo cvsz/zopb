@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { type EmailDesignPicture, renderEmailDesign, renderSignatureCardEmail } from "@zopb/brand/email-designs";
 import {
   EMAIL_TEMPLATE_DEFAULT_COLOR,
@@ -21,7 +22,6 @@ import {
   Signature,
 } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, Show, untrack } from "solid-js";
 import { MenuMark } from "./EmailParts";
 import type { EmailChosenTemplate, EmailModel } from "./email-model";

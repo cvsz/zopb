@@ -5,8 +5,8 @@ import { z } from "zod";
 import { BROWSER_DYNAMIC_TOOLS, BROWSER_TOOL_DEFINITIONS, ZOPB_BROWSER_NAMESPACE } from "../browser-tools";
 import { CHANNEL_TOOL_DEFINITIONS } from "../channel-tools";
 import type { DynamicToolNamespace } from "../local-mcp-bridge";
-import { ZOPB_DYNAMIC_TOOLS, ZOPB_TOOL_DEFINITIONS } from "../zopb-tools";
 import { type DynamicToolCallParams, isRecord, qualifiedToolName } from "../protocol";
+import { ZOPB_DYNAMIC_TOOLS, ZOPB_TOOL_DEFINITIONS } from "../zopb-tools";
 import { advertisedJsonSchema } from "./advertised-json-schema";
 import { nullStructuredItemPaths, withSchemaTypes } from "./schema-typed-arguments";
 import { toolGuidance } from "./tool-guidance";
@@ -302,8 +302,7 @@ function bridgedName(input: unknown): string | null {
   return typeof name === "string" ? name : null;
 }
 
-const CALL_NOTE =
-  "Run each with zopb.tool_call {name, arguments}, or directly when you also have it as a direct tool.";
+const CALL_NOTE = "Run each with zopb.tool_call {name, arguments}, or directly when you also have it as a direct tool.";
 
 const BROWSER_SEARCH_NOTE =
   "No browser tool is in these results. A website or web app with no dedicated tool, such as mail or a calendar, is reached through zopb_browser. Call zopb_browser.list_tabs first: your signed-in tabs stay open across sessions.";
@@ -332,8 +331,7 @@ const READY_SEARCH_RESULTS = 3;
 const WORKFLOW_WORDS = new Set(["workflow", "workflows"]);
 const CANVAS_WORDS = new Set(["canvas", "canvases"]);
 const WORKFLOW_TOOLS = BUILTIN_TOOL_CATALOG.filter(
-  (entry) =>
-    entry.namespace === ZOPB_DYNAMIC_TOOLS.name && words(entry.tool).some((word) => WORKFLOW_WORDS.has(word)),
+  (entry) => entry.namespace === ZOPB_DYNAMIC_TOOLS.name && words(entry.tool).some((word) => WORKFLOW_WORDS.has(word)),
 );
 
 const BROWSER_PRIMER_TOOLS = ["wait_for"].map((tool) => requireTool(`${ZOPB_BROWSER_NAMESPACE}.${tool}`));

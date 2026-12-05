@@ -1,5 +1,5 @@
-import { type CatalogPlugin, pluginsForHost, withBundledPlugins } from "@zopb/contracts/plugin-catalog";
 import { useQuery } from "@tanstack/react-query";
+import { type CatalogPlugin, pluginsForHost, withBundledPlugins } from "@zopb/contracts/plugin-catalog";
 import { useMemo } from "react";
 import { useMobileSession } from "@/features/auth/context/mobile-session-context";
 import { useMobileWorkspaceSelector } from "@/features/workspace/context/mobile-workspace-context";

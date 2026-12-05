@@ -81,8 +81,8 @@ export function AIAgentProductivity() {
       <h2>Keep current information easy to find</h2>
 
       <p>
-        Zopb keeps an agent's workspace files and stored conversations across restarts. You can return to the same
-        agent for the next update and point it to the files that matter.
+        Zopb keeps an agent's workspace files and stored conversations across restarts. You can return to the same agent
+        for the next update and point it to the files that matter.
       </p>
 
       <p>
@@ -117,8 +117,8 @@ export function AIAgentProductivity() {
       <h2>Keep the project when you change models</h2>
 
       <p>
-        Changing an Zopb agent's AI provider keeps the agent and its workspace files. Its saved conversation also
-        stays available. The new provider receives selected parts of that history and can retrieve more when needed.
+        Changing an Zopb agent's AI provider keeps the agent and its workspace files. Its saved conversation also stays
+        available. The new provider receives selected parts of that history and can retrieve more when needed.
       </p>
 
       <p>

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   MessagingConnection,
   StartWhatsAppLinkInput,
@@ -42,7 +43,6 @@ import {
   UserRound,
   UsersRound,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createStore, For, Match, onCleanup, Show, Switch, untrack } from "solid-js";
 import { useText } from "../../text";
 import { WhatsAppTile } from "./brand-marks";

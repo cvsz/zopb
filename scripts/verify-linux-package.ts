@@ -79,13 +79,13 @@ await Promise.all([
   access(resolve(voiceRuntimePath, "silero_vad_v5.onnx")),
   access(voiceHostPath),
   access(speechHostPath),
-  ...["packages.txt", "optional-packages.txt", "zopb-hosted.apparmor", "zopb-oomd.conf", ...HOSTED_UNITS].map(
-    (file) => access(resolve(resourcesPath, "hosting", file)),
+  ...["packages.txt", "optional-packages.txt", "zopb-hosted.apparmor", "zopb-oomd.conf", ...HOSTED_UNITS].map((file) =>
+    access(resolve(resourcesPath, "hosting", file)),
   ),
   ...HOSTED_SCRIPTS.map((file) => access(resolve(resourcesPath, "hosting", file), constants.X_OK)),
   access(resolve(resourcesPath, "hosting/zopb-desktop"), constants.X_OK),
-  ...["openbox/zopb-rc.xml", "openbox/zopb-menu.xml", "themes/Zopb/openbox-3/themerc", "zopb-logo.png"].map(
-    (file) => access(resolve(resourcesPath, "hosting/desktop", file)),
+  ...["openbox/zopb-rc.xml", "openbox/zopb-menu.xml", "themes/Zopb/openbox-3/themerc", "zopb-logo.png"].map((file) =>
+    access(resolve(resourcesPath, "hosting/desktop", file)),
   ),
   access(resolve(resourcesPath, `cua-driver/linux/${architecture}/cua-driver`)),
   access(resolve(resourcesPath, `cua-driver/linux/${architecture}/wayland-helper/winrects@cua/extension.js`)),
@@ -279,9 +279,7 @@ async function verifyLaunch(executable: string): Promise<void> {
 
   const launchExit = new Promise<never>((_, reject) => {
     child.once("exit", (code, signal) => {
-      reject(
-        new Error(`Packaged Zopb exited during launch (${signal ?? `code ${String(code)}`}): ${stderr.trim()}`),
-      );
+      reject(new Error(`Packaged Zopb exited during launch (${signal ?? `code ${String(code)}`}): ${stderr.trim()}`));
     });
   });
 

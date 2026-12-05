@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { isManagedRuntimeProvider, type ManagedProviderId } from "@zopb/contracts/agent-providers";
 import type { AgentProviderId, AgentProviderStatus, AgentStatus, ProviderRuntimeStatus } from "@zopb/contracts/ipc";
 import { Toaster, toast } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, onCleanup, untrack } from "solid-js";
 import { fn } from "storybook/test";
 import type { FirstRunFlowProps } from "../src/features/onboarding/FirstRunFlow";

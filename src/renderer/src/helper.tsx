@@ -1,5 +1,5 @@
-import { installPointerFocusGuard } from "@zopb/ui/pointer-focus";
 import { render } from "@solidjs/web";
+import { installPointerFocusGuard } from "@zopb/ui/pointer-focus";
 import { syncAppearance } from "./appearance-choice";
 import "./dev-worktree";
 import { AgentDockSurface } from "./features/agent-dock/AgentDockSurface";

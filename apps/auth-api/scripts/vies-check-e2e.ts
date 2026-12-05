@@ -630,10 +630,7 @@ try {
   assert.deepEqual(pendingInvalid.customer.subscriptions, [{ id: "sub_vat", treatment: "standard", rates: [PL_RATE] }]);
   assert.deepEqual(pendingInvalid.customer.taxIds, []);
   assert.equal(pendingInvalid.addressLocked, false);
-  assert.match(
-    pendingInvalid.alerts[0] ?? "",
-    /^VAT check: VIES says that VAT ID .* is not valid, so Zopb removed it/,
-  );
+  assert.match(pendingInvalid.alerts[0] ?? "", /^VAT check: VIES says that VAT ID .* is not valid, so Zopb removed it/);
   checkoutCases.push(pendingInvalid);
 
   const invalidThenDown = await runCheckoutCase(

@@ -1,14 +1,11 @@
+import { type JSX, Portal } from "@solidjs/web";
 import {
   BILLING_INTERVALS,
   type BillingCurrency,
   type BillingInterval,
   type BillingPlanId,
 } from "@zopb/contracts/billing";
-import {
-  catalogCurrencies,
-  HOSTED_PLAN_MACHINE,
-  type HostedServerCatalogPlan,
-} from "@zopb/contracts/hosted-servers";
+import { catalogCurrencies, HOSTED_PLAN_MACHINE, type HostedServerCatalogPlan } from "@zopb/contracts/hosted-servers";
 import {
   LICENSE_BUNDLE_DISCOUNT_PERCENT,
   LICENSE_INCLUDED_USERS,
@@ -27,7 +24,6 @@ import type { AppTextKey } from "@zopb/i18n";
 import { Button } from "@zopb/ui/button";
 import { RadioGroup, Tooltip } from "@zopb/ui/complex";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@zopb/ui/select";
-import { type JSX, Portal } from "@solidjs/web";
 import { type Accessor, createEffect, createMemo, createSignal, createUniqueId, For, Show, untrack } from "solid-js";
 import { RollingPrice } from "../../rolling-price";
 import { useText } from "../../text";

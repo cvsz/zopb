@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   type BillingInterval,
   type BillingPlanId,
@@ -35,7 +36,6 @@ import {
   Text,
   TriangleAlert,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { SettingsHostedServersTab } from "../settings/SettingsHostedServersTab";

@@ -189,10 +189,11 @@ try {
     };
     assert.equal(report.switchHold.first, "running", "The third task waits while the first task still runs.");
     assert.equal(report.switchHold.third, "queued", "No new turn starts on the old provider while a switch waits.");
-    await page.evaluate(
-      ({ id, provider, model }) => window.zopb.agent.updateAgent({ agentId: id, provider, model }),
-      { id: agentId, provider: before.provider, model: before.model },
-    );
+    await page.evaluate(({ id, provider, model }) => window.zopb.agent.updateAgent({ agentId: id, provider, model }), {
+      id: agentId,
+      provider: before.provider,
+      model: before.model,
+    });
     const reverted = await waitForTasks(
       "the new task starts when the queued switch is removed",
       (snapshot) => taskIn(snapshot, third.id).state !== "queued",

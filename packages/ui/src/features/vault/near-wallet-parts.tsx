@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   NearAgentsInput,
   NearDepositAddress,
@@ -34,7 +35,6 @@ import {
 } from "@zopb/ui";
 import { createScrollFades } from "@zopb/ui/components/createScrollFades";
 import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
-import type { JSX } from "@solidjs/web";
 import { Switch as Choose, createSignal, createStore, createUniqueId, For, Match, onCleanup, Show } from "solid-js";
 import type { AgentProfile } from "../../data";
 import { type TextValue, useText } from "../../text";

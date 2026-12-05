@@ -1,4 +1,4 @@
-import type { CustomProvidersDesktopApi, ZopbDesktopApi, ProviderAdminDesktopApi } from "@zopb/contracts/ipc";
+import type { CustomProvidersDesktopApi, ProviderAdminDesktopApi, ZopbDesktopApi } from "@zopb/contracts/ipc";
 import type { ProviderDetectionCalls } from "./stores/provider-detection-store";
 
 export interface CustomProvidersPort {

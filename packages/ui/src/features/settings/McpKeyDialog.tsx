@@ -1,9 +1,4 @@
-import {
-  applyMcpFlow,
-  type McpAuthValues,
-  type McpKeyFlow,
-  mcpFlowComplete,
-} from "@zopb/contracts/mcp-connect-flows";
+import { applyMcpFlow, type McpAuthValues, type McpKeyFlow, mcpFlowComplete } from "@zopb/contracts/mcp-connect-flows";
 import { Button, ExternalLink, Field, Input, ShieldCheck, Text } from "@zopb/ui";
 import { createMemo, createStore, For, Show } from "solid-js";
 import { useText } from "../../text";

@@ -50,8 +50,7 @@ export const messages = {
   "error.connector.nearPolicyCooldown": "אפשר לשנות שוב את כללי הארנק ב-{time}.",
   "error.connector.nearPolicyPending": "שינוי המדיניות לא הסתיים. יש לנסות שוב בעוד כמה דקות.",
   "error.connector.nearDeclined": "הבעלים דחה את התשלום.",
-  "error.connector.nearUncertain":
-    "Zopb לא יודע אם התשלום נשלח. אין לשלם שוב. הבעלים יכול לבדוק את היסטוריית הארנק.",
+  "error.connector.nearUncertain": "Zopb לא יודע אם התשלום נשלח. אין לשלם שוב. הבעלים יכול לבדוק את היסטוריית הארנק.",
   "error.connector.nearPaymentFailed": "התשלום נכשל: {detail}",
   "error.connector.nearPaymentUnknown": "התשלום הזה כבר לא ממתין לתשובה.",
   "error.connector.nearRuleFull": "בכלל תשלום יכולים להיות לכל היותר {limit} נמענים.",
@@ -69,8 +68,7 @@ export const messages = {
     "חשבון 1Password שלך לא מאפשר לך ליצור את הכספת המשותפת או חשבון שירות. יש לבקש את ההרשאה הזו מבעלים או ממנהל של החשבון, או לבקש מהם אסימון של חשבון שירות וללחוץ על ״שימוש באסימון״.",
   "error.connector.onePasswordUnexpected": "1Password שלח תשובה לא צפויה: {detail}",
   "error.connector.onePasswordTokenRejected": "1Password לא קיבל את האסימון של חשבון השירות.",
-  "error.connector.onePasswordUnreachable":
-    "Zopb לא הצליח להתחבר ל-1Password. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
+  "error.connector.onePasswordUnreachable": "Zopb לא הצליח להתחבר ל-1Password. יש לבדוק את החיבור לאינטרנט ולנסות שוב.",
   "error.connector.onePasswordRateLimited": "1Password קיבל יותר מדי בקשות. יש להמתין כמה דקות ולנסות שוב.",
   "error.connector.onePasswordRequestLimit":
     "1Password קיבל יותר מדי בקשות מחשבונות שירות. יש לנסות שוב בעוד שעה. אם זה עדיין נכשל, חשבון 1Password הגיע למגבלה היומית שלו: יש לנסות שוב בעוד 24 שעות. כל חשבונות השירות בחשבון נספרים במגבלה הזו.",

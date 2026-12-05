@@ -77,8 +77,7 @@ export const messages = {
   "mobile.auth.error.alreadySignedIn": "כבר התחברת. יש להתנתק לפני חיבור חשבון אחר.",
   "mobile.auth.error.desktopUnreachable":
     "Zopb לא הצליח להגיע למחשב שלך. יש להשאיר את שני המכשירים באותה רשת Wi-Fi ולאפשר גישה לרשת המקומית.",
-  "mobile.auth.error.accountServiceUnreachable":
-    "Zopb לא הצליח להגיע לשירות החשבונות. יש לבדוק את החיבור ולנסות שוב.",
+  "mobile.auth.error.accountServiceUnreachable": "Zopb לא הצליח להגיע לשירות החשבונות. יש לבדוק את החיבור ולנסות שוב.",
   "mobile.auth.error.codeExpired": "קוד Mobile Connect הזה אינו תקין או שתוקפו פג.",
   "mobile.auth.error.revokePreviousFailed": "לא ניתן היה לבטל את הסשן הקודם בנייד. יש לבדוק את החיבור ולסרוק שוב.",
   "mobile.auth.error.verifyFailed": "Zopb לא הצליח לאמת את הסשן הזה בנייד.",

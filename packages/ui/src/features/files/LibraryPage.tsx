@@ -1,3 +1,4 @@
+import { type JSX, Portal } from "@solidjs/web";
 import {
   type AttachmentSummary,
   LIBRARY_FOLDER_LIMITS,
@@ -26,7 +27,6 @@ import {
 } from "@zopb/ui";
 import type { AgentProfile } from "@zopb/ui/data";
 import { useText } from "@zopb/ui/text";
-import { type JSX, Portal } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { AgentPicker } from "../agents/AgentPicker";
 import { type AttachmentMediaSource, fileBadge } from "../conversation/AttachmentCards";

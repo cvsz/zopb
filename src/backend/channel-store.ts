@@ -35,8 +35,8 @@ import {
 import { currentConversationMessage } from "./database/legacy-conversation-message";
 import { withTransaction } from "./database/sqlite-transaction";
 import { cachedStatement } from "./database/statement-cache";
-import type { ZopbDatabase } from "./zopb-database";
 import { revokeRoutineWebhooks } from "./webhook-route-store";
+import type { ZopbDatabase } from "./zopb-database";
 
 const SHOWN_MESSAGE_SQL =
   "(instr(message_json, '\"deleted\"') = 0 OR json_extract(message_json, '$.deleted') IS NOT 1)";

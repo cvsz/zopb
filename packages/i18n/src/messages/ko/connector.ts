@@ -187,8 +187,7 @@ export const messages = {
   "connector.discord.orchestratorDoesAnswer": "Discord 채널에 답변을 올려요",
   "connector.discord.orchestratorModel": "모델",
   "connector.discord.doneTitle": "Zopb이 {workspace}에 들어왔어요",
-  "connector.discord.doneDescription":
-    "채널에서 @Zopb을 멘션하세요. 대화를 이어가려면 Zopb의 메시지에 답장하세요.",
+  "connector.discord.doneDescription": "채널에서 @Zopb을 멘션하세요. 대화를 이어가려면 Zopb의 메시지에 답장하세요.",
   "connector.discord.done": "완료",
   "connector.discord.disconnectTitle": "{workspace} 연결을 해제할까요?",
   "connector.discord.disconnectDescription":

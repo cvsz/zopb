@@ -42,8 +42,7 @@ export const messages = {
   "error.agent.promptAnswersTooLong": "תשובות ההנחיה ארוכות מדי.",
   "error.agent.gone": "הסוכן הזה כבר לא קיים.",
   "error.agent.instructionsTooLarge": "קובץ ההנחיות גדול מדי לפתיחה כאן. יש לקצר אותו בעורך טקסט.",
-  "error.agent.instructionsOutside":
-    "קובץ ההנחיות מקשר למקום מחוץ לסביבת העבודה של הסוכן, ולכן Zopb אינו פותח אותו.",
+  "error.agent.instructionsOutside": "קובץ ההנחיות מקשר למקום מחוץ לסביבת העבודה של הסוכן, ולכן Zopb אינו פותח אותו.",
   "error.agent.instructionsReadFailed": "לא ניתן לקרוא את קובץ ההנחיות.",
   "error.agent.instructionsSaveFailed": "לא ניתן לשמור את קובץ ההנחיות.",
   "error.agent.profileGenerationBusy": "יצירת הפרופיל עמוסה. יש לנסות שוב בעוד רגע.",

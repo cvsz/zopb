@@ -17,9 +17,9 @@ export function NearIntentsPayments() {
       <h2>Set up and fund your wallet</h2>
 
       <p>
-        Open the Zopb desktop app on the computer that will run your agents. In <strong>Server settings</strong>,
-        select <strong>Vault</strong>, then <strong>Crypto</strong>. The wallet is available for this computer. To set
-        it up on a server that you usually join remotely, open the desktop app on that server.
+        Open the Zopb desktop app on the computer that will run your agents. In <strong>Server settings</strong>, select{" "}
+        <strong>Vault</strong>, then <strong>Crypto</strong>. The wallet is available for this computer. To set it up on
+        a server that you usually join remotely, open the desktop app on that server.
       </p>
 
       <p>
@@ -30,8 +30,8 @@ export function NearIntentsPayments() {
 
       <p>
         Select <strong>Add funds</strong> and choose the coin and network you’ll use for the deposit. The default is
-        USDC on NEAR. Zopb shows the deposit address, a QR code and the minimum deposit for that coin and network.
-        Send only the coin shown, on the selected network.
+        USDC on NEAR. Zopb shows the deposit address, a QR code and the minimum deposit for that coin and network. Send
+        only the coin shown, on the selected network.
       </p>
 
       <h2>Approve a payment in chat</h2>
@@ -58,8 +58,8 @@ export function NearIntentsPayments() {
       <p>
         If you regularly pay the same service, select <strong>Always allow</strong> on its payment card and set a daily
         limit. The rule applies to the site and payment recipient. A matching payment can go through automatically if it
-        fits both the rule’s daily limit and the wallet’s daily budget. Zopb still shows a card in chat. You can
-        review your rules under <strong>Pay without asking</strong> and pause wallet spending with the{" "}
+        fits both the rule’s daily limit and the wallet’s daily budget. Zopb still shows a card in chat. You can review
+        your rules under <strong>Pay without asking</strong> and pause wallet spending with the{" "}
         <strong>Payments</strong> switch.
       </p>
 

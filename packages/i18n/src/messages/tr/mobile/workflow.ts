@@ -383,8 +383,7 @@ export const messages = {
   "mobile.workflow.github.reason.notPlanned": "Planlanmadı olarak",
   "mobile.workflow.discord.hostOnly":
     "Discord sunucuları yalnızca Zopb'u çalıştıran bilgisayarda bulunur. Bu adımı o bilgisayardaki Zopb'ta değiştirin.",
-  "mobile.workflow.discord.triggerComputerOnly":
-    "Bu tetikleyiciyi onu çalıştıran bilgisayardaki Zopb'ta değiştirin.",
+  "mobile.workflow.discord.triggerComputerOnly": "Bu tetikleyiciyi onu çalıştıran bilgisayardaki Zopb'ta değiştirin.",
   "mobile.workflow.discord.outputSummary": "Discord · {action}",
   "mobile.workflow.discord.server": "Sunucu",
   "mobile.workflow.discord.event": "Olay",

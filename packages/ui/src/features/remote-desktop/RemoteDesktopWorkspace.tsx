@@ -1,8 +1,8 @@
+import { type JSX, Portal } from "@solidjs/web";
 import type { RemoteDesktopErrorCode, RemoteDesktopSession, ServerSummary } from "@zopb/contracts/ipc";
 import { ArrowLeft, Button, Monitor, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@zopb/ui";
 import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
 import { useText } from "@zopb/ui/text";
-import { type JSX, Portal } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, onSettled, Show } from "solid-js";
 import { z } from "zod";
 

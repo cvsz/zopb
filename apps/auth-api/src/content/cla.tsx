@@ -16,17 +16,17 @@ export function Cla() {
       <h2>For Individual and Corporate Contributors</h2>
       <p>
         This Contributor License Agreement ("Agreement" or "CLA") is entered into between Synthetify Labs sp. z o.o.,
-        with its registered address at Trzebunia 513, 32-438 Trzebunia, Poland, operating the Zopb project
-        ("Zopb"), and the individual or legal entity identified below (the "Contributor").
+        with its registered address at Trzebunia 513, 32-438 Trzebunia, Poland, operating the Zopb project ("Zopb"), and
+        the individual or legal entity identified below (the "Contributor").
       </p>
       <p>
-        The purpose of this Agreement is to clarify the intellectual property rights granted to Zopb in connection
-        with Contributions made to the Zopb project.
+        The purpose of this Agreement is to clarify the intellectual property rights granted to Zopb in connection with
+        Contributions made to the Zopb project.
       </p>
       <p>
         This Agreement applies to Contributions specifically identified and voluntarily submitted by the Contributor to
-        Zopb, including Contributions submitted after the execution of this Agreement. Each Contribution becomes
-        subject to this Agreement upon its submission.
+        Zopb, including Contributions submitted after the execution of this Agreement. Each Contribution becomes subject
+        to this Agreement upon its submission.
       </p>
       <p>
         Except for the licenses expressly granted under this Agreement, the Contributor retains all rights, title, and
@@ -78,8 +78,8 @@ export function Cla() {
         designated or accepted by Zopb for the purpose of improving the project.
       </p>
       <p>
-        <strong>"Work"</strong> means the Zopb software project and associated materials maintained or managed by
-        Zopb, including modifications, extensions, and derivative works.
+        <strong>"Work"</strong> means the Zopb software project and associated materials maintained or managed by Zopb,
+        including modifications, extensions, and derivative works.
       </p>
       <p>
         <strong>"Corporate Contributor"</strong> means a legal entity that owns or is otherwise legally authorised to
@@ -109,8 +109,8 @@ export function Cla() {
         </li>
       </ul>
       <p>
-        You expressly authorise Zopb to exercise and authorise third parties to exercise the rights necessary to use
-        and exploit modifications and derivative works of Your Contributions within the scope of this Agreement.
+        You expressly authorise Zopb to exercise and authorise third parties to exercise the rights necessary to use and
+        exploit modifications and derivative works of Your Contributions within the scope of this Agreement.
       </p>
       <p>The license is granted without additional remuneration.</p>
       <p>
@@ -130,8 +130,8 @@ export function Cla() {
       <h2>Grant of Patent License</h2>
       <p>
         Subject to the terms and conditions of this Agreement, You hereby grant to Zopb and recipients of software
-        distributed by Zopb a worldwide, non-exclusive, royalty-free patent license, effective for the duration of
-        the applicable patent rights and irrevocable (except as stated below), to make, have made, use, sell, offer for
+        distributed by Zopb a worldwide, non-exclusive, royalty-free patent license, effective for the duration of the
+        applicable patent rights and irrevocable (except as stated below), to make, have made, use, sell, offer for
         sale, import, and otherwise transfer Your Contributions, whether independently or in combination with the Work,
         including portions of such combinations.
       </p>
@@ -223,9 +223,9 @@ export function Cla() {
         those licenses, unless otherwise expressly agreed in writing.
       </p>
       <p>
-        You agree to notify Zopb of any facts or circumstances of which you become aware that would make this
-        Agreement inaccurate in any respect. If You are a Corporate Contributor, this obligation also includes changes
-        concerning the authority of individuals submitting Contributions on Your behalf.
+        You agree to notify Zopb of any facts or circumstances of which you become aware that would make this Agreement
+        inaccurate in any respect. If You are a Corporate Contributor, this obligation also includes changes concerning
+        the authority of individuals submitting Contributions on Your behalf.
       </p>
       <p>
         <strong>Please sign:</strong>
@@ -236,8 +236,8 @@ export function Cla() {
       </ul>
       <p>
         This is a legal contract containing Personally Identifiable Information. Please refer to{" "}
-        <Link to="/privacy">https://zopb.zeaz.dev/privacy</Link> for the policy governing how this information is used and
-        shared.
+        <Link to="/privacy">https://zopb.zeaz.dev/privacy</Link> for the policy governing how this information is used
+        and shared.
       </p>
     </>
   );

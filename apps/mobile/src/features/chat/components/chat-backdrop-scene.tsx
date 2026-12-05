@@ -1,9 +1,9 @@
+import { Canvas, createPicture, Picture, type SkColor, Skia, type SkPicture } from "@shopify/react-native-skia";
 import {
   type ChatBackdropCells,
   type ChatBackdropScene,
   paintChatBackdropScene,
 } from "@zopb/brand/chat-backdrop-scenes";
-import { Canvas, createPicture, Picture, type SkColor, Skia, type SkPicture } from "@shopify/react-native-skia";
 import { useEffect, useRef, useState } from "react";
 import { type LayoutChangeEvent, View } from "react-native";
 import { useSharedValue } from "react-native-reanimated";

@@ -432,8 +432,7 @@ export const messages = {
   "settings.tab.billing.title": "Cobrança",
   "settings.tab.billing.description": "Licença, planos dos servidores, forma de pagamento e faturas.",
   "settings.tab.hostedServers.title": "Servidores hospedados",
-  "settings.tab.hostedServers.description":
-    "Crie servidores Zopb que funcionam quando este computador está desligado.",
+  "settings.tab.hostedServers.description": "Crie servidores Zopb que funcionam quando este computador está desligado.",
   "settings.tab.appearance.description": "Escolha o tema, as cores, o idioma e as fontes.",
   "settings.tab.appBehavior.description": "Escolha como o Zopb inicia e funciona neste computador.",
   "settings.appearance.colorsTitle": "Cores",

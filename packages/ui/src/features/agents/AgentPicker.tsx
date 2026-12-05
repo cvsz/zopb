@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { SearchPicker } from "@zopb/ui/components/SearchPicker";
 import type { AgentProfile } from "@zopb/ui/data";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { Show } from "solid-js";
 import { AgentAvatar } from "./AgentAvatar";
 

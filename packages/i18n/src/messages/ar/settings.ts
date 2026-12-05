@@ -162,8 +162,7 @@ export const messages = {
   "settings.agentDefaults.loadFailed": "تعذّرت قراءة الوكلاء.",
   "settings.commitCoAuthor.sectionTitle": "إيداعات Git",
   "settings.commitCoAuthor.title": "ذكر Zopb في الإيداعات",
-  "settings.commitCoAuthor.description":
-    "يضيف الوكلاء Zopb كمؤلف مشارك في الإيداعات التي يُنشئونها. وتبقى أنت المؤلف.",
+  "settings.commitCoAuthor.description": "يضيف الوكلاء Zopb كمؤلف مشارك في الإيداعات التي يُنشئونها. وتبقى أنت المؤلف.",
   "settings.planStart.title": "بدء العمل",
   "settings.planStart.wait": "عند الضغط على «بدء»",
   "settings.planStart.after": "بعد {time}",

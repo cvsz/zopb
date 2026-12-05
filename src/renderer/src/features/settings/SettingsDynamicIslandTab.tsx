@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   type AppInfo,
   type AppVariant,
@@ -23,13 +24,9 @@ import {
   Switch,
   SwitchField,
 } from "@zopb/ui";
-import {
-  ZopbDynamicIsland,
-  zopbIdleCompactWidth,
-} from "@zopb/ui/features/dynamic-island/ZopbDynamicIsland";
+import { ZopbDynamicIsland, zopbIdleCompactWidth } from "@zopb/ui/features/dynamic-island/ZopbDynamicIsland";
 import { ServerMark, serverStatusLabels } from "@zopb/ui/features/servers/ServerRail";
 import type { GeneralSettingsValue } from "@zopb/ui/features/settings/app-settings";
-import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { useI18n } from "../../i18n-context";
 import { usePlatform } from "../../platform";

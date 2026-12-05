@@ -40,8 +40,7 @@ export const messages = {
     "このキーでは顧客、請求書、サブスクリプション、イベント、商品を読み取れません。これらへの読み取りアクセスを付与してください。",
   "error.crm.sourceRateLimited": "Stripe へのリクエストが多すぎます。1 分後にもう一度お試しください。",
   "error.crm.sourceNetwork": "Zopb は Stripe に接続できません。インターネット接続を確認してください。",
-  "error.crm.sourceFailed":
-    "Stripe が Zopb で読み取れない応答を返しました。しばらくしてからもう一度お試しください。",
+  "error.crm.sourceFailed": "Stripe が Zopb で読み取れない応答を返しました。しばらくしてからもう一度お試しください。",
   "error.crm.sourceKeySaveFailed": "Zopb はこのコンピューターに Stripe キーを保存できません。",
   "error.crm.off": "CRM はオフです。オーナーまたは管理者が「サーバー設定 > 試験運用」でオンにできます。",
   "error.crm.settingsSaveFailed": "Zopb はこのサーバーで CRM の設定を保存できません。",

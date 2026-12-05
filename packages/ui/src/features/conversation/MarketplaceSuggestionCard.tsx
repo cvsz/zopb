@@ -1,5 +1,5 @@
-import { Button, Check, Lock, Spinner } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Button, Check, Lock, Spinner } from "@zopb/ui";
 import { createSignal, createStore, createUniqueId, onCleanup, onSettled, Show } from "solid-js";
 import { useText } from "../../text";
 import { PluginIcon } from "../marketplace/PluginIcon";

@@ -117,8 +117,7 @@ export function desktopEmailHost(serverId: string): EmailHost {
     suggest: (input) => api().suggest(input, serverId),
     saveAttachment: (input) => api().saveAttachment(input, serverId),
     inlinePicture: (input) => api().inlinePicture(input, serverId),
-    addFiles: async (files) =>
-      window.zopb.agent.importAttachmentData(await Promise.all(files.map(fileData)), serverId),
+    addFiles: async (files) => window.zopb.agent.importAttachmentData(await Promise.all(files.map(fileData)), serverId),
     discardFiles(ids) {
       for (const id of ids) void window.zopb.agent.discardDraftAttachment(id, serverId).catch(() => undefined);
     },

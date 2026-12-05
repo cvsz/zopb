@@ -4276,8 +4276,7 @@ export class ProviderRuntime implements ProviderPort {
       server: server ?? config?.id ?? null,
       message,
     });
-    const githubKey =
-      client.provider === "codex" ? `zopb_${providerMcpServerName(config?.name ?? "")}` : config?.name;
+    const githubKey = client.provider === "codex" ? `zopb_${providerMcpServerName(config?.name ?? "")}` : config?.name;
     if (config?.id === GITHUB_CONNECTOR_MCP_SERVER_ID && key === githubKey)
       this.#reportGitHubToolsFailure(client.provider);
     if (config?.id === COMPUTER_USE_MCP_SERVER_ID) this.#reportComputerUseFailure(client.provider);
@@ -4416,14 +4415,11 @@ export class ProviderRuntime implements ProviderPort {
     )
       return false;
     if (cliProvider === "opencode" && !sameMajorVersion(cli.version, installed.version)) {
-      logger.warn(
-        "Zopb's OpenCode did not start, and the installed OpenCode of another major version does not run.",
-        {
-          provider,
-          version: cli.version,
-          installedVersion: installed.version,
-        },
-      );
+      logger.warn("Zopb's OpenCode did not start, and the installed OpenCode of another major version does not run.", {
+        provider,
+        version: cli.version,
+        installedVersion: installed.version,
+      });
       return false;
     }
     logger.warn("Zopb's provider CLI did not start, so the installed CLI runs.", {

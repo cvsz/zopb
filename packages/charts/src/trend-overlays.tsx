@@ -220,13 +220,7 @@ export function ReferenceMarks(props: { shapes: ReferenceShapes }) {
             />
             <For each={area().edges} keyed={false}>
               {(edge) => (
-                <line
-                  class="zopb-chart-reference-edge"
-                  x1={edge().x1}
-                  x2={edge().x2}
-                  y1={edge().y1}
-                  y2={edge().y2}
-                />
+                <line class="zopb-chart-reference-edge" x1={edge().x1} x2={edge().x2} y1={edge().y1} y2={edge().y2} />
               )}
             </For>
           </>

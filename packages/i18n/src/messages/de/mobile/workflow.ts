@@ -388,8 +388,7 @@ export const messages = {
   "mobile.workflow.github.reason.notPlanned": "Als nicht geplant",
   "mobile.workflow.discord.hostOnly":
     "Nur der Computer, auf dem Zopb läuft, hat die Discord-Server. Ändere diesen Schritt in Zopb auf diesem Computer.",
-  "mobile.workflow.discord.triggerComputerOnly":
-    "Ändere diesen Auslöser in Zopb auf dem Computer, auf dem er läuft.",
+  "mobile.workflow.discord.triggerComputerOnly": "Ändere diesen Auslöser in Zopb auf dem Computer, auf dem er läuft.",
   "mobile.workflow.discord.outputSummary": "Discord · {action}",
   "mobile.workflow.discord.server": "Server",
   "mobile.workflow.discord.event": "Ereignis",

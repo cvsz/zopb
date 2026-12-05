@@ -1,5 +1,5 @@
-import { agentProviderDescriptor, agentSteersTurns, isKnownAgentProvider } from "@zopb/contracts/ipc";
 import { useQuery } from "@tanstack/react-query";
+import { agentProviderDescriptor, agentSteersTurns, isKnownAgentProvider } from "@zopb/contracts/ipc";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import {
   type MobileAgent,

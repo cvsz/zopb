@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { type AgentProviderId, agentProviderName } from "@zopb/contracts/agent-providers";
 import type {
   AgentImportPreviewAgent,
@@ -31,7 +32,6 @@ import {
   TriangleAlert,
   Upload,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, onCleanup, Show, untrack } from "solid-js";
 import { RollingPrice } from "../../rolling-price";
 import { useText } from "../../text";

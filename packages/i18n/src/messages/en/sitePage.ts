@@ -21,8 +21,7 @@ export const messages = defineMessages("sitePage", {
   "sitePage.join.downloadLink": "download Zopb",
   "sitePage.join.notOpened":
     "If Zopb is on this computer, start it, then press {open} again. If it is not, download it first.",
-  "sitePage.join.mobile":
-    "If Zopb is installed, tap {open}. You can also paste this link into Add server in the app.",
+  "sitePage.join.mobile": "If Zopb is installed, tap {open}. You can also paste this link into Add server in the app.",
   "sitePage.join.email": "If the invitation came by email, sign in to Zopb with that email address.",
   "sitePage.connect.title": "Return to Zopb",
   "sitePage.connect.failedTitle": "The connection did not finish",

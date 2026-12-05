@@ -1,6 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import type { EventRoutineOwner, WebhookReceiptReason } from "@zopb/contracts/ipc-events";
 import type { MobileTextKey } from "@zopb/i18n/mobile";
-import { useQuery } from "@tanstack/react-query";
 import { Typography } from "heroui-native";
 import { View } from "react-native";
 import { SettingsNote, SettingsRow, SettingsSection } from "@/features/settings/components/settings-content";

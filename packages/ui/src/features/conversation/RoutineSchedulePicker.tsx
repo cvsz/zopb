@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import { AlarmClock, Input } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, Match, onSettled, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { RoutineChipSelect } from "./RoutineChipSelect";

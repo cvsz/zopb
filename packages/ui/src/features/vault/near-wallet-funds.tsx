@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { NearDepositAddress, NearDepositAsset } from "@zopb/contracts/ipc";
 import { Button, CopyButton, Label, QrCode, SearchSelect, Spinner, Text } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createUniqueId, Show } from "solid-js";
 import { useText } from "../../text";
 import { ChainLogo, TokenLogo } from "./crypto-logo";

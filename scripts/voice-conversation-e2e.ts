@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import type { ZopbDesktopApi, StoredFileRow } from "@zopb/contracts/ipc";
+import type { StoredFileRow, ZopbDesktopApi } from "@zopb/contracts/ipc";
 import { createZopbLogger } from "@zopb/logging";
 import { ANALYTICS_GENERATIONS } from "@zopb/telemetry";
 import type { Page } from "playwright-core";
@@ -347,8 +347,7 @@ try {
 
   if (recording) {
     const page = await host.evaluate(
-      (id) =>
-        window.zopb.agent.readConversationPage({ agentId: id, anchor: { type: "latest" }, limit: 20 }, "local"),
+      (id) => window.zopb.agent.readConversationPage({ agentId: id, anchor: { type: "latest" }, limit: 20 }, "local"),
       AGENT_ID,
     );
     const message = page.messages.find((candidate) => candidate.voiceRecording?.id === recording.id);

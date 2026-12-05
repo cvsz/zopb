@@ -131,8 +131,7 @@ export const messages = {
   "mcp.signIn.relayOpen": "เปิดหน้าลงชื่อเข้าใช้",
   "mcp.signIn.relayCopy": "คัดลอกลิงก์",
   "mcp.signIn.relayPasteHint": "หากเบราว์เซอร์ไม่กลับมาที่ Zopb ให้คัดลอกที่อยู่ที่แสดงแล้ววางที่นี่",
-  "mcp.signIn.relayPasteRequired":
-    "Zopb รับการลงชื่อเข้าใช้จากเบราว์เซอร์เองไม่ได้ เมื่อเสร็จแล้ว ให้คัดลอกที่อยู่ที่เบราว์เซอร์แสดงแล้ววางที่นี่",
+  "mcp.signIn.relayPasteRequired": "Zopb รับการลงชื่อเข้าใช้จากเบราว์เซอร์เองไม่ได้ เมื่อเสร็จแล้ว ให้คัดลอกที่อยู่ที่เบราว์เซอร์แสดงแล้ววางที่นี่",
   "mcp.signIn.relayAddress": "ที่อยู่ในเบราว์เซอร์",
   "mcp.signIn.relaySend": "ส่ง",
   "mcp.panel.callbackUrlRelayed":

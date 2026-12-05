@@ -1,8 +1,4 @@
-import type {
-  MediaApprovalCreditsSetting,
-  MediaApprovalCreditsUpdate,
-  ZopbDesktopApi,
-} from "@zopb/contracts/ipc";
+import type { MediaApprovalCreditsSetting, MediaApprovalCreditsUpdate, ZopbDesktopApi } from "@zopb/contracts/ipc";
 import { createStore } from "solid-js";
 
 export type HostMediaApprovalCreditsCalls = Pick<

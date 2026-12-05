@@ -1,5 +1,5 @@
-import { Button, CircleCheck, Lock } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Button, CircleCheck, Lock } from "@zopb/ui";
 import { Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { PluginIcon } from "../marketplace/PluginIcon";

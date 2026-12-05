@@ -1063,9 +1063,7 @@ try {
       () =>
         current.service
           .listQueue(lead.id)
-          .deliveries.some((delivery) =>
-            delivery.text.includes("This answers your zopb.send_to_channel request."),
-          ) &&
+          .deliveries.some((delivery) => delivery.text.includes("This answers your zopb.send_to_channel request.")) &&
         [lead.id, worker.id].every(
           (agentId) =>
             current.service.listQueue(agentId).deliveries.filter((delivery) => !ended(delivery.status)).length === 0,

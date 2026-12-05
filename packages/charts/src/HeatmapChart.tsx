@@ -1,5 +1,5 @@
-import { useText } from "@zopb/ui/text";
 import type { JSX } from "@solidjs/web";
+import { useText } from "@zopb/ui/text";
 import { quantileSorted } from "d3-array";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { formatValue as defaultFormatValue, numericCell } from "./chart-format";
@@ -243,11 +243,7 @@ export function HeatmapChart(props: HeatmapChartProps) {
   };
 
   return (
-    <figure
-      class="zopb-chart zopb-chart-heatmap"
-      style={rootStyle()}
-      aria-busy={ariaFlag(props.loading === true)}
-    >
+    <figure class="zopb-chart zopb-chart-heatmap" style={rootStyle()} aria-busy={ariaFlag(props.loading === true)}>
       <div
         ref={measure}
         class="zopb-chart-plot"

@@ -82,11 +82,9 @@ export const messages = {
   "error.remote.ownerOnlyRemove": "只有所有者可以移除该服务器。",
   "error.remote.requestTimeout": "远程请求超时。",
   "error.remote.requestFailed": "远程请求失败。",
-  "error.remote.hostKeyMissing":
-    "此服务器的安全密钥缺失或已更改，Zopb 无法验证此服务器。请让服务器所有者检查服务器。",
+  "error.remote.hostKeyMissing": "此服务器的安全密钥缺失或已更改，Zopb 无法验证此服务器。请让服务器所有者检查服务器。",
   "error.remote.connectionNotStarted": "Zopb 无法开始连接此服务器。如果问题持续，请退出 Zopb 并重新打开。",
-  "error.remote.connectionServiceUnreachable":
-    "此电脑无法连接 Zopb 连接服务。请检查网络连接。Zopb 会自动重新连接。",
+  "error.remote.connectionServiceUnreachable": "此电脑无法连接 Zopb 连接服务。请检查网络连接。Zopb 会自动重新连接。",
   "error.remote.deviceConnectionServiceUnreachable":
     "此设备无法连接 Zopb 连接服务。请检查网络连接和 VPN。Zopb 会自动重新连接。",
   "error.remote.serverAnswerTimeout": "服务器未及时响应。Zopb 会自动重新连接。",
@@ -212,8 +210,7 @@ export const messages = {
   "error.remote.historyRefreshFailed": "消息已发送，但无法刷新对话历史。",
   "error.remote.taskHistoryRefreshFailed": "任务已更改，但无法刷新对话历史。",
   "error.remote.serverNotLoaded": "Zopb 无法加载该服务器。请重试。",
-  "error.remote.localServerNotStarted":
-    "这台电脑上的服务器没有启动。请重试。如果仍未启动，请在这台电脑上重启 Zopb。",
+  "error.remote.localServerNotStarted": "这台电脑上的服务器没有启动。请重试。如果仍未启动，请在这台电脑上重启 Zopb。",
   "error.remote.localServerAccountRemovalFailed":
     "服务器已在其电脑上删除，但账户中仍列出它。请再次删除以将其从账户中移除。",
 } as const satisfies PartialTranslation<typeof source>;

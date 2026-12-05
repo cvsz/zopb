@@ -1,7 +1,7 @@
 import { tintRamp } from "@norbert_bodziony/bloub/plush";
+import type { JSX } from "@solidjs/web";
 import { type ServerPlushColor, serverPlushColor, serverPlushHex } from "@zopb/brand/bloub-avatar";
 import type { ServerAppearance, ServerAppearanceShape } from "@zopb/contracts/team-protocol/host-appearance-v1";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal } from "solid-js";
 import ambre from "./assets/plush/server/ambre.webp";
 import bleu from "./assets/plush/server/bleu.webp";

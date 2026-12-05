@@ -1,7 +1,7 @@
-import { createZopbAgentTemplateUrl, createWebAppAgentTemplatePath } from "@zopb/contracts/agent-template-links";
+import { Link } from "@tanstack/solid-router";
+import { createWebAppAgentTemplatePath, createZopbAgentTemplateUrl } from "@zopb/contracts/agent-template-links";
 import type { AgentTemplateDetail } from "@zopb/contracts/ipc";
 import { markdownPlainText, markdownPreviewText } from "@zopb/contracts/markdown-preview-text";
-import { Link } from "@tanstack/solid-router";
 import { createMemo, createSignal, For, Loading, lazy, onSettled, Show } from "solid-js";
 import { agentTemplatePath } from "../../lib/agent-template-path";
 import { landingAnalytics } from "../../lib/analytics";

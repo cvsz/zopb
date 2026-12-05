@@ -8,7 +8,6 @@ import type { WorkflowGraph } from "@zopb/contracts/ipc";
 import { sourceText } from "@zopb/i18n/source";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import {
   type CreditMediaGateway,
   CreditMediaGatewayFailed,
@@ -21,6 +20,7 @@ import { type StoredWorkflowStep, WorkflowRunStore } from "../src/backend/workfl
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/workflow-paid-media-e2e");
 const WAIT_MS = 60_000;

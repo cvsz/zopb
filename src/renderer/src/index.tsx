@@ -1,5 +1,5 @@
-import { installPointerFocusGuard } from "@zopb/ui/pointer-focus";
 import { render } from "@solidjs/web";
+import { installPointerFocusGuard } from "@zopb/ui/pointer-focus";
 import "katex/contrib/copy-tex";
 import "./selection-copy";
 import { App } from "./App";

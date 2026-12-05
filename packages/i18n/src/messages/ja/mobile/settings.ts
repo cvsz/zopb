@@ -343,8 +343,7 @@ export const messages = {
   "mobile.settings.notificationRules.editorOffline": "{server} はオフラインです。オンラインに戻ったら変更できます。",
   "mobile.settings.notificationRules.saveFailed": "通知設定を保存できませんでした",
   "mobile.settings.notificationRules.saveFailedBody": "サーバーへの接続を確認して、もう一度お試しください。",
-  "mobile.settings.notificationRules.unsupported":
-    "この通知設定を使うには、このサーバーの Zopb を更新してください。",
+  "mobile.settings.notificationRules.unsupported": "この通知設定を使うには、このサーバーの Zopb を更新してください。",
   "mobile.settings.privacy.title": "プライバシー",
   "mobile.settings.privacy.footer":
     "このスマートフォンの機能の使用状況と接続結果は、常に Zopb の分析基盤に送信されます。オン: アカウント ID とメールアドレスとともに送信。オフ: ランダムなインストール ID のみとともに送信。メッセージの内容とファイルは送信されません。",
@@ -768,8 +767,7 @@ export const messages = {
   "mobile.settings.voice.profile.recording": "録音中… {seconds} 秒",
   "mobile.settings.voice.profile.stopHint": "読み終えたらもう一度タップしてください。",
   "mobile.settings.voice.profile.saving": "保存中…",
-  "mobile.settings.voice.profile.saved":
-    "声のプロフィールはこの電話にだけ保存されます。Zopb はどこにも送信しません。",
+  "mobile.settings.voice.profile.saved": "声のプロフィールはこの電話にだけ保存されます。Zopb はどこにも送信しません。",
   "mobile.settings.voice.profile.delete": "声のプロフィールを削除",
   "mobile.settings.voice.profile.deleteTitle": "声のプロフィールを削除しますか？",
   "mobile.settings.voice.profile.deleteBody": "もう一度声を録音するまで「自分の声だけ」はオフになります。",

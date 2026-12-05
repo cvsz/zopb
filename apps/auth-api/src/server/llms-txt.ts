@@ -52,9 +52,7 @@ function llmsTxt(): string {
     `- [Linux](${absolute(ZOPB_DOWNLOAD_LINKS.linux)}): x64 AppImage`,
     `- [Linux for arm64](${absolute(ZOPB_ALTERNATE_DOWNLOAD_LINKS.linux)}): arm64 AppImage`,
     ...(ANDROID_APK_AVAILABLE
-      ? [
-          `- [Android APK](${absolute(ZOPB_ANDROID_APK_LINK)}): Android 7.0 or later, for a phone with no Google Play`,
-        ]
+      ? [`- [Android APK](${absolute(ZOPB_ANDROID_APK_LINK)}): Android 7.0 or later, for a phone with no Google Play`]
       : []),
     `- [Source code](${ZOPB_LINKS.repository}): PolyForm Noncommercial 1.0.0`,
     "",

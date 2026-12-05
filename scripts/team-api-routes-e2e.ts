@@ -127,10 +127,7 @@ import {
 } from "@zopb/contracts/team-protocol/agent-builtin-memory-v1";
 import { AGENT_COLORS_CAPABILITY, AGENT_COLORS_ROUTES } from "@zopb/contracts/team-protocol/agent-colors-v1";
 import { AGENT_DEFAULTS_CAPABILITY, AGENT_DEFAULTS_ROUTES } from "@zopb/contracts/team-protocol/agent-defaults-v1";
-import {
-  AGENT_FAST_MODE_CAPABILITY,
-  AGENT_FAST_MODE_ROUTES,
-} from "@zopb/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_FAST_MODE_CAPABILITY, AGENT_FAST_MODE_ROUTES } from "@zopb/contracts/team-protocol/agent-fast-mode-v1";
 import { AGENT_FOLDERS_CAPABILITY, AGENT_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/agent-folders-v1";
 import { AGENT_HIDDEN_CAPABILITY, AGENT_HIDDEN_ROUTES } from "@zopb/contracts/team-protocol/agent-hidden-v1";
 import { AGENT_IMPORT_CAPABILITY, AGENT_IMPORT_ROUTES } from "@zopb/contracts/team-protocol/agent-import-v1";
@@ -157,10 +154,7 @@ import {
   AGENT_PENDING_RUNTIME_CAPABILITY,
   AGENT_PENDING_RUNTIME_ROUTES,
 } from "@zopb/contracts/team-protocol/agent-pending-runtime-v1";
-import {
-  AGENT_PLAN_CARD_CAPABILITY,
-  AGENT_PLAN_CARD_ROUTES,
-} from "@zopb/contracts/team-protocol/agent-plan-card-v1";
+import { AGENT_PLAN_CARD_CAPABILITY, AGENT_PLAN_CARD_ROUTES } from "@zopb/contracts/team-protocol/agent-plan-card-v1";
 import {
   AGENT_QUEUE_TASK_CAPABILITY,
   AGENT_QUEUE_TASK_ROUTES,
@@ -253,10 +247,7 @@ import {
   BROWSER_TEACH_ROUTES,
   decodeBrowserTeachSteps,
 } from "@zopb/contracts/team-protocol/browser-teach-v1";
-import {
-  BROWSING_MEMORY_CAPABILITY,
-  BROWSING_MEMORY_ROUTES,
-} from "@zopb/contracts/team-protocol/browsing-memory-v1";
+import { BROWSING_MEMORY_CAPABILITY, BROWSING_MEMORY_ROUTES } from "@zopb/contracts/team-protocol/browsing-memory-v1";
 import {
   CACHE_EXPIRY_COMPACTION_CAPABILITY,
   CACHE_EXPIRY_COMPACTION_CODECS,
@@ -267,14 +258,8 @@ import {
   CHANNEL_COMPACT_AVAILABILITY_ROUTE,
   decodeChannelCompactAvailability,
 } from "@zopb/contracts/team-protocol/channel-compact-availability-v1";
-import {
-  CHANNEL_FOLDERS_CAPABILITY,
-  CHANNEL_FOLDERS_ROUTES,
-} from "@zopb/contracts/team-protocol/channel-folders-v1";
-import {
-  CHANNEL_PICTURE_CAPABILITY,
-  CHANNEL_PICTURE_ROUTES,
-} from "@zopb/contracts/team-protocol/channel-picture-v1";
+import { CHANNEL_FOLDERS_CAPABILITY, CHANNEL_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/channel-folders-v1";
+import { CHANNEL_PICTURE_CAPABILITY, CHANNEL_PICTURE_ROUTES } from "@zopb/contracts/team-protocol/channel-picture-v1";
 import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
 import { CHAT_COLORS_CAPABILITY, CHAT_COLORS_ROUTES } from "@zopb/contracts/team-protocol/chat-colors-v1";
 import { CHAT_HISTORY_CAPABILITY, CHAT_HISTORY_ROUTES } from "@zopb/contracts/team-protocol/chat-history-v1";
@@ -405,10 +390,7 @@ import {
 } from "@zopb/contracts/team-protocol/instance-transfer-v1";
 import { LARGE_AGENT_LISTS_CAPABILITY } from "@zopb/contracts/team-protocol/large-agent-lists-v1";
 import { LIBRARY_FOLDERS_EVENTS_CAPABILITY } from "@zopb/contracts/team-protocol/library-folders-events-v1";
-import {
-  LIBRARY_FOLDERS_CAPABILITY,
-  LIBRARY_FOLDERS_ROUTES,
-} from "@zopb/contracts/team-protocol/library-folders-v1";
+import { LIBRARY_FOLDERS_CAPABILITY, LIBRARY_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/library-folders-v1";
 import {
   decodeLiveVoiceAccount,
   LIVE_VOICE_ACCOUNT_CAPABILITY,
@@ -459,7 +441,6 @@ import {
   NOTIFICATION_RULES_CAPABILITY,
   NOTIFICATION_RULES_ROUTES,
 } from "@zopb/contracts/team-protocol/notification-rules-v1";
-import { ZOPB_CREDITS_EVENTS_CAPABILITY } from "@zopb/contracts/team-protocol/zopb-credits-events-v1";
 import { optionalRouteCodec } from "@zopb/contracts/team-protocol/optional-routes";
 import {
   PASSWORD_MANAGERS_CAPABILITY,
@@ -470,10 +451,7 @@ import {
   PENDING_APPROVAL_CAPABILITY,
   PENDING_APPROVAL_ROUTES,
 } from "@zopb/contracts/team-protocol/pending-approval-v1";
-import {
-  PENDING_PROMPTS_CAPABILITY,
-  PENDING_PROMPTS_ROUTES,
-} from "@zopb/contracts/team-protocol/pending-prompts-v1";
+import { PENDING_PROMPTS_CAPABILITY, PENDING_PROMPTS_ROUTES } from "@zopb/contracts/team-protocol/pending-prompts-v1";
 import { PHONE_FEEDBACK_CAPABILITY, PHONE_FEEDBACK_ROUTES } from "@zopb/contracts/team-protocol/phone-feedback-v1";
 import {
   PROMPT_CACHE_TTL_CAPABILITY,
@@ -552,10 +530,7 @@ import {
   ROUTINE_PAUSE_REASONS_ROUTES,
 } from "@zopb/contracts/team-protocol/routine-pause-reasons-v1";
 import { ROUTINE_QUIET_ANSWERS_CAPABILITY } from "@zopb/contracts/team-protocol/routine-quiet-answers-v1";
-import {
-  ROUTINE_RESULTS_CAPABILITY,
-  ROUTINE_RESULTS_ROUTES,
-} from "@zopb/contracts/team-protocol/routine-results-v1";
+import { ROUTINE_RESULTS_CAPABILITY, ROUTINE_RESULTS_ROUTES } from "@zopb/contracts/team-protocol/routine-results-v1";
 import { ROUTINE_RESULTS_WHATSAPP_CAPABILITY } from "@zopb/contracts/team-protocol/routine-results-whatsapp-v1";
 import {
   decodeRoutineRunCommandResponse,
@@ -639,6 +614,7 @@ import {
   WHATSAPP_WORKING_MESSAGE_ROUTES,
 } from "@zopb/contracts/team-protocol/whatsapp-working-message-v1";
 import { WORKSPACE_ONLY_PROCESS_LIMIT_CAPABILITY } from "@zopb/contracts/team-protocol/workspace-only-process-limit-v1";
+import { ZOPB_CREDITS_EVENTS_CAPABILITY } from "@zopb/contracts/team-protocol/zopb-credits-events-v1";
 import { parseTwoStepKey, twoStepCode } from "@zopb/contracts/two-step-code";
 import { UI_CONFIRM_PREVIEW_ANSWER_ID } from "@zopb/contracts/ui-blocks";
 import { sourceText } from "@zopb/i18n/source";
@@ -668,7 +644,6 @@ import { LIBRARY_FOLDERS_FILE, LibraryFoldersStore } from "../src/backend/librar
 import { MailboxStore } from "../src/backend/mailbox-store";
 import { MessageDeleteRefused } from "../src/backend/message-delete";
 import { MessagePinRefused } from "../src/backend/message-pins";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { canConfineProcesses } from "../src/backend/process-confinement";
 import { RoutineResultError } from "../src/backend/routine-results/routine-results";
 import type { OwnedRoutineRecord } from "../src/backend/routine-store";
@@ -677,6 +652,7 @@ import {
   resolveSharedFile as resolveSharedFileOnDisk,
   resolveWorkspaceFile as resolveWorkspaceFileOnDisk,
 } from "../src/backend/workspace-paths";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { HostAccountActivity } from "../src/main/account-activity-reporter";
 import type { AgentAccessState } from "../src/main/agent-access-store";
 import { createAgentDefaultsPreferenceStore } from "../src/main/agent-defaults-preference-store";
@@ -2626,8 +2602,7 @@ const fakeBitwardenCli: BitwardenCliRunner = async (_executable, args, env) => {
     login: { username: "ada", password: BW_LOGIN_PASSWORD, uris: [{ uri: "https://example.com/login", match: null }] },
   };
   if (command === "sync") return "Syncing complete.";
-  if (command === "list" && target === "folders")
-    return JSON.stringify([{ id: "shared", name: "Shared with Zopb" }]);
+  if (command === "list" && target === "folders") return JSON.stringify([{ id: "shared", name: "Shared with Zopb" }]);
   if (command === "list" && target === "items") return JSON.stringify([item]);
   if (command === "get" && target === "item") return JSON.stringify(item);
   throw new Error(`Unexpected bw call: ${command}`);

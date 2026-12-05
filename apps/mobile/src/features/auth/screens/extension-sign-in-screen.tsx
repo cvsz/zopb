@@ -1,3 +1,4 @@
+import { type SkImage, Skia } from "@shopify/react-native-skia";
 import {
   EXTENSION_SIGN_IN_PLATFORM_NAMES,
   type ExtensionSignInRequest,
@@ -5,7 +6,6 @@ import {
   isExtensionSignInSnoozedForever,
 } from "@zopb/contracts/extension-sign-in";
 import type { MobileTextKey } from "@zopb/i18n/mobile";
-import { type SkImage, Skia } from "@shopify/react-native-skia";
 import { router, useLocalSearchParams } from "expo-router";
 import { Button, Spinner, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

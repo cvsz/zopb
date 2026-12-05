@@ -173,8 +173,7 @@ export const messages = {
   "customProvider.acp.args": "อาร์กิวเมนต์",
   "customProvider.acp.argsHint": "คั่นอาร์กิวเมนต์ด้วยช่องว่าง ใส่เครื่องหมายคำพูดรอบอาร์กิวเมนต์ที่มีช่องว่าง",
   "customProvider.acp.usagePrompt": "คำสั่งดูการใช้งาน",
-  "customProvider.acp.usagePromptHint":
-    "Zopb ส่งคำสั่งนี้ไม่บ่อยกว่าทุก 5 นาทีและแสดงคำตอบล่าสุด ใช้คำสั่งที่เอเจนต์ตอบเองได้ เช่น /usage",
+  "customProvider.acp.usagePromptHint": "Zopb ส่งคำสั่งนี้ไม่บ่อยกว่าทุก 5 นาทีและแสดงคำตอบล่าสุด ใช้คำสั่งที่เอเจนต์ตอบเองได้ เช่น /usage",
   "customProvider.acp.env": "ตัวแปรสภาพแวดล้อม",
   "customProvider.acp.env.name": "ชื่อตัวแปร {number}",
   "customProvider.acp.env.value": "ค่าตัวแปร {number}",

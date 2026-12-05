@@ -1,5 +1,5 @@
-import { validateProfileName } from "@zopb/contracts/validation";
 import { useFonts } from "@shopify/react-native-skia";
+import { validateProfileName } from "@zopb/contracts/validation";
 import { router } from "expo-router";
 import * as Sharing from "expo-sharing";
 import { Typography } from "heroui-native";

@@ -118,8 +118,7 @@
   width: 40px;
   height: 2px;
   border-radius: var(--zopb-radius-pill);
-  background:
-    radial-gradient(circle, var(--zopb-accent) 0 1px, var(--zopb-transparent) 1.5px) 0 50% / 8px 2px repeat-x;
+  background: radial-gradient(circle, var(--zopb-accent) 0 1px, var(--zopb-transparent) 1.5px) 0 50% / 8px 2px repeat-x;
   animation: integration-wizard-flow 0.6s linear infinite;
 }
 
@@ -136,8 +135,7 @@
 
 .integration-wizard-logos[data-link="broken"] .integration-wizard-link {
   background:
-    radial-gradient(circle, var(--zopb-border-strong) 0 1px, var(--zopb-transparent) 1.5px) 0 50% / 8px 2px
-    repeat-x;
+    radial-gradient(circle, var(--zopb-border-strong) 0 1px, var(--zopb-transparent) 1.5px) 0 50% / 8px 2px repeat-x;
   animation: none;
 }
 

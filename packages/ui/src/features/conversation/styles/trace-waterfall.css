@@ -158,11 +158,7 @@
 }
 
 .trace-body.scroll-fade-bottom {
-  --trace-mask-bottom: linear-gradient(
-    to bottom,
-    var(--zopb-text-primary) calc(100% - var(--trace-fade)),
-    transparent
-  );
+  --trace-mask-bottom: linear-gradient(to bottom, var(--zopb-text-primary) calc(100% - var(--trace-fade)), transparent);
 }
 
 .trace-grid {

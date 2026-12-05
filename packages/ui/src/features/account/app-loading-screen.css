@@ -99,8 +99,8 @@
   }
 
   .app-loading-stage {
-    animation: app-loading-enter var(--zopb-duration-overlay) var(--zopb-ease-out)
-      calc(250ms - var(--app-loading-at)) both;
+    animation: app-loading-enter var(--zopb-duration-overlay) var(--zopb-ease-out) calc(250ms - var(--app-loading-at))
+      both;
   }
 
   .app-loading-line {

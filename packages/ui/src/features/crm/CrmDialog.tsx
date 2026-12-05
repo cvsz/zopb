@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   CRM_EVERY,
   CRM_LIMITS,
@@ -11,7 +12,6 @@ import {
 } from "@zopb/contracts/ipc";
 import { Button, Checkbox, Dialog, Field, IconButton, Input, Plus, SearchSelect, X } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createStore, createUniqueId, For, Show } from "solid-js";
 import { ChoiceSelect, CrmPopupLayer, LabelledControl, OwnerSelect, usePopupMount } from "./CrmParts";
 import { CrmSourceDialog } from "./CrmSourceDialog";

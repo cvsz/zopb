@@ -412,8 +412,7 @@ export const messages = {
   "mobile.agent.notificationLevel.server": "跟随服务器",
   "mobile.agent.notificationLevel.serverValue": "跟随服务器（{level}）",
   "mobile.agent.notificationLevel.footer": "“通知我”只对你生效，并应用到你的所有设备。",
-  "mobile.agent.notificationLevel.unsupported":
-    "此服务器无法为助手保存你自己的通知级别。请在运行它的电脑上更新 Zopb。",
+  "mobile.agent.notificationLevel.unsupported": "此服务器无法为助手保存你自己的通知级别。请在运行它的电脑上更新 Zopb。",
   "mobile.agent.newChat.title": "新对话",
   "mobile.agent.newChat.starting": "正在开始新对话…",
   "mobile.agent.newChat.footer": "助手会重新开始，需要时仍可查找这段对话，其配置保持不变。",

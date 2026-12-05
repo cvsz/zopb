@@ -1,16 +1,5 @@
 import { MASKED_WEBHOOK_SECRET } from "@zopb/contracts/event-filter-value";
-import {
-  Bot,
-  Button,
-  ConfirmDialog,
-  CopyButton,
-  Field,
-  IconButton,
-  Input,
-  KeyRound,
-  RefreshCw,
-  Text,
-} from "@zopb/ui";
+import { Bot, Button, ConfirmDialog, CopyButton, Field, IconButton, Input, KeyRound, RefreshCw, Text } from "@zopb/ui";
 import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import { useText } from "../../text";
 

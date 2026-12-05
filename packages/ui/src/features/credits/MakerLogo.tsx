@@ -1,5 +1,5 @@
-import { CREDIT_MODEL_MAKERS, type CreditModelMaker } from "@zopb/contracts/credits";
 import type { JSX } from "@solidjs/web";
+import { CREDIT_MODEL_MAKERS, type CreditModelMaker } from "@zopb/contracts/credits";
 import { Show } from "solid-js";
 import alibabaLogo from "../../assets/maker-logos/alibaba.svg";
 import bflLogo from "../../assets/maker-logos/bfl.svg";

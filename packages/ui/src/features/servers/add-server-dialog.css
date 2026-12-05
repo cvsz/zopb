@@ -211,8 +211,8 @@
   transition:
     opacity var(--zopb-duration-overlay) var(--zopb-ease-out),
     background-color var(--zopb-duration-normal) var(--zopb-ease-out);
-  animation: hosted-plan-in var(--zopb-duration-overlay) var(--zopb-ease-out)
-    calc(var(--plan-index) * 40ms + 60ms) backwards;
+  animation: hosted-plan-in var(--zopb-duration-overlay) var(--zopb-ease-out) calc(var(--plan-index) * 40ms + 60ms)
+    backwards;
 }
 
 .hosted-plan + .hosted-plan {
@@ -723,8 +723,7 @@
 .add-server-ring-result svg path {
   stroke-dasharray: 31;
   stroke-dashoffset: 31;
-  animation: add-server-check-draw var(--zopb-duration-slow) var(--zopb-ease-out) var(--zopb-duration-slow)
-    forwards;
+  animation: add-server-check-draw var(--zopb-duration-slow) var(--zopb-ease-out) var(--zopb-duration-slow) forwards;
 }
 
 .add-server-ticker {

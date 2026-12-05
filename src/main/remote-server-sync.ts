@@ -31,10 +31,7 @@ import {
 import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
 import { CRM_CAPABILITY, CRM_ROUTES } from "@zopb/contracts/team-protocol/crm-v1";
 import { type TeamCurrentCapability, teamCapabilitiesForProtocol } from "@zopb/contracts/team-protocol/current";
-import {
-  SIDEBAR_FOLDERS_CAPABILITY,
-  SIDEBAR_FOLDERS_ROUTES,
-} from "@zopb/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_FOLDERS_CAPABILITY, SIDEBAR_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-folders-v1";
 import { SIDEBAR_PINS_CAPABILITY, SIDEBAR_PINS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-pins-v1";
 import {
   AGENTS_SYNC_COLLECTION,

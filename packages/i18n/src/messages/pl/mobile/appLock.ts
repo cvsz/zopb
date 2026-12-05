@@ -64,8 +64,7 @@ export const messages = {
     other: "Zbyt wiele prób. Spróbuj ponownie za {count} minuty.",
   },
   "mobile.appLock.lock.checkFailed": "Nie udało się sprawdzić PIN-u. Spróbuj ponownie.",
-  "mobile.appLock.lock.pinMissing":
-    "Ten telefon nie ma PIN-u dla Zopb. Wyloguj się, aby zresetować blokadę aplikacji.",
+  "mobile.appLock.lock.pinMissing": "Ten telefon nie ma PIN-u dla Zopb. Wyloguj się, aby zresetować blokadę aplikacji.",
   "mobile.appLock.lock.loadFailed": "Nie udało się odczytać ustawień blokady aplikacji.",
   "mobile.appLock.lock.retry": "Ponów",
   "mobile.appLock.lock.forgotPin": "Nie pamiętasz PIN-u?",

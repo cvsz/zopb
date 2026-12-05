@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   type SpeechModelStatus,
   VOICE_KEY_PROVIDER_NAMES,
@@ -25,7 +26,6 @@ import {
   toast,
 } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createRoot, createStore, getOwner, onCleanup, runWithOwner, Show, untrack } from "solid-js";
 import type { ModelPlace } from "./voice-model-catalog";
 

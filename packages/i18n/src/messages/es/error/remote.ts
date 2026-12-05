@@ -77,8 +77,7 @@ export const messages = {
   "error.remote.localServerRemove": "No se puede eliminar el servidor local.",
   "error.remote.desktopSetupHostUpdate":
     "Actualiza Zopb en el host para comprobar la configuración del escritorio remoto.",
-  "error.remote.desktopTestHostUpdate":
-    "Actualiza Zopb en el host para probar la configuración del escritorio remoto.",
+  "error.remote.desktopTestHostUpdate": "Actualiza Zopb en el host para probar la configuración del escritorio remoto.",
   "error.remote.viewerProxyUnavailable": "El proxy local del visor remoto no está disponible.",
   "error.remote.viewerTransportInvalid": "El transporte del visor remoto no es válido.",
   "error.remote.viewerProxyNoPort": "El proxy local del visor remoto no recibió un puerto.",
@@ -103,8 +102,7 @@ export const messages = {
     "Este ordenador no puede acceder al servicio de conexión de Zopb. Comprueba su conexión a internet. Zopb se vuelve a conectar automáticamente.",
   "error.remote.deviceConnectionServiceUnreachable":
     "Este dispositivo no puede acceder al servicio de conexión de Zopb. Comprueba su conexión a internet y la VPN. Zopb se vuelve a conectar automáticamente.",
-  "error.remote.serverAnswerTimeout":
-    "El servidor no respondió a tiempo. Zopb se vuelve a conectar automáticamente.",
+  "error.remote.serverAnswerTimeout": "El servidor no respondió a tiempo. Zopb se vuelve a conectar automáticamente.",
   "error.remote.signInConnectionClosed":
     "La conexión con el servidor se cerró al iniciar sesión. Si vuelve a pasar, comprueba que la fecha y la hora sean correctas en el servidor y en este dispositivo.",
   "error.remote.connectionCancelled": "Se canceló la conexión remota.",

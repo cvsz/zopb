@@ -528,10 +528,7 @@ export function ComposedChart(props: ComposedChartProps) {
               <For each={categoryLabels()} keyed={false}>
                 {(label) => (
                   <span
-                    class={[
-                      "zopb-chart-tick zopb-chart-category",
-                      { "is-active": activeBand() === label().band },
-                    ]}
+                    class={["zopb-chart-tick zopb-chart-category", { "is-active": activeBand() === label().band }]}
                     style={label().style}
                   >
                     {label().text}

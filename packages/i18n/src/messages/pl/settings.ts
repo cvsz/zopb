@@ -166,8 +166,7 @@ export const messages = {
   "settings.agentDefaults.loadFailed": "Nie udało się odczytać agentów.",
   "settings.commitCoAuthor.sectionTitle": "Commity Git",
   "settings.commitCoAuthor.title": "Wymieniaj Zopb w commitach",
-  "settings.commitCoAuthor.description":
-    "Agenci dodają Zopb jako współautora swoich commitów. Ty pozostajesz autorem.",
+  "settings.commitCoAuthor.description": "Agenci dodają Zopb jako współautora swoich commitów. Ty pozostajesz autorem.",
   "settings.planStart.title": "Rozpoczęcie pracy",
   "settings.planStart.wait": "Gdy nacisnę Start",
   "settings.planStart.after": "Po {time}",
@@ -374,8 +373,7 @@ export const messages = {
   "settings.agentDock.noCompositor.description":
     "Twój pulpit nie może pokazywać przezroczystych okien, więc dok jest w oknie Zopb. Aby pokazać go nad innymi aplikacjami, włącz efekty pulpitu (kompozytor) w ustawieniach systemu i uruchom ponownie Zopb.",
   "settings.agentDock.display.title": "Ekran",
-  "settings.agentDock.display.description":
-    "Jeśli ten ekran nie jest podłączony, dok przechodzi na ekran okna Zopb.",
+  "settings.agentDock.display.description": "Jeśli ten ekran nie jest podłączony, dok przechodzi na ekran okna Zopb.",
   "settings.agentDock.display.window": "Razem z oknem Zopb",
   "settings.agentDock.display.primary": "Ekran główny",
   "settings.agentDock.display.all": "Wszystkie ekrany",
@@ -463,8 +461,7 @@ export const messages = {
   "settings.mobileConnect.add.install.title": "Nie, pobierz aplikację",
   "settings.mobileConnect.add.install.hint": "iPhone lub Android",
   "settings.mobileConnect.add.install.heading": "Pobierz aplikację",
-  "settings.mobileConnect.add.install.note":
-    "Skieruj aparat telefonu na kod, zainstaluj Zopb, a potem przejdź dalej.",
+  "settings.mobileConnect.add.install.note": "Skieruj aparat telefonu na kod, zainstaluj Zopb, a potem przejdź dalej.",
   "settings.mobileConnect.add.continue": "Przejdź do logowania",
   "settings.mobileConnect.qr.appStore": "Otwiera App Store",
   "settings.mobileConnect.qr.playStore": "Otwiera Google Play",

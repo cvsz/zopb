@@ -291,9 +291,7 @@ try {
   ]);
   check(
     "--version posts an older version",
-    result.status === 0 &&
-      state.posts.length === beforeOlder + 1 &&
-      lastPost().includes("Zopb v1.4.6 is out on iOS"),
+    result.status === 0 && state.posts.length === beforeOlder + 1 && lastPost().includes("Zopb v1.4.6 is out on iOS"),
     result.output,
   );
   writeFileSync(

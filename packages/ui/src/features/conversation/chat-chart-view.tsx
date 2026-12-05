@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import { type ChatChartSpec, isChatChartLanguage } from "@zopb/contracts/chat-chart";
 import { type ChatPreviewKind, chatPreviewKind } from "@zopb/contracts/chat-preview";
-import type { JSX } from "@solidjs/web";
 import { createContext, type ParentProps, useContext } from "solid-js";
 
 export type ChatChartFit = Readonly<{ height: number; legend: boolean; narrow: boolean }>;

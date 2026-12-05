@@ -207,8 +207,7 @@ export const messages = {
   "error.remote.iceDisconnected": "La connessione diretta con l'host è andata persa.",
   "error.remote.webrtcBlocked":
     "Questo dispositivo blocca la connessione di cui Zopb ha bisogno. Se la modalità di isolamento è attiva, disattivala per Zopb in Impostazioni > Privacy e sicurezza > Modalità di isolamento.",
-  "error.remote.directoryUnreachable":
-    "Zopb non è riuscito a raggiungere il servizio Zopb. Controlla la connessione.",
+  "error.remote.directoryUnreachable": "Zopb non è riuscito a raggiungere il servizio Zopb. Controlla la connessione.",
   "error.remote.directoryTimeout": "Il servizio Zopb non ha risposto in tempo. Riprova.",
   "error.remote.inviteAlreadyUsed": "Questo invito è già stato usato. Chiedi un nuovo invito.",
   "error.remote.inviteNotFound": "Questo invito non esiste o è scaduto. Chiedi un nuovo invito.",

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { AppTextKey } from "@zopb/i18n";
 import { AudioLines, Button, Hand, LabelTooltip, LabelTooltipTrigger, Mic, MicOff, SlidingTabs, X } from "@zopb/ui";
 import type { AgentProfile } from "@zopb/ui/data";
@@ -17,7 +18,6 @@ import {
 } from "@zopb/ui/liquid";
 import { useText } from "@zopb/ui/text";
 import { clamp, mix } from "@zopb/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createUniqueId, For, onSettled, Show, untrack } from "solid-js";
 import { TalkKeyCaps } from "./TalkKeyCaps";
 import {

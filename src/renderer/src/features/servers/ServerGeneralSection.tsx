@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type { AvatarImageInput, ServerAppearance } from "@zopb/contracts/ipc";
 import { REMOTE_CHAT_CONTENT_CAPABILITY } from "@zopb/contracts/team-protocol/remote-chat-content-v1";
@@ -24,7 +25,6 @@ import { ServerAppearancePicker } from "@zopb/ui/features/servers/ServerAppearan
 import { ServerLogo } from "@zopb/ui/features/servers/ServerLogo";
 import { ServerPlushLogo } from "@zopb/ui/server-plush-logo";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { type Accessor, createStore, Show, snapshot } from "solid-js";
 import { actionToast } from "../../action-toast";
 import { ServerRemoteChatContentSetting } from "./ServerRemoteChatContentSetting";

@@ -8,7 +8,7 @@ import {
   ZOPB_DOWNLOAD_PAGE_LINKS,
 } from "./landing-links";
 import { MOBILE_APP_ORDER, MOBILE_APPS, type MobilePlatform } from "./mobile-apps";
-import { ZOPB_SITE_URL, ZOPB_X_HANDLE, type PageSocialImage, pageSocialImageMeta } from "./site-metadata";
+import { type PageSocialImage, pageSocialImageMeta, ZOPB_SITE_URL, ZOPB_X_HANDLE } from "./site-metadata";
 import { ZOPB_SOFTWARE_APPLICATION } from "./software-application";
 
 export const DOWNLOAD_PAGES_UPDATED_AT = "2026-10-15";

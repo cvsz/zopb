@@ -434,8 +434,7 @@ async function launch(): Promise<RunningApp> {
       try {
         return await page.evaluate(async () => {
           if (typeof window.zopb === "undefined") return null;
-          if ("agent" in window.zopb && "listAgents" in window.zopb.agent)
-            await window.zopb.agent.listAgents();
+          if ("agent" in window.zopb && "listAgents" in window.zopb.agent) await window.zopb.agent.listAgents();
           else await window.zopb.getAppInfo();
           return true;
         });

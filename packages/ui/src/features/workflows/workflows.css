@@ -12,10 +12,7 @@
   min-height: 100vh;
   padding: 120px var(--zopb-space-8);
   background-color: var(--zopb-bg-frame);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--zopb-text-primary) 9%, transparent) 1px,
-    transparent 1px
-  );
+  background-image: radial-gradient(color-mix(in srgb, var(--zopb-text-primary) 9%, transparent) 1px, transparent 1px);
   background-size: 20px 20px;
   color: var(--zopb-text-primary);
   font-family: var(--zopb-font-sans);
@@ -1071,10 +1068,7 @@
   aspect-ratio: 240 / 100;
   border-radius: var(--zopb-radius-md);
   background-color: var(--zopb-bg-frame);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--zopb-text-primary) 12%, transparent) 1px,
-    transparent 1px
-  );
+  background-image: radial-gradient(color-mix(in srgb, var(--zopb-text-primary) 12%, transparent) 1px, transparent 1px);
   background-size: 10px 10px;
 }
 

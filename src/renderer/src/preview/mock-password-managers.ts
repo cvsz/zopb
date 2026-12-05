@@ -1,8 +1,8 @@
 import {
   disconnectedPasswordManager,
-  type ZopbDesktopApi,
   type PasswordManagerId,
   type PasswordManagerStatus,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 
 type PasswordManagersApi = ZopbDesktopApi["passwordManagers"];

@@ -271,9 +271,7 @@ describe("agent thread migration", () => {
     migrateZopbDatabase(db);
     db.exec("DELETE FROM projection_threads WHERE thread_id IN ('zopb-thread-open', 'zopb-thread-closed')");
     expect(threads(db)).toEqual([]);
-    expect(db.prepare("SELECT thread_id FROM projection_threads").all()).toEqual([
-      { thread_id: "zopb-thread-chief" },
-    ]);
+    expect(db.prepare("SELECT thread_id FROM projection_threads").all()).toEqual([{ thread_id: "zopb-thread-chief" }]);
     expect(db.prepare("PRAGMA foreign_key_check").all()).toEqual([]);
   });
 });

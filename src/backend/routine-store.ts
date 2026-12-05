@@ -40,7 +40,6 @@ import {
   requiredStringColumn,
 } from "./database/database-rows";
 import { cachedStatement } from "./database/statement-cache";
-import type { ZopbDatabase } from "./zopb-database";
 import { hasWebhookReceipt, insertWebhookReceipt, revokeRoutineWebhooks } from "./webhook-route-store";
 import {
   parseEventFilters,
@@ -49,6 +48,7 @@ import {
   webhookMismatch,
   webhookRunInstruction,
 } from "./webhook-trigger";
+import type { ZopbDatabase } from "./zopb-database";
 
 export interface RoutineTables {
   ownerKind: EventRoutineOwner["kind"];

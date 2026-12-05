@@ -298,8 +298,7 @@ export const messages = {
   "error.backend.mcpSignInNotWebPage": "כתובת ההתחברות אינה דף אינטרנט.",
   "error.backend.mcpSignInRequired": "השרת הזה דורש התחברות. יש לבחור Sign in כדי להמשיך בדפדפן.",
   "error.backend.mcpSignInOnHost": "השרת הזה דורש התחברות. יש להתחבר אליו ב-Zopb במחשב המארח.",
-  "error.backend.mcpSignInNeedsHttps":
-    "השרת הזה דורש התחברות, ו-Zopb מתחבר רק דרך https. יש לשנות את הכתובת ל-{url}.",
+  "error.backend.mcpSignInNeedsHttps": "השרת הזה דורש התחברות, ו-Zopb מתחבר רק דרך https. יש לשנות את הכתובת ל-{url}.",
   "error.backend.mcpSignInOtherAddress": "השרת הזה מתחבר רק בכתובת {url}. יש לשנות את הכתובת לכתובת הזו ולהתחבר שוב.",
   "error.backend.mcpSignInCancelled": "ההתחברות בוטלה.",
   "error.backend.mcpSignInTimedOut": "ההתחברות לא הושלמה בדפדפן.",

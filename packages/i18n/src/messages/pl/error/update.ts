@@ -23,8 +23,7 @@ export const messages = {
   "error.update.checkStalled": "Sprawdzanie aktualizacji przestało odpowiadać. Spróbuj ponownie.",
   "error.update.checkOffline":
     "Nie udało się połączyć z usługą aktualizacji. Sprawdź połączenie z internetem i spróbuj ponownie.",
-  "error.update.checkUnavailable":
-    "Usługa aktualizacji nie odpowiedziała. Zopb sam spróbuje ponownie za kilka minut.",
+  "error.update.checkUnavailable": "Usługa aktualizacji nie odpowiedziała. Zopb sam spróbuje ponownie za kilka minut.",
   "error.update.checkNoRelease":
     "Nie znaleziono opublikowanej aktualizacji dla tej platformy. Zopb sam spróbuje ponownie za kilka minut.",
   "error.update.managedByNix": "Aktualizacje tej kopii Zopb instaluje Nix. Zaktualizuj ją przez Nix.",

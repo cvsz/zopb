@@ -3,7 +3,6 @@ import {
   EMPTY_WORKFLOW_FOLDERS,
   isWorkflowStepKind,
   nodeAgentId,
-  type ZopbDesktopApi,
   prunedWorkflowFolders,
   type StartWorkflowRunInput,
   WORKFLOW_AUTO_VERSION_INTERVAL_MS,
@@ -33,6 +32,7 @@ import {
   workflowFixedCatalogModel,
   workflowGitHubTriggerRepositories,
   workflowGraphFormat,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { sourceText } from "@zopb/i18n/source";
 import { nextValidRoutineOccurrence } from "@zopb/team-client/routine-schedule";

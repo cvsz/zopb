@@ -7,22 +7,22 @@ export function ImportGrokBotAgents() {
   return (
     <>
       <p>
-        You can bring your Grok Bot agents into Zopb without rebuilding their setup one by one. An export agent in
-        Grok Bot packs the agents you choose into a ZIP file. Zopb reads that file, shows a preview and creates the
-        selected agents.
+        You can bring your Grok Bot agents into Zopb without rebuilding their setup one by one. An export agent in Grok
+        Bot packs the agents you choose into a ZIP file. Zopb reads that file, shows a preview and creates the selected
+        agents.
       </p>
 
       <p>
         The import can carry instructions, avatars, skills, routines, memories and optional workspace files. Group chats
-        can become Zopb channels. Original chat transcripts are not transferred: the export agent saves important
-        facts from them as memories instead.
+        can become Zopb channels. Original chat transcripts are not transferred: the export agent saves important facts
+        from them as memories instead.
       </p>
 
       <h2>Before you start</h2>
 
       <p>
-        Update Zopb and decide where the agents should live: on this computer or on an Zopb server you have
-        joined. The import goes into the server whose settings you open.
+        Update Zopb and decide where the agents should live: on this computer or on an Zopb server you have joined. The
+        import goes into the server whose settings you open.
       </p>
 
       <p>
@@ -45,8 +45,8 @@ export function ImportGrokBotAgents() {
 
       <p>
         The page shows the export instructions and a card for <strong>Zopb export</strong>. Select{" "}
-        <strong>Open the export agent</strong>. This opens the Grok Bot page for <strong>Migrator by Zopb</strong>,
-        the agent prepared for this job.
+        <strong>Open the export agent</strong>. This opens the Grok Bot page for <strong>Migrator by Zopb</strong>, the
+        agent prepared for this job.
       </p>
 
       <p>
@@ -113,9 +113,9 @@ export function ImportGrokBotAgents() {
       </p>
 
       <p>
-        Zopb shows the agents before importing them, with counts for items such as skills, routines, memories and
-        files. If the export includes group chats, review the channels too. A channel needs at least one of its agents
-        selected to be imported.
+        Zopb shows the agents before importing them, with counts for items such as skills, routines, memories and files.
+        If the export includes group chats, review the channels too. A channel needs at least one of its agents selected
+        to be imported.
       </p>
 
       <p>
@@ -124,8 +124,8 @@ export function ImportGrokBotAgents() {
       </p>
 
       <p>
-        If a matching agent name already exists, Zopb asks you to confirm the duplicate. A ZIP import creates a
-        separate agent; it does not update the existing one.
+        If a matching agent name already exists, Zopb asks you to confirm the duplicate. A ZIP import creates a separate
+        agent; it does not update the existing one.
       </p>
 
       <h2>5. Check the result</h2>
@@ -136,14 +136,14 @@ export function ImportGrokBotAgents() {
       </p>
 
       <p>
-        Workspace files included in the export are placed in an <code>imported/</code> folder inside that agent's
-        Zopb workspace. If the original instructions were long, the export may keep a short version in the
-        instructions and put the full text in <code>imported/INSTRUCTIONS.md</code>.
+        Workspace files included in the export are placed in an <code>imported/</code> folder inside that agent's Zopb
+        workspace. If the original instructions were long, the export may keep a short version in the instructions and
+        put the full text in <code>imported/INSTRUCTIONS.md</code>.
       </p>
 
       <p>
-        Choose the provider and model you want to use in Zopb, and complete any sign-in it requires. Moving an
-        agent's setup does not transfer a Grok Bot subscription or sign-in session.
+        Choose the provider and model you want to use in Zopb, and complete any sign-in it requires. Moving an agent's
+        setup does not transfer a Grok Bot subscription or sign-in session.
       </p>
 
       <p>
@@ -166,15 +166,15 @@ export function ImportGrokBotAgents() {
       </p>
 
       <p>
-        The original conversations do not become Zopb chat history. Memories are a summary of selected facts, so
-        check that the preferences, decisions and unfinished work you care about are represented correctly. Provider
-        access and external services may need to be connected again.
+        The original conversations do not become Zopb chat history. Memories are a summary of selected facts, so check
+        that the preferences, decisions and unfinished work you care about are represented correctly. Provider access
+        and external services may need to be connected again.
       </p>
 
       <p>
-        For an import into this computer, Zopb reads the ZIP locally. For a joined server, the ZIP is sent through
-        the encrypted host connection to the computer running that server. If a remote export is too large, try fewer
-        agents or leave workspace files out.
+        For an import into this computer, Zopb reads the ZIP locally. For a joined server, the ZIP is sent through the
+        encrypted host connection to the computer running that server. If a remote export is too large, try fewer agents
+        or leave workspace files out.
       </p>
 
       <h2>If the import does not work</h2>
@@ -185,8 +185,8 @@ export function ImportGrokBotAgents() {
       </p>
 
       <p>
-        If the ZIP is rejected, ask the export agent to rebuild it using the Zopb export skill. It needs the Zopb
-        import format; a general backup of the Grok Bot workspace is not the same file.
+        If the ZIP is rejected, ask the export agent to rebuild it using the Zopb export skill. It needs the Zopb import
+        format; a general backup of the Grok Bot workspace is not the same file.
       </p>
 
       <p>

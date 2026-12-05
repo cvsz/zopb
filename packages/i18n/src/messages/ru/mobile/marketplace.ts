@@ -67,8 +67,7 @@ export const messages = {
   "mobile.marketplace.permission.unavailable":
     "Этот сервер не в сети, или его версия Zopb слишком старая для этого. Обновите Zopb на компьютере, где он работает.",
   "mobile.marketplace.error.agentUnsupported": "Обновите Zopb на сервере, чтобы добавлять агентов из каталога.",
-  "mobile.marketplace.error.agentUpdateUnsupported":
-    "Обновите Zopb на сервере, чтобы обновлять агентов из каталога.",
+  "mobile.marketplace.error.agentUpdateUnsupported": "Обновите Zopb на сервере, чтобы обновлять агентов из каталога.",
   "mobile.marketplace.error.signInUnsupported": "Обновите Zopb на сервере, чтобы входить в приложения с телефона.",
   "mobile.marketplace.agent.add": "Добавить агента",
   "mobile.marketplace.agent.adding": "Добавление агента",
@@ -117,8 +116,7 @@ export const messages = {
   "mobile.marketplace.app.linkInvalid": "Используйте ссылку https на {hostname}.",
   "mobile.marketplace.app.docs": "Получить ключ",
   "mobile.marketplace.app.local": "Это приложение работает на компьютере с Zopb. Настройте его на этом компьютере.",
-  "mobile.marketplace.app.needsMac":
-    "Это приложение работает только на Mac, где запущен Zopb, а этот сервер — не Mac.",
+  "mobile.marketplace.app.needsMac": "Это приложение работает только на Mac, где запущен Zopb, а этот сервер — не Mac.",
   "mobile.marketplace.app.relayUnsupported":
     "Этому приложению нужен вход в браузере. Обновите Zopb на сервере или подключите приложение на компьютере.",
   "mobile.marketplace.app.waiting": "Ожидание страницы входа…",

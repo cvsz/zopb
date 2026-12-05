@@ -239,8 +239,7 @@ export const messages = {
   "error.backend.routineDeletionBusy": "이 에이전트의 다른 루틴을 이미 삭제하는 중이에요.",
   "error.backend.routineWaitForAgent": "루틴을 실행하기 전에 에이전트 작업이 끝날 때까지 기다려 주세요.",
   "error.backend.routineRunStarting": "이 루틴 실행이 아직 시작되는 중이에요. 턴이 시작된 후 다시 시도해 주세요.",
-  "error.backend.routineRunNoSession":
-    "제공자 세션을 사용할 수 없어서 Zopb이 진행 중인 루틴 실행을 중단할 수 없어요.",
+  "error.backend.routineRunNoSession": "제공자 세션을 사용할 수 없어서 Zopb이 진행 중인 루틴 실행을 중단할 수 없어요.",
   "error.backend.interruptSelf": "에이전트는 자기 자신을 중단할 수 없어요.",
   "error.backend.interruptOtherWork":
     "이 에이전트는 회원님의 메시지로 시작되지 않은 작업을 하고 있어요. 사용자 또는 해당 작업을 보낸 쪽만 중지할 수 있어요.",
@@ -358,8 +357,7 @@ export const messages = {
     "{provider}이(가) 컴퓨터 제어를 시작하지 못해서 지금은 에이전트가 다른 앱을 사용할 수 없어요. 새 채팅을 시작해서 다시 시도하세요. 다시 실패하면 Zopb을 다시 시작하고 설정, 컴퓨터 제어에서 설정 상태를 확인하세요.",
   "error.backend.mcpOAuthProxyUnavailable":
     "Zopb이 이 서버용 로컬 로그인 연결을 시작할 수 없었어요. Zopb을 다시 시작한 후 시도해 주세요.",
-  "error.backend.mcpOAuthSignInNeeded":
-    "이 MCP 서버의 로그인이 종료되었어요. 사용자가 Zopb에서 다시 로그인해야 해요.",
+  "error.backend.mcpOAuthSignInNeeded": "이 MCP 서버의 로그인이 종료되었어요. 사용자가 Zopb에서 다시 로그인해야 해요.",
   "error.backend.mcpServerUnreachable": "Zopb이 서버에 연결할 수 없었어요. URL과 네트워크를 확인하세요.",
   "error.backend.mcpServerCertificateUntrusted":
     "Zopb이 이 서버의 보안 인증서를 신뢰하지 않아요. Zopb을 실행하는 컴퓨터가 이 인증서를 신뢰하는지 확인하세요. Zopb을 시작한 후에 신뢰하도록 설정했다면, 그 컴퓨터에서 Zopb을 종료하고 다시 여세요.",

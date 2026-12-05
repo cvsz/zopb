@@ -1,21 +1,12 @@
+import type { JSX } from "@solidjs/web";
 import { agentProviderDescriptor, type ManagedProviderId } from "@zopb/contracts/agent-providers";
 import { CLEARABLE_STORAGE_CATEGORIES, type ClearableStorageCategory } from "@zopb/contracts/ipc";
 import { isOneOf } from "@zopb/contracts/runtime-values";
 import type { AppFormat, AppTextKey, AppTranslate } from "@zopb/i18n";
-import {
-  Button,
-  ChevronRight,
-  ConfirmDialog,
-  HardDrive,
-  Progress,
-  RefreshCw,
-  Skeleton,
-  TriangleAlert,
-} from "@zopb/ui";
+import { Button, ChevronRight, ConfirmDialog, HardDrive, Progress, RefreshCw, Skeleton, TriangleAlert } from "@zopb/ui";
 import { SettingsBackIcon } from "@zopb/ui/components/SettingsPanel";
 import type { AgentProfile } from "@zopb/ui/data";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import { AgentAvatar } from "../agents/AgentAvatar";
 import { FileList } from "./FileList";

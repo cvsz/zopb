@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { MarketplaceSkillDetail } from "@zopb/contracts/ipc";
 import type { AppTranslate } from "@zopb/i18n";
 import { ArrowRight, ErrorReference, IconButton, Puzzle } from "@zopb/ui";
@@ -6,7 +7,6 @@ import { safeBrowserUrl } from "@zopb/ui/features/conversation/RichMessageText";
 import { ReferenceChip } from "@zopb/ui/reference-chip";
 import { SkillGradient } from "@zopb/ui/skill-gradient";
 import { errorReference, type UserErrorDetails } from "@zopb/user-errors";
-import type { JSX } from "@solidjs/web";
 import { createSignal, Show } from "solid-js";
 import { currentText, useText } from "../text";
 

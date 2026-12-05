@@ -1,9 +1,9 @@
 import {
   type McpSignInRelayPage,
   type McpTestResult,
-  type ZopbDesktopApi,
   relayableSignInLink,
   withZopbSource,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { sourceText } from "@zopb/i18n/source";
 import type { TeamApiRequest } from "@zopb/team-client/team-api-requests";

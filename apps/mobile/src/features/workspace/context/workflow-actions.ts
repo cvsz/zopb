@@ -4,14 +4,8 @@ import {
   WORKFLOWS_GITHUB_CAPABILITY,
   WORKFLOWS_GITHUB_ROUTES,
 } from "@zopb/contracts/team-protocol/workflows-github-v1";
-import {
-  WORKFLOWS_MEDIA_CAPABILITY,
-  WORKFLOWS_MEDIA_ROUTES,
-} from "@zopb/contracts/team-protocol/workflows-media-v1";
-import {
-  WORKFLOWS_PAUSE_CAPABILITY,
-  WORKFLOWS_PAUSE_ROUTES,
-} from "@zopb/contracts/team-protocol/workflows-pause-v1";
+import { WORKFLOWS_MEDIA_CAPABILITY, WORKFLOWS_MEDIA_ROUTES } from "@zopb/contracts/team-protocol/workflows-media-v1";
+import { WORKFLOWS_PAUSE_CAPABILITY, WORKFLOWS_PAUSE_ROUTES } from "@zopb/contracts/team-protocol/workflows-pause-v1";
 import { WORKFLOWS_CAPABILITY, WORKFLOWS_ROUTES } from "@zopb/contracts/team-protocol/workflows-v1";
 import {
   decodeRemoteWorkflowDetail,

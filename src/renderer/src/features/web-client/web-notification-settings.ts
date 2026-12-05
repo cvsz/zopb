@@ -6,10 +6,7 @@ import {
   type ServerNotificationLevel,
   type ServerSummary,
 } from "@zopb/contracts/ipc";
-import type {
-  NotificationMatrixAgents,
-  NotificationMatrixServer,
-} from "@zopb/ui/features/settings/NotificationMatrix";
+import type { NotificationMatrixAgents, NotificationMatrixServer } from "@zopb/ui/features/settings/NotificationMatrix";
 import { currentText } from "@zopb/ui/text";
 import { createEffect, createMemo, createStore } from "solid-js";
 import { createNotificationRulesModel } from "../settings/notification-rules-store";

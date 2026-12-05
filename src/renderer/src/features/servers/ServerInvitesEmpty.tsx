@@ -1,8 +1,8 @@
+import type { JSX } from "@solidjs/web";
 import type { TeamInviteSummary } from "@zopb/contracts/ipc";
 import { Button, Heading } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
 import { prefersReducedMotion } from "@zopb/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, onSettled } from "solid-js";
 
 const STEP_MS = 1600;

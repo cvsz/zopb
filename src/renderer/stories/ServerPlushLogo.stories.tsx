@@ -29,10 +29,7 @@ export const Single: Story = {};
 export const Gallery: Story = {
   parameters: { layout: "fullscreen" },
   render: () => (
-    <main
-      class="min-h-screen p-8"
-      style={{ background: "var(--zopb-bg-canvas)", color: "var(--zopb-text-primary)" }}
-    >
+    <main class="min-h-screen p-8" style={{ background: "var(--zopb-bg-canvas)", color: "var(--zopb-text-primary)" }}>
       <div class="mx-auto grid max-w-5xl gap-6">
         <header class="grid gap-2">
           <Heading as="h1" size="lg">
@@ -71,10 +68,7 @@ const SHAPE_COLORS: Array<`#${string}` | null> = [
 export const Shapes: Story = {
   parameters: { layout: "fullscreen" },
   render: () => (
-    <main
-      class="min-h-screen p-8"
-      style={{ background: "var(--zopb-bg-canvas)", color: "var(--zopb-text-primary)" }}
-    >
+    <main class="min-h-screen p-8" style={{ background: "var(--zopb-bg-canvas)", color: "var(--zopb-text-primary)" }}>
       <div class="grid gap-3">
         <For each={SERVER_APPEARANCE_SHAPES}>
           {(shape) => (

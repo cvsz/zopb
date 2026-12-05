@@ -1,3 +1,4 @@
+import { type JSX, Portal } from "@solidjs/web";
 import {
   CREDIT_CODE_INPUT_LENGTH,
   CREDIT_CODE_LENGTH,
@@ -7,7 +8,6 @@ import {
   normalizeCreditCode,
 } from "@zopb/contracts/credits";
 import { Button, Confetti, Dialog, IconButton, Input, X } from "@zopb/ui";
-import { type JSX, Portal } from "@solidjs/web";
 import { createSignal, createStore, For, onSettled, Show, untrack } from "solid-js";
 import { RollingPrice } from "../../rolling-price";
 import { useText } from "../../text";

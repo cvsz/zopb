@@ -1,5 +1,5 @@
-import { formatLocale, resolveLocale } from "@zopb/i18n";
 import { render } from "@solidjs/web";
+import { formatLocale, resolveLocale } from "@zopb/i18n";
 import { syncColorScheme } from "./color-scheme";
 import { ServerSetupScreen } from "./features/server-setup/ServerSetupScreen";
 import { StaticI18nProvider } from "./i18n-context";

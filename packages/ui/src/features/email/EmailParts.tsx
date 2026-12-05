@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { EmailPerson, EmailTag } from "@zopb/contracts/ipc";
 import {
   buttonVariants,
@@ -11,7 +12,6 @@ import {
   LabelTooltipTrigger,
 } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createContext, createSignal, For, Show, untrack, useContext } from "solid-js";
 import { hueOf, initials, senderName } from "./email-model";
 import { type EmailOrderItem, type EmailViewState, orderTarget } from "./email-state";

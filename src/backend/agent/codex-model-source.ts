@@ -1,11 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import {
-  DEFAULT_MODEL_SERVERS,
-  PROVIDER_MODEL_SOURCE_NAME_LIMIT,
-  type ProviderModelSource,
-} from "@zopb/contracts/ipc";
+import { DEFAULT_MODEL_SERVERS, PROVIDER_MODEL_SOURCE_NAME_LIMIT, type ProviderModelSource } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import type { AgentClient } from "../agent-client";
 import { decodeRecordResponse, getRecord, getString, isRecord } from "../protocol";

@@ -21,8 +21,7 @@ export const messages = {
   "error.remote.runtimeMissing":
     "סביבת הריצה של Sunshine ו-Moonlight Web חסרה או שאינה נתמכת במארח הזה. יש להתקין את גרסת Zopb המלאה ב-Mac, במארח Windows x64 או במארח Linux x64, ואז להפעיל מחדש את Zopb.",
   "error.remote.testActive": "בדיקת שולחן עבודה מרוחק פעילה. יש לנסות שוב כשהיא תסתיים.",
-  "error.remote.screenRecordingDenied":
-    "המארח לא אישר ל-Zopb להקליט את המסך שלו. יש לאשר הקלטת מסך במארח ולנסות שוב.",
+  "error.remote.screenRecordingDenied": "המארח לא אישר ל-Zopb להקליט את המסך שלו. יש לאשר הקלטת מסך במארח ולנסות שוב.",
   "error.remote.windowsSessionDisconnected":
     "הסשן של Windows במארח מנותק, ולכן אין מסך לשיתוף. יש להיכנס ל-Windows במסך של המארח ולנסות שוב.",
   "error.remote.windowsCaptureDenied":
@@ -229,6 +228,5 @@ export const messages = {
   "error.remote.localServerAccountRemovalFailed":
     "השרת נמחק במחשב שלו, אבל החשבון עדיין מציג אותו. יש למחוק אותו שוב כדי להסיר אותו מהחשבון.",
   "error.remote.localServerLimit": "אפשר לקיים עד {limit} שרתים במחשב הזה. יש למחוק אחד כדי ליצור שרת נוסף.",
-  "error.remote.localServersReadOnly":
-    "הגרסה הזו של Zopb לא יכולה לקרוא את רשימת השרתים במחשב הזה. יש לעדכן את Zopb.",
+  "error.remote.localServersReadOnly": "הגרסה הזו של Zopb לא יכולה לקרוא את רשימת השרתים במחשב הזה. יש לעדכן את Zopb.",
 } as const satisfies PartialTranslation<typeof source>;

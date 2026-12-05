@@ -1,6 +1,6 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { HostPersonality, ResponseStyle } from "@zopb/contracts/ipc";
 import type { MobileTextKey } from "@zopb/i18n/mobile";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import {

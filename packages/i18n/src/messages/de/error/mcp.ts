@@ -10,8 +10,7 @@ export const messages = {
   "error.mcp.redirectNotWaiting":
     "Zopb auf diesem Computer wartet nicht auf diese Anmeldung. Wenn du sie in der Zopb-Web-App, in der Handy-App oder auf einem anderen Computer gestartet hast, kopiere die vollständige Adresse dieser Seite aus der Adressleiste und füge sie dort im Anmeldefenster ein. Wenn du sie auf diesem Computer gestartet hast, geh zurück zu Zopb und starte die Anmeldung erneut.",
   "error.mcp.redirectSignedIn": "Zopb ist angemeldet. Du kannst dieses Fenster schließen.",
-  "error.mcp.redirectNotSaved":
-    "Die Anmeldung wurde nicht abgeschlossen. Gehe zurück zu Zopb, um den Grund zu sehen.",
+  "error.mcp.redirectNotSaved": "Die Anmeldung wurde nicht abgeschlossen. Gehe zurück zu Zopb, um den Grund zu sehen.",
   "error.mcp.signInFileUnreadable": "Die MCP-Anmeldedatei ist nicht lesbar.",
   "error.mcp.signInFileTooLarge": "Die MCP-Anmeldedatei ist zu groß.",
   "error.mcp.unsupported": "Dieser Server unterstützt keine MCP-Server.",

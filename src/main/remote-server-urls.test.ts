@@ -11,9 +11,9 @@ describe("remote avatar URLs", () => {
       id: "agent-1",
       version,
     });
-    expect(
-      parseRemoteAvatarUrl(`zopb-remote-avatar://server-1/channel/channel-1?v=${version}&type=image/png`),
-    ).toEqual({ kind: "channel", serverId: "server-1", id: "channel-1", version });
+    expect(parseRemoteAvatarUrl(`zopb-remote-avatar://server-1/channel/channel-1?v=${version}&type=image/png`)).toEqual(
+      { kind: "channel", serverId: "server-1", id: "channel-1", version },
+    );
   });
 
   it("refuses every other form", () => {

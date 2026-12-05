@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   VaultCardBrand,
   VaultCardSummary,
@@ -71,7 +72,6 @@ import {
   X,
 } from "@zopb/ui";
 import type { UserErrorDetails } from "@zopb/user-errors";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, Match, Show, Switch, untrack } from "solid-js";
 import { useText } from "../../text";
 import type { SettingsCrumb } from "../settings/SettingsDialogShell";

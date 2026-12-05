@@ -169,8 +169,7 @@ export const messages = {
   "settings.agentDefaults.loadFailed": "Impossibile leggere gli agenti.",
   "settings.commitCoAuthor.sectionTitle": "Commit Git",
   "settings.commitCoAuthor.title": "Cita Zopb nei commit",
-  "settings.commitCoAuthor.description":
-    "Gli agenti aggiungono Zopb come coautore dei loro commit. L’autore resti tu.",
+  "settings.commitCoAuthor.description": "Gli agenti aggiungono Zopb come coautore dei loro commit. L’autore resti tu.",
   "settings.planStart.title": "Avvia il lavoro",
   "settings.planStart.wait": "Quando premo Avvia",
   "settings.planStart.after": "Dopo {time}",
@@ -916,8 +915,7 @@ export const messages = {
   "settings.voice.languages.description":
     "I modelli che conoscono bene queste lingue compaiono per primi, come suggeriti.",
   "settings.voice.languages.edit": "Modifica lingue preferite",
-  "settings.voice.languages.dialogDescription":
-    "Zopb suggerisce i modelli vocali che conoscono meglio queste lingue.",
+  "settings.voice.languages.dialogDescription": "Zopb suggerisce i modelli vocali che conoscono meglio queste lingue.",
   "settings.voice.languages.search": "Cerca lingue",
   "settings.voice.languages.chosen": "Le tue lingue",
   "settings.voice.languages.all": "Tutte le lingue",

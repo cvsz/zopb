@@ -1,3 +1,4 @@
+import { Dynamic, type JSX } from "@solidjs/web";
 import { AppLogo } from "@zopb/brand";
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type {
@@ -42,7 +43,6 @@ import {
 import { useText } from "@zopb/ui/text";
 import { prefersReducedMotion } from "@zopb/ui/utils";
 import type { UserErrorDetails } from "@zopb/user-errors";
-import { Dynamic, type JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

@@ -1,5 +1,5 @@
-import type { CentralAuthState } from "@zopb/contracts/ipc";
 import type { JSX } from "@solidjs/web";
+import type { CentralAuthState } from "@zopb/contracts/ipc";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { AppSignInFailed, type AppSignInResult, AppSignInWaiting } from "../AppSignInCard";
 import { MicrophonePage } from "../MicrophonePage";

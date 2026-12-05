@@ -11,8 +11,7 @@ export const messages = {
   "mcp.connect.useSignIn": "התחברות במקום זאת",
   "mcp.connect.keyDescription": "יש להדביק אישור גישה מחשבון {name} שלך. Zopb מתחבר באמצעותו ושומר אותו ב-{host}.",
   "mcp.connect.thisComputer": "המחשב הזה",
-  "mcp.connect.noCredentialDescription":
-    "{name} לא דורש אישור גישה. Zopb מתחבר פעם אחת כדי לראות אילו כלים הוא מציע.",
+  "mcp.connect.noCredentialDescription": "{name} לא דורש אישור גישה. Zopb מתחבר פעם אחת כדי לראות אילו כלים הוא מציע.",
   "mcp.connect.connect": "חיבור",
   "mcp.connect.required": "שדה חובה.",
   "mcp.connect.keptOn": "נשמר ב-{host}.",
@@ -22,8 +21,7 @@ export const messages = {
   "mcp.local.stepsTitle": "הפעלת השרת ב-{name}",
   "mcp.local.address": "כתובת",
   "mcp.local.docs": "מדריך הגדרה",
-  "mcp.signIn.description":
-    "יש להתחבר לחשבון {name} שלך. Zopb מקבל את הכלים שהחשבון הזה יכול להגיע אליהם, ולא סיסמה.",
+  "mcp.signIn.description": "יש להתחבר לחשבון {name} שלך. Zopb מקבל את הכלים שהחשבון הזה יכול להגיע אליהם, ולא סיסמה.",
   "mcp.signIn.waiting": "ממתין לדפדפן…",
   "mcp.signIn.continue": "המשך אל {name}",
   "mcp.signIn.pageDescription": "הדף הזה פתוח בדפדפן ב-{host}. יש להתחבר כאן.",

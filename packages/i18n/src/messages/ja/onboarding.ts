@@ -22,8 +22,7 @@ export const messages = {
   "onboarding.setup.connectionType": "接続の種類",
   "onboarding.setup.localIcon": "ローカルコンピューター",
   "onboarding.setup.localRoute": "このコンピューターを使う",
-  "onboarding.setup.localRouteDetail":
-    "{providers} をローカルで実行します。Zopb のデータはすべてここに保存されます。",
+  "onboarding.setup.localRouteDetail": "{providers} をローカルで実行します。Zopb のデータはすべてここに保存されます。",
   "onboarding.setup.remoteIcon": "リモートホスト",
   "onboarding.setup.remoteRouteDetail": "既存の Zopb ホストのエージェントと会話を使います。",
   "onboarding.setup.defaultProvider": "デフォルトのプロバイダー",
@@ -90,8 +89,7 @@ export const messages = {
   "onboarding.choice.subscriptionDetail": "ChatGPT、Claude、Grok",
   "onboarding.choice.startFreeInstead": "代わりに無料のモデルを使う",
   "onboarding.existing.title": "おかえりなさい。",
-  "onboarding.existing.description":
-    "このアカウントはすでに Zopb を使っています。サーバーを開いてここで続けましょう。",
+  "onboarding.existing.description": "このアカウントはすでに Zopb を使っています。サーバーを開いてここで続けましょう。",
   "onboarding.existing.open": "{name} を開く",
   "onboarding.existing.openDetail": "エージェントとチャットをここで開きます。",
   "onboarding.existing.offlineDetail": "現在オフラインです。電源が入ると開きます。",

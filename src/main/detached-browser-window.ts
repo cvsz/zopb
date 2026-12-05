@@ -1,9 +1,4 @@
-import type {
-  BrowserBounds,
-  BrowserWindowAction,
-  BrowserWindowEvent,
-  BrowserWindowModel,
-} from "@zopb/contracts/ipc";
+import type { BrowserBounds, BrowserWindowAction, BrowserWindowEvent, BrowserWindowModel } from "@zopb/contracts/ipc";
 import { Effect, Schema } from "effect";
 import { BrowserWindow, screen } from "electron";
 import type { BrowserHost } from "../backend/browser-host";

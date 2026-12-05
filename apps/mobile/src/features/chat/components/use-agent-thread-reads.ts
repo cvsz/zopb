@@ -1,6 +1,6 @@
+import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { AgentTask, AgentTaskReadState } from "@zopb/contracts/ipc";
 import type { AttentionQueueSnapshot } from "@zopb/contracts/team-protocol/attention-queue-v1";
-import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import {

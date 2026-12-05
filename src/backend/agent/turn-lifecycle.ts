@@ -73,7 +73,7 @@ import { type ContextCompaction, compactsOnRequest } from "./context-compaction"
 import type { ConversationRuntime } from "./conversation-runtime";
 import { HANDOFF_START } from "./delivery-content";
 import type { DeltaBuffer } from "./delta-buffer";
-import { type ZopbStop, zopbStopNote, type StopNote } from "./developer-instructions";
+import { type StopNote, type ZopbStop, zopbStopNote } from "./developer-instructions";
 import type { FailureContext, FailureSignal } from "./failure-signal";
 import {
   completedFormLine,
@@ -142,7 +142,6 @@ import {
   isCodexLiveSearchFallback,
   isNonActionableCodexWarning,
   isToolItem,
-  zopbTool,
   refusedSessionFailure,
   type ToolUsageSignal,
   toolActivity,
@@ -155,6 +154,7 @@ import {
   toolTraceDetail,
   toolUsage,
   toThreadItem,
+  zopbTool,
 } from "./thread-items";
 import { type ToolOutcome, TurnTraces, traceMessage } from "./turn-traces";
 import { collectProviderUsage } from "./usage-collection";

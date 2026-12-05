@@ -40,8 +40,7 @@ export const messages = {
   "error.remote.runtimeUnavailable": "遠端桌面執行環境不可用。",
   "error.remote.sunshineStartFailed": "Sunshine 未能在主機上啟動。請檢查主機上的遠端桌面日誌後重試。",
   "error.remote.moonlightStartFailed": "Moonlight Web 未能在主機上啟動。請檢查主機上的遠端桌面日誌後重試。",
-  "error.remote.pairingFailed":
-    "Moonlight 無法與主機上的 Sunshine 配對。請重試；若問題持續，請重新啟動主機上的 Zopb。",
+  "error.remote.pairingFailed": "Moonlight 無法與主機上的 Sunshine 配對。請重試；若問題持續，請重新啟動主機上的 Zopb。",
   "error.remote.runtimeStartFailed": "遠端桌面執行環境未能在主機上啟動。請檢查主機上的遠端桌面日誌後重試。",
   "error.remote.hostUnreachable": "無法連線該主機。",
   "error.remote.signInToHostAgain": "請重新登入該主機。",
@@ -84,11 +83,9 @@ export const messages = {
   "error.remote.ownerOnlyRemove": "只有所有者可以移除該伺服器。",
   "error.remote.requestTimeout": "遠端請求超時。",
   "error.remote.requestFailed": "遠端請求失敗。",
-  "error.remote.hostKeyMissing":
-    "此伺服器的安全金鑰缺失或已更改，Zopb 無法驗證此伺服器。請讓伺服器所有者檢查伺服器。",
+  "error.remote.hostKeyMissing": "此伺服器的安全金鑰缺失或已更改，Zopb 無法驗證此伺服器。請讓伺服器所有者檢查伺服器。",
   "error.remote.connectionNotStarted": "Zopb 無法開始連線此伺服器。如果問題持續，請退出 Zopb 並重新開啟。",
-  "error.remote.connectionServiceUnreachable":
-    "此電腦無法連線 Zopb 連線服務。請檢查網路連線。Zopb 會自動重新連線。",
+  "error.remote.connectionServiceUnreachable": "此電腦無法連線 Zopb 連線服務。請檢查網路連線。Zopb 會自動重新連線。",
   "error.remote.deviceConnectionServiceUnreachable":
     "此裝置無法連線 Zopb 連線服務。請檢查網路連線和 VPN。Zopb 會自動重新連線。",
   "error.remote.serverAnswerTimeout": "伺服器未及時響應。Zopb 會自動重新連線。",

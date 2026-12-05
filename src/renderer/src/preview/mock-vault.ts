@@ -1,18 +1,13 @@
 import {
   EMPTY_VAULT,
-  type ZopbDesktopApi,
   type VaultItemSummary,
   type VaultSaveInput,
   type VaultSecretField,
   type VaultState,
   type VaultTwoStepCode,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
-import {
-  normalizeTwoStepKey,
-  parseTwoStepKey,
-  twoStepCode,
-  twoStepRemainingMs,
-} from "@zopb/contracts/two-step-code";
+import { normalizeTwoStepKey, parseTwoStepKey, twoStepCode, twoStepRemainingMs } from "@zopb/contracts/two-step-code";
 import { sourceText } from "@zopb/i18n/source";
 
 function brandOf(number: string): "visa" | "mastercard" | "amex" | "discover" | null {

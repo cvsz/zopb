@@ -10,8 +10,7 @@ export const messages = {
   "error.messaging.discordUnsupported": "Este equipo no puede conectarse a Discord.",
   "error.messaging.discordRelayUnavailable":
     "Zopb no puede recibir eventos de Discord en este equipo. Inicia sesión, ponle un nombre a este equipo e inténtalo de nuevo.",
-  "error.messaging.discordRolesUnsupported":
-    "Zopb todavía no puede mostrar los roles de Discord. Inténtalo más tarde.",
+  "error.messaging.discordRolesUnsupported": "Zopb todavía no puede mostrar los roles de Discord. Inténtalo más tarde.",
   "error.messaging.telegramNotConnected": "Este chat de Telegram no está conectado.",
   "error.messaging.telegramUnsupported": "Este equipo no puede conectarse a Telegram.",
   "error.messaging.telegramRelayUnavailable":
@@ -20,8 +19,7 @@ export const messages = {
     "Zopb no puede conectarse a su servicio desde este equipo. Comprueba la conexión a internet, la VPN, el proxy o el cortafuegos, y vuelve a intentarlo.",
   "error.messaging.telegramRelayCertificate":
     "Zopb no puede crear una conexión segura con su servicio desde este ordenador. Puede deberse a un software de seguridad que analiza el tráfico HTTPS, o a una fecha y hora incorrectas en este ordenador. Revísalos e inténtalo de nuevo.",
-  "error.messaging.telegramServiceUnavailable":
-    "Zopb no puede conectar Telegram ahora. Inténtalo de nuevo más tarde.",
+  "error.messaging.telegramServiceUnavailable": "Zopb no puede conectar Telegram ahora. Inténtalo de nuevo más tarde.",
   "error.messaging.whatsappNotConnected": "Este número de WhatsApp no está conectado.",
   "error.messaging.whatsappUnsupported": "Este equipo no puede conectarse a WhatsApp.",
   "error.messaging.whatsappTooManySenders": "Un número de WhatsApp puede permitir hasta 200 contactos y grupos.",

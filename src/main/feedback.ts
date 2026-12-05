@@ -11,8 +11,8 @@ import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { Effect } from "effect";
 import { app } from "electron";
 import { version as developmentVersion } from "../../package.json";
-import type { AgentFeedback, FeedbackSendResult, FeedbackWithdrawResult } from "../backend/agent/zopb-tool-router";
 import { type ToolOperationFailed, toToolOperationFailed } from "../backend/agent/tool-operation";
+import type { AgentFeedback, FeedbackSendResult, FeedbackWithdrawResult } from "../backend/agent/zopb-tool-router";
 import type { CentralAuthOperationError } from "./central-auth-effects";
 import { authApiErrorCode, authApiRateLimit } from "./central-auth-manager";
 

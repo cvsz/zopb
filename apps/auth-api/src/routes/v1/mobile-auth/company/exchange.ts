@@ -1,5 +1,5 @@
-import { isString } from "@zopb/contracts/runtime-values";
 import { createFileRoute } from "@tanstack/solid-router";
+import { isString } from "@zopb/contracts/runtime-values";
 import { Effect } from "effect";
 import { normalizeMobileDevice } from "../../../../server/auth-service";
 import { CompanySignInError } from "../../../../server/company-sign-in";

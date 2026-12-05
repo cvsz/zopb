@@ -160,8 +160,7 @@ export const messages = {
   "import.hermes.reason.terminalBackend":
     "Zopb voert opdrachten uit op deze computer, dus de agent gebruikt de terminal daarvan.",
   "import.hermes.reason.gateway": "Verbind deze opnieuw in Zopb. De routines behouden hun tekst.",
-  "import.hermes.reason.secrets":
-    "Niet gekopieerd. Voer elke sleutel opnieuw in Zopb in als een tool die nodig heeft.",
+  "import.hermes.reason.secrets": "Niet gekopieerd. Voer elke sleutel opnieuw in Zopb in als een tool die nodig heeft.",
   "import.hermes.reason.history":
     "De chatgeschiedenis blijft in Hermes. De herinneringen bewaren wat hij heeft geleerd.",
 } as const satisfies PartialTranslation<typeof source>;

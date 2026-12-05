@@ -59,8 +59,7 @@ export const messages = {
   "error.import.transferRemoteTooLarge":
     "Um arquivo de transferência para um servidor ao qual você se conectou deve ter menos de 100 MB. Desative os arquivos do espaço de trabalho ou exporte menos agentes.",
   "error.import.transferNotFile": "Este arquivo não é um arquivo de transferência do Zopb.",
-  "error.import.transferNewer":
-    "Uma versão mais nova do Zopb criou este arquivo. Atualize o Zopb e tente de novo.",
+  "error.import.transferNewer": "Uma versão mais nova do Zopb criou este arquivo. Atualize o Zopb e tente de novo.",
   "error.import.transferEmpty": "O arquivo não contém agentes nem configurações.",
   "error.import.transferTooLarge":
     "Um arquivo de transferência deve ter menos de 2 GB e de 50.000 arquivos. Desative os arquivos do espaço de trabalho ou exporte menos agentes.",

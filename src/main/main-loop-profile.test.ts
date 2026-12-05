@@ -48,9 +48,7 @@ describe("summarizeCpuProfile", () => {
 
   it("matches a Windows application path with another drive letter case", () => {
     const summary = summarizeCpuProfile(
-      profile([
-        { functionName: "kept", url: "file:///c:/Program%20Files/Zopb/resources/app.asar/out/main/index.js" },
-      ]),
+      profile([{ functionName: "kept", url: "file:///c:/Program%20Files/Zopb/resources/app.asar/out/main/index.js" }]),
       "C:\\Program Files\\Zopb\\resources\\app.asar",
     );
     expect(summary.top.map((entry) => entry.frame)).toEqual(["kept app:index.js:1"]);

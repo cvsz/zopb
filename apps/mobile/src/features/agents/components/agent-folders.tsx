@@ -1,3 +1,4 @@
+import { keepPreviousData, type UseQueryResult, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AGENT_FOLDER_BROWSE_LIMIT,
   AGENT_FOLDER_LIMIT,
@@ -13,7 +14,6 @@ import {
   agentProviderDescriptor,
   typedHostFolder,
 } from "@zopb/contracts/ipc";
-import { keepPreviousData, type UseQueryResult, useQuery, useQueryClient } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { Button, Typography } from "heroui-native";
 import { useThemeColor } from "heroui-native/hooks";

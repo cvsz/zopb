@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { BillingCurrency } from "@zopb/contracts/billing";
 import { chargesVat, isWithdrawalConsumer, VAT_TAX_RATE, vatAmount } from "@zopb/contracts/billing-details";
 import { type CreditStop, creditRegularPrice, creditStopPrice, creditTier } from "@zopb/contracts/credits";
@@ -13,7 +14,6 @@ import {
   TriangleAlert,
   X,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import {

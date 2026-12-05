@@ -5,23 +5,23 @@ export function Dpa() {
     <>
       <p>
         This Data Processing Addendum ("DPA") forms an integral part of the{" "}
-        <Link to="/terms">Zopb Terms &amp; Conditions</Link> or any other applicable agreement (the "Agreement")
-        between Synthetify Labs sp. z o.o., operating as Zopb (the "Processor"), and the customer accepting the
-        Agreement (the "Controller").
+        <Link to="/terms">Zopb Terms &amp; Conditions</Link> or any other applicable agreement (the "Agreement") between
+        Synthetify Labs sp. z o.o., operating as Zopb (the "Processor"), and the customer accepting the Agreement (the
+        "Controller").
       </p>
       <p>
-        This DPA applies where Zopb Processes Personal Data on behalf of the Controller in connection with the
-        provision of the Services, particularly Zopb Hosted Server Services.
+        This DPA applies where Zopb Processes Personal Data on behalf of the Controller in connection with the provision
+        of the Services, particularly Zopb Hosted Server Services.
       </p>
       <p>
-        This DPA does not govern Personal Data processed by Zopb as an independent Data Controller, including
-        Personal Data processed for account administration, authentication, subscriptions, payments, billing, and other
+        This DPA does not govern Personal Data processed by Zopb as an independent Data Controller, including Personal
+        Data processed for account administration, authentication, subscriptions, payments, billing, and other
         independent purposes described in the <Link to="/privacy-policy">Zopb Privacy Policy</Link>.
       </p>
       <p>
-        Where the Controller uses Zopb exclusively on its own devices or independently managed infrastructure, and
-        Zopb does not Process Personal Data on the Controller's behalf, this DPA does not apply to such independently
-        managed Processing.
+        Where the Controller uses Zopb exclusively on its own devices or independently managed infrastructure, and Zopb
+        does not Process Personal Data on the Controller's behalf, this DPA does not apply to such independently managed
+        Processing.
       </p>
       <p>This DPA becomes effective upon acceptance of the Zopb Terms &amp; Conditions by the Controller.</p>
 
@@ -74,8 +74,8 @@ export function Dpa() {
           Server Services, insofar as they involve the Processing of Personal Data on behalf of the Controller.
         </li>
         <li>
-          <strong>"Hosted Server Services"</strong> means the optional hosting services provided by Zopb that enable
-          the Controller to operate the Zopb application and store and Process Customer Data within hosted server
+          <strong>"Hosted Server Services"</strong> means the optional hosting services provided by Zopb that enable the
+          Controller to operate the Zopb application and store and Process Customer Data within hosted server
           environments.
         </li>
         <li>
@@ -84,16 +84,16 @@ export function Dpa() {
           otherwise Processed, as defined in Article 4(12) GDPR.
         </li>
         <li>
-          <strong>"Sub-processor"</strong> means any third-party Processor engaged by Zopb to Process Personal Data
-          on behalf of the Controller in connection with the provision of the Services.
+          <strong>"Sub-processor"</strong> means any third-party Processor engaged by Zopb to Process Personal Data on
+          behalf of the Controller in connection with the provision of the Services.
         </li>
       </ul>
 
       <h2>§ 2</h2>
       <ol>
         <li>
-          Where Zopb Processes Personal Data on behalf of the Controller, the Controller acts as the Controller and
-          Zopb acts as the Processor.
+          Where Zopb Processes Personal Data on behalf of the Controller, the Controller acts as the Controller and Zopb
+          acts as the Processor.
         </li>
         <li>
           The Controller determines the purposes and essential means of the Processing, while Zopb carries out
@@ -125,8 +125,8 @@ export function Dpa() {
       <h2>§ 4</h2>
       <ol>
         <li>
-          The categories of Personal Data Processed by Zopb on behalf of the Controller depend on the Controller's
-          use of the Services, particularly Hosted Server Services, and the information submitted, created, uploaded,
+          The categories of Personal Data Processed by Zopb on behalf of the Controller depend on the Controller's use
+          of the Services, particularly Hosted Server Services, and the information submitted, created, uploaded,
           imported, connected, or otherwise made available by the Controller or its authorised users.
         </li>
         <li>
@@ -335,8 +335,8 @@ export function Dpa() {
         <li>
           The Controller acknowledges and authorises the engagement of Dedale AI, Corp. (operating as Boat) as a
           Sub-processor for the provision of Hosted Server Services. Boat provides the cloud infrastructure used to host
-          Zopb server environments and store and Process associated Customer Data. The Controller also acknowledges
-          and authorises the engagement of Leaseweb Netherlands B.V. and Leaseweb USA, Inc. (together, "Leaseweb") as
+          Zopb server environments and store and Process associated Customer Data. The Controller also acknowledges and
+          authorises the engagement of Leaseweb Netherlands B.V. and Leaseweb USA, Inc. (together, "Leaseweb") as
           Sub-processors for the provision of Hosted Server Services. Leaseweb provides the virtual servers in the
           Netherlands and in the United States that host Zopb server environments and store and Process associated
           Customer Data. The Controller also acknowledges and authorises the engagement of Contabo GmbH ("Contabo") as a
@@ -388,8 +388,8 @@ export function Dpa() {
         </li>
         <li>
           Personal Data stored on the Controller's own devices or independently managed infrastructure remains under the
-          Controller's control and is not automatically deleted upon termination of the Agreement or deletion of an
-          Zopb account.
+          Controller's control and is not automatically deleted upon termination of the Agreement or deletion of an Zopb
+          account.
         </li>
         <li>
           The Processor shall make available to the Controller all information necessary to demonstrate compliance with

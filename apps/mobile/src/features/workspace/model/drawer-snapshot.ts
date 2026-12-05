@@ -1,8 +1,4 @@
-import {
-  decodeHostSignalHomeSettings,
-  type HostSignalHomeSettings,
-  type WorkflowSummary,
-} from "@zopb/contracts/ipc";
+import { decodeHostSignalHomeSettings, type HostSignalHomeSettings, type WorkflowSummary } from "@zopb/contracts/ipc";
 import { isDynamicRecord, isString } from "@zopb/contracts/runtime-values";
 import { decodeRemoteWorkflowSummary } from "@zopb/team-client/workflow-decoding";
 import { create } from "zustand";

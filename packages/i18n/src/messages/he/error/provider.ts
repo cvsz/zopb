@@ -8,8 +8,7 @@ export const messages = {
     "Zopb לא הצליח לרשום את שליטה במחשב בהגדרות של Codex. יש לוודא שהקובץ config.toml של Codex תקין וניתן לכתיבה, ואז להפעיל מחדש את Zopb. אפשר לכבות את שליטה במחשב בהגדרות הסוכן כדי להמשיך בלעדיה.",
   "error.provider.codexUnresponsive": "Codex הפסיק להגיב, ולכן Zopb סיים את התהליך שלו.",
   "error.provider.acpUnresponsive": "{provider} לא הגיב בזמן, ולכן Zopb סיים את התהליך שלו.",
-  "error.provider.acpSignInLost":
-    "ההתחברות של {provider} אבדה, ולכן Zopb סיים את התהליך שלו. יש לשלוח את ההודעה שוב.",
+  "error.provider.acpSignInLost": "ההתחברות של {provider} אבדה, ולכן Zopb סיים את התהליך שלו. יש לשלוח את ההודעה שוב.",
   "error.provider.acpRefusedUntilRestart":
     "{provider} דחה הודעה, ולכן Zopb סיים את התהליך שלו. יש לשלוח את ההודעה שוב.",
   "error.provider.acpServerLost": "{provider} איבד את החיבור שלו. יש לשלוח את ההודעה שוב.",
@@ -592,8 +591,7 @@ export const messages = {
   "error.provider.nativeVersionUnreadable": "לא ניתן לקרוא את הגרסה של ה-CLI של {provider}.",
   "error.provider.piSessionBusy": "יש להמתין לסיום הפעולה הנוכחית של Pi.",
   "error.provider.acpSessionBusy": "{provider} עדיין מסיים פעולה שנעצרה. יש לנסות שוב בעוד רגע.",
-  "error.provider.acpSettingsConflict":
-    "{provider} שינה את הצ'אט הזה בזמן ש-Zopb החיל את ההגדרות שלו. יש לנסות שוב.",
+  "error.provider.acpSettingsConflict": "{provider} שינה את הצ'אט הזה בזמן ש-Zopb החיל את ההגדרות שלו. יש לנסות שוב.",
   "error.provider.acpSessionStale": "{provider} לא הצליח לטעון את הגרסה האחרונה של הצ'אט הזה. יש לשלוח את ההודעה שוב.",
   "error.provider.acpModelNotOffered": "{provider} לא מציע כעת את {model}. בחרו מודל אחר לסוכן הזה ונסו שוב.",
   "error.provider.piStopped": "Pi אינו פועל. יש לחבר את Pi ולנסות שוב.",

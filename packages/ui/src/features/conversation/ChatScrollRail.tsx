@@ -1,8 +1,8 @@
+import { Portal } from "@solidjs/web";
 import { markdownPreviewText } from "@zopb/contracts/markdown-preview-text";
 import { Button } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
 import { prefersReducedMotion } from "@zopb/ui/utils";
-import { Portal } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createStore, For, onSettled, Show, untrack } from "solid-js";
 import type { DayMarkerOptions } from "./chat-day-markers";
 import type { ChatVirtualizer } from "./createChatVirtualizer";

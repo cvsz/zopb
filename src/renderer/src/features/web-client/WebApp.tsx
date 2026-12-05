@@ -1,3 +1,4 @@
+import { Dynamic } from "@solidjs/web";
 import { agentTemplateIdFromWebAppSearch, WEB_APP_AGENT_TEMPLATE_PARAM } from "@zopb/contracts/agent-template-links";
 import { companySignInErrorKey, WEB_APP_COMPANY_SIGN_IN_ERROR_PARAM } from "@zopb/contracts/company-sign-in";
 import { type FirstTouch, readFirstTouch } from "@zopb/contracts/first-touch";
@@ -21,7 +22,6 @@ import { NotificationObserver, Toaster, toast } from "@zopb/ui";
 import { AccountLogin } from "@zopb/ui/features/account/AccountLogin";
 import { AppLoadingScreen } from "@zopb/ui/features/account/AppLoadingScreen";
 import { currentText } from "@zopb/ui/text";
-import { Dynamic } from "@solidjs/web";
 import { createEffect, createSignal, createStore, flush, onSettled, Show } from "solid-js";
 import type { DesktopAnalyticsProperties } from "../../analytics";
 import {

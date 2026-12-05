@@ -6,12 +6,12 @@ import { join, resolve } from "node:path";
 import { WORKFLOW_MEDIA_MODELS, type WorkflowGraph, type WorkflowStep } from "@zopb/contracts/ipc";
 import { Effect } from "effect";
 import { runCauseEffect } from "../src/backend/effect-boundary";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { WorkflowGitHubStore } from "../src/backend/workflows/workflow-github-store";
 import { type StoredWorkflowStep, WorkflowRunStore } from "../src/backend/workflows/workflow-run-store";
 import { WorkflowStore } from "../src/backend/workflows/workflow-store";
 import { workflowScheduleDueAt } from "../src/backend/workflows/workflow-triggers";
 import { createWorkflows, type WorkflowsHandle } from "../src/backend/workflows/workflows";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/workflow-step-settings-e2e");
 const WAIT_MS = 5_000;

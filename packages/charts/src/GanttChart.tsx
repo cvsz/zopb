@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { Check, ChevronLeft, ChevronRight } from "@zopb/ui/icons";
 import { SlidingTabs } from "@zopb/ui/sliding-tabs";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { createIntro, createMorph, createSpring, lerp, prefersReducedMotion } from "./chart-motion";
 import {

@@ -1,7 +1,4 @@
-import {
-  MCP_SIGN_IN_APP_CAPABILITY,
-  MCP_SIGN_IN_APP_ROUTES,
-} from "@zopb/contracts/team-protocol/mcp-sign-in-app-v1";
+import { MCP_SIGN_IN_APP_CAPABILITY, MCP_SIGN_IN_APP_ROUTES } from "@zopb/contracts/team-protocol/mcp-sign-in-app-v1";
 import { sourceText } from "@zopb/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { parseMcpSignInApp, parseSaveMcpSignInApp } from "../ipc/mcp-inputs";

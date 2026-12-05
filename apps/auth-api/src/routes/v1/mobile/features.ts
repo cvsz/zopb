@@ -1,5 +1,5 @@
-import { resolveMobileFeatures, resolveMobileLatestVersion } from "@zopb/contracts/mobile-features";
 import { createFileRoute } from "@tanstack/solid-router";
+import { resolveMobileFeatures, resolveMobileLatestVersion } from "@zopb/contracts/mobile-features";
 import { APP_MINIMUM_VERSIONS } from "../../../server/app-minimum-version";
 import { MOBILE_FEATURE_CONFIG, MOBILE_LATEST_VERSIONS } from "../../../server/mobile-features-config";
 

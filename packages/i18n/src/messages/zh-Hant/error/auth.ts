@@ -5,8 +5,7 @@ import type { messages as source } from "../../en/error/auth";
 export const messages = {
   "error.auth.serviceUnavailable": "Zopb 無法連線帳號服務。請確認 API 正在執行後重試。",
   "error.auth.sessionTimeout": "Zopb 未及時響應。請檢查網路連線，然後重試。",
-  "error.auth.networkBlocked":
-    "該網路中的防火牆或代理阻止了 Zopb 訪問 {host}。請讓網路管理員放行 {host}，然後重試。",
+  "error.auth.networkBlocked": "該網路中的防火牆或代理阻止了 Zopb 訪問 {host}。請讓網路管理員放行 {host}，然後重試。",
   "error.auth.signInFirst": "請先登入 Zopb。",
   "error.auth.signInRequired": "需要先登入。",
   "error.auth.chatColorUnavailable": "帳戶服務暫不支援聊天顏色。請稍後重試。",

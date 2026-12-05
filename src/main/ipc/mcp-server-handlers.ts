@@ -18,10 +18,7 @@ import {
 import { TEAM_BROWSER_VIEW_CAPABILITY } from "@zopb/contracts/team-protocol/browser-view-v1";
 import type { TeamCurrentCapability } from "@zopb/contracts/team-protocol/current";
 import { MCP_ACCESS_CAPABILITY, MCP_ACCESS_ROUTES } from "@zopb/contracts/team-protocol/mcp-access-v1";
-import {
-  MCP_SIGN_IN_APP_CAPABILITY,
-  MCP_SIGN_IN_APP_ROUTES,
-} from "@zopb/contracts/team-protocol/mcp-sign-in-app-v1";
+import { MCP_SIGN_IN_APP_CAPABILITY, MCP_SIGN_IN_APP_ROUTES } from "@zopb/contracts/team-protocol/mcp-sign-in-app-v1";
 import { MCP_SIGN_IN_CAPABILITY, MCP_SIGN_IN_ROUTES } from "@zopb/contracts/team-protocol/mcp-sign-in-v1";
 import { MCP_ROUTES } from "@zopb/contracts/team-protocol/mcp-v1";
 import {

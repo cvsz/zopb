@@ -107,10 +107,7 @@ class ControlPlane extends Context.Service<
     validateTelegramRoute(
       hostId: string,
       chats: import("@zopb/contracts/signal-protocol/telegram-route").TelegramRouteChat[],
-    ): Effect.Effect<
-      import("@zopb/contracts/signal-protocol/telegram-route").TelegramRouteChat[],
-      ControlPlaneError
-    >;
+    ): Effect.Effect<import("@zopb/contracts/signal-protocol/telegram-route").TelegramRouteChat[], ControlPlaneError>;
     linkTelegramChat(botId: string, chatId: string, code: string): Effect.Effect<TelegramLinkAnswer, ControlPlaneError>;
     validateDiscordRoute(
       hostId: string,
@@ -852,8 +849,7 @@ const moveHostsHomedElsewhere = Effect.fn("Signal.moveHostsHomedElsewhere")(func
     );
   }
   if (moved > 0) console.log(`Zopb Signal closed ${moved} host sockets that have another Signal home.`);
-  if (sentHome > 0)
-    console.log(`Zopb Signal sent ${sentHome} waiting clients to the other Signal home of their host.`);
+  if (sentHome > 0) console.log(`Zopb Signal sent ${sentHome} waiting clients to the other Signal home of their host.`);
 });
 let pendingHostHomeCheck: Promise<void> | null = null;
 const checkHostHomes = () => {

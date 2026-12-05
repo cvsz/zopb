@@ -1,8 +1,4 @@
-import type {
-  WorkflowCatalogProvider,
-  WorkflowMediaCredits,
-  WorkflowMediaServiceAccount,
-} from "@zopb/contracts/ipc";
+import type { WorkflowCatalogProvider, WorkflowMediaCredits, WorkflowMediaServiceAccount } from "@zopb/contracts/ipc";
 import type { MediaCreditsRailRow } from "@zopb/ui/features/window/PageRail";
 import { createEffect, createSignal, onCleanup, untrack } from "solid-js";
 

@@ -351,21 +351,12 @@ export function CandlestickChart(props: CandlestickChartProps) {
                 </For>
               </g>
               <g class={["zopb-chart-hover", { "is-visible": isActive() }]}>
-                <line
-                  class="zopb-chart-crosshair"
-                  x1={hoverX()}
-                  x2={hoverX()}
-                  y1={MARGIN_TOP}
-                  y2={layout().bottom}
-                />
+                <line class="zopb-chart-crosshair" x1={hoverX()} x2={hoverX()} y1={MARGIN_TOP} y2={layout().bottom} />
               </g>
               <g class="zopb-chart-candles">
                 <For each={shownCandles()} keyed={false}>
                   {(candle, index) => (
-                    <g
-                      class={["zopb-chart-candle", { "is-dimmed": isDimmed(candle()) }]}
-                      fill={colorOf(candle().up)}
-                    >
+                    <g class={["zopb-chart-candle", { "is-dimmed": isDimmed(candle()) }]} fill={colorOf(candle().up)}>
                       <g
                         class={{ "zopb-chart-candle-enter": entering() }}
                         style={{ "--chart-candle-delay": `${Math.round(index * stagger())}ms` }}

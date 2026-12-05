@@ -275,8 +275,7 @@ async function main(): Promise<void> {
       );
       check(
         `a refused ${source.name} restore removes verification work without staging or replacement`,
-        must(`find ${data} -maxdepth 1 \\( -name '.zopb-restore*' -o -name '.zopb-replaced*' \\) | wc -l`) ===
-          "0" &&
+        must(`find ${data} -maxdepth 1 \\( -name '.zopb-restore*' -o -name '.zopb-replaced*' \\) | wc -l`) === "0" &&
           must("find /var/tmp -maxdepth 1 -name 'zopb-verify.*' | wc -l") === "0" &&
           completeBackups().length === beforeInvalid.length + 1,
         "no restore, replacement or verification folder stays; the source backup stays",
@@ -407,9 +406,7 @@ async function main(): Promise<void> {
     const removedVersion = must(
       `sed -n 's/^  "zopbVersion": "\\(.*\\)",$/\\1/p' /backups/main/${removedBackup}/manifest.json`,
     );
-    must(
-      `docker run --detach --name zopb-main --stop-timeout 20 -v ${data}:/data ghcr.io/cvsz/zopb:latest >/dev/null`,
-    );
+    must(`docker run --detach --name zopb-main --stop-timeout 20 -v ${data}:/data ghcr.io/cvsz/zopb:latest >/dev/null`);
     check(
       "a backup without a container has the version of the image",
       result.status === 0 && removedVersion === "0.40.0",

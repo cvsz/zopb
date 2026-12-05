@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { Button, IconButton, MessageCirclePlus, PanelRight } from "@zopb/ui";
 import { sidebarMessageTime } from "@zopb/ui/features/sidebar/sidebar-filtering";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import { ThreadStemMark } from "./ThreadMenu";
 import { ThreadStatusMark } from "./ThreadStatusMark";

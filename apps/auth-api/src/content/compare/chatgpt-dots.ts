@@ -98,8 +98,7 @@ export const CHATGPT_DOTS_COMPARISON: Comparison = {
     {
       icon: "tag",
       topic: "Price and account",
-      zopb:
-        "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
+      zopb: "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
       rival:
         "Pro starts at $100 a month. Eligible Plus and Business accounts also have access. Enterprise billing for enabled dots starts on January 14, 2027.",
       better: "zopb",

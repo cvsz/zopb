@@ -260,9 +260,7 @@ try {
       .catch(() => undefined);
   }
   for (const memoryId of createdMemoryIds) {
-    await page
-      .evaluate((input) => window.zopb.agent.deleteMemory(input), { agentId, memoryId })
-      .catch(() => undefined);
+    await page.evaluate((input) => window.zopb.agent.deleteMemory(input), { agentId, memoryId }).catch(() => undefined);
   }
   for (const taskId of startedTaskIds) {
     await page.evaluate((input) => window.zopb.agent.stopTask(input), { agentId, taskId }).catch(() => undefined);

@@ -6,8 +6,7 @@ export const messages = {
   "error.workflow.versionMissing": "Esta versión del flujo de trabajo ya no existe.",
   "error.workflow.annotation": "Los textos, las notas y las formas no pueden tener conexiones.",
   "error.workflow.port": "Un paso no puede recibir este tipo de entrada.",
-  "error.workflow.unknownValue":
-    "Este Zopb no conoce un ajuste de un paso. Actualiza Zopb y vuelve a intentarlo.",
+  "error.workflow.unknownValue": "Este Zopb no conoce un ajuste de un paso. Actualiza Zopb y vuelve a intentarlo.",
   "error.workflow.branch": "Solo una condición puede tener conexiones de sí y no.",
   "error.workflow.conditionBranch": "Cada conexión de una condición debe ser sí o no.",
   "error.workflow.duplicateEdge": "Estos dos pasos ya tienen esta conexión.",
@@ -15,8 +14,7 @@ export const messages = {
     "Este servidor no admite flujos de trabajo. Actualiza Zopb en el ordenador que lo ejecuta.",
   "error.workflow.newerSteps":
     "Este flujo de trabajo tiene pasos de una versión más reciente de Zopb. Actualiza Zopb para cambiarlo.",
-  "error.workflow.nodeUnsupported":
-    "Esta versión de Zopb aún no puede ejecutar pasos de imagen, archivo ni mensaje.",
+  "error.workflow.nodeUnsupported": "Esta versión de Zopb aún no puede ejecutar pasos de imagen, archivo ni mensaje.",
   "error.workflow.approvalAlone":
     "Un paso de aprobación no se puede ejecutar solo. Ejecuta el flujo de trabajo o ejecútalo desde este paso.",
   "error.workflow.interrupted": "Zopb se detuvo mientras se ejecutaba este paso. Ejecútalo de nuevo.",

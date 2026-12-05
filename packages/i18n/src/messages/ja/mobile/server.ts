@@ -511,8 +511,7 @@ export const messages = {
     "サーバーは新しいキーを使っています。サーバー一覧を再読み込みすると、このアプリも切り替わります。",
   "mobile.server.settings.keyChangeFailed": "サーバーキーを変更できませんでした。もう一度お試しください。",
   "mobile.server.settings.keyOwnerOnly": "サーバーキーを変更できるのはオーナーだけです。",
-  "mobile.server.settings.keyUnsupported":
-    "ここでキーを変更するには、このサーバーの Zopb をアップデートしてください。",
+  "mobile.server.settings.keyUnsupported": "ここでキーを変更するには、このサーバーの Zopb をアップデートしてください。",
   "mobile.server.settings.turnLimit": "同時に実行するスレッド",
   "mobile.server.settings.turnLimitDescription":
     "このサーバーで同時に実行できるエージェントのスレッド数です。スレッドが多いほどメモリーを多く使います。",
@@ -633,8 +632,7 @@ export const messages = {
   "mobile.server.browserProfiles.deleteBody":
     "プロファイルのサインイン、Cookie、サイトデータを削除します。開いているタブは閉じます。",
   "mobile.server.browserProfiles.deleteAgents": "これらのエージェントは共有プロファイルに変わります: {agents}。",
-  "mobile.server.browserProxies.unsupported":
-    "ここでプロキシを管理するには、このサーバーの Zopb を更新してください。",
+  "mobile.server.browserProxies.unsupported": "ここでプロキシを管理するには、このサーバーの Zopb を更新してください。",
   "mobile.server.browserProxies.loading": "プロキシを読み込んでいます…",
   "mobile.server.browserProxies.loadFailed": "Zopb はプロキシを読み込めませんでした。",
   "mobile.server.browserProxies.saveFailed": "Zopb はプロキシを変更できませんでした。",
@@ -837,8 +835,7 @@ export const messages = {
   "mobile.server.connectors.slack.add": "ワークスペースを追加",
   "mobile.server.connectors.slack.limit": { other: "接続できるワークスペースは最大 {count} 件です。" },
   "mobile.server.connectors.slack.workspaceTitle": "ワークスペース",
-  "mobile.server.connectors.slack.workspaceDescription":
-    "@Zopb をメンションするか、ダイレクトメッセージを送ります。",
+  "mobile.server.connectors.slack.workspaceDescription": "@Zopb をメンションするか、ダイレクトメッセージを送ります。",
   "mobile.server.connectors.slack.missingScopes":
     "Zopb には Slack で次の権限がありません: {scopes}。ワークスペースを切断してから、もう一度接続してください。",
   "mobile.server.connectors.slack.retryAt": "Slack から待機するよう求められました。{time} に再試行します。",
@@ -1075,8 +1072,7 @@ export const messages = {
   "mobile.server.providers.runtimesFailed": "このサーバーのダウンロードを読み込めませんでした。",
   "mobile.server.providers.unavailable":
     "プロバイダーを管理するには、オーナーまたは管理者としてこのサーバーに接続してください。",
-  "mobile.server.providers.unsupported":
-    "ここでプロバイダーを管理するには、このサーバーの Zopb を更新してください。",
+  "mobile.server.providers.unsupported": "ここでプロバイダーを管理するには、このサーバーの Zopb を更新してください。",
   "mobile.server.providers.signInUnsupported":
     "このサーバーでは、スマートフォンからこのプロバイダーにサインインできません。",
   "mobile.server.providers.actionFailed": "Zopb はこの操作を完了できませんでした。もう一度お試しください。",

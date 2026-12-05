@@ -1,3 +1,4 @@
+import { type QueryClient, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   agentAccessRank,
   applyLibraryFolderAction,
@@ -7,7 +8,6 @@ import {
   type LibraryFoldersSnapshot,
   type StoredFileRow,
 } from "@zopb/contracts/ipc";
-import { type QueryClient, useQuery, useQueryClient } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
 import { useMemo } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";

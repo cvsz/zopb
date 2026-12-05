@@ -4,8 +4,7 @@ import type { messages as source } from "../../en/error/auth";
 export const messages = {
   "error.auth.serviceUnavailable":
     "Zopb не смог связаться со службой аккаунтов. Убедитесь, что API работает, и повторите попытку.",
-  "error.auth.sessionTimeout":
-    "Zopb не ответил вовремя. Проверьте подключение к интернету, затем повторите попытку.",
+  "error.auth.sessionTimeout": "Zopb не ответил вовремя. Проверьте подключение к интернету, затем повторите попытку.",
   "error.auth.networkBlocked":
     "Брандмауэр или прокси в этой сети не дал Zopb подключиться к {host}. Попросите сетевого администратора разрешить {host} и повторите попытку.",
   "error.auth.signInFirst": "Сначала войдите в Zopb.",

@@ -115,8 +115,7 @@ export const messages = defineMessages("connector", {
   "connector.slack.connectInSlack": "Connect in Slack",
   "connector.slack.connectWaiting": "Waiting for Slack. Finish the install in your browser.",
   "connector.slack.agentStepTitle": "Add the Slack Orchestrator",
-  "connector.slack.agentStepDescription":
-    "This new agent answers everything that people send to @Zopb in {workspace}.",
+  "connector.slack.agentStepDescription": "This new agent answers everything that people send to @Zopb in {workspace}.",
   "connector.slack.orchestratorName": "Slack Orchestrator",
   "connector.slack.orchestratorRole": "Answers in Slack and asks the team",
   "connector.slack.orchestratorDoesReceive": "Receives every Slack request first",

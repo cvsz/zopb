@@ -1,9 +1,5 @@
 import type { InstanceTransferResult, ZopbDesktopApi } from "@zopb/contracts/ipc";
-import type {
-  CopyAgentsAgent,
-  CopyAgentsPhase,
-  CopyAgentsServer,
-} from "@zopb/ui/features/transfer/CopyAgentsDialog";
+import type { CopyAgentsAgent, CopyAgentsPhase, CopyAgentsServer } from "@zopb/ui/features/transfer/CopyAgentsDialog";
 import type { TransferUploadState } from "@zopb/ui/features/transfer/InstanceTransferView";
 import { currentText } from "@zopb/ui/text";
 import { createEffect, createStore, onCleanup, untrack } from "solid-js";

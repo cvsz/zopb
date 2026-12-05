@@ -44,8 +44,7 @@ export const INSTINCT_COMPARISON: Comparison = {
     {
       icon: "phone",
       topic: "How you talk to it",
-      zopb:
-        "Apps for iPhone and Android connect from anywhere, over an encrypted connection between your devices, and the host stores your chats and files. Agents can also answer in Slack, Discord, Telegram and WhatsApp.",
+      zopb: "Apps for iPhone and Android connect from anywhere, over an encrypted connection between your devices, and the host stores your chats and files. Agents can also answer in Slack, Discord, Telegram and WhatsApp.",
       rival: "By text message, WhatsApp or a phone call. Instinct has no app of its own to talk to it.",
     },
     {
@@ -74,8 +73,7 @@ export const INSTINCT_COMPARISON: Comparison = {
     {
       icon: "check",
       topic: "Who approves an action",
-      zopb:
-        "You do. An agent shows a draft and waits for your approval before it sends a message for you, unless you or a routine that you set up tells it to send. It asks you to confirm the item, price and total before a payment.",
+      zopb: "You do. An agent shows a draft and waits for your approval before it sends a message for you, unless you or a routine that you set up tells it to send. It asks you to confirm the item, price and total before a payment.",
       rival:
         "Under its terms, you appoint Instinct as your agent to make agreements and transactions for you, and they bind you as if you had made them. One tester said that it sent an email for her without checking first.",
       better: "zopb",
@@ -90,8 +88,7 @@ export const INSTINCT_COMPARISON: Comparison = {
     {
       icon: "tag",
       topic: "Price and account",
-      zopb:
-        "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
+      zopb: "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
       rival:
         "Currently free by invitation. The terms say Instinct will notify users before any new fees become payable. You sign in with a phone number.",
     },
@@ -136,8 +133,7 @@ export const INSTINCT_COMPARISON: Comparison = {
     },
     {
       title: "Who approves what the agent does",
-      zopb:
-        "Zopb agents show a draft before they send a message for you. They send it after you approve it, or when you or a routine that you set up tells them to send. Before a payment, an agent reads back the item, price and total and asks you to confirm. In agent settings, choose Workspace only, Ask first or Full access. The level and provider determine which actions require approval.",
+      zopb: "Zopb agents show a draft before they send a message for you. They send it after you approve it, or when you or a routine that you set up tells them to send. Before a payment, an agent reads back the item, price and total and asks you to confirm. In agent settings, choose Workspace only, Ask first or Full access. The level and provider determine which actions require approval.",
       rival:
         "Instinct's terms authorize it to take the actions that it decides answer your request, and appoint it as your agent to enter into agreements, commitments or transactions for you. Those bind you as if you had entered into them yourself. Testers told TechCrunch that Instinct sent an email for one of them without checking first, and found a sign-up code in another's inbox to complete a booking.",
       better: "zopb",

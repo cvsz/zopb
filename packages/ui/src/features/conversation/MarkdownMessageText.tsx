@@ -1,3 +1,4 @@
+import { Dynamic } from "@solidjs/web";
 import { fileReferenceName, isFileReference } from "@zopb/brand/file-reference";
 import { attachmentReferenceAt } from "@zopb/contracts/attachment-references";
 import {
@@ -10,7 +11,6 @@ import {
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import { markdownImageName } from "@zopb/contracts/markdown-preview-text";
 import { Button, Checkbox, Image as ImageIcon } from "@zopb/ui";
-import { Dynamic } from "@solidjs/web";
 import { Marked, type Token, type Tokens, type TokensList } from "marked";
 import markedCjkFriendly from "marked-cjk-friendly";
 import { createMemo, createSignal, For, Show } from "solid-js";

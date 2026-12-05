@@ -15,8 +15,8 @@ import { PreferenceStore } from "./preference-file";
 import {
   CredentialFileTooLarge,
   type CredentialStoreFailure,
-  type ZopbSecretName,
   type ProviderCredentialStore,
+  type ZopbSecretName,
 } from "./provider-credential-store";
 
 interface StoredVariable {

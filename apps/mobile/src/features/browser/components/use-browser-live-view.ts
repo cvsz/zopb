@@ -1,9 +1,9 @@
+import { type SkImage, Skia } from "@shopify/react-native-skia";
 import type {
   BrowserViewContextMenu,
   BrowserViewCursor,
   BrowserViewDialog,
 } from "@zopb/contracts/team-protocol/browser-view-v1";
-import { type SkImage, Skia } from "@shopify/react-native-skia";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Alert } from "react-native";
 import { useSharedValue } from "react-native-reanimated";

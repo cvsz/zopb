@@ -203,8 +203,7 @@ export const messages = defineMessages("error.team", {
   "error.team.ownerRequired": "Only the owner of this server can do this.",
   "error.team.requestTooLarge": "Request body is too large.",
   "error.team.signInRelayUnsupported": "This server cannot relay sign-ins. Update Zopb on the host.",
-  "error.team.connectorsUnsupported":
-    "This server cannot manage its connections from here. Update Zopb on the host.",
+  "error.team.connectorsUnsupported": "This server cannot manage its connections from here. Update Zopb on the host.",
   "error.team.vaultUnsupported": "This server cannot open its Vault from here. Update Zopb on the host.",
   "error.team.vaultResetReadable": "The Vault on this server can be read, so it was not reset.",
   "error.team.discordAccessUnsupported": "This server cannot set Discord roles. Update Zopb on it.",

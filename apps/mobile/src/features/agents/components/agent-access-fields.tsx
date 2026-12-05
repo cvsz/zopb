@@ -1,3 +1,4 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   type AgentAdminSettings,
   type AgentPermissionLevel,
@@ -8,7 +9,6 @@ import {
   widensAgentPermission,
 } from "@zopb/contracts/ipc";
 import type { MobileTextKey } from "@zopb/i18n/mobile";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Typography } from "heroui-native";
 import { useState } from "react";
 import { Alert } from "react-native";

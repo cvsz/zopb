@@ -127,9 +127,7 @@ export interface InstalledSkill {
 }
 
 export function isBuiltInSkill(skill: InstalledSkill): boolean {
-  return (
-    skill.origin === "managed" || skill.slug === "zopb-site-hosting" || skill.skillId === "zopb-site-hosting"
-  );
+  return skill.origin === "managed" || skill.slug === "zopb-site-hosting" || skill.skillId === "zopb-site-hosting";
 }
 
 export function isFolderSkill(skill: InstalledSkill): boolean {

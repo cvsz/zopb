@@ -1,8 +1,8 @@
 import type {
-  ZopbDesktopApi,
   PasswordManagerConnectInput,
   PasswordManagerId,
   PasswordManagerStatus,
+  ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { sourceText } from "@zopb/i18n/source";
 

@@ -95,8 +95,7 @@ export const messages = {
   "error.agent.changedWhileDuplicating": "تغيّر الوكيل أثناء تكراره. أعد المحاولة.",
   "error.agent.duplicatedAgentGone": "لم يعد الوكيل المكرَّر موجودًا.",
   "error.agent.stateCorrupt": "حالة الوكيل تالفة أو من نسخة أحدث من Zopb؛ لن تتم الكتابة فوقها.",
-  "error.agent.oldRoleField":
-    "تستخدم الملفات التعريفية المخزّنة للوكلاء حقل الدور القديم؛ حدّث البيانات قبل تشغيل Zopb.",
+  "error.agent.oldRoleField": "تستخدم الملفات التعريفية المخزّنة للوكلاء حقل الدور القديم؛ حدّث البيانات قبل تشغيل Zopb.",
   "error.agent.duplicateIds": "تحتوي حالة الوكلاء على معرّفات وكلاء مكررة؛ لن تتم الكتابة فوقها.",
   "error.agent.copyNameFailed": "تعذّر على Zopb إنشاء اسم فريد لنسخة الوكيل.",
   "error.agent.endpointRemoved": "أُزيلت نقطة النهاية التي استخدمها هذا الوكيل. اختر نموذجًا آخر له.",

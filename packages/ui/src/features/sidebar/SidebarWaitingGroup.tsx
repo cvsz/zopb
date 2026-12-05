@@ -1,5 +1,5 @@
-import { CheckCheck, ContextMenu, EyeOff } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { CheckCheck, ContextMenu, EyeOff } from "@zopb/ui";
 import { For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { SidebarAgentRow } from "./SidebarAgentRow";

@@ -99,8 +99,7 @@ export const messages = {
   "import.result.channel": "Канал",
   "import.result.notImportedTitle": "Не импортировано",
   "import.result.warnings": "Часть элементов не перенесена",
-  "import.source.ledeServer":
-    "Zopb копирует их на сервер. Вы видите каждый элемент до того, как что-либо изменится.",
+  "import.source.ledeServer": "Zopb копирует их на сервер. Вы видите каждый элемент до того, как что-либо изменится.",
   "import.source.hermesNoteServer": "Прочитайте папку Hermes на сервере или экспортируйте файл .zip из Hermes.",
   "import.source.hermesNoteExport": "Экспортируйте файл .zip из Hermes.",
   "import.hermes.notFoundServer": "На этом сервере нет профилей Hermes",

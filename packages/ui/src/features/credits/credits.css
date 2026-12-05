@@ -258,8 +258,7 @@ svg.credit-target-logo {
   background: currentcolor;
   content: "";
   transform-origin: left center;
-  animation: credit-strike var(--zopb-duration-overlay) var(--zopb-ease-out) var(--zopb-duration-normal)
-    backwards;
+  animation: credit-strike var(--zopb-duration-overlay) var(--zopb-ease-out) var(--zopb-duration-normal) backwards;
 }
 
 .credit-price-now {
@@ -376,8 +375,7 @@ svg.credit-target-logo {
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--zopb-credit-basic) 18%, var(--zopb-transparent)) 0 var(--credit-plus-at),
-    color-mix(in srgb, var(--zopb-credit-plus) 18%, var(--zopb-transparent)) var(--credit-plus-at)
-      var(--credit-max-at),
+    color-mix(in srgb, var(--zopb-credit-plus) 18%, var(--zopb-transparent)) var(--credit-plus-at) var(--credit-max-at),
     color-mix(in srgb, var(--zopb-credit-max) 18%, var(--zopb-transparent)) var(--credit-max-at) 100%
   );
 }
@@ -571,11 +569,7 @@ svg.credit-target-logo {
 .credit-confirm-modal[data-tier] {
   --credit-tier: color-mix(
     in oklch,
-    color-mix(
-      in oklch,
-      var(--zopb-credit-basic),
-      var(--zopb-credit-plus) clamp(0%, var(--credit-step) * 200%, 100%)
-    ),
+    color-mix(in oklch, var(--zopb-credit-basic), var(--zopb-credit-plus) clamp(0%, var(--credit-step) * 200%, 100%)),
     var(--zopb-credit-max) clamp(0%, (var(--credit-step) - 0.5) * 200%, 100%)
   );
 }

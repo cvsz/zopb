@@ -1,3 +1,4 @@
+import type { ComponentProps } from "@solidjs/web";
 import {
   applyLibraryFolderAction,
   type LibraryFolder,
@@ -8,7 +9,6 @@ import { Toaster } from "@zopb/ui";
 import type { AgentProfile } from "@zopb/ui/data";
 import type { StoredFileRow } from "@zopb/ui/features/files/files-view";
 import { type BatchFileAction, type LibraryLocation, LibraryPage } from "@zopb/ui/features/files/LibraryPage";
-import type { ComponentProps } from "@solidjs/web";
 import { createSignal, untrack } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

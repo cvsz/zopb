@@ -1,4 +1,3 @@
-import { type AppLogoColor, DEFAULT_APP_LOGO_COLOR } from "@zopb/contracts/app-logo-color";
 import {
   BlendColor,
   Blur,
@@ -13,6 +12,7 @@ import {
   useImage,
   vec,
 } from "@shopify/react-native-skia";
+import { type AppLogoColor, DEFAULT_APP_LOGO_COLOR } from "@zopb/contracts/app-logo-color";
 import { Typography } from "heroui-native";
 import { useEffect, useRef, useState } from "react";
 import { I18nManager, Platform, Pressable, View } from "react-native";

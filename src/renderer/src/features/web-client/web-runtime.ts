@@ -128,10 +128,7 @@ import {
 } from "@zopb/contracts/team-protocol/agent-active-queues-v1";
 import { AGENT_COLORS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-colors-v1";
 import { AGENT_CREATE_OPERATION_CAPABILITY } from "@zopb/contracts/team-protocol/agent-create-operation-v1";
-import {
-  AGENT_FAST_MODE_CAPABILITY,
-  AGENT_FAST_MODE_ROUTES,
-} from "@zopb/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_FAST_MODE_CAPABILITY, AGENT_FAST_MODE_ROUTES } from "@zopb/contracts/team-protocol/agent-fast-mode-v1";
 import {
   AGENT_MODEL_INPUTS_CAPABILITY,
   AGENT_MODEL_INPUTS_ROUTES,
@@ -193,16 +190,10 @@ import {
   type ChannelCompactAvailability,
   decodeChannelCompactAvailability,
 } from "@zopb/contracts/team-protocol/channel-compact-availability-v1";
-import {
-  CHANNEL_PICTURE_CAPABILITY,
-  CHANNEL_PICTURE_ROUTES,
-} from "@zopb/contracts/team-protocol/channel-picture-v1";
+import { CHANNEL_PICTURE_CAPABILITY, CHANNEL_PICTURE_ROUTES } from "@zopb/contracts/team-protocol/channel-picture-v1";
 import { CHAT_COLORS_CAPABILITY } from "@zopb/contracts/team-protocol/chat-colors-v1";
 import { CHAT_HISTORY_CAPABILITY, CHAT_HISTORY_ROUTES } from "@zopb/contracts/team-protocol/chat-history-v1";
-import {
-  CONTEXT_COMPACT_CAPABILITY,
-  CONTEXT_COMPACT_ROUTES,
-} from "@zopb/contracts/team-protocol/context-compact-v1";
+import { CONTEXT_COMPACT_CAPABILITY, CONTEXT_COMPACT_ROUTES } from "@zopb/contracts/team-protocol/context-compact-v1";
 import {
   CONVERSATION_FILE_SEARCH_CAPABILITY,
   CONVERSATION_FILE_SEARCH_PAGE_LIMIT,
@@ -259,10 +250,7 @@ import {
   SERVER_SAFE_MODE_ROUTES,
   type ServerSafeModeReason,
 } from "@zopb/contracts/team-protocol/server-safe-mode-v1";
-import {
-  SIDEBAR_FOLDERS_CAPABILITY,
-  SIDEBAR_FOLDERS_ROUTES,
-} from "@zopb/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_FOLDERS_CAPABILITY, SIDEBAR_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-folders-v1";
 import {
   decodeThreadMessageSearchResponse,
   THREAD_MESSAGE_SEARCH_CAPABILITY,

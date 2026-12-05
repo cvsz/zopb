@@ -19,7 +19,7 @@ import type { ProgressInfo, UpdateInfo } from "electron-updater";
 import type { HostUpdateState } from "../../packages/contracts/src/host-manager";
 import { causeHelpers } from "../backend/effect-boundary";
 import { type NotInstalledUpdate, writeUpdateHandover, writeUpdateInstallRecord } from "./update-install-guard";
-import type { ZopbSiblingInstance, SiblingScanFailed } from "./update-sibling-instances";
+import type { SiblingScanFailed, ZopbSiblingInstance } from "./update-sibling-instances";
 import { verifyWindowsUpdateSignature } from "./windows-update-signature";
 
 const logger = createZopbLogger("update");
@@ -655,9 +655,7 @@ export class UpdateService extends EventEmitter<UpdateServiceEvents> {
       const staging = { version, result };
       this.#staging = staging;
       return yield* Effect.suspend(stageInstall).pipe(
-        Effect.tapError(({ cause }) =>
-          Effect.sync(() => logUpdateFailure("Zopb could not stage the update.", cause)),
-        ),
+        Effect.tapError(({ cause }) => Effect.sync(() => logUpdateFailure("Zopb could not stage the update.", cause))),
         Effect.onExit((exit) =>
           Effect.gen({ self: this }, function* () {
             yield* Deferred.done(result, exit);

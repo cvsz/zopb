@@ -1,4 +1,4 @@
-import type { ZopbDesktopApi, ServerSummary } from "@zopb/contracts/ipc";
+import type { ServerSummary, ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface ServersPort {
   agent: Pick<

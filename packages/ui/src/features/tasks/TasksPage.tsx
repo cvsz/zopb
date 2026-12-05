@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { AgentTask, DraftAttachment } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
 import {
@@ -13,10 +14,7 @@ import type { AgentProfile } from "@zopb/ui/data";
 import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
 import { AgentSearchSelect, agentOf } from "@zopb/ui/features/agents/AgentSearchSelect";
 import { AgentTaskMark, type AgentTaskWait, agentTaskStatus } from "@zopb/ui/features/conversation/AgentTasks";
-import {
-  ComposerAttachmentRow,
-  type ComposerPendingImage,
-} from "@zopb/ui/features/conversation/ComposerAttachmentRow";
+import { ComposerAttachmentRow, type ComposerPendingImage } from "@zopb/ui/features/conversation/ComposerAttachmentRow";
 import {
   ComposerEditor,
   type ComposerPasteResult,
@@ -33,7 +31,6 @@ import {
 import { PageHeader, type PageHeaderFrame } from "@zopb/ui/features/window/PageHeader";
 import { useText } from "@zopb/ui/text";
 import { prefersReducedMotion } from "@zopb/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, createUniqueId, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { createComposerRowsResize } from "../conversation/createComposerRowsResize";
 import { TasksEmptyBoard, TasksEmptyPitch } from "./TasksEmpty";

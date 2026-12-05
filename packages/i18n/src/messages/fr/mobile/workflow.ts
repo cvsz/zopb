@@ -2,8 +2,7 @@ import type { PartialTranslation } from "../../../message";
 import type { messages as source } from "../../en/mobile/workflow";
 
 export const messages = {
-  "mobile.workflow.unsupported":
-    "Mettez Zopb à jour sur ce serveur pour utiliser les workflows sur votre téléphone.",
+  "mobile.workflow.unsupported": "Mettez Zopb à jour sur ce serveur pour utiliser les workflows sur votre téléphone.",
   "mobile.workflow.offline": "Le serveur est hors ligne. Les workflows s’affichent quand il se connecte.",
   "mobile.workflow.list.loading": "Chargement…",
   "mobile.workflow.list.loadFailed": "Impossible de charger les workflows.",

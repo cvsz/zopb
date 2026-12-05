@@ -18,13 +18,13 @@ import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
 import { AgentService } from "../src/backend/agent-service";
 import { AgentStore } from "../src/backend/agent-store";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import {
   endProcessGroupOnExit,
   isProcessGroupLeader,
   PROVIDER_PROCESS_GROUP,
 } from "../src/backend/provider-process-group";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import { BrowserViewGateway } from "../src/main/browser-view-gateway";
 import { writeDirectoryZip } from "../src/main/directory-zip";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
@@ -295,10 +295,7 @@ try {
   const archivePath = join(zipDir, "backup.zip");
   await writeDirectoryZip(source, archivePath, "Zopb Backup");
   const entries = unzipSync(new Uint8Array(readFileSync(archivePath)));
-  assert.deepEqual(Object.keys(entries).sort(), [
-    "Zopb Backup/attachments/note.txt",
-    "Zopb Backup/zopb-data.json",
-  ]);
+  assert.deepEqual(Object.keys(entries).sort(), ["Zopb Backup/attachments/note.txt", "Zopb Backup/zopb-data.json"]);
   assert.equal(strFromU8(entries["Zopb Backup/attachments/note.txt"] ?? new Uint8Array()), "hello backup");
   if (process.platform !== "win32") {
     assert.ok(execFileSync("unzip", ["-t", archivePath], { encoding: "utf8" }).includes("No errors detected"));

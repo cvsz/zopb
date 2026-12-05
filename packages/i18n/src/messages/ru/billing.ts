@@ -131,8 +131,7 @@ export const messages = {
   "billing.license.buy": "Купить лицензию",
   "billing.license.offer.title": "Коммерческая лицензия",
   "billing.license.offer.description": "Starter для 1 пользователя или Team для {count} и более пользователей.",
-  "billing.license.buy.description":
-    "Сколько человек используют Zopb в работе? ИИ-агенты не считаются пользователями.",
+  "billing.license.buy.description": "Сколько человек используют Zopb в работе? ИИ-агенты не считаются пользователями.",
   "billing.license.buy.confirm": "Перейти к оплате",
   "billing.license.trial.until": "Бесплатно до {date}",
   "billing.license.trial.confirm": "Начать бесплатно",

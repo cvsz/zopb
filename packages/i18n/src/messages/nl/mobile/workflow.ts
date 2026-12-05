@@ -124,8 +124,7 @@ export const messages = {
   "mobile.workflow.step.computerOnly": "Wijzig deze stap in Zopb op je computer.",
   "mobile.workflow.step.imageDefault": "Beschrijf de afbeelding die je wilt maken.",
   "mobile.workflow.step.videoDefault": "Beschrijf de video die je wilt maken.",
-  "mobile.workflow.media.unsupported":
-    "Werk Zopb bij op deze server om afbeeldingen en video's te maken in workflows.",
+  "mobile.workflow.media.unsupported": "Werk Zopb bij op deze server om afbeeldingen en video's te maken in workflows.",
   "mobile.workflow.media.settings": "Instellingen",
   "mobile.workflow.media.automatic": "Automatisch",
   "mobile.workflow.media.modelUnavailable": "Model niet beschikbaar",

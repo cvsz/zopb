@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   type BillingCurrency,
   type BillingInterval,
@@ -59,7 +60,6 @@ import {
   UsersRound,
   Zap,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, Match, onSettled, Show, Switch, untrack } from "solid-js";
 import { useText } from "../../text";
 import { guessHostedCurrency, HOSTED_BILLING_CURRENCY, HostedBillingSwitch } from "../servers/HostedServerPricing";

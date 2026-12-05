@@ -1,5 +1,5 @@
 import { PRIVACY_POLICY_META, PRIVACY_POLICY_ROUTE } from "./privacy-policy";
-import { ZOPB_LEGAL_SOCIAL_IMAGE, ZOPB_X_HANDLE, pageSocialImageMeta } from "./site-metadata";
+import { pageSocialImageMeta, ZOPB_LEGAL_SOCIAL_IMAGE, ZOPB_X_HANDLE } from "./site-metadata";
 
 export function privacyPolicyHead(siteUrl: string) {
   const url = new URL(PRIVACY_POLICY_ROUTE, siteUrl).toString();

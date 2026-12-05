@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import { Archive, Button, ChevronDown, ContextMenu, MessageCirclePlus, Popover, Trash2 } from "@zopb/ui";
 import { createScrollFades } from "@zopb/ui/components/createScrollFades";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onCleanup, onSettled, Show } from "solid-js";
 import { useText } from "../../text";
 import { ThreadStatusText, ThreadTabIcon } from "../conversation/threads/ThreadStatusMark";

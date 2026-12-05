@@ -1,9 +1,4 @@
-import {
-  type BrowserDisplayState,
-  type BrowserTab,
-  type BrowserTeachStep,
-  LOCAL_SERVER_ID,
-} from "@zopb/contracts/ipc";
+import { type BrowserDisplayState, type BrowserTab, type BrowserTeachStep, LOCAL_SERVER_ID } from "@zopb/contracts/ipc";
 import { TEAM_API_ROUTES } from "@zopb/contracts/team-api-routes";
 import {
   BROWSER_ELEMENT_NOTES_CAPABILITY,

@@ -933,9 +933,7 @@ try {
         passwordVault: {
           connected: () => true,
           loginsFor: () =>
-            Effect.succeed([
-              { id: "zopb:a", title: "Account A", username: savedUsername, hasOneTimePassword: false },
-            ]),
+            Effect.succeed([{ id: "zopb:a", title: "Account A", username: savedUsername, hasOneTimePassword: false }]),
           secretFor: (loginId) => Effect.succeed(loginId === "zopb:a" ? VAULT_SECRET : null),
         },
       });

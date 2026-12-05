@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { HostedServerIssue } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import { ConfirmDialog } from "../../confirm-dialog";
 import { ErrorReference } from "../../error-reference";

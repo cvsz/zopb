@@ -604,8 +604,7 @@ export const messages = {
   "connector.protonPass.setupDescriptionHost":
     "Conectar abre el inicio de sesión de Proton en tu navegador. Después, {host} crea la bóveda compartida y solo guarda una clave de solo lectura para ella.",
   "connector.protonPass.vaultName": "Shared with Zopb",
-  "connector.protonPass.vaultSetup":
-    "Zopb crea esta bóveda al conectar. Mueve credenciales a ella para compartirlas.",
+  "connector.protonPass.vaultSetup": "Zopb crea esta bóveda al conectar. Mueve credenciales a ella para compartirlas.",
   "connector.protonPass.showSteps": "Ver pasos",
   "connector.protonPass.stepsLabel": "Pasos de conexión",
   "connector.protonPass.stepSignIn": "Iniciar sesión",

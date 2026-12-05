@@ -194,8 +194,7 @@ export const messages = {
   "error.team.ownerRequired": "Tylko właściciel tego serwera może to zrobić.",
   "error.team.requestTooLarge": "Treść żądania jest za duża.",
   "error.team.signInRelayUnsupported": "Ten serwer nie może przekazywać logowań. Zaktualizuj Zopb na hoście.",
-  "error.team.connectorsUnsupported":
-    "Połączeniami tego serwera nie można zarządzać stąd. Zaktualizuj Zopb na hoście.",
+  "error.team.connectorsUnsupported": "Połączeniami tego serwera nie można zarządzać stąd. Zaktualizuj Zopb na hoście.",
   "error.team.discordAccessUnsupported": "Ten serwer nie może ustawić ról Discorda. Zaktualizuj na nim Zopb.",
   "error.team.connectorPageRefused": "Serwer wysłał stronę, której Zopb nie otwiera.",
   "error.team.signInRelayUnknown": "To logowanie się zakończyło albo nie istnieje.",

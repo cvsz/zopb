@@ -21,8 +21,7 @@ export const messages = {
     "{provider} 在沒有 Zopb 工具的情況下處理了這條訊息，因此智慧體無法聯絡隊友、使用瀏覽器或附加檔案。請重試。",
   "error.provider.acpOwnMcpServerFailed":
     "{provider} 無法啟動 MCP 伺服器 {name}，因此回覆已停止。此伺服器位於你自己的 {provider} 設定中，而不在 Zopb 中。請在那裡移除或修復該伺服器，然後開始新的聊天。",
-  "error.provider.endpointsReadOnly":
-    "已儲存的端點由更新版本的 Zopb 寫入，或檔案無法讀取。請更新 Zopb 後再修改。",
+  "error.provider.endpointsReadOnly": "已儲存的端點由更新版本的 Zopb 寫入，或檔案無法讀取。請更新 Zopb 後再修改。",
   "error.provider.endpointNoSecureStorage":
     "該電腦沒有安全儲存，無法儲存 API 金鑰或請求標頭。請移除它們，或改用無需憑據的端點。",
   "error.provider.endpointDuplicate": "已存在使用該供應商 ID 的端點。請先移除它，或改用其他 ID。",
@@ -37,8 +36,7 @@ export const messages = {
   "error.provider.discoveryHttp": "{host} 返回了 HTTP {status}。",
   "error.provider.discoveryTooLarge": "{host} 的模型清單過大。",
   "error.provider.discoveryInvalid": "{host} 未返回相容 OpenAI 的模型清單。",
-  "error.provider.detectionSettingsReadOnly":
-    "檢測設定由更新版本的 Zopb 寫入，或檔案無法讀取。請更新 Zopb 後再修改。",
+  "error.provider.detectionSettingsReadOnly": "檢測設定由更新版本的 Zopb 寫入，或檔案無法讀取。請更新 Zopb 後再修改。",
   "error.provider.detectionEntryInvalid": "地址必須是 http:// 或 https:// 開頭且不含密碼的 URL，資料夾必須是絕對路徑。",
   "error.provider.detectionEntriesTooMany": "地址或資料夾數量過多。",
   "error.provider.credentialFileUnreadable": "供應商憑據檔案無法讀取。",
@@ -267,8 +265,7 @@ export const messages = {
   "error.provider.opencodeModelNotServed": "模型供應商目前不向你的帳號提供此模型。請選擇其他模型，然後重新發送訊息。",
   "error.provider.opencodeSafetyBlocked":
     "模型供應商因其安全規則攔截了此訊息。請換一種說法重新發送你的請求。如果後續訊息也被攔截，請開始新的聊天或選擇其他模型。",
-  "error.provider.opencodeNetwork":
-    "OpenCode 無法連線模型供應商。請檢查執行 Zopb 的電腦的網路連線後重試。\n{detail}",
+  "error.provider.opencodeNetwork": "OpenCode 無法連線模型供應商。請檢查執行 Zopb 的電腦的網路連線後重試。\n{detail}",
   "error.provider.codexStateBusy": "ChatGPT 仍在為上一次啟動準備本機歷史記錄。請等幾分鐘，然後重試。",
   "error.provider.codexWorkspaceMissing":
     "{provider} 不接受你選擇的工作區。請重新登入，並選擇你的個人帳戶或其他工作區。",
@@ -533,8 +530,7 @@ export const messages = {
   "error.provider.accountDefault": "第一個 {provider} 帳號無法移除。",
   "error.provider.accountUsesKey":
     "此 {provider} 帳號使用已儲存的 API 金鑰，沒有登入。請在伺服器設定 → 供應商中更改金鑰。",
-  "error.provider.accountNeedsKey":
-    "新的 {provider} 帳號需要 API 金鑰。請更新這台裝置上的 Zopb，然後重新新增該帳號。",
+  "error.provider.accountNeedsKey": "新的 {provider} 帳號需要 API 金鑰。請更新這台裝置上的 Zopb，然後重新新增該帳號。",
   "error.provider.accountKeyRefused": "{provider} 未接受該 API 金鑰。請檢查金鑰後重試。",
   "error.provider.accountKeyUnreachable": "Zopb 無法連線 {provider} 來檢查 API 金鑰。請檢查網路連線後重試。",
   "error.provider.accountKeySignedOut": "{provider} 不再接受該帳號的 API 金鑰。請為該帳號提供新金鑰。",

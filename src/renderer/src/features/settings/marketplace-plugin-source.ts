@@ -5,11 +5,7 @@ import {
   pluginsForHost,
   withBundledPlugins,
 } from "@zopb/contracts/plugin-catalog";
-import {
-  createPluginShareUrl,
-  ZOPB_PLUGIN_ORIGIN,
-  ZOPB_PLUGIN_PATH_PREFIX,
-} from "@zopb/contracts/plugin-links";
+import { createPluginShareUrl, ZOPB_PLUGIN_ORIGIN, ZOPB_PLUGIN_PATH_PREFIX } from "@zopb/contracts/plugin-links";
 import type { MarketplacePluginDetail } from "@zopb/ui/features/settings/marketplace-plugins";
 import { createSignal } from "solid-js";
 import { serverSupportsCapability } from "../servers/server-capabilities";

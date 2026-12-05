@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   AGENT_REASONING_EFFORTS,
   WORKFLOW_RUNTIME_FIELDS,
@@ -9,7 +10,6 @@ import {
 } from "@zopb/contracts/ipc";
 import type { AppTranslate } from "@zopb/i18n";
 import { Button, CopyButton, Popover, Skeleton, SlidersHorizontal } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createStore, For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { PORT_NAME, useBoard, type WfnBoard, type WfnFields, type WfnResult } from "./workflow-board";

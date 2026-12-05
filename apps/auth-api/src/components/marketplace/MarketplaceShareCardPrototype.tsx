@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { AppLogo } from "@zopb/brand";
 import type { MarketplaceAgentSummary } from "@zopb/contracts/ipc";
 import { ShieldCheck } from "@zopb/ui/icons";
-import type { JSX } from "@solidjs/web";
 import { createSignal, Loading, lazy, onSettled, Show } from "solid-js";
 import { isVerifiedAgent } from "./marketplace-prototype-fixtures";
 

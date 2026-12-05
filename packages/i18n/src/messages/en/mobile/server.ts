@@ -589,8 +589,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.settings.voiceModelLoading": "Loading speech recognition…",
   "mobile.server.settings.voiceModelLoadFailed": "Could not load the speech recognition model of the server.",
   "mobile.server.settings.voiceModelSaveFailed": "Could not change the speech recognition model. Try again.",
-  "mobile.server.settings.voiceModelUnsupported":
-    "Update Zopb on this server to change its speech recognition here.",
+  "mobile.server.settings.voiceModelUnsupported": "Update Zopb on this server to change its speech recognition here.",
   "mobile.server.settings.voiceModelReady": "Ready",
   "mobile.server.settings.voiceModelDownloading": "Downloading: {percent}",
   "mobile.server.settings.voiceModelSize": "{size} download",
@@ -782,8 +781,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.vault.loadFailed": "Could not read the Vault of this server.",
   "mobile.server.vault.retry": "Try again",
   "mobile.server.vault.statusUnavailable": "{host} has no secret storage, so its Vault cannot save items.",
-  "mobile.server.vault.statusUnreadable":
-    "The Vault file on {host} is unreadable. Reset the Vault in Zopb on {host}.",
+  "mobile.server.vault.statusUnreadable": "The Vault file on {host} is unreadable. Reset the Vault in Zopb on {host}.",
   "mobile.server.vault.description":
     "Agents on {host} use these items to sign in, pay and fill in forms. Passwords, card numbers and security codes stay on {host}. This phone cannot show them.",
   "mobile.server.vault.logins": "Logins",
@@ -1131,8 +1129,7 @@ export const messages = defineMessages("mobile.server", {
     other: "You can connect a maximum of {count} Discord servers.",
   },
   "mobile.server.connectors.discord.workspaceTitle": "Discord server",
-  "mobile.server.connectors.discord.workspaceDescription":
-    "Mention @Zopb in a channel. Reply to Zopb to continue.",
+  "mobile.server.connectors.discord.workspaceDescription": "Mention @Zopb in a channel. Reply to Zopb to continue.",
   "mobile.server.connectors.discord.missingScopes":
     "Zopb does not have these permissions in Discord: {scopes}. Disconnect the Discord server, then connect it again.",
   "mobile.server.connectors.discord.retryAt": "Discord asked Zopb to wait. It tries again at {time}.",
@@ -1195,10 +1192,8 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.connectors.telegram.orchestratorNone": "Add the Telegram Orchestrator, or Telegram gets no answer.",
   "mobile.server.connectors.telegram.addAgent": "Add Telegram Orchestrator",
   "mobile.server.connectors.telegram.disconnectTitle": "Disconnect {chat}?",
-  "mobile.server.connectors.telegram.disconnectBody":
-    "The Zopb bot leaves {chat}, and Zopb stops answering there.",
-  "mobile.server.connectors.telegram.disconnectKept":
-    "The conversations and the Telegram Orchestrator stay in Zopb.",
+  "mobile.server.connectors.telegram.disconnectBody": "The Zopb bot leaves {chat}, and Zopb stops answering there.",
+  "mobile.server.connectors.telegram.disconnectKept": "The conversations and the Telegram Orchestrator stay in Zopb.",
   "mobile.server.connectors.telegram.disconnectDeleted":
     "This is the last chat, so the Telegram Orchestrator and its conversations are deleted from Zopb.",
   "mobile.server.connectors.whatsapp.title": "WhatsApp",
@@ -1265,8 +1260,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.connectors.whatsapp.failedTimeout": "The code expired before the phone used it.",
   "mobile.server.connectors.whatsapp.failedRefused": "WhatsApp refused the link. Wait a few minutes, then try again.",
   "mobile.server.connectors.whatsapp.failedBusy": "Another link is running. Wait for it to end, then try again.",
-  "mobile.server.connectors.whatsapp.failedUnavailable":
-    "Zopb cannot reach WhatsApp. Check the internet connection.",
+  "mobile.server.connectors.whatsapp.failedUnavailable": "Zopb cannot reach WhatsApp. Check the internet connection.",
   "mobile.server.connectors.whatsapp.tryAgain": "Try again",
   "mobile.server.connectors.whatsapp.agentStepDescription":
     "This new agent answers the messages for Zopb on {number} and on each number that you link later.",
@@ -1276,8 +1270,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.connectors.whatsapp.disconnectBody":
     "Zopb logs out of WhatsApp on {number}. If Zopb was off, also remove the device in WhatsApp > Linked devices.",
   "mobile.server.connectors.whatsapp.disconnectEffect": "People can no longer reach your agents through {number}.",
-  "mobile.server.connectors.whatsapp.removeEffectKept":
-    "The conversations and the WhatsApp Orchestrator stay in Zopb.",
+  "mobile.server.connectors.whatsapp.removeEffectKept": "The conversations and the WhatsApp Orchestrator stay in Zopb.",
   "mobile.server.connectors.whatsapp.removeEffectDeleted":
     "This is the last number, so the WhatsApp Orchestrator and its conversations are deleted from Zopb.",
   "mobile.server.connectors.whatsapp.keep": "Keep linked",
@@ -1591,8 +1584,7 @@ export const messages = defineMessages("mobile.server", {
   "mobile.server.customAgents.removeTitle": "Remove {name}?",
   "mobile.server.customAgents.removeBody": "The server removes this agent and its saved variables.",
   "mobile.server.customAgents.removeFailed": "Zopb could not remove this agent.",
-  "mobile.server.acpRegistry.unsupported":
-    "Update Zopb on this server to install agents from the ACP registry here.",
+  "mobile.server.acpRegistry.unsupported": "Update Zopb on this server to install agents from the ACP registry here.",
   "mobile.server.acpRegistry.rowDescription": "Install agents on this server, such as Cursor or Goose.",
   "mobile.server.acpRegistry.description":
     "The server downloads and runs each agent that you install. Remove runtime keeps agent settings, credentials and conversations.",

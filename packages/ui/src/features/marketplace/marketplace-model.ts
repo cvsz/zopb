@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   ClientAgentSummary,
   GithubSkillSource,
@@ -14,7 +15,6 @@ import type {
 } from "@zopb/contracts/ipc";
 import type { MarketplaceListingLink } from "@zopb/contracts/marketplace-links";
 import type { McpConnectFlow } from "@zopb/contracts/mcp-connect-flows";
-import type { JSX } from "@solidjs/web";
 import type { ConnectorDetail } from "../connectors/ConnectorDetailPanel";
 import type { ConnectorId } from "../connectors/connectors";
 import type {

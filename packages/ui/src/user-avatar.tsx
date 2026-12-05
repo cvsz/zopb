@@ -1,5 +1,5 @@
-import type { CentralAuthUser } from "@zopb/contracts/ipc";
 import type { JSX } from "@solidjs/web";
+import type { CentralAuthUser } from "@zopb/contracts/ipc";
 import { createEffect, createMemo, createSignal, Show } from "solid-js";
 
 export interface UserAvatarProps {

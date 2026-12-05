@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { ChatBackdropBubbles } from "@zopb/contracts/chat-visual";
 import { BackdropBubbles } from "@zopb/ui/features/conversation/BackdropBubbles";
-import type { JSX } from "@solidjs/web";
 import { createSignal } from "solid-js";
 
 const [shownBubbles, setShownBubbles] = createSignal<ChatBackdropBubbles | null>(null);

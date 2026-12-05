@@ -54,8 +54,7 @@ export const messages = {
   "server.compatibility.safeModeTitle": "{name} 无法启动",
   "server.compatibility.updateClientDescription": "该应用支持的协议版本比主机更旧，请先更新该应用再重试。",
   "server.compatibility.updateHostDescription": "主机支持的协议版本比该应用更旧，请先更新主机再重试。",
-  "server.compatibility.unsafeDataDescription":
-    "由于某个已知载荷无效，Zopb 中止了这次连接。当前工作区数据未被更改。",
+  "server.compatibility.unsafeDataDescription": "由于某个已知载荷无效，Zopb 中止了这次连接。当前工作区数据未被更改。",
   "server.compatibility.clientVersion": "客户端版本",
   "server.compatibility.hostVersion": "主机版本",
   "server.compatibility.negotiatedProtocol": "协商协议",
@@ -243,8 +242,7 @@ export const messages = {
   "server.plan.status": "套餐已结束，将于 {date} 删除",
   "server.plan.deletedOn": "将于 {date} 删除",
   "server.plan.dialogTitle": "别让你的智能体离开",
-  "server.plan.dialogDescription":
-    "{name} 已停止，因为套餐已结束。{date}，Zopb 将删除它的智能体及其所有聊天和文件。",
+  "server.plan.dialogDescription": "{name} 已停止，因为套餐已结束。{date}，Zopb 将删除它的智能体及其所有聊天和文件。",
   "server.plan.dialogDaysLeft": {
     one: "还剩 {count} 天",
     other: "还剩 {count} 天",
@@ -434,8 +432,7 @@ export const messages = {
     other: "此服务器可以拥有的助手数。现在有 {count} 个助手。",
   },
   "server.settings.agentLimitDefault": "默认（{count}）",
-  "server.settings.agentLimitOldApps":
-    "当此服务器上的助手超过 {count} 个时，未更新的 Zopb 应用在更新前无法连接到它。",
+  "server.settings.agentLimitOldApps": "当此服务器上的助手超过 {count} 个时，未更新的 Zopb 应用在更新前无法连接到它。",
   "server.settings.agentLimitLoadFailed": "无法加载此服务器的助手数限制。",
   "server.settings.mediaApprovalCredits": "超过此数额时询问",
   "server.settings.mediaApprovalCreditsUnit": "积分",
@@ -716,8 +713,7 @@ export const messages = {
   "server.update.hostAction": "更新主机",
   "server.update.dialog.offerTitle": "将 {name} 更新到 Zopb {version}",
   "server.update.dialog.offerDescription": "{name} 当前使用 Zopb {current}。它会先下载更新，然后重启。",
-  "server.update.dialog.offerReadyDescription":
-    "{name} 当前使用 Zopb {current}。更新已下载，{name} 将重启以安装它。",
+  "server.update.dialog.offerReadyDescription": "{name} 当前使用 Zopb {current}。更新已下载，{name} 将重启以安装它。",
   "server.update.dialog.progressTitle": "正在更新 {name}",
   "server.update.dialog.progressDescription": "{time} · 你可以隐藏该窗口。",
   "server.update.dialog.doneTitle": "{name} 已运行 Zopb {version}",

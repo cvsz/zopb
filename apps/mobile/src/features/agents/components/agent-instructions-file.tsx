@@ -1,6 +1,6 @@
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type { AgentInstructionsFile } from "@zopb/contracts/ipc";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button, Typography } from "heroui-native";
 import { useRef, useState } from "react";
 import { InstructionsLimit, instructionsTooLong } from "@/features/agents/components/instructions-limit";

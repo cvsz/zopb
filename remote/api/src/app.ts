@@ -1040,10 +1040,7 @@ export function prometheusMetrics(
   const entryLabel = entry.signalId ? `{signal="${entry.signalId}"}` : "";
   return [
     ...(entry.enabled
-      ? [
-          "# TYPE zopb_remote_signal_entry gauge",
-          `zopb_remote_signal_entry${entryLabel} ${entry.isEntry ? 1 : 0}`,
-        ]
+      ? ["# TYPE zopb_remote_signal_entry gauge", `zopb_remote_signal_entry${entryLabel} ${entry.isEntry ? 1 : 0}`]
       : []),
     "# TYPE zopb_remote_turn_relay_available gauge",
     ...relays.map((relay) => `zopb_remote_turn_relay_available{host="${relay.host}"} ${relay.available ? 1 : 0}`),

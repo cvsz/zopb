@@ -37,8 +37,7 @@ export const messages = {
     "Wynik pojawi się na kanale {channel} i każdy członek tego serwera, który czyta kanał, może go zobaczyć.",
   "status.agent.creditsHoldBalance": "Zużyje to {credits} kredytów, a saldo wynosi {balance} kredytów.",
   "status.agent.creditsHoldAgentsOff": "Agenci na tym serwerze nie mogą używać kredytów.",
-  "status.agent.screenCapturePermissionNext":
-    "Potem macOS może poprosić cię o zezwolenie Zopb na nagrywanie ekranu.",
+  "status.agent.screenCapturePermissionNext": "Potem macOS może poprosić cię o zezwolenie Zopb na nagrywanie ekranu.",
   "status.agent.screenCaptureDisplay": "Przechwyć wyświetlacz {name} i wyślij obraz do modelu agenta.",
   "status.agent.screenCaptureWindow": "Przechwyć okno {name} i wyślij obraz do modelu agenta.",
   "status.agent.screenCaptureRegion":

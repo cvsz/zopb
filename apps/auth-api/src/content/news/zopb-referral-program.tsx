@@ -40,9 +40,9 @@ export function ZopbReferralProgram() {
       </p>
 
       <p>
-        Eligible credit adds up across your referrals. When it reaches the threshold in your billing currency, Zopb
-        adds it to your Stripe billing balance. You can use that balance only toward future Zopb invoices. The
-        threshold is $20 in USD, €17 in EUR, 67 zł in PLN, or R$100 in BRL.
+        Eligible credit adds up across your referrals. When it reaches the threshold in your billing currency, Zopb adds
+        it to your Stripe billing balance. You can use that balance only toward future Zopb invoices. The threshold is
+        $20 in USD, €17 in EUR, 67 zł in PLN, or R$100 in BRL.
       </p>
 
       <p>
@@ -55,9 +55,9 @@ export function ZopbReferralProgram() {
 
       <p>
         On desktop or web, go back to <strong>Invite friends</strong> to see who joined, who has a paid plan and how
-        much credit is waiting. If a payment is refunded or a dispute is lost, Zopb reverses the corresponding credit
-        up to the amount that remains. If your friend pays with a card you have also used, the referral ends. They lose
-        the discount, and any credit from that referral still waiting to be added is forfeited.
+        much credit is waiting. If a payment is refunded or a dispute is lost, Zopb reverses the corresponding credit up
+        to the amount that remains. If your friend pays with a card you have also used, the referral ends. They lose the
+        discount, and any credit from that referral still waiting to be added is forfeited.
       </p>
     </>
   );

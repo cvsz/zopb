@@ -1,9 +1,4 @@
-import type {
-  ChannelPreview,
-  ChannelSummary,
-  ClientAgentSummary,
-  ServerNotificationLevel,
-} from "@zopb/contracts/ipc";
+import type { ChannelPreview, ChannelSummary, ClientAgentSummary, ServerNotificationLevel } from "@zopb/contracts/ipc";
 import type { AppTranslate } from "@zopb/i18n";
 import { type AgentNotificationChannel, agentNotificationLevel, plainPreview } from "./agent-notifications";
 

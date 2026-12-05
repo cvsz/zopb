@@ -17,8 +17,7 @@ export const messages = {
   "mobile.server.drawer.actionFailed": "Zopb konnte diese Aktion nicht ausführen. Versuche es erneut.",
   "mobile.server.drawer.moveUp": "Nach oben verschieben",
   "mobile.server.drawer.moveDown": "Nach unten verschieben",
-  "mobile.server.drawer.orderHint":
-    "Zopb öffnet den ersten Server. Die Reihenfolge wird auf diesem Gerät gespeichert.",
+  "mobile.server.drawer.orderHint": "Zopb öffnet den ersten Server. Die Reihenfolge wird auf diesem Gerät gespeichert.",
   "mobile.server.drawer.title": "Server",
   "mobile.server.drawer.serverSettings": "Servereinstellungen",
   "mobile.server.drawer.serverListHint": "Zeigt oder verbirgt die Server",
@@ -531,8 +530,7 @@ export const messages = {
   "mobile.server.settings.keyChangeFailed":
     "Der Serverschlüssel konnte nicht geändert werden. Versuche es noch einmal.",
   "mobile.server.settings.keyOwnerOnly": "Nur der Eigentümer kann den Serverschlüssel ändern.",
-  "mobile.server.settings.keyUnsupported":
-    "Aktualisiere Zopb auf diesem Server, um seinen Schlüssel hier zu ändern.",
+  "mobile.server.settings.keyUnsupported": "Aktualisiere Zopb auf diesem Server, um seinen Schlüssel hier zu ändern.",
   "mobile.server.settings.turnLimit": "Threads gleichzeitig",
   "mobile.server.settings.turnLimitDescription":
     "Wie viele Agent-Threads auf diesem Server gleichzeitig laufen können. Mehr Threads brauchen mehr Arbeitsspeicher.",
@@ -662,8 +660,7 @@ export const messages = {
   "mobile.server.browserProfiles.deleteBody":
     "Dies löscht die Anmeldungen, Cookies und Websitedaten des Profils. Seine offenen Tabs werden geschlossen.",
   "mobile.server.browserProfiles.deleteAgents": "Diese Agenten wechseln zum gemeinsamen Profil: {agents}.",
-  "mobile.server.browserProxies.unsupported":
-    "Aktualisiere Zopb auf diesem Server, um seine Proxys hier zu verwalten.",
+  "mobile.server.browserProxies.unsupported": "Aktualisiere Zopb auf diesem Server, um seine Proxys hier zu verwalten.",
   "mobile.server.browserProxies.loading": "Proxys werden geladen…",
   "mobile.server.browserProxies.loadFailed": "Zopb konnte die Proxys nicht laden.",
   "mobile.server.browserProxies.saveFailed": "Zopb konnte den Proxy nicht ändern.",
@@ -880,8 +877,7 @@ export const messages = {
     "Personen erwähnen @Zopb oder senden ihm eine Direktnachricht.",
   "mobile.server.connectors.slack.missingScopes":
     "Zopb hat diese Berechtigungen in Slack nicht: {scopes}. Trenne den Arbeitsbereich und verbinde ihn erneut.",
-  "mobile.server.connectors.slack.retryAt":
-    "Slack hat Zopb gebeten zu warten. Zopb versucht es um {time} erneut.",
+  "mobile.server.connectors.slack.retryAt": "Slack hat Zopb gebeten zu warten. Zopb versucht es um {time} erneut.",
   "mobile.server.connectors.slack.helpInvalidToken":
     "Slack akzeptiert Zopb in diesem Arbeitsbereich nicht mehr. Es wurde möglicherweise deinstalliert. Verbinde den Arbeitsbereich erneut.",
   "mobile.server.connectors.slack.helpSecretStorage":
@@ -929,8 +925,7 @@ export const messages = {
     "Erwähne @Zopb in einem Kanal. Antworte Zopb, um fortzufahren.",
   "mobile.server.connectors.discord.missingScopes":
     "Zopb hat diese Berechtigungen in Discord nicht: {scopes}. Trenne den Discord-Server und verbinde ihn erneut.",
-  "mobile.server.connectors.discord.retryAt":
-    "Discord hat Zopb gebeten zu warten. Zopb versucht es um {time} erneut.",
+  "mobile.server.connectors.discord.retryAt": "Discord hat Zopb gebeten zu warten. Zopb versucht es um {time} erneut.",
   "mobile.server.connectors.discord.helpInvalidToken":
     "Discord akzeptiert Zopb auf diesem Discord-Server nicht mehr. Es wurde möglicherweise entfernt. Verbinde den Discord-Server erneut.",
   "mobile.server.connectors.discord.helpSecretStorage":
@@ -1510,8 +1505,7 @@ export const messages = {
   "mobile.server.update.requestedBy": "{member} hat dieses Update angefordert.",
   "mobile.server.update.automatic": "{name} installiert Updates automatisch.",
   "mobile.server.update.autoDownloadTitle": "Updates automatisch herunterladen",
-  "mobile.server.update.autoDownloadDescription":
-    "{name} lädt jede neue Zopb-Version herunter, sobald sie erscheint.",
+  "mobile.server.update.autoDownloadDescription": "{name} lädt jede neue Zopb-Version herunter, sobald sie erscheint.",
   "mobile.server.update.autoInstallTitle": "Updates automatisch installieren",
   "mobile.server.update.autoInstallDescription":
     "{name} startet mit einem heruntergeladenen Update neu, sobald seine Agenten inaktiv sind. Mitglieder werden kurz getrennt und automatisch erneut verbunden.",

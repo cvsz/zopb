@@ -138,9 +138,7 @@ try {
 } finally {
   if (taskId) {
     const id = taskId;
-    await page
-      .evaluate((input) => window.zopb.agent.deleteTask(input), { agentId, taskId: id })
-      .catch(() => undefined);
+    await page.evaluate((input) => window.zopb.agent.deleteTask(input), { agentId, taskId: id }).catch(() => undefined);
   }
   writeReport("agent-threads-routing-e2e", report);
   await session.close();

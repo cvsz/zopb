@@ -662,11 +662,7 @@ export class GitHubInstallationTokens {
       if (credential.kind === "app") this.#appToken = null;
       return yield* credential.kind === "user"
         ? new GitHubInstallationTokensError(401, "github_unauthorized", "GitHub refused the GitHub sign-in.")
-        : new GitHubInstallationTokensError(
-            503,
-            "github_app_unavailable",
-            "GitHub refused the Zopb GitHub App key.",
-          );
+        : new GitHubInstallationTokensError(503, "github_app_unavailable", "GitHub refused the Zopb GitHub App key.");
     }
     if (nullStatuses.includes(response.status)) {
       yield* Effect.tryPromise(() => response.body?.cancel() ?? Promise.resolve()).pipe(Effect.ignore);

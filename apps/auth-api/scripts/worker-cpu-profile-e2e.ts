@@ -716,18 +716,7 @@ async function main() {
   );
   await run(
     "bunx",
-    [
-      "wrangler",
-      "d1",
-      "migrations",
-      "apply",
-      "zopb-auth",
-      "--local",
-      "--persist-to",
-      STATE,
-      "--config",
-      BUILT_CONFIG,
-    ],
+    ["wrangler", "d1", "migrations", "apply", "zopb-auth", "--local", "--persist-to", STATE, "--config", BUILT_CONFIG],
     {
       ...process.env,
       CI: "1",

@@ -598,9 +598,7 @@ export class MessagingThreads {
     switch (call.tool) {
       case "messaging_remember": {
         if (link.isDirect)
-          return zopbToolFailure(
-            "A direct message is private. Facts from it are not saved for the whole workspace.",
-          );
+          return zopbToolFailure("A direct message is private. Facts from it are not saved for the whole workspace.");
         const saved = Result.try(() =>
           this.memories.saveFromTool(link.connectionId, {
             text: call.text,

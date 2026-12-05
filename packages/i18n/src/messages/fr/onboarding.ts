@@ -14,8 +14,7 @@ export const messages = {
   "onboarding.setup.title": "Où Zopb va-t-il s’exécuter ?",
   "onboarding.setup.localDescription": "Les agents, les conversations et les fichiers restent sur cet ordinateur.",
   "onboarding.setup.remoteDescription": "Utilisez une invitation de la personne qui gère votre hôte Zopb.",
-  "onboarding.setup.description":
-    "Utilisez cet ordinateur, ou connectez-vous à un hôte Zopb qui s’exécute ailleurs.",
+  "onboarding.setup.description": "Utilisez cet ordinateur, ou connectez-vous à un hôte Zopb qui s’exécute ailleurs.",
   "onboarding.setup.back": "Retour au choix de la connexion",
   "onboarding.setup.signOut": "Se déconnecter",
   "onboarding.setup.eyebrow": "Configuration d’Zopb",

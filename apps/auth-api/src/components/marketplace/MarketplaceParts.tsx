@@ -1,10 +1,10 @@
+import type { JSX } from "@solidjs/web";
+import { Link } from "@tanstack/solid-router";
 import type { MarketplaceAgentSummary, MarketplaceSkillSummary } from "@zopb/contracts/ipc";
 import { createMarketplaceShareUrl, type MarketplaceListingLink } from "@zopb/contracts/marketplace-links";
 import type { TranslatedLocale } from "@zopb/i18n";
 import { ShieldCheck } from "@zopb/ui/icons";
 import { TextProvider, useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
-import { Link } from "@tanstack/solid-router";
 import { createSignal, Loading, lazy, Match, onSettled, Show, Switch } from "solid-js";
 import { LandingFooter } from "../landing/LandingFooter";
 import { LandingIcon } from "../landing/LandingIcon";

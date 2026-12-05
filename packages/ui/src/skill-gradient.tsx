@@ -1,5 +1,5 @@
-import { articleGradient, articleGradientCss, articleGradientUniforms } from "@zopb/brand/article-gradient";
 import type { ShaderMount } from "@paper-design/shaders";
+import { articleGradient, articleGradientCss, articleGradientUniforms } from "@zopb/brand/article-gradient";
 import { createEffect, createMemo } from "solid-js";
 
 export function SkillGradient(props: { name: string }) {

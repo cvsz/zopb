@@ -1,5 +1,5 @@
-import type { AgentMemory, Routine } from "@zopb/contracts/ipc";
 import type { QueryClient, QueryKey } from "@tanstack/react-query";
+import type { AgentMemory, Routine } from "@zopb/contracts/ipc";
 
 export async function saveAgentRecord<T extends AgentMemory | Routine>(
   client: QueryClient,

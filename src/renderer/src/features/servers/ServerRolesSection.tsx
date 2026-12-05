@@ -1,14 +1,9 @@
-import type {
-  AgentAccessChange,
-  AgentAccessRole,
-  AgentAccessSnapshot,
-  ZopbDesktopApi,
-} from "@zopb/contracts/ipc";
+import type { JSX } from "@solidjs/web";
+import type { AgentAccessChange, AgentAccessRole, AgentAccessSnapshot, ZopbDesktopApi } from "@zopb/contracts/ipc";
 import { AGENT_ACCESS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-access-v1";
 import { Alert, AlertContent, AlertDescription } from "@zopb/ui";
 import { type RoleAgent, type ServerRolePage, ServerRolesPanel } from "@zopb/ui/features/servers/ServerRoles";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createStore, Show, untrack } from "solid-js";
 import { serverCanAdminister } from "./server-capabilities";
 import type { ServerSettingsSectionHost } from "./server-settings-section";

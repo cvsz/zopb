@@ -405,8 +405,7 @@
   padding-block: 0;
   padding-inline: 12px 3px;
   color: var(--zopb-text-secondary);
-  animation: voice-morph-content-in var(--zopb-duration-slow) var(--zopb-ease-out) var(--zopb-duration-fast)
-    both;
+  animation: voice-morph-content-in var(--zopb-duration-slow) var(--zopb-ease-out) var(--zopb-duration-fast) both;
 }
 
 .voice-morph[data-countdown] {
@@ -478,8 +477,7 @@
 
 .voice-recording-finish {
   color: var(--zopb-bg-sidebar);
-  animation: voice-morph-content-in var(--zopb-duration-slow) var(--zopb-ease-out) var(--zopb-duration-overlay)
-    both;
+  animation: voice-morph-content-in var(--zopb-duration-slow) var(--zopb-ease-out) var(--zopb-duration-overlay) both;
 }
 
 .voice-morph .voice-recording-cancel:hover:not(:disabled) {

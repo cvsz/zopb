@@ -1,5 +1,5 @@
-import type { SharedTable } from "@zopb/contracts/ipc";
 import { useQuery } from "@tanstack/react-query";
+import type { SharedTable } from "@zopb/contracts/ipc";
 import { Button, Typography } from "heroui-native";
 import { useState } from "react";
 import { Alert, View } from "react-native";

@@ -309,8 +309,7 @@ export const messages = {
   "server.settings.storageTitle": "Armazenamento",
   "server.settings.storageDescription": "Veja o que o Zopb mantém no disco deste servidor e libere espaço.",
   "server.settings.hostedSitesTitle": "Sites",
-  "server.settings.hostedSitesDescription":
-    "Os sites estáticos que os agentes deste servidor publicaram em zopb.site.",
+  "server.settings.hostedSitesDescription": "Os sites estáticos que os agentes deste servidor publicaram em zopb.site.",
   "server.settings.importTitle": "Importar",
   "server.settings.importDescription": "Mova seus agentes do Grok Bot ou do Hermes Agent para este servidor.",
   "server.settings.transferTitle": "Transferência",

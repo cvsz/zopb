@@ -14,23 +14,23 @@ export function ZopbHostedServers() {
 
       <h2>What Is an Zopb Hosted Server?</h2>
       <p>
-        An Zopb hosted server is a Linux machine where your team’s Zopb runs. Zopb sets it up for you, so you
-        don’t need to prepare your own computer or VPS. Your agents’ workspaces, conversations, and files stay on the
-        server, and you can connect to your team from another device.
+        An Zopb hosted server is a Linux machine where your team’s Zopb runs. Zopb sets it up for you, so you don’t need
+        to prepare your own computer or VPS. Your agents’ workspaces, conversations, and files stay on the server, and
+        you can connect to your team from another device.
       </p>
       <p>
-        A new hosted server can start on a virtual server that Zopb rents from Leaseweb or Contabo. The privacy
-        notice names the locations: Amsterdam and Germany, and near Washington, D.C. for a purchase in US dollars or
-        Brazilian reais, with Amsterdam and Germany as the fallback. When no such server is free, the server starts in a
-        boat sandbox, as before.
+        A new hosted server can start on a virtual server that Zopb rents from Leaseweb or Contabo. The privacy notice
+        names the locations: Amsterdam and Germany, and near Washington, D.C. for a purchase in US dollars or Brazilian
+        reais, with Amsterdam and Germany as the fallback. When no such server is free, the server starts in a boat
+        sandbox, as before.
       </p>
       <p>
         The server provides a place for Zopb to run; it doesn’t include AI model access. You connect a provider
         separately, and your agents use the models available through that provider.
       </p>
       <p>
-        Prefer a Mac as your server? That’s an option too. We can run Zopb on a dedicated Mac mini. Get in touch, and
-        we can work out the details together.
+        Prefer a Mac as your server? That’s an option too. We can run Zopb on a dedicated Mac mini. Get in touch, and we
+        can work out the details together.
       </p>
 
       <h2>Zopb Hosted Server Plans</h2>
@@ -67,13 +67,13 @@ export function ZopbHostedServers() {
 
       <h2>Getting Started with a Hosted Server</h2>
       <p>
-        Once you choose a plan and complete payment, Zopb provisions a Linux server and connects it to your app. It
-        then takes you straight to provider setup, so you don’t need to look for it in Server settings.
+        Once you choose a plan and complete payment, Zopb provisions a Linux server and connects it to your app. It then
+        takes you straight to provider setup, so you don’t need to look for it in Server settings.
       </p>
       <p>
-        Connect an AI provider before creating your first agent. The server plan covers the machine Zopb runs on;
-        model access comes from the provider you connect. After that, you can set up agents for your team and invite
-        teammates to join.
+        Connect an AI provider before creating your first agent. The server plan covers the machine Zopb runs on; model
+        access comes from the provider you connect. After that, you can set up agents for your team and invite teammates
+        to join.
       </p>
 
       <h2>What Happens When You’re Not Using the Server?</h2>
@@ -96,13 +96,13 @@ export function ZopbHostedServers() {
         provides and looks after the machine. Here’s what to consider when choosing between the two.
       </p>
       <p>
-        With a hosted server, Zopb provides the Linux machine, so your team doesn’t need to set up or maintain its
-        own server computer. If you self-host, Zopb runs on a machine you control. You have more control over the
-        hardware, but keeping it available and maintaining it are up to you.
+        With a hosted server, Zopb provides the Linux machine, so your team doesn’t need to set up or maintain its own
+        server computer. If you self-host, Zopb runs on a machine you control. You have more control over the hardware,
+        but keeping it available and maintaining it are up to you.
       </p>
       <p>
-        A hosted server suits teams that want to use Zopb without looking after a machine. Self-hosting makes more
-        sense if you already have suitable hardware and want to manage the setup yourself. See our guide to{" "}
+        A hosted server suits teams that want to use Zopb without looking after a machine. Self-hosting makes more sense
+        if you already have suitable hardware and want to manage the setup yourself. See our guide to{" "}
         <Link to="/news/$slug" params={{ slug: "run-the-team-server-yourself" }}>
           running the team server yourself
         </Link>{" "}
@@ -111,9 +111,8 @@ export function ZopbHostedServers() {
 
       <h2>In Short</h2>
       <p>
-        If you want a team server without setting up and maintaining the machine yourself, an Zopb hosted server
-        handles that part. If you’d rather use hardware you control and manage the setup, self-hosting is another
-        option.
+        If you want a team server without setting up and maintaining the machine yourself, an Zopb hosted server handles
+        that part. If you’d rather use hardware you control and manage the setup, self-hosting is another option.
       </p>
     </>
   );

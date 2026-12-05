@@ -2,8 +2,8 @@ import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import type {
   AgentMemorySelectionState,
   MemoryEntry,
-  ZopbDesktopApi,
   SetAgentMemoryInclusionInput,
+  ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 
 export interface MemoriesPort {

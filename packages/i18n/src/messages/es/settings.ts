@@ -466,8 +466,7 @@ export const messages = {
   "settings.mobileConnect.add.install.title": "No, obtener la app",
   "settings.mobileConnect.add.install.hint": "iPhone o Android",
   "settings.mobileConnect.add.install.heading": "Obtén la app",
-  "settings.mobileConnect.add.install.note":
-    "Apunta la cámara del teléfono al código, instala Zopb y luego continúa.",
+  "settings.mobileConnect.add.install.note": "Apunta la cámara del teléfono al código, instala Zopb y luego continúa.",
   "settings.mobileConnect.add.continue": "Ir a iniciar sesión",
   "settings.mobileConnect.qr.appStore": "Abre la App Store",
   "settings.mobileConnect.qr.playStore": "Abre Google Play",

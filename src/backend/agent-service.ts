@@ -298,13 +298,6 @@ import {
   startingModel,
   workflowProvider,
 } from "./agent/model-choice";
-import {
-  type AgentFeedback,
-  type AgentMessageSteer,
-  type AgentServerClaims,
-  type McpServerOwnerHooks,
-  ZopbToolRouter,
-} from "./agent/zopb-tool-router";
 import { PlanContinuation } from "./agent/plan-continuation";
 import { ProfileClients } from "./agent/profile-clients";
 import {
@@ -371,6 +364,13 @@ import {
   workflowMediaError,
 } from "./agent/workflow-generation-error";
 import { confinedWritesAllowed, effectiveAgentFolders } from "./agent/workspace-sandbox";
+import {
+  type AgentFeedback,
+  type AgentMessageSteer,
+  type AgentServerClaims,
+  type McpServerOwnerHooks,
+  ZopbToolRouter,
+} from "./agent/zopb-tool-router";
 import type { AgentApiKeys } from "./agent-api-keys";
 import { type AgentClient, type AgentProvider, fixedContextCompaction } from "./agent-client";
 import type { AgentTables } from "./agent-data/agent-tables";
@@ -3532,8 +3532,7 @@ export class AgentService extends EventEmitter<AgentServiceEvents> {
     if (this.#stopping) return { sunra: null, higgsfield: null, accounts: null } satisfies WorkflowMediaCredits;
     const zopb =
       this.#creditMedia && (only === undefined || only === "zopb") ? yield* this.#creditMedia.credits() : null;
-    if (only === "zopb")
-      return { sunra: null, higgsfield: null, accounts: null, zopb } satisfies WorkflowMediaCredits;
+    if (only === "zopb") return { sunra: null, higgsfield: null, accounts: null, zopb } satisfies WorkflowMediaCredits;
     const all = this.#mediaServiceAccounts();
     const accounts = only ? all.filter((account) => account.provider === only).slice(0, 1) : all;
     const orNull = <A>(read: Effect.Effect<A, { readonly message: string }>, service: string) =>

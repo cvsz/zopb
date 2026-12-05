@@ -10,10 +10,7 @@ import {
   AGENTS_SYNC_COLLECTION,
   NOTIFICATION_LEVELS_SYNC_COLLECTION,
 } from "@zopb/contracts/team-protocol/sync-collections";
-import type {
-  NotificationMatrixAgents,
-  NotificationMatrixServer,
-} from "@zopb/ui/features/settings/NotificationMatrix";
+import type { NotificationMatrixAgents, NotificationMatrixServer } from "@zopb/ui/features/settings/NotificationMatrix";
 import { createEffect, createMemo, createStore, onSettled } from "solid-js";
 import { serverSupportsCapability } from "../servers/server-capabilities";
 import { settingsPort } from "./settings-port";

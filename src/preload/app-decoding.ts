@@ -15,10 +15,7 @@ import {
   parseCreditRedeemResult,
   parseCreditsState,
 } from "@zopb/contracts/credits";
-import {
-  type CustomServerCheckoutResult,
-  parseCustomServerCheckoutResult,
-} from "@zopb/contracts/custom-server-plans";
+import { type CustomServerCheckoutResult, parseCustomServerCheckoutResult } from "@zopb/contracts/custom-server-plans";
 import {
   type HostedServerCatalog,
   type HostedServerList,

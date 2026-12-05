@@ -1,3 +1,6 @@
+import type { JSX } from "@solidjs/web";
+import { FitAddon } from "@xterm/addon-fit";
+import { type ITheme, Terminal } from "@xterm/xterm";
 import { TERMINAL_INPUT_LIMIT, type TerminalOutput, type TerminalSnapshot } from "@zopb/contracts/ipc";
 import {
   Alert,
@@ -11,9 +14,6 @@ import {
   X,
 } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
-import { FitAddon } from "@xterm/addon-fit";
-import { type ITheme, Terminal } from "@xterm/xterm";
 import { createSignal, onSettled, Show } from "solid-js";
 import { terminalPort } from "./terminal-port";
 

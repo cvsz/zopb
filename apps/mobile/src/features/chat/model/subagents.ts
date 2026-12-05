@@ -1,8 +1,4 @@
-import type {
-  ConversationSubagent,
-  ConversationSubagentStatus,
-  ConversationSubagentStep,
-} from "@zopb/contracts/ipc";
+import type { ConversationSubagent, ConversationSubagentStatus, ConversationSubagentStep } from "@zopb/contracts/ipc";
 import type { MobileTextKey } from "@zopb/i18n/mobile";
 import type { MobileText } from "@/shared/lib/text";
 

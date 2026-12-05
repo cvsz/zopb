@@ -110,8 +110,7 @@ export function parseInviteUrl(value: string, options: InviteLinkOptions = {}): 
     throw new Error("Enter a valid Zopb invitation link.");
   }
 
-  const canonical =
-    url.protocol === "https:" && url.origin === ZOPB_INVITE_ORIGIN && url.pathname === ZOPB_INVITE_PATH;
+  const canonical = url.protocol === "https:" && url.origin === ZOPB_INVITE_ORIGIN && url.pathname === ZOPB_INVITE_PATH;
   const customScheme =
     url.protocol === "zopb:" && url.hostname === "join" && (url.pathname === "" || url.pathname === "/");
   if (

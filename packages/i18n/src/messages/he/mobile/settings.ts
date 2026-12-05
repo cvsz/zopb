@@ -658,8 +658,7 @@ export const messages = {
   "mobile.settings.agents.processes.stopTitle": "לעצור את התוכנית הזו?",
   "mobile.settings.agents.processes.stopLabel": "עצירת תהליך {pid}",
   "mobile.settings.quickActions.title": "תפריט סמל האפליקציה",
-  "mobile.settings.quickActions.footer":
-    "לחצו לחיצה ארוכה על סמל Zopb כדי לראות את הפעולות. אפשר להפעיל עד {count}.",
+  "mobile.settings.quickActions.footer": "לחצו לחיצה ארוכה על סמל Zopb כדי לראות את הפעולות. אפשר להפעיל עד {count}.",
   "mobile.settings.quickActions.latestChat": "הצ׳אט האחרון",
   "mobile.settings.quickActions.secondChat": "הצ׳אט הלפני אחרון",
   "mobile.settings.shortcuts.title": "קיצורים",

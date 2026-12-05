@@ -179,8 +179,7 @@ export const messages = {
   "mobile.workflow.step.questionHint": "Uruchomienie czeka, aż zatwierdzisz lub odrzucisz. Otrzymasz powiadomienie.",
   "mobile.workflow.step.text": "Tekst",
   "mobile.workflow.step.sendTo": "Wyślij do",
-  "mobile.workflow.step.channelHint":
-    "Właściciel lub administrator wybiera miejsce wiadomości w Zopb na komputerze.",
+  "mobile.workflow.step.channelHint": "Właściciel lub administrator wybiera miejsce wiadomości w Zopb na komputerze.",
   "mobile.workflow.step.chatChannelHint": "Właściciel lub administrator wybiera kanał w Zopb na komputerze.",
   "mobile.workflow.problem.noTitle": "Wpisz nazwę.",
   "mobile.workflow.problem.noAgent": "Wybierz agenta",

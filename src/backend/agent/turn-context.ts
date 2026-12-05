@@ -63,8 +63,7 @@ export class TurnContext {
   }
 
   noteStop(threadId: string, params: unknown): void {
-    if (isDynamicRecord(params) && isString(params.zopbStopNote))
-      this.#stopNotes.set(threadId, params.zopbStopNote);
+    if (isDynamicRecord(params) && isString(params.zopbStopNote)) this.#stopNotes.set(threadId, params.zopbStopNote);
   }
 
   take(threadId: string, command = false): string[] {

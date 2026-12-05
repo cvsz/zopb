@@ -1,10 +1,5 @@
 import { hostedPlanDisk } from "@zopb/contracts/hosted-servers";
-import {
-  LOCAL_SERVER_ID,
-  type RemovableRuntimes,
-  type StorageDisk,
-  type TeamMemberSummary,
-} from "@zopb/contracts/ipc";
+import { LOCAL_SERVER_ID, type RemovableRuntimes, type StorageDisk, type TeamMemberSummary } from "@zopb/contracts/ipc";
 import { MachineResources } from "@zopb/ui/features/files/MachineResources";
 import { StorageOverview } from "@zopb/ui/features/files/StorageOverview";
 import { BackgroundProcessesSection } from "@zopb/ui/features/settings/BackgroundProcessesSection";

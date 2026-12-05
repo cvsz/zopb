@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import type { McpServerConfig, McpTestResult } from "@zopb/contracts/ipc";
 import type { McpConnectFlow } from "@zopb/contracts/mcp-connect-flows";
 import { Button } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import type { McpConnectSubject } from "./McpConnectShell";

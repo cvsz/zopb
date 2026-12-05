@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { MarketplaceSkillSummary } from "@zopb/contracts/ipc";
 import type { MarketplaceListingLink } from "@zopb/contracts/marketplace-links";
 import {
@@ -17,7 +18,6 @@ import {
 import { ReferenceChip } from "@zopb/ui/reference-chip";
 import { SkillGradient } from "@zopb/ui/skill-gradient";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, Match, Show, Switch } from "solid-js";
 import { CONNECTOR_LISTINGS } from "../connectors/connector-catalog";
 import { XTile } from "../settings/brand-marks";

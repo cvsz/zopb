@@ -1,5 +1,5 @@
-import type { AttentionQueueSnapshot } from "@zopb/contracts/team-protocol/attention-queue-v1";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import type { AttentionQueueSnapshot } from "@zopb/contracts/team-protocol/attention-queue-v1";
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import { selectLiveState, useLiveKeySubscription } from "@/features/workspace/components/use-live-workspace";

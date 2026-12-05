@@ -1,9 +1,9 @@
+import type { ComponentProps } from "@solidjs/web";
 import type { AddedAgent, McpSignInState, ServerSummary } from "@zopb/contracts/ipc";
 import type { MarketplaceListingLink } from "@zopb/contracts/marketplace-links";
 import { MAC_APPS_LIMIT_CAPABILITY } from "@zopb/contracts/team-protocol/mac-apps-limit-v1";
 import type { BrowserViewRuntime } from "@zopb/ui/features/browser/BrowserLiveView";
 import type { MarketplaceAppsBlock } from "@zopb/ui/features/marketplace/marketplace-model";
-import type { ComponentProps } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, Loading, omit, Show } from "solid-js";
 import type { AgentTemplateInstallCalls } from "./features/agent-templates/agent-templates-port";
 import { ChannelCreateDialog } from "./features/channels/ChannelCreateDialog";

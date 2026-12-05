@@ -1,3 +1,4 @@
+import { OpenPanelBase, type OpenPanelOptions } from "@openpanel/web";
 import { isKeyOnlyProvider } from "@zopb/contracts/agent-providers";
 import {
   AGENT_PROVIDERS,
@@ -25,7 +26,6 @@ import {
   type ReportQueue,
   safeProperties,
 } from "@zopb/telemetry";
-import { OpenPanelBase, type OpenPanelOptions } from "@openpanel/web";
 import { Effect, Exit, Scope } from "effect";
 import { parse as parseDomain } from "tldts";
 import type { CreditMediaReport } from "../backend/agent/credit-media-tools";

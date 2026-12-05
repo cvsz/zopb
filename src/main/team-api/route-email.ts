@@ -1,11 +1,5 @@
 import type { ServerResponse } from "node:http";
-import type {
-  EmailErrorCode,
-  EmailListPage,
-  EmailMessage,
-  EmailThread,
-  EmailThreadSummary,
-} from "@zopb/contracts/ipc";
+import type { EmailErrorCode, EmailListPage, EmailMessage, EmailThread, EmailThreadSummary } from "@zopb/contracts/ipc";
 import { EMAIL_DRAFTS_CAPABILITY, EMAIL_DRAFTS_ROUTES } from "@zopb/contracts/team-protocol/email-drafts-v1";
 import {
   EMAIL_ADMIN_ROUTES,

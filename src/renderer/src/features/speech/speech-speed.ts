@@ -1,4 +1,4 @@
-import { nextSpeechSpeed, type ZopbDesktopApi, type SpeechSettings, type SpeechSpeed } from "@zopb/contracts/ipc";
+import { nextSpeechSpeed, type SpeechSettings, type SpeechSpeed, type ZopbDesktopApi } from "@zopb/contracts/ipc";
 import { toast } from "@zopb/ui";
 import { currentText } from "@zopb/ui/text";
 import { createSignal } from "solid-js";

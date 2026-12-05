@@ -18,18 +18,12 @@ import {
 import { isDynamicRecord } from "@zopb/contracts/runtime-values";
 import type { TeamCurrentCapability } from "@zopb/contracts/team-protocol/current";
 import { DASHBOARD_CAPABILITY, DASHBOARD_ROUTES } from "@zopb/contracts/team-protocol/dashboard-v1";
-import {
-  LIBRARY_FOLDERS_CAPABILITY,
-  LIBRARY_FOLDERS_ROUTES,
-} from "@zopb/contracts/team-protocol/library-folders-v1";
+import { LIBRARY_FOLDERS_CAPABILITY, LIBRARY_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/library-folders-v1";
 import {
   MACHINE_RESOURCES_CAPABILITY,
   MACHINE_RESOURCES_ROUTES,
 } from "@zopb/contracts/team-protocol/machine-resources-v1";
-import {
-  STORAGE_CHANNEL_CAPABILITY,
-  STORAGE_CHANNEL_ROUTES,
-} from "@zopb/contracts/team-protocol/storage-channel-v1";
+import { STORAGE_CHANNEL_CAPABILITY, STORAGE_CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/storage-channel-v1";
 import { STORAGE_DISK_CAPABILITY, STORAGE_DISK_ROUTES } from "@zopb/contracts/team-protocol/storage-disk-v1";
 import {
   STORAGE_USER_FILES_CAPABILITY,

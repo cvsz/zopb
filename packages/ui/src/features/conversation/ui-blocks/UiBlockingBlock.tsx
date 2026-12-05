@@ -1,5 +1,5 @@
-import type { UiBlockResponse, UiBlockSpec } from "@zopb/contracts/ui-blocks";
 import type { JSX } from "@solidjs/web";
+import type { UiBlockResponse, UiBlockSpec } from "@zopb/contracts/ui-blocks";
 import { Match, Switch } from "solid-js";
 import { UiChoiceBlock } from "./UiChoiceBlock";
 import { UiConfirmBlock } from "./UiConfirmBlock";

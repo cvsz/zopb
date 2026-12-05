@@ -91,8 +91,7 @@ export const messages = {
     "เอเจนต์นี้รับทุกคำขอจาก Slack ตอบคำขอสั้น ๆ เอง ส่งงานอื่นให้เอเจนต์ที่เหมาะสม และโพสต์คำตอบในเธรด",
   "connector.slack.orchestratorNone": "ยังไม่มีเอเจนต์ตอบกลับ",
   "connector.slack.orchestratorNoneDescription": "เพิ่มผู้ประสานงาน Slack มิฉะนั้น Slack จะไม่ได้รับคำตอบ",
-  "connector.slack.inviteNote":
-    "Zopb จะเข้าร่วมช่องสาธารณะทุกช่องเอง รวมถึงช่องใหม่ สำหรับช่องส่วนตัว ให้เชิญด้วย /invite @Zopb",
+  "connector.slack.inviteNote": "Zopb จะเข้าร่วมช่องสาธารณะทุกช่องเอง รวมถึงช่องใหม่ สำหรับช่องส่วนตัว ให้เชิญด้วย /invite @Zopb",
   "connector.slack.stepWorkspace": "เวิร์กสเปซ",
   "connector.slack.stepAgent": "เอเจนต์",
   "connector.slack.connectTitle": "เชื่อมต่อเวิร์กสเปซ Slack",
@@ -177,8 +176,7 @@ export const messages = {
   "connector.discord.doneDescription": "เมนชัน @Zopb ในช่อง ตอบกลับ Zopb เพื่อคุยต่อ",
   "connector.discord.done": "เสร็จสิ้น",
   "connector.discord.disconnectTitle": "ยกเลิกการเชื่อมต่อ {workspace} ไหม",
-  "connector.discord.disconnectDescription":
-    "Zopb จะหยุดตอบใน {workspace} และลบการเชื่อมต่อ Discord ออกจากคอมพิวเตอร์เครื่องนี้",
+  "connector.discord.disconnectDescription": "Zopb จะหยุดตอบใน {workspace} และลบการเชื่อมต่อ Discord ออกจากคอมพิวเตอร์เครื่องนี้",
   "connector.discord.disconnectDescriptionHost": "Zopb จะหยุดตอบใน {workspace} และลบการเชื่อมต่อ Discord ออกจาก {host}",
   "connector.discord.disconnectEffect": "ผู้คนใน {workspace} จะติดต่อเอเจนต์ของคุณผ่าน @Zopb ไม่ได้อีก",
   "connector.discord.removeEffectKept": "บทสนทนาและผู้ประสานงาน Discord ยังอยู่ใน Zopb",
@@ -355,8 +353,7 @@ export const messages = {
   "connector.whatsapp.failedUnavailable": "Zopb เข้าถึง WhatsApp ไม่ได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต",
   "connector.whatsapp.tryAgain": "ลองอีกครั้ง",
   "connector.whatsapp.agentStepTitle": "เพิ่มผู้ประสานงาน WhatsApp",
-  "connector.whatsapp.agentStepDescription":
-    "เอเจนต์ใหม่นี้จะตอบข้อความถึง Zopb บน {number} และบนทุกหมายเลขที่คุณเชื่อมโยงภายหลัง",
+  "connector.whatsapp.agentStepDescription": "เอเจนต์ใหม่นี้จะตอบข้อความถึง Zopb บน {number} และบนทุกหมายเลขที่คุณเชื่อมโยงภายหลัง",
   "connector.whatsapp.orchestratorName": "ผู้ประสานงาน WhatsApp",
   "connector.whatsapp.orchestratorRole": "ตอบใน WhatsApp และถามทีม",
   "connector.whatsapp.orchestratorDoesReceive": "รับทุกข้อความ WhatsApp ถึง Zopb เป็นคนแรก",
@@ -414,8 +411,7 @@ export const messages = {
   "connector.onePassword.stepCliChecking": "กำลังค้นหา 1Password CLI บนคอมพิวเตอร์เครื่องนี้",
   "connector.onePassword.stepCliInstalling": "กำลังดาวน์โหลด 1Password CLI จาก 1Password",
   "connector.onePassword.stepCliReady": "ติดตั้งเวอร์ชัน {version} แล้ว",
-  "connector.onePassword.stepCliMissing":
-    "Zopb จะดาวน์โหลดจาก 1Password ลงในโฟลเดอร์ของตัวเอง โดยไม่ต้องใช้รหัสผ่านผู้ดูแลระบบ",
+  "connector.onePassword.stepCliMissing": "Zopb จะดาวน์โหลดจาก 1Password ลงในโฟลเดอร์ของตัวเอง โดยไม่ต้องใช้รหัสผ่านผู้ดูแลระบบ",
   "connector.onePassword.stepCliManual": "Zopb ติดตั้งบนคอมพิวเตอร์เครื่องนี้ไม่ได้ ติดตั้งจาก 1Password แล้วกลับมาที่หน้านี้",
   "connector.onePassword.installCli": "ติดตั้ง",
   "connector.onePassword.stepAppTitle": "เปิดการผสานรวม CLI",
@@ -444,8 +440,7 @@ export const messages = {
   "connector.onePassword.loginCount": { other: "{count} ข้อมูลเข้าสู่ระบบ" },
   "connector.onePassword.disconnect": "ยกเลิกการเชื่อมต่อ",
   "connector.onePassword.disconnectTitle": "ยกเลิกการเชื่อมต่อ 1Password",
-  "connector.onePassword.disconnectSummary":
-    "Zopb จะลืมโทเค็น ห้องนิรภัยและบัญชีบริการยังอยู่ใน 1Password ลบได้ที่นั่นหากไม่ต้องการแล้ว",
+  "connector.onePassword.disconnectSummary": "Zopb จะลืมโทเค็น ห้องนิรภัยและบัญชีบริการยังอยู่ใน 1Password ลบได้ที่นั่นหากไม่ต้องการแล้ว",
   "connector.onePassword.actionFailed": "Zopb เปลี่ยนการเชื่อมต่อ 1Password ไม่สำเร็จ",
   "connector.onePassword.statusConnected": "เชื่อมต่อแล้ว",
   "connector.onePassword.statusConnecting": "กำลังเชื่อมต่อ",

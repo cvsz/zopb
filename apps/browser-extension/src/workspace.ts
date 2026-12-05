@@ -39,10 +39,7 @@ import { AGENT_TASKS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-task
 import { AGENT_THREAD_FILES_CAPABILITY } from "@zopb/contracts/team-protocol/agent-thread-files-v1";
 import { AGENT_THREAD_READS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-thread-reads-v1";
 import { AGENT_WELCOME_CAPABILITY, TEAM_AGENT_CREATE_MODEL_CAPABILITY } from "@zopb/contracts/team-protocol/current";
-import {
-  SIDEBAR_FOLDERS_CAPABILITY,
-  SIDEBAR_FOLDERS_ROUTES,
-} from "@zopb/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_FOLDERS_CAPABILITY, SIDEBAR_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-folders-v1";
 import { SIDEBAR_PINS_CAPABILITY } from "@zopb/contracts/team-protocol/sidebar-pins-v1";
 import type { SyncClientMessage, SyncServerMessage } from "@zopb/contracts/team-protocol/sync-v1";
 import type { TeamProtocolV2Json } from "@zopb/contracts/team-protocol/v2";

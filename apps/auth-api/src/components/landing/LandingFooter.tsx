@@ -1,8 +1,8 @@
+import type { JSX } from "@solidjs/web";
+import { Link } from "@tanstack/solid-router";
 import { AppLogo } from "@zopb/brand";
 import { SocialNetworkMark } from "@zopb/ui/features/social-follow/social-marks";
 import { SOCIAL_NETWORKS, type SocialNetworkId } from "@zopb/ui/features/social-follow/social-networks";
-import type { JSX } from "@solidjs/web";
-import { Link } from "@tanstack/solid-router";
 import { For, Show } from "solid-js";
 import { EXTERNAL_LINK_REL, FOOTER_COLUMNS, type FooterLink, ZOPB_LINKS } from "../../lib/landing-links";
 import { localizedPath } from "../../lib/site-paths";

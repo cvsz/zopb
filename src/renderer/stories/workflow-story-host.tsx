@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   WORKFLOW_FORMAT,
   WORKFLOW_NODE_KINDS,
@@ -19,7 +20,6 @@ import {
 } from "@zopb/ui/features/workflows/workflow-model";
 import type { WorkflowPresence } from "@zopb/ui/features/workflows/workflow-presence";
 import type { WorkflowRunView } from "@zopb/ui/features/workflows/workflow-run-view";
-import type { JSX } from "@solidjs/web";
 import { createSignal, Show, untrack } from "solid-js";
 import { fn } from "storybook/test";
 import { defaultSidebarLayout } from "../src/features/sidebar/sidebar-sections";

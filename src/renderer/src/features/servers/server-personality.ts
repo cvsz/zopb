@@ -1,4 +1,4 @@
-import type { HostPersonality, ZopbDesktopApi, ResponseStyle, ServerSummary } from "@zopb/contracts/ipc";
+import type { HostPersonality, ResponseStyle, ServerSummary, ZopbDesktopApi } from "@zopb/contracts/ipc";
 import { createEffect, createSignal } from "solid-js";
 
 export type HostPersonalityCalls = Pick<ZopbDesktopApi["hostAdmin"], "getPersonality" | "setPersonality">;

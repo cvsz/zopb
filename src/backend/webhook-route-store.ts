@@ -10,8 +10,8 @@ import { type DynamicRecord, isDynamicRecord } from "@zopb/contracts/runtime-val
 import { sourceText } from "@zopb/i18n/source";
 import { RoutineInputError } from "@zopb/team-client/routine-schedule";
 import { databaseRows, optionalStringColumn, requiredStringColumn } from "./database/database-rows";
-import type { ZopbDatabase } from "./zopb-database";
 import { ROUTINE_TABLES } from "./routine-tables";
+import type { ZopbDatabase } from "./zopb-database";
 
 const RECEIPT_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
 

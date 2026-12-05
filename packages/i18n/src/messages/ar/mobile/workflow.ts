@@ -57,8 +57,7 @@ export const messages = {
   "mobile.workflow.detail.loadFailed": "تعذّر تحميل سير العمل.",
   "mobile.workflow.detail.starting": "جارٍ البدء…",
   "mobile.workflow.detail.more": "المزيد",
-  "mobile.workflow.detail.newerApp":
-    "يحتوي سير العمل هذا على خطوات من إصدار أحدث من Zopb. حدّث Zopb على هاتفك لتغييره.",
+  "mobile.workflow.detail.newerApp": "يحتوي سير العمل هذا على خطوات من إصدار أحدث من Zopb. حدّث Zopb على هاتفك لتغييره.",
   "mobile.workflow.detail.waits": "التشغيل {number} في انتظارك. مراجعة",
   "mobile.workflow.detail.trigger": "المشغّل",
   "mobile.workflow.detail.nextRun": "التشغيل التالي: {time}",
@@ -219,8 +218,7 @@ export const messages = {
   "mobile.workflow.add.approval": "ينتظر التشغيل حتى تقرر.",
   "mobile.workflow.add.prompt": "نص ثابت للعقدة التالية.",
   "mobile.workflow.add.output": "يرسل النتيجة إليك.",
-  "mobile.workflow.add.oneCondition":
-    "على الهاتف، يحتوي سير العمل على شرط واحد. لمسارات أكثر، استخدم Zopb على حاسوبك.",
+  "mobile.workflow.add.oneCondition": "على الهاتف، يحتوي سير العمل على شرط واحد. لمسارات أكثر، استخدم Zopb على حاسوبك.",
   "mobile.workflow.editor.title": "تعديل سير العمل",
   "mobile.workflow.editor.newTitle": "سير عمل جديد",
   "mobile.workflow.editor.step": "الخطوة",

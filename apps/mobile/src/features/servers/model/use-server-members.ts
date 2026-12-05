@@ -1,8 +1,8 @@
+import { useQuery } from "@tanstack/react-query";
 import { DEFAULT_TEAM_MEMBER_LIMIT } from "@zopb/contracts/input-limits";
 import { canAdministerServer } from "@zopb/contracts/ipc";
 import type { RemoteTeamInvite } from "@zopb/team-client";
 import { runTeamEffect } from "@zopb/team-client";
-import { useQuery } from "@tanstack/react-query";
 import { useQueryScope } from "@/features/auth/context/mobile-session-context";
 import { useLockedMutation } from "@/features/servers/model/use-locked-action";
 import {

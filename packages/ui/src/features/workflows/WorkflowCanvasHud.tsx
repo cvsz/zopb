@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { WorkflowRunStatus } from "@zopb/contracts/ipc";
 import type { AppFormat, AppTranslate } from "@zopb/i18n";
 import {
@@ -16,7 +17,6 @@ import {
   UserCheck,
   X,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createMemo, For, Show, untrack } from "solid-js";
 import { useText } from "../../text";
 import { Hint, MOD_KEY } from "./workflow-board";

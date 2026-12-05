@@ -4,9 +4,9 @@ import {
   type InstallSkillInput,
   type LibrarySkill,
   LOCAL_SERVER_ID,
-  type ZopbDesktopApi,
   type SetEnabledSkillInput,
   type UninstallSkillInput,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 
 export interface SkillsPort {

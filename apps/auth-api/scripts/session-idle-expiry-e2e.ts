@@ -58,15 +58,11 @@ await writeFile(
     ],
   }),
 );
-await run(
-  WRANGLER,
-  ["d1", "migrations", "apply", "zopb-auth-idle", "--local", "--persist-to", state, "-c", config],
-  {
-    cwd: work,
-    env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" },
-    maxBuffer: 64 * 1024 * 1024,
-  },
-);
+await run(WRANGLER, ["d1", "migrations", "apply", "zopb-auth-idle", "--local", "--persist-to", state, "-c", config], {
+  cwd: work,
+  env: { ...process.env, CI: "1", WRANGLER_SEND_METRICS: "false" },
+  maxBuffer: 64 * 1024 * 1024,
+});
 const proxy = await getPlatformProxy<{ DB: D1Database }>({
   configPath: config,
   persist: { path: join(state, "v3") },

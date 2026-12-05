@@ -21,10 +21,10 @@ export function AgenticAIDefinition() {
         into your document. Next week you may need to explain the job again.
       </p>
       <p>
-        In Zopb, you could give a research agent one clear assignment: “Read these release notes, check each
-        important claim against its source, and save a short brief with links. Flag anything you cannot confirm.” The
-        agent can open pages in Zopb&apos;s built-in browser and work with files. You can then pass the brief to a
-        writing agent, or ask the same agent to draft the article.
+        In Zopb, you could give a research agent one clear assignment: “Read these release notes, check each important
+        claim against its source, and save a short brief with links. Flag anything you cannot confirm.” The agent can
+        open pages in Zopb&apos;s built-in browser and work with files. You can then pass the brief to a writing agent,
+        or ask the same agent to draft the article.
       </p>
       <p>
         You still read the result and decide whether it is ready to publish. The difference is that the agent can carry
@@ -33,14 +33,14 @@ export function AgenticAIDefinition() {
 
       <h2>What Makes the Zopb Agent Useful?</h2>
       <p>
-        <strong>It keeps a place for ongoing work.</strong> Each Zopb agent has its own instructions, conversation,
-        and workspace. If you return to a task later, the conversation and files remain on the computer running Zopb.
-        You do not have to recreate the same agent every time.
+        <strong>It keeps a place for ongoing work.</strong> Each Zopb agent has its own instructions, conversation, and
+        workspace. If you return to a task later, the conversation and files remain on the computer running Zopb. You do
+        not have to recreate the same agent every time.
       </p>
       <p>
         <strong>It can leave you a real deliverable.</strong> An answer in chat can be helpful, but a saved brief or
-        draft is easier to review, edit, and pass along. An Zopb agent can use files and a built-in browser as part
-        of the job.
+        draft is easier to review, edit, and pass along. An Zopb agent can use files and a built-in browser as part of
+        the job.
       </p>
       <p>
         <strong>It can work with another agent.</strong> A research agent can share its notes with a writing agent. A
@@ -48,8 +48,8 @@ export function AgenticAIDefinition() {
         between agents. Start with one agent; add another when the roles are genuinely different.
       </p>
       <p>
-        <strong>You can choose the AI service.</strong> Zopb can run agents with providers including Codex, Claude
-        Code, Gemini, and Grok. Zopb organizes the work; the connected AI service helps the agent carry it out.
+        <strong>You can choose the AI service.</strong> Zopb can run agents with providers including Codex, Claude Code,
+        Gemini, and Grok. Zopb organizes the work; the connected AI service helps the agent carry it out.
       </p>
       <p>
         These are practical advantages for a repeated, multi-step job. They do not make every agent answer correct. A
@@ -73,9 +73,9 @@ export function AgenticAIDefinition() {
 
       <h2>Try a Small Task First</h2>
       <p>
-        Create one Zopb agent for a narrow job. For example: “Check these three approved pages and save a one-page
-        brief with links. Tell me when a fact cannot be verified. Do not publish anything.” Read the brief, check its
-        sources, and adjust the instructions before giving the agent a larger task.
+        Create one Zopb agent for a narrow job. For example: “Check these three approved pages and save a one-page brief
+        with links. Tell me when a fact cannot be verified. Do not publish anything.” Read the brief, check its sources,
+        and adjust the instructions before giving the agent a larger task.
       </p>
       <p>
         Zopb agents can read and change files and use the network, so give them tasks you trust and review important

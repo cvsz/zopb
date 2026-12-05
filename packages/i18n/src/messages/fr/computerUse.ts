@@ -26,8 +26,7 @@ export const messages = {
     "macOS bloque toujours les clics et la saisie. Si cela revient après un redémarrage, retirez Zopb d’Accessibilité, puis ajoutez-le de nouveau.",
   "computerUse.restartRequired.action": "Redémarrer Zopb",
   "computerUse.compact.title": "Activer Computer Use",
-  "computerUse.compact.description":
-    "Permettez à Zopb de voir les apps de cet ordinateur et d’interagir avec elles.",
+  "computerUse.compact.description": "Permettez à Zopb de voir les apps de cet ordinateur et d’interagir avec elles.",
   "computerUse.granted": "Accordée",
   "computerUse.opening": "Ouverture…",
   "computerUse.manage": "Gérer",

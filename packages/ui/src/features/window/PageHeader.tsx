@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import { ArrowLeft, Button, ChevronRight, IconButton } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { For, onSettled, Show, untrack } from "solid-js";
 
 export interface PageHeaderParent {

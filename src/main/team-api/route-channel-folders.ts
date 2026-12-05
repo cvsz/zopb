@@ -1,9 +1,6 @@
 import { parseBrowseChannelFoldersInput, parseChannelFolderInput } from "@zopb/contracts/ipc";
 import type { DynamicRecord } from "@zopb/contracts/runtime-values";
-import {
-  CHANNEL_FOLDERS_CAPABILITY,
-  CHANNEL_FOLDERS_ROUTES,
-} from "@zopb/contracts/team-protocol/channel-folders-v1";
+import { CHANNEL_FOLDERS_CAPABILITY, CHANNEL_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/channel-folders-v1";
 import { sourceText } from "@zopb/i18n/source";
 import type { TeamApiAdmin } from "./dependencies";
 import { HttpError } from "./http-error";

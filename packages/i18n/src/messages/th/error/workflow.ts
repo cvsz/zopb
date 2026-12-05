@@ -102,8 +102,7 @@ export const messages = {
   "error.workflow.sunraTeamInputs":
     "Sunra ใช้รูปภาพอินพุตได้เฉพาะกับบัญชี Personal เลือกบัญชี Personal ของคุณใน Sunra หรือนำการเชื่อมต่อรูปภาพออก",
   "error.workflow.sunraFailed": "Sunra ไม่สามารถสร้างไฟล์ได้: {reason}",
-  "error.workflow.sunraTimeout":
-    "Sunra สร้างไฟล์ไม่เสร็จภายในเวลาที่กำหนด ตรวจดูในโปรเจกต์ Zopb บน sunra.ai ก่อนรันขั้นตอนอีกครั้ง",
+  "error.workflow.sunraTimeout": "Sunra สร้างไฟล์ไม่เสร็จภายในเวลาที่กำหนด ตรวจดูในโปรเจกต์ Zopb บน sunra.ai ก่อนรันขั้นตอนอีกครั้ง",
   "error.workflow.higgsfieldSignIn": "ลงชื่อเข้าใช้ Higgsfield ในแอปเพื่อใช้โมเดล Higgsfield",
   "error.workflow.higgsfieldNoCredits":
     "บัญชี Higgsfield ของคุณมีเครดิตไม่เพียงพอ เพิ่มเครดิตที่ higgsfield.ai/pricing แล้วรันขั้นตอนอีกครั้ง",

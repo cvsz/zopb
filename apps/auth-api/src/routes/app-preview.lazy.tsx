@@ -1,6 +1,6 @@
+import { createLazyFileRoute } from "@tanstack/solid-router";
 import { DEFAULT_APP_LANGUAGE } from "@zopb/contracts/app-language";
 import { loadLocale, resolveLocale } from "@zopb/i18n";
-import { createLazyFileRoute } from "@tanstack/solid-router";
 import { createSignal, lazy, onSettled, Show } from "solid-js";
 
 const ZopbPlayground = lazy(() =>

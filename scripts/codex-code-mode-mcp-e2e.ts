@@ -329,10 +329,7 @@ async function run(test: Case): Promise<Outcome> {
     const servers = keyed(own.transports);
     const zopb = visibleDynamicTools("codex").map((namespace) => namespace.name);
     const current = [...zopb, ...codexDirectMcpNamespaces(servers)];
-    const everyServer = [
-      ...zopb,
-      ...Object.keys(servers).map((key) => `mcp__${key.replace(/[^A-Za-z0-9_]/gu, "_")}`),
-    ];
+    const everyServer = [...zopb, ...Object.keys(servers).map((key) => `mcp__${key.replace(/[^A-Za-z0-9_]/gu, "_")}`)];
     const params = (directOnly: string[]) => ({
       cwd: home,
       approvalPolicy: "never",

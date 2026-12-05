@@ -34,12 +34,7 @@ import {
   mcpConfigErrors,
 } from "@zopb/contracts/ipc";
 import { createMarketplaceShareUrl, type MarketplaceListingLink } from "@zopb/contracts/marketplace-links";
-import {
-  mcpAccountFragment,
-  mcpAccountUrl,
-  sameSignInAddress,
-  withOwnMcpAccount,
-} from "@zopb/contracts/mcp-accounts";
+import { mcpAccountFragment, mcpAccountUrl, sameSignInAddress, withOwnMcpAccount } from "@zopb/contracts/mcp-accounts";
 import { type McpConnectFlow, mcpFlowFields, savedKeyFlow } from "@zopb/contracts/mcp-connect-flows";
 import { createPluginShareUrl } from "@zopb/contracts/plugin-links";
 import { TOAST_DURATION, toast } from "@zopb/ui";

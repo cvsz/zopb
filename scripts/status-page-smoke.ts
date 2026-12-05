@@ -337,9 +337,10 @@ const receiver = createServer((request, response) => {
   request.on("data", (chunk: Buffer) => chunks.push(chunk));
   request.on("end", () => {
     const headers = Object.fromEntries(
-      ["content-type", "x-zopb-event", "x-zopb-delivery-id", "x-zopb-timestamp", "x-zopb-signature"].map(
-        (name) => [name, request.headers[name]?.toString()],
-      ),
+      ["content-type", "x-zopb-event", "x-zopb-delivery-id", "x-zopb-timestamp", "x-zopb-signature"].map((name) => [
+        name,
+        request.headers[name]?.toString(),
+      ]),
     );
     received.push({ subscription, headers, body: Buffer.concat(chunks).toString("utf8") });
     if (subscription === "dead" || (subscription === "flaky" && flakyFailures.left-- > 0)) {
@@ -598,8 +599,7 @@ for (const item of got.filter((entry) => entry.subscription === "team" || entry.
   assert.match(item.headers["x-zopb-delivery-id"] ?? "", /^[0-9a-f]{32}$/);
 }
 const created = JSON.parse(
-  got.find((item) => item.subscription === "team" && item.headers["x-zopb-event"] === "incident.created")?.body ??
-    "{}",
+  got.find((item) => item.subscription === "team" && item.headers["x-zopb-event"] === "incident.created")?.body ?? "{}",
 );
 assert.deepEqual(
   { id: created.incident.id, services: created.incident.services, update: created.incident.update.stage },
@@ -791,8 +791,7 @@ assert.deepEqual(sortedEvents(got), {
   ops: undefined,
 });
 const removed = JSON.parse(
-  got.find((item) => item.subscription === "team" && item.headers["x-zopb-event"] === "incident.removed")?.body ??
-    "{}",
+  got.find((item) => item.subscription === "team" && item.headers["x-zopb-event"] === "incident.removed")?.body ?? "{}",
 );
 assert.equal(removed.incident.id, 203);
 assert.equal(removed.incident.title, "Sign-in fails");

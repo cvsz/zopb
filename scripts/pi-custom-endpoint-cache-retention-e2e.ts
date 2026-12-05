@@ -10,8 +10,7 @@ import { requireProviderDriver } from "../src/backend/provider-drivers";
 import { runTurn, startThread, stopClients } from "./provider-fakes/host";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/pi-custom-endpoint-cache-retention-e2e");
-const PI =
-  process.env.ZOPB_REAL_PI_PATH ?? join(homedir(), ".config/Zopb/provider-runtimes/pi/linux-x64/1.6.0/bin/pi");
+const PI = process.env.ZOPB_REAL_PI_PATH ?? join(homedir(), ".config/Zopb/provider-runtimes/pi/linux-x64/1.6.0/bin/pi");
 const MODEL = "lab-model";
 
 interface CaseReport {

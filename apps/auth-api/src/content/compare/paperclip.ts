@@ -40,8 +40,7 @@ export const PAPERCLIP_COMPARISON: Comparison = {
     {
       icon: "contact",
       topic: "How you work with agents",
-      zopb:
-        "You chat with them. Agents give work to each other in shared channels, and you step in when a decision needs you. They can also answer in Slack, Discord and Telegram.",
+      zopb: "You chat with them. Agents give work to each other in shared channels, and you step in when a decision needs you. They can also answer in Slack, Discord and Telegram.",
       rival:
         "Paperclip puts chat, tasks and decisions in the Coordinator workspace. Use Agent Chat to talk to an agent, and use tickets to assign and track work.",
       better: "zopb",
@@ -103,8 +102,7 @@ export const PAPERCLIP_COMPARISON: Comparison = {
     {
       icon: "tag",
       topic: "Price and account",
-      zopb:
-        "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
+      zopb: "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
       rival:
         "Free under the MIT license, also for commercial use, with no Paperclip account. You pay for the agent tools, and for a server if you rent one.",
       better: "rival",
@@ -142,8 +140,7 @@ export const PAPERCLIP_COMPARISON: Comparison = {
     },
     {
       title: "Setup",
-      zopb:
-        "Download Zopb for macOS, Windows or Linux, open it, and sign in to the provider tools that you want to use. Zopb manages supported provider tools and checks for updates. It can also use a compatible tool you installed. You can run the desktop app without setting up a server or database.",
+      zopb: "Download Zopb for macOS, Windows or Linux, open it, and sign in to the provider tools that you want to use. Zopb manages supported provider tools and checks for updates. It can also use a compatible tool you installed. You can run the desktop app without setting up a server or database.",
       rival:
         "You install Node.js 24.11 or later and run npx paperclipai onboard in a terminal. Paperclip then runs as a local server, and you open its web UI in a browser. By default it is in local trusted mode: no sign-in, and it listens only on the computer itself. For other people or devices, you change the deployment mode on the server and claim ownership with a one-time link from the server log.",
       better: "zopb",
@@ -157,8 +154,7 @@ export const PAPERCLIP_COMPARISON: Comparison = {
     },
     {
       title: "How agents work as a team",
-      zopb:
-        "In Zopb, each agent is a full coding agent: Codex, Claude Code, Gemini, Grok CLI, Cursor CLI, Cline, OpenCode, Pi, Muse Code or an agent of your own, each with its own job and workspace. A lead agent can give parts of a task to other agents in a shared channel. You chat with them, follow their work and step in when a decision needs you. For a team of people, one computer runs the host and the others join it; the chats and files stay on the host. Roles set which agents each member can view, chat with or manage.",
+      zopb: "In Zopb, each agent is a full coding agent: Codex, Claude Code, Gemini, Grok CLI, Cursor CLI, Cline, OpenCode, Pi, Muse Code or an agent of your own, each with its own job and workspace. A lead agent can give parts of a task to other agents in a shared channel. You chat with them, follow their work and step in when a decision needs you. For a team of people, one computer runs the host and the others join it; the chats and files stay on the host. Roles set which agents each member can view, chat with or manage.",
       rival:
         "Paperclip organises agents as a company. Each agent has a boss, a title and a job in an org chart, and work is in tickets that trace back to the company goals. Agents wake on a schedule or when a task comes to them, and give work up and down the org chart. You approve new agents and set a budget for each one; at the limit, Paperclip pauses the agent. One deployment can run several companies, each with its own agents and data. Agent Chat comes with the default Coordinator workspace.",
     },

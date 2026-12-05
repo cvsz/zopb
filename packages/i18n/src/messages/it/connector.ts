@@ -216,8 +216,7 @@ export const messages = {
   "connector.discord.disconnectEffect":
     "Le persone in {workspace} non possono più raggiungere i tuoi agenti tramite @Zopb.",
   "connector.discord.removeEffectKept": "Le conversazioni e il Discord Orchestrator restano in Zopb.",
-  "connector.discord.removeEffectDeleted":
-    "Il Discord Orchestrator e le sue conversazioni vengono eliminati da Zopb.",
+  "connector.discord.removeEffectDeleted": "Il Discord Orchestrator e le sue conversazioni vengono eliminati da Zopb.",
   "connector.discord.keep": "Resta connesso",
   "connector.discord.close": "Chiudi",
   "connector.discord.addWorkspace": "Aggiungi server Discord",
@@ -232,8 +231,7 @@ export const messages = {
   "connector.discord.accessTitle": "Chi può usare Zopb",
   "connector.discord.accessDescription": "Zopb risponde solo a queste persone. Ignora le menzioni degli altri.",
   "connector.discord.accessEveryone": "Tutti nel server",
-  "connector.discord.accessEveryoneDescription":
-    "Chiunque possa scrivere in un canale che Zopb vede può menzionarlo.",
+  "connector.discord.accessEveryoneDescription": "Chiunque possa scrivere in un canale che Zopb vede può menzionarlo.",
   "connector.discord.accessRoles": "Membri con {roles}",
   "connector.discord.accessChoose": "Scegli ruoli",
   "connector.discord.accessDialogTitle": "Chi può usare Zopb in {workspace}?",

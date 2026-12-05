@@ -10,8 +10,7 @@ export const messages = {
   "mobile.appLock.methods.title": "Sblocca con",
   "mobile.appLock.methods.footer":
     "Attiva un PIN, {method} o entrambi. Zopb si blocca quando lo lasci e ne chiede uno quando torni.",
-  "mobile.appLock.methods.footerPinOnly":
-    "Attiva un PIN. Zopb si blocca quando lo lasci e chiede il PIN quando torni.",
+  "mobile.appLock.methods.footerPinOnly": "Attiva un PIN. Zopb si blocca quando lo lasci e chiede il PIN quando torni.",
   "mobile.appLock.changePin": "Cambia PIN",
   "mobile.appLock.lockAfter.title": "Blocca Zopb",
   "mobile.appLock.lockAfter.immediately": "Subito",

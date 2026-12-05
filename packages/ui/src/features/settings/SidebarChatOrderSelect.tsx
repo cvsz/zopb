@@ -1,5 +1,5 @@
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@zopb/ui";
 import { useText } from "../../text";
 import { SIDEBAR_CHAT_ORDER_LABEL, SIDEBAR_CHAT_ORDERS, type SidebarChatOrder } from "../sidebar/sidebar-types";
 

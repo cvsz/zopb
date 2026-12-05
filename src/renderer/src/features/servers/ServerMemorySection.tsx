@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import type { TeamCurrentCapability } from "@zopb/contracts/team-protocol/current";
 import { ItemGroup, SettingsSection } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { type Accessor, Show } from "solid-js";
 import { ServerBrowsingMemorySetting } from "./ServerBrowsingMemorySetting";
 import { ServerMemoryLimitSetting } from "./ServerMemoryLimitSetting";

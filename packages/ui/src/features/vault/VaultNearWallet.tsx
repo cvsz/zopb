@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { NearPayRule, NearWalletStatus } from "@zopb/contracts/ipc";
 import {
   Alert,
@@ -28,7 +29,6 @@ import {
   Text,
   Trash2,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createUniqueId, For, Show } from "solid-js";
 import { useText } from "../../text";
 import { chainName } from "./near-deposit-coins";

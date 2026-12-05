@@ -103,10 +103,8 @@ export const messages = {
     "에이전트가 페이지에서 잘못된 입력란을 선택해서 Zopb이 저장된 로그인 정보를 사용하지 않았어요.",
   "browser.secret.vaultSkip.loginChoice":
     "에이전트가 이 사이트에 저장된 로그인 정보 중 하나를 선택하지 않아서 Zopb이 저장된 로그인 정보를 사용하지 않았어요. 어떤 계정을 사용할지 에이전트에게 알려 주세요.",
-  "browser.secret.vaultSkip.noPassword":
-    "저장된 로그인 정보에 이 사이트의 비밀번호가 없어서 Zopb이 사용하지 않았어요.",
-  "browser.secret.vaultSkip.noAuthenticatorKey":
-    "저장된 로그인 정보에 인증 앱 키가 없어서 Zopb이 사용하지 않았어요.",
+  "browser.secret.vaultSkip.noPassword": "저장된 로그인 정보에 이 사이트의 비밀번호가 없어서 Zopb이 사용하지 않았어요.",
+  "browser.secret.vaultSkip.noAuthenticatorKey": "저장된 로그인 정보에 인증 앱 키가 없어서 Zopb이 사용하지 않았어요.",
   "browser.secret.vaultSkip.vaultUnreadable":
     "비밀번호 관리자를 읽을 수 없어서 Zopb이 저장된 로그인 정보를 사용하지 않았어요.",
   "browser.error.openAddress": "이 탭에서 주소를 열 수 없어요.",

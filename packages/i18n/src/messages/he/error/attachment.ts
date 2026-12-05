@@ -12,13 +12,9 @@ export const messages = {
   "error.attachment.tooMany": "אפשר לבחור עד {limit} קבצים.",
   "error.attachment.mediaUnsupported":
     "השרת הזה אינו תומך בקבצים מצורפים מסוג MP3 או MOV. יש לעדכן את Zopb במארח ולנסות שוב.",
-  "error.attachment.emlUnsupported":
-    "השרת הזה אינו תומך בקבצים מצורפים מסוג EML. יש לעדכן את Zopb במארח ולנסות שוב.",
-  "error.attachment.zipUnsupported":
-    "השרת הזה אינו תומך בקבצים מצורפים מסוג ZIP. יש לעדכן את Zopb במארח ולנסות שוב.",
-  "error.attachment.mp4Unsupported":
-    "השרת הזה אינו תומך בקבצים מצורפים מסוג MP4. יש לעדכן את Zopb במארח ולנסות שוב.",
-  "error.attachment.svgUnsupported":
-    "השרת הזה אינו תומך בקבצים מצורפים מסוג SVG. יש לעדכן את Zopb במארח ולנסות שוב.",
+  "error.attachment.emlUnsupported": "השרת הזה אינו תומך בקבצים מצורפים מסוג EML. יש לעדכן את Zopb במארח ולנסות שוב.",
+  "error.attachment.zipUnsupported": "השרת הזה אינו תומך בקבצים מצורפים מסוג ZIP. יש לעדכן את Zopb במארח ולנסות שוב.",
+  "error.attachment.mp4Unsupported": "השרת הזה אינו תומך בקבצים מצורפים מסוג MP4. יש לעדכן את Zopb במארח ולנסות שוב.",
+  "error.attachment.svgUnsupported": "השרת הזה אינו תומך בקבצים מצורפים מסוג SVG. יש לעדכן את Zopb במארח ולנסות שוב.",
   "error.attachment.previewTooLarge": "הקובץ חורג ממגבלת 100 MB.",
 } as const satisfies PartialTranslation<typeof source>;

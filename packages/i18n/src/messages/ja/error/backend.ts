@@ -388,8 +388,7 @@ export const messages = {
     "Zopb はこのサーバーのローカルサインイン接続を開始できませんでした。Zopb を再起動してから、もう一度お試しください。",
   "error.backend.mcpOAuthSignInNeeded":
     "この MCP サーバーへのサインインは終了しました。ユーザーは Zopb でもう一度サインインする必要があります。",
-  "error.backend.mcpServerUnreachable":
-    "Zopb はサーバーに接続できませんでした。URL とネットワークを確認してください。",
+  "error.backend.mcpServerUnreachable": "Zopb はサーバーに接続できませんでした。URL とネットワークを確認してください。",
   "error.backend.mcpServerCertificateUntrusted":
     "Zopb はこのサーバーのセキュリティ証明書を信頼していません。Zopb を実行しているコンピューターがこの証明書を信頼していることを確認してください。Zopb の起動後に信頼した場合は、そのコンピューターで Zopb を終了してから、もう一度開いてください。",
   "error.backend.mcpLocalServerOff":

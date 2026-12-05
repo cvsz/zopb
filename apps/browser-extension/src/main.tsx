@@ -1,7 +1,7 @@
 import "./extension.css";
+import { render } from "@solidjs/web";
 import { formatLocale, loadLocale, localeDirection, resolveLocale } from "@zopb/i18n";
 import { TextProvider } from "@zopb/ui/text";
-import { render } from "@solidjs/web";
 import { App } from "./App";
 import { MicrophonePage } from "./MicrophonePage";
 

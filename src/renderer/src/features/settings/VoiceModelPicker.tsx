@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { VOICE_KEY_PROVIDER_NAMES, type VoiceModelPhase, type WhisperLanguage } from "@zopb/contracts/ipc";
 import {
   Badge,
@@ -24,7 +25,6 @@ import {
   X,
 } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createStore, For, Show } from "solid-js";
 import {
   byLanguageFit,

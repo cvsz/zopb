@@ -39,8 +39,7 @@ export const messages = {
   "error.remote.runtimeUnavailable": "รันไทม์รีโมตเดสก์ท็อปไม่พร้อมใช้งาน",
   "error.remote.sunshineStartFailed": "Sunshine ไม่เริ่มทำงานบนโฮสต์ ตรวจสอบบันทึกรีโมตเดสก์ท็อปบนโฮสต์ แล้วลองอีกครั้ง",
   "error.remote.moonlightStartFailed": "Moonlight Web ไม่เริ่มทำงานบนโฮสต์ ตรวจสอบบันทึกรีโมตเดสก์ท็อปบนโฮสต์ แล้วลองอีกครั้ง",
-  "error.remote.pairingFailed":
-    "Moonlight จับคู่กับ Sunshine บนโฮสต์ไม่สำเร็จ ลองอีกครั้ง หากปัญหายังเกิดขึ้น ให้รีสตาร์ต Zopb บนโฮสต์",
+  "error.remote.pairingFailed": "Moonlight จับคู่กับ Sunshine บนโฮสต์ไม่สำเร็จ ลองอีกครั้ง หากปัญหายังเกิดขึ้น ให้รีสตาร์ต Zopb บนโฮสต์",
   "error.remote.runtimeStartFailed": "รันไทม์รีโมตเดสก์ท็อปไม่เริ่มทำงานบนโฮสต์ ตรวจสอบบันทึกรีโมตเดสก์ท็อปบนโฮสต์ แล้วลองอีกครั้ง",
   "error.remote.hostUnreachable": "เข้าถึงโฮสต์ไม่ได้",
   "error.remote.signInToHostAgain": "ลงชื่อเข้าใช้โฮสต์นี้อีกครั้ง",
@@ -213,8 +212,7 @@ export const messages = {
   "error.remote.historyRefreshFailed": "ส่งข้อความแล้ว แต่ไม่สามารถรีเฟรชประวัติแชทได้",
   "error.remote.taskHistoryRefreshFailed": "เปลี่ยนงานแล้ว แต่ไม่สามารถรีเฟรชประวัติแชทได้",
   "error.remote.serverNotLoaded": "Zopb โหลดเซิร์ฟเวอร์ไม่สำเร็จ ลองอีกครั้ง",
-  "error.remote.localServerNotStarted":
-    "เซิร์ฟเวอร์ในคอมพิวเตอร์นี้ไม่เริ่มทำงาน ลองอีกครั้ง หากยังไม่เริ่ม ให้รีสตาร์ต Zopb ในคอมพิวเตอร์นี้",
+  "error.remote.localServerNotStarted": "เซิร์ฟเวอร์ในคอมพิวเตอร์นี้ไม่เริ่มทำงาน ลองอีกครั้ง หากยังไม่เริ่ม ให้รีสตาร์ต Zopb ในคอมพิวเตอร์นี้",
   "error.remote.localServerNotFound": "เซิร์ฟเวอร์นี้ไม่ได้อยู่ในคอมพิวเตอร์นี้",
   "error.remote.localServerAccountRemovalFailed":
     "ลบเซิร์ฟเวอร์ในคอมพิวเตอร์ของเซิร์ฟเวอร์แล้ว แต่บัญชียังแสดงเซิร์ฟเวอร์อยู่ ลบอีกครั้งเพื่อนำออกจากบัญชี",

@@ -206,11 +206,7 @@
 }
 
 .side-panel-header > .side-panel-tabs[data-fade-end] {
-  mask-image: linear-gradient(
-    to right,
-    var(--zopb-text-primary) calc(100% - var(--side-panel-tab-fade)),
-    transparent
-  );
+  mask-image: linear-gradient(to right, var(--zopb-text-primary) calc(100% - var(--side-panel-tab-fade)), transparent);
 }
 
 .side-panel-header > .side-panel-tabs[data-fade-start][data-fade-end] {
@@ -252,8 +248,7 @@
   justify-content: flex-start;
   align-self: stretch;
   gap: var(--zopb-space-1-5);
-  padding-inline: calc(var(--zopb-space-1-5) * 2 + var(--side-panel-tab-mark, var(--zopb-icon-md)))
-    var(--zopb-space-2);
+  padding-inline: calc(var(--zopb-space-1-5) * 2 + var(--side-panel-tab-mark, var(--zopb-icon-md))) var(--zopb-space-2);
   border-radius: inherit;
   text-align: start;
 }

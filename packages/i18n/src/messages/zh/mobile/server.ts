@@ -776,13 +776,11 @@ export const messages = {
   "mobile.server.connectors.slack.limit": { other: "最多可连接 {count} 个工作区。" },
   "mobile.server.connectors.slack.workspaceTitle": "工作区",
   "mobile.server.connectors.slack.workspaceDescription": "人们提及 @Zopb 或给它发私信。",
-  "mobile.server.connectors.slack.missingScopes":
-    "Zopb 在 Slack 中缺少这些权限：{scopes}。请断开该工作区后重新连接。",
+  "mobile.server.connectors.slack.missingScopes": "Zopb 在 Slack 中缺少这些权限：{scopes}。请断开该工作区后重新连接。",
   "mobile.server.connectors.slack.retryAt": "Slack 要求 Zopb 等待，将于 {time} 重试。",
   "mobile.server.connectors.slack.helpInvalidToken":
     "Slack 不再接受 Zopb 访问该工作区，可能已被卸载。请重新连接该工作区。",
-  "mobile.server.connectors.slack.helpSecretStorage":
-    "Zopb 无法读取 {host} 上已保存的令牌。请断开该工作区后重新连接。",
+  "mobile.server.connectors.slack.helpSecretStorage": "Zopb 无法读取 {host} 上已保存的令牌。请断开该工作区后重新连接。",
   "mobile.server.connectors.slack.helpRelay":
     "{host} 上的 Zopb 无法接收 Slack 事件。请在 {host} 上登录，在“服务器设置”中为服务器命名，并保持 Zopb 打开。",
   "mobile.server.connectors.slack.helpNotLinked": "此工作区未关联到 {host}。轻点“重新连接”进行关联。",
@@ -794,8 +792,7 @@ export const messages = {
   "mobile.server.connectors.slack.note":
     "Zopb 会自动加入所有公开频道，包括之后新建的。私有频道需要邀请它：/invite @Zopb。",
   "mobile.server.connectors.slack.disconnectTitle": "断开 {workspace}？",
-  "mobile.server.connectors.slack.disconnectBody":
-    "Zopb 将停止在 {workspace} 中回答，并从 {host} 删除其 Slack 令牌。",
+  "mobile.server.connectors.slack.disconnectBody": "Zopb 将停止在 {workspace} 中回答，并从 {host} 删除其 Slack 令牌。",
   "mobile.server.connectors.slack.disconnectKept": "对话和 Slack 调度助手会保留在 Zopb 中。",
   "mobile.server.connectors.slack.disconnectDeleted": "Slack 调度助手及其对话将从 Zopb 中删除。",
   "mobile.server.connectors.slack.agentPromptTitle": "添加 Slack 调度助手？",

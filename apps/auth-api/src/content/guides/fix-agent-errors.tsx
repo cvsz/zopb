@@ -10,8 +10,8 @@ export function FixAgentErrors() {
       </p>
 
       <p>
-        Newer Zopb versions show a clear message for most of these errors. If you still see the raw text, update
-        Zopb first. On a joined server, the server must also be on the new version.
+        Newer Zopb versions show a clear message for most of these errors. If you still see the raw text, update Zopb
+        first. On a joined server, the server must also be on the new version.
       </p>
 
       <h2>Quick reference</h2>
@@ -117,8 +117,8 @@ export function FixAgentErrors() {
       </p>
 
       <p>
-        You do not need to do anything. Since version 0.53.0, Zopb does not show this as an error. If you still see
-        it, update Zopb.
+        You do not need to do anything. Since version 0.53.0, Zopb does not show this as an error. If you still see it,
+        update Zopb.
       </p>
 
       <h2>"workspace routing discovery unauthorized (401)"</h2>
@@ -151,10 +151,10 @@ export function FixAgentErrors() {
       <h2>When the error is not in this list</h2>
 
       <p>
-        Read the full message in the chat. Zopb tells you when the cause is your sign-in, a usage limit or the
-        provider service. If an agent cannot continue with one provider, you can choose another provider or a backup
-        model for it. The agent keeps its workspace, its conversation and its identity. To learn more about providers
-        and models, read{" "}
+        Read the full message in the chat. Zopb tells you when the cause is your sign-in, a usage limit or the provider
+        service. If an agent cannot continue with one provider, you can choose another provider or a backup model for
+        it. The agent keeps its workspace, its conversation and its identity. To learn more about providers and models,
+        read{" "}
         <Link to="/guides/$slug" params={{ slug: "zopb-101" }}>
           Zopb 101
         </Link>
@@ -165,8 +165,8 @@ export function FixAgentErrors() {
 
       <h3>Do these errors delete my work?</h3>
       <p>
-        No. They stop one turn. The agent's files and conversation stay on the computer that runs Zopb, and you can
-        send the message again.
+        No. They stop one turn. The agent's files and conversation stay on the computer that runs Zopb, and you can send
+        the message again.
       </p>
 
       <h3>Why does the error start with "Internal error"?</h3>

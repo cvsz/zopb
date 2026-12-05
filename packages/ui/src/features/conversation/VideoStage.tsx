@@ -1,5 +1,5 @@
-import { ContextMenu } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { ContextMenu } from "@zopb/ui";
 import { For, Show } from "solid-js";
 import { MediaGenerationSpecs } from "./media-generation-frame";
 

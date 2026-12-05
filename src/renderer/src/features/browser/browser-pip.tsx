@@ -1,7 +1,7 @@
+import { render } from "@solidjs/web";
 import type { BrowserDisplayState } from "@zopb/contracts/ipc";
 import BrowserLiveView, { browserPageSite } from "@zopb/ui/features/browser/BrowserLiveView";
 import { useText } from "@zopb/ui/text";
-import { render } from "@solidjs/web";
 import { createSignal, onCleanup, onSettled, Show } from "solid-js";
 import "../../styles.css";
 import { syncAppearance } from "../../appearance-choice";

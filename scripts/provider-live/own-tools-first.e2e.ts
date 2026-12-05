@@ -99,9 +99,7 @@ async function runTask(
       await new Promise((done) => setTimeout(done, POLL_MS));
     }
   } finally {
-    await browser
-      .evaluate((id) => window.zopb.agent.deleteAgent(id).then(() => null), agentId)
-      .catch(() => undefined);
+    await browser.evaluate((id) => window.zopb.agent.deleteAgent(id).then(() => null), agentId).catch(() => undefined);
   }
 }
 

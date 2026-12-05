@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { ChatVisualKey } from "@zopb/contracts/chat-visual";
 import { ATTACHMENT_LIMITS } from "@zopb/contracts/input-limits";
 import {
@@ -33,7 +34,6 @@ import { SpreadsheetFilePreview } from "@zopb/ui/features/conversation/Spreadshe
 import { WordFilePreview } from "@zopb/ui/features/conversation/WordFilePreview";
 import { useText } from "@zopb/ui/text";
 import { holdFlag } from "@zopb/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 
 import { MediaFilePreview } from "./MediaFilePreview";

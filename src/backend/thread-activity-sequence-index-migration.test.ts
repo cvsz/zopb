@@ -80,9 +80,7 @@ function expectUpgraded(db: DatabaseSync, before: ReturnType<typeof contents>): 
   expect(contents(db)).toEqual(before);
   expect(sequenceIndexColumns(db)).toEqual(["thread_id", "last_event_sequence"]);
   expect(supersededActivityPlan(db).some((detail) => detail.includes("thread_activities_sequence"))).toBe(true);
-  expect(activitiesAt(db, "zopb-thread-agent-chief", 2)).toEqual([
-    { activity_id: "conversation.snapshot-updated:2" },
-  ]);
+  expect(activitiesAt(db, "zopb-thread-agent-chief", 2)).toEqual([{ activity_id: "conversation.snapshot-updated:2" }]);
   expect(activitiesAt(db, "zopb-thread-agent-helper", 6)).toEqual([{ activity_id: "agent-helper-activity-1" }]);
   expect(db.prepare("SELECT MAX(version) AS version FROM schema_migrations").get()).toEqual({ version: 74 });
   expect(db.prepare("PRAGMA foreign_keys").get()).toEqual({ foreign_keys: 1 });

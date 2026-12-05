@@ -37,8 +37,7 @@ export const messages = {
   "marketplace.agents.yours": "Vos agents",
   "marketplace.agents.all": "Tous les agents",
   "marketplace.agents.missing": "Cet agent n’est pas dans la Marketplace.",
-  "marketplace.agents.trust.reviewed":
-    "Créé par un autre utilisateur d’Zopb. Zopb l’a examiné avant sa publication.",
+  "marketplace.agents.trust.reviewed": "Créé par un autre utilisateur d’Zopb. Zopb l’a examiné avant sa publication.",
   "marketplace.agents.trust.reviewedBeforeAdd":
     "Créé par un autre utilisateur d’Zopb. Zopb l’a examiné avant sa publication. Une fois ajouté, il peut agir en votre nom.",
   "marketplace.agents.trust.pending": "Partagé par son créateur avant l’examen d’Zopb.",
@@ -119,8 +118,7 @@ export const messages = {
   "marketplace.xApp.howSend":
     "Zopb pour Chrome lit le post et les posts au-dessus, puis les envoie à l’agent X. X publie votre réponse comme d’habitude.",
   "marketplace.xApp.howWorkTitle": "X fait le travail.",
-  "marketplace.xApp.howWork":
-    "La réponse vous attend dans la discussion X dans Zopb. Rien d’Zopb n’apparaît sur X.",
+  "marketplace.xApp.howWork": "La réponse vous attend dans la discussion X dans Zopb. Rien d’Zopb n’apparaît sur X.",
   "marketplace.xApp.agentTitle": "Agent",
   "marketplace.xApp.agentDescription": "X répond dans sa propre discussion à chaque post que vous envoyez depuis X.",
   "marketplace.xApp.extensionTitle": "Dans Chrome",
@@ -139,8 +137,7 @@ export const messages = {
   "marketplace.xApp.extensionStepAdd": "Cliquez sur « Ajouter à Chrome »",
   "marketplace.xApp.extensionStepSignIn": "Ouvrez le panneau latéral Zopb et connectez-vous à ce serveur",
   "marketplace.xApp.agentStepTitle": "Ajouter l’agent X",
-  "marketplace.xApp.agentStepDescription":
-    "X reçoit les posts que vous envoyez depuis X. Zopb l’ajoute à ce serveur.",
+  "marketplace.xApp.agentStepDescription": "X reçoit les posts que vous envoyez depuis X. Zopb l’ajoute à ce serveur.",
   "marketplace.xApp.agentDoesReceive": "Reçoit chaque post auquel vous répondez sur X avec @zopb_",
   "marketplace.xApp.agentDoesWork": "Résume, traduit, rédige des réponses, enregistre des notes et crée des rappels",
   "marketplace.xApp.agentDoesNoPost": "Ne publie jamais sur X : la réponse attend dans sa discussion",

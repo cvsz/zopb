@@ -51,11 +51,7 @@ import {
   CONVERSATION_PAGE_META_SYNC_COLLECTION,
   type ConversationPageMeta,
 } from "@zopb/contracts/team-protocol/sync-logs";
-import {
-  SYNC_CAPABILITY,
-  type SyncClientMessage,
-  type SyncServerMessage,
-} from "@zopb/contracts/team-protocol/sync-v1";
+import { SYNC_CAPABILITY, type SyncClientMessage, type SyncServerMessage } from "@zopb/contracts/team-protocol/sync-v1";
 import { WORKFLOWS_CAPABILITY, WORKFLOWS_ROUTES } from "@zopb/contracts/team-protocol/workflows-v1";
 import type { RemoteTeamEvent } from "./remote-peer";
 import { createSyncClient, type SyncClient, type SyncCollection, type SyncLog, type SyncLogEntry } from "./sync-client";

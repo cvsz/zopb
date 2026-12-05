@@ -14,12 +14,7 @@ import {
 } from "@zopb/contracts/team-protocol/current";
 import { teamHttpCodec } from "@zopb/contracts/team-protocol/http-codecs";
 import { QUEUE_SYNC_COLLECTION } from "@zopb/contracts/team-protocol/sync-collections";
-import {
-  SYNC_LIMITS,
-  type SyncServerMessage,
-  type SyncUpsert,
-  syncName,
-} from "@zopb/contracts/team-protocol/sync-v1";
+import { SYNC_LIMITS, type SyncServerMessage, type SyncUpsert, syncName } from "@zopb/contracts/team-protocol/sync-v1";
 import { TEAM_CAPABILITIES_HEADER, TEAM_PROTOCOL_VERSION_HEADER } from "@zopb/contracts/team-protocol/v1";
 import {
   decodeTeamProtocolV2RpcFrame,

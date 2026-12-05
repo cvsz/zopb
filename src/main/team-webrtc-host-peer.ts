@@ -131,10 +131,7 @@ import {
   decodeTeamProtocolV8WebRtcHttpRequest,
   encodeTeamProtocolV8WebRtcHttpResponse,
 } from "@zopb/contracts/team-protocol/v8-webrtc-adapter";
-import {
-  decodeTeamProtocolSupportV9,
-  TEAM_LONG_CAPABILITY_LISTS_CAPABILITY,
-} from "@zopb/contracts/team-protocol/v9";
+import { decodeTeamProtocolSupportV9, TEAM_LONG_CAPABILITY_LISTS_CAPABILITY } from "@zopb/contracts/team-protocol/v9";
 import { decodeTeamProtocolV9WebRtcHttpRequest } from "@zopb/contracts/team-protocol/v9-webrtc-adapter";
 import {
   decodeTeamProtocolSupportV10,

@@ -2,7 +2,6 @@ import { ATTACHMENT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   type AgentAccessLevels,
   MESSAGING_LIMITS,
-  type ZopbDesktopApi,
   type ServerSummary,
   STORAGE_CAPABILITY,
   type StorageUsage,
@@ -14,6 +13,7 @@ import {
   type WorkflowFoldersSnapshot,
   workflowAssetClipMedia,
   workflowAssetType,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import { ATTACHMENT_PREVIEW_CAPABILITY } from "@zopb/contracts/team-protocol/attachment-preview-v1";
 import { WORKFLOWS_SYNC_COLLECTION } from "@zopb/contracts/team-protocol/sync-collections";
@@ -337,8 +337,7 @@ export function desktopWorkflowHost(serverId: string, server: () => ServerSummar
         });
       return keptPicture(fileId, file, mimeType, mediaUrl(fileId));
     },
-    downloadMedia: (attachmentId) =>
-      window.zopb.agent.openAttachment({ attachmentId, action: "download" }, serverId),
+    downloadMedia: (attachmentId) => window.zopb.agent.openAttachment({ attachmentId, action: "download" }, serverId),
     githubSupported,
     mediaSupported,
     clipsSupported,

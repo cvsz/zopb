@@ -27,8 +27,7 @@ export const messages = {
     "Der Aktualisierungsdienst hat nicht geantwortet. Zopb versucht es in einigen Minuten automatisch erneut.",
   "error.update.checkNoRelease":
     "Für diese Plattform wurde keine veröffentlichte Aktualisierung gefunden. Zopb versucht es in einigen Minuten automatisch erneut.",
-  "error.update.managedByNix":
-    "Nix installiert Aktualisierungen für diese Kopie von Zopb. Aktualisiere sie mit Nix.",
+  "error.update.managedByNix": "Nix installiert Aktualisierungen für diese Kopie von Zopb. Aktualisiere sie mit Nix.",
   "error.update.managedByHost":
     "Aktualisierungen auf diesem Mac werden vom Host installiert. Die Aktualisierung bleibt bereit, bis die Host-Wartung ausgeführt wird.",
   "error.update.siblingSession":

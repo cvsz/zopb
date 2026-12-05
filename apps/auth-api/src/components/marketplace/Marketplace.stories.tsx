@@ -1,5 +1,3 @@
-import type { MarketplaceAgentSummary } from "@zopb/contracts/ipc";
-import { translateFor } from "@zopb/i18n";
 import type { JSX } from "@solidjs/web";
 import {
   createMemoryHistory,
@@ -8,6 +6,8 @@ import {
   createRouter,
   RouterContextProvider,
 } from "@tanstack/solid-router";
+import type { MarketplaceAgentSummary } from "@zopb/contracts/ipc";
+import { translateFor } from "@zopb/i18n";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import type { MarketplaceAgentListing, MarketplaceSkillView } from "../../lib/marketplace";
 import "../../styles.css";

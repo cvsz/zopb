@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   AGENT_DOCK_SIZE_LIMITS,
   type AgentDockDisplay,
@@ -25,7 +26,6 @@ import {
 } from "@zopb/ui";
 import type { ComposerAgent } from "@zopb/ui/data";
 import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, createUniqueId, For, onSettled, Show } from "solid-js";
 import { useI18n } from "../../i18n-context";
 import { usePlatform } from "../../platform";

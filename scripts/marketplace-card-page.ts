@@ -1,8 +1,8 @@
 import { BloubBot } from "@norbert_bodziony/bloub";
+import { render } from "@solidjs/web";
 import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@zopb/brand/app-logo-shape";
 import { bloubAvatarProfile } from "@zopb/brand/bloub-avatar";
 import type { AvatarHue } from "@zopb/contracts/ipc";
-import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 
 export interface MarketplaceCardJob {

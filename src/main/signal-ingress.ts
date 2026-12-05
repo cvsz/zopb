@@ -37,10 +37,7 @@ import {
   type TelegramCallResult,
 } from "@zopb/contracts/signal-protocol/telegram-route";
 import type { WatchRelayHostStatus } from "@zopb/contracts/signal-protocol/watch-relay";
-import {
-  STANDARD_WEBHOOKS_FORMAT,
-  type WebhookSignatureFormat,
-} from "@zopb/contracts/signal-protocol/webhook-route";
+import { STANDARD_WEBHOOKS_FORMAT, type WebhookSignatureFormat } from "@zopb/contracts/signal-protocol/webhook-route";
 import { createZopbLogger, toLogValue } from "@zopb/logging";
 import { Context, Deferred, Effect, Exit, Layer, ManagedRuntime, Option, Result, Scope, Semaphore } from "effect";
 import { HttpsProxyAgent } from "https-proxy-agent";

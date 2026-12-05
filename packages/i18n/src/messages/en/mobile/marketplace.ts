@@ -66,8 +66,7 @@ export const messages = defineMessages("mobile.marketplace", {
   "mobile.marketplace.permission.unavailable":
     "This server is offline, or its Zopb is too old for this. Update Zopb on the computer that runs it.",
   "mobile.marketplace.error.agentUnsupported": "Update Zopb on the server to add agents from the Marketplace.",
-  "mobile.marketplace.error.agentUpdateUnsupported":
-    "Update Zopb on the server to update agents from the Marketplace.",
+  "mobile.marketplace.error.agentUpdateUnsupported": "Update Zopb on the server to update agents from the Marketplace.",
   "mobile.marketplace.error.signInUnsupported": "Update Zopb on the server to sign in to apps from the phone.",
   "mobile.marketplace.agent.add": "Add agent",
   "mobile.marketplace.agent.adding": "Adding agent",

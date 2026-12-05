@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { ChatBackdropBubbles } from "@zopb/contracts/chat-visual";
 import type { AvatarColor } from "@zopb/contracts/ipc";
-import type { JSX } from "@solidjs/web";
 import { createContext, useContext } from "solid-js";
 
 const BackdropBubblesContext = createContext<() => ChatBackdropBubbles | null>(() => null);

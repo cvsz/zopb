@@ -109,17 +109,7 @@ await mkdir(sourceDir, { recursive: true });
 if (parsed.values.manifests) {
   for (const name of UPDATE_MANIFESTS) await cp(join(resolve(parsed.values.manifests), name), join(sourceDir, name));
 } else {
-  run("gh", [
-    "release",
-    "download",
-    RELEASE_TAG,
-    "--repo",
-    "cvsz/zopb",
-    "--pattern",
-    "*.yml",
-    "--dir",
-    sourceDir,
-  ]);
+  run("gh", ["release", "download", RELEASE_TAG, "--repo", "cvsz/zopb", "--pattern", "*.yml", "--dir", sourceDir]);
 }
 const originals = new Map<ManifestName, string>();
 for (const name of UPDATE_MANIFESTS) originals.set(name, await readFile(join(sourceDir, name), "utf8"));

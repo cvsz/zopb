@@ -37,10 +37,7 @@ import {
   teamCapabilityHeaders,
 } from "@zopb/contracts/team-protocol/current";
 import { teamSideRouteCodec } from "@zopb/contracts/team-protocol/side-routes";
-import {
-  STORAGE_CHANNEL_CAPABILITY,
-  STORAGE_CHANNEL_ROUTES,
-} from "@zopb/contracts/team-protocol/storage-channel-v1";
+import { STORAGE_CHANNEL_CAPABILITY, STORAGE_CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/storage-channel-v1";
 import { TEAM_PROTOCOL_V10 } from "@zopb/contracts/team-protocol/v10";
 import { createFormat, translateFor } from "@zopb/i18n";
 import { defaultNotificationDefaults, notificationException } from "@zopb/team-client/notification-rules";
@@ -52,9 +49,9 @@ import { AgentStore } from "../src/backend/agent-store";
 import type { ChannelAssignment } from "../src/backend/channel-store";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { SidebarLayoutStore } from "../src/backend/sidebar-layout-store";
 import { StorageUsageScanner, StorageUsageService } from "../src/backend/storage-usage";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 import type { TeamApiBrowser } from "../src/main/team-api/dependencies";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/channel-notifications-e2e");

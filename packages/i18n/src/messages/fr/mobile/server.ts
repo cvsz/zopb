@@ -928,8 +928,7 @@ export const messages = {
   "mobile.server.connectors.discord.disconnectTitle": "Déconnecter {workspace} ?",
   "mobile.server.connectors.discord.disconnectBody":
     "Zopb cesse de répondre dans {workspace} et supprime la connexion Discord de {host}.",
-  "mobile.server.connectors.discord.disconnectKept":
-    "Les conversations et le Discord Orchestrator restent dans Zopb.",
+  "mobile.server.connectors.discord.disconnectKept": "Les conversations et le Discord Orchestrator restent dans Zopb.",
   "mobile.server.connectors.discord.disconnectDeleted":
     "Le Discord Orchestrator et ses conversations sont supprimés d’Zopb.",
   "mobile.server.connectors.discord.agentPromptTitle": "Ajouter le Discord Orchestrator ?",
@@ -1322,8 +1321,7 @@ export const messages = {
   "mobile.server.mcp.unsupported": "Mettez à jour Zopb sur ce serveur pour gérer ses serveurs MCP ici.",
   "mobile.server.mcp.unavailable":
     "Connectez-vous à ce serveur en tant que propriétaire ou administrateur pour gérer ses serveurs MCP.",
-  "mobile.server.mcp.accessUnsupported":
-    "Mettez à jour Zopb sur ce serveur pour choisir qui reçoit ses serveurs MCP.",
+  "mobile.server.mcp.accessUnsupported": "Mettez à jour Zopb sur ce serveur pour choisir qui reçoit ses serveurs MCP.",
   "mobile.server.mcp.loading": "Chargement des serveurs MCP…",
   "mobile.server.mcp.gone": "Ce serveur MCP n’est plus sur ce serveur.",
   "mobile.server.mcp.addTitle": "Ajouter un serveur MCP",

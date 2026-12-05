@@ -99,8 +99,7 @@ export const messages = {
     "該助手接收來自 Slack 的所有請求。簡單的問題它自己回答，其餘的交給合適的助手處理，並把答案發在討論串中。",
   "connector.slack.orchestratorNone": "還沒有助手回答",
   "connector.slack.orchestratorNoneDescription": "請新增 Slack 排程助手，否則 Slack 中不會有人回答。",
-  "connector.slack.inviteNote":
-    "Zopb 會自動加入每個公開頻道以及之後新建的公開頻道。私有頻道需要邀請：/invite @Zopb。",
+  "connector.slack.inviteNote": "Zopb 會自動加入每個公開頻道以及之後新建的公開頻道。私有頻道需要邀請：/invite @Zopb。",
   "connector.slack.stepWorkspace": "工作區",
   "connector.slack.stepAgent": "助手",
   "connector.slack.connectTitle": "連線 Slack 工作區",
@@ -134,8 +133,7 @@ export const messages = {
   "connector.slack.limitReached": { other: "最多可連線 {count} 個工作區。" },
   "connector.slack.summaryMany": { other: "{count} 個工作區 · 由 Slack 排程助手回答" },
   "connector.discord.title": "Discord",
-  "connector.discord.description":
-    "人們在 Discord 伺服器的頻道中提及 @Zopb，Discord 排程助手會找到合適的助手來回答。",
+  "connector.discord.description": "人們在 Discord 伺服器的頻道中提及 @Zopb，Discord 排程助手會找到合適的助手來回答。",
   "connector.discord.statusConnected": "已連線",
   "connector.discord.statusAttention": "需要關注",
   "connector.discord.summaryConnected": "{workspace} · 由 Discord 排程助手回答",
@@ -266,15 +264,13 @@ export const messages = {
   "connector.telegram.stepChat": "聊天",
   "connector.telegram.stepAgent": "助手",
   "connector.telegram.connectTitle": "關聯 Telegram 聊天",
-  "connector.telegram.connectDescription":
-    "把 Zopb 機器人加入群組，或與它開啟私訊。一個機器人即可服務你的所有聊天。",
+  "connector.telegram.connectDescription": "把 Zopb 機器人加入群組，或與它開啟私訊。一個機器人即可服務你的所有聊天。",
   "connector.telegram.connectStepBrowser": "Telegram 會在瀏覽器中開啟",
   "connector.telegram.connectStepPick": "選擇群組，或在私訊中點選「開始」",
   "connector.telegram.connectStepReturn": "聊天關聯完成後該對話方塊會繼續",
   "connector.telegram.connectWaiting": "正在等待 Telegram，請在 Telegram 中選擇聊天。",
   "connector.telegram.agentStepTitle": "新增 Telegram 排程助手",
-  "connector.telegram.agentStepDescription":
-    "這個新助手會回答 {chat} 中以及你之後關聯的每個聊天中發給 Zopb 的訊息。",
+  "connector.telegram.agentStepDescription": "這個新助手會回答 {chat} 中以及你之後關聯的每個聊天中發給 Zopb 的訊息。",
   "connector.telegram.orchestratorName": "Telegram 排程助手",
   "connector.telegram.orchestratorRole": "在 Telegram 中回答並排程團隊",
   "connector.telegram.orchestratorDoesReceive": "優先接收所有發給 Zopb 的 Telegram 訊息",
@@ -354,8 +350,7 @@ export const messages = {
   "connector.whatsapp.connectDescriptionHost": "選擇號碼，然後在手機上的 WhatsApp 中關聯這台伺服器。",
   "connector.whatsapp.kindLabel": "號碼",
   "connector.whatsapp.kindPersonal": "我的個人號碼",
-  "connector.whatsapp.kindPersonalDescription":
-    "Zopb 只回答你的「給自己發訊息」聊天和你允許的人。其他人不會收到回覆。",
+  "connector.whatsapp.kindPersonalDescription": "Zopb 只回答你的「給自己發訊息」聊天和你允許的人。其他人不會收到回覆。",
   "connector.whatsapp.kindDedicated": "Zopb 專用號碼",
   "connector.whatsapp.kindDedicatedDescription":
     "Zopb 會用這個號碼回覆每個陌生人一個程式碼，需要把它交給你。你在這裡批准他們。",
@@ -386,8 +381,7 @@ export const messages = {
   "connector.whatsapp.failedUnavailable": "Zopb 無法連線 WhatsApp。請檢查網路連線。",
   "connector.whatsapp.tryAgain": "重試",
   "connector.whatsapp.agentStepTitle": "新增 WhatsApp 排程助手",
-  "connector.whatsapp.agentStepDescription":
-    "這個新助手會回答 {number} 以及你之後關聯的每個號碼上發給 Zopb 的訊息。",
+  "connector.whatsapp.agentStepDescription": "這個新助手會回答 {number} 以及你之後關聯的每個號碼上發給 Zopb 的訊息。",
   "connector.whatsapp.orchestratorName": "WhatsApp 排程助手",
   "connector.whatsapp.orchestratorRole": "在 WhatsApp 中回答並排程團隊",
   "connector.whatsapp.orchestratorDoesReceive": "優先接收所有發給 Zopb 的 WhatsApp 訊息",

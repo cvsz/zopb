@@ -314,8 +314,7 @@ export const messages = {
   "provider.settings.removeCredentials": "Zopb מוחק את ההתחברות של החשבון הזה מהמחשב הזה.",
   "provider.settings.disconnectTitle": "לנתק את {name}?",
   "provider.settings.disconnectOthers": "שאר החשבונות של {provider} ימתינו עד שתחבר את {provider} שוב.",
-  "provider.settings.disconnectLocal":
-    "Zopb מנתק את {provider} במחשב הזה. גם ה-CLI של {provider} בטרמינל שלך מתנתק.",
+  "provider.settings.disconnectLocal": "Zopb מנתק את {provider} במחשב הזה. גם ה-CLI של {provider} בטרמינל שלך מתנתק.",
   "provider.settings.disconnectHost": "Zopb מנתק את {provider} בשרת.",
   "provider.settings.usageLow": "נותרו {percent} · {window}",
   "provider.settings.usageOf": "השימוש של {name}",
@@ -419,8 +418,7 @@ export const messages = {
   "provider.settings.useTitle": "שימוש ב-{name}",
   "provider.settings.deleteTitle": "מחיקת {name}",
   "provider.settings.deleteOn": "מכבה את {name} ומוחק את ה-CLI ש-Zopb הוריד. חשבונות, התחברויות וסוכנים נשארים.",
-  "provider.settings.deleteOff":
-    "מוחק את ה-CLI ש-Zopb הוריד עבור {name} ({size}). חשבונות, התחברויות וסוכנים נשארים.",
+  "provider.settings.deleteOff": "מוחק את ה-CLI ש-Zopb הוריד עבור {name} ({size}). חשבונות, התחברויות וסוכנים נשארים.",
   "provider.settings.removeDownloadFailed": "לא ניתן להסיר את ההורדה.",
   "provider.settings.endpoints": "נקודות קצה",
   "provider.settings.noEndpoints": "אין נקודות קצה.",

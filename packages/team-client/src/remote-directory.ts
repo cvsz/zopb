@@ -5,10 +5,10 @@ import {
   type InviteLinkOptions,
   inviteUseCount,
   isPermanentInvite,
-  ZOPB_CONTROL_PLANE_ORIGIN,
-  ZOPB_INVITE_ORIGIN,
   parseInviteUrl,
   selfHostedApiOrigin,
+  ZOPB_CONTROL_PLANE_ORIGIN,
+  ZOPB_INVITE_ORIGIN,
 } from "@zopb/contracts/invite-links";
 import type { MobileConnectHostBinding } from "@zopb/contracts/mobile-connect";
 import {
@@ -28,10 +28,7 @@ import {
   type RemoteSessionTicket,
 } from "@zopb/contracts/remote-control-plane";
 import { isBoolean, isDynamicRecord, isNumber, isString } from "@zopb/contracts/runtime-values";
-import {
-  optionalServerAppearanceField,
-  type ServerAppearance,
-} from "@zopb/contracts/team-protocol/host-appearance-v1";
+import { optionalServerAppearanceField, type ServerAppearance } from "@zopb/contracts/team-protocol/host-appearance-v1";
 import { sourceText } from "@zopb/i18n/source";
 import { referenceFrom, safeReference } from "@zopb/user-errors/reference";
 import { Deferred, Effect, Schema, Semaphore } from "effect";

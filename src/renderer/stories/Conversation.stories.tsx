@@ -1,3 +1,4 @@
+import { Portal } from "@solidjs/web";
 import { serializeAttachmentReference } from "@zopb/contracts/attachment-references";
 import type { AgentEvent, AttachmentSummary, DraftAttachment, QueueSnapshot } from "@zopb/contracts/ipc";
 import {
@@ -10,7 +11,6 @@ import type { AgentMessage as RendererAgentMessage, RoutineRunMarkerModel } from
 import { BrowserTakeoverCard } from "@zopb/ui/features/conversation/ConversationPrompts";
 import type { VoicePhase } from "@zopb/ui/features/conversation/VoiceRecordingMorph";
 import { currentText } from "@zopb/ui/text";
-import { Portal } from "@solidjs/web";
 import { createEffect, createSignal, onCleanup, onSettled, Show } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

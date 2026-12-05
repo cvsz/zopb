@@ -1,8 +1,8 @@
+import type { JSX } from "@solidjs/web";
 import type { AgentApproval, AgentPromptQuestion } from "@zopb/contracts/ipc";
 import { QuestionPromptBubble } from "@zopb/ui/components/QuestionPromptBubble";
 import { ApprovalCard } from "@zopb/ui/features/conversation/ConversationPrompts";
 import { RequestsInbox } from "@zopb/ui/features/conversation/requests/RequestsInbox";
-import type { JSX } from "@solidjs/web";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

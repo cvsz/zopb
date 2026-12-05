@@ -15,16 +15,15 @@ import { AgentWaitStore } from "../src/backend/agent-waits/agent-wait-store";
 import { AgentWaits } from "../src/backend/agent-waits/agent-waits";
 import { runCauseEffect } from "../src/backend/effect-boundary";
 import { MailboxStore } from "../src/backend/mailbox-store";
-import { ZopbDatabase } from "../src/backend/zopb-database";
 import { RoutineTimer } from "../src/backend/routine-timer";
+import { ZopbDatabase } from "../src/backend/zopb-database";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const OUT = join(ROOT, ".zopb-build", "routine-skipped-runs-report-e2e");
 const STEP = 5 * 60_000;
 const NOTE_START = "Zopb note, not from the user:";
 const RUN_OPEN_REASON = sourceText("status.agent.routineSkippedRunOpen");
-const UNKNOWN_CAUSE_REASON =
-  "Skipped: Zopb did not start the routine at the scheduled time. Zopb does not know why.";
+const UNKNOWN_CAUSE_REASON = "Skipped: Zopb did not start the routine at the scheduled time. Zopb does not know why.";
 
 interface Fixture {
   store: AgentStore;

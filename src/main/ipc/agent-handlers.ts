@@ -71,10 +71,7 @@ import {
 } from "@zopb/contracts/team-protocol/agent-archived-threads-v1";
 import { AGENT_COLORS_CAPABILITY } from "@zopb/contracts/team-protocol/agent-colors-v1";
 import { AGENT_CREATE_OPERATION_CAPABILITY } from "@zopb/contracts/team-protocol/agent-create-operation-v1";
-import {
-  AGENT_FAST_MODE_CAPABILITY,
-  AGENT_FAST_MODE_ROUTES,
-} from "@zopb/contracts/team-protocol/agent-fast-mode-v1";
+import { AGENT_FAST_MODE_CAPABILITY, AGENT_FAST_MODE_ROUTES } from "@zopb/contracts/team-protocol/agent-fast-mode-v1";
 import { AGENT_HIDDEN_CAPABILITY, AGENT_HIDDEN_ROUTES } from "@zopb/contracts/team-protocol/agent-hidden-v1";
 import {
   AGENT_MODEL_INPUTS_CAPABILITY,
@@ -150,10 +147,7 @@ import {
 import { CHANNEL_ROUTES } from "@zopb/contracts/team-protocol/channels-v1";
 import { CHAT_COLORS_CAPABILITY } from "@zopb/contracts/team-protocol/chat-colors-v1";
 import { CHAT_HISTORY_CAPABILITY, CHAT_HISTORY_ROUTES } from "@zopb/contracts/team-protocol/chat-history-v1";
-import {
-  CONTEXT_COMPACT_CAPABILITY,
-  CONTEXT_COMPACT_ROUTES,
-} from "@zopb/contracts/team-protocol/context-compact-v1";
+import { CONTEXT_COMPACT_CAPABILITY, CONTEXT_COMPACT_ROUTES } from "@zopb/contracts/team-protocol/context-compact-v1";
 import { CONTEXT_RESET_CAPABILITY, CONTEXT_RESET_ROUTES } from "@zopb/contracts/team-protocol/context-reset-v1";
 import {
   CONVERSATION_FILE_SEARCH_CAPABILITY,
@@ -211,10 +205,7 @@ import {
   SIDE_QUESTION_ROUTES,
   SIDE_QUESTION_THREADS_CAPABILITY,
 } from "@zopb/contracts/team-protocol/side-question-v1";
-import {
-  SIDEBAR_FOLDERS_CAPABILITY,
-  SIDEBAR_FOLDERS_ROUTES,
-} from "@zopb/contracts/team-protocol/sidebar-folders-v1";
+import { SIDEBAR_FOLDERS_CAPABILITY, SIDEBAR_FOLDERS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-folders-v1";
 import { SIDEBAR_PINS_CAPABILITY, SIDEBAR_PINS_ROUTES } from "@zopb/contracts/team-protocol/sidebar-pins-v1";
 import { SKILL_LEARNING_CAPABILITY, SKILL_LEARNING_ROUTES } from "@zopb/contracts/team-protocol/skill-learning-v1";
 import { USAGE_CREDITS_CAPABILITY, USAGE_CREDITS_ROUTES } from "@zopb/contracts/team-protocol/usage-credits-v1";

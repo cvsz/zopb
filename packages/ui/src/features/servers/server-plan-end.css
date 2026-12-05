@@ -8,8 +8,7 @@
   height: calc(var(--server-plan-count-box) + 2 * var(--server-plan-count-ring-width));
   border: var(--server-plan-count-ring-width) solid var(--server-plan-count-ring);
   border-radius: var(--zopb-radius-pill);
-  background: linear-gradient(to bottom, var(--zopb-felt-raspberry-top), var(--zopb-felt-raspberry-bottom))
-    padding-box;
+  background: linear-gradient(to bottom, var(--zopb-felt-raspberry-top), var(--zopb-felt-raspberry-bottom)) padding-box;
   padding: 0 var(--zopb-space-0-5);
   color: var(--zopb-felt-cream);
   font-size: var(--zopb-text-sm);

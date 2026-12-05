@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   Button,
   Item,
@@ -9,7 +10,6 @@ import {
   SettingsSection,
 } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, For, onCleanup, Show } from "solid-js";
 import { TalkKeyCaps } from "../conversation/TalkKeyCaps";
 import { isModifierCode, type TalkKey, talkKeyOfEvent } from "../conversation/talk-key";

@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { AppFontFamily } from "@zopb/contracts/app-appearance";
 import { SearchSelect } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createMemo } from "solid-js";
 import { useText } from "../../text";
 

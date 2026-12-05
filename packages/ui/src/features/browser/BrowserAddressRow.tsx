@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   Button,
@@ -20,7 +21,6 @@ import {
   BrowserStopIcon,
 } from "@zopb/ui/features/conversation/ConversationIcons";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createStore, createUniqueId, flush, Show } from "solid-js";
 import { BrowserPageMenu } from "./BrowserPageMenu";
 import { BrowserProfileDot } from "./BrowserProfileColor";

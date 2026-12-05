@@ -20,8 +20,7 @@ export const messages = {
   "sitePage.join.noAppMobile": "¿No tienes la app? {browser}.",
   "sitePage.join.browserLink": "Únete en este navegador",
   "sitePage.join.downloadLink": "descarga Zopb",
-  "sitePage.join.notOpened":
-    "Si Zopb está en este equipo, ábrelo y vuelve a pulsar {open}. Si no, descárgalo primero.",
+  "sitePage.join.notOpened": "Si Zopb está en este equipo, ábrelo y vuelve a pulsar {open}. Si no, descárgalo primero.",
   "sitePage.join.mobile":
     "Si Zopb está instalado, toca {open}. También puedes pegar este enlace en Añadir servidor dentro de la app.",
   "sitePage.join.email": "Si la invitación llegó por correo, inicia sesión en Zopb con esa dirección de correo.",
@@ -30,8 +29,7 @@ export const messages = {
   "sitePage.connect.openApp": "Abrir Zopb",
   "sitePage.connect.tryAgainApp": "Reintentar en Zopb",
   "sitePage.connect.tryAgainBrowser": "Reintentar en el navegador",
-  "sitePage.connect.doneInWebClient":
-    "Tu pestaña de Zopb termina la conexión con {name}. Puedes cerrar esta pestaña.",
+  "sitePage.connect.doneInWebClient": "Tu pestaña de Zopb termina la conexión con {name}. Puedes cerrar esta pestaña.",
   "sitePage.connect.doneInApp": "Zopb termina la conexión con {name} en tu ordenador.",
   "sitePage.connect.failure.cancelled": "Se canceló la conexión con {name}. No cambió nada.",
   "sitePage.connect.failure.expired": "El inicio de sesión en {name} caducó. Vuelve a iniciar la conexión.",
@@ -242,8 +240,7 @@ export const messages = {
   "sitePage.marketplace.emptyApps": "Ninguna app coincide.",
   "sitePage.marketplace.breadcrumb": "Ruta de navegación",
   "sitePage.marketplace.addToZopb": "Añadir a Zopb",
-  "sitePage.marketplace.addFromApp":
-    "{name} se añade desde Zopb. Descarga la app y luego abre este enlace otra vez.",
+  "sitePage.marketplace.addFromApp": "{name} se añade desde Zopb. Descarga la app y luego abre este enlace otra vez.",
   "sitePage.marketplace.downloadFor": "Descargar para {platform}",
   "sitePage.marketplace.copyLink": "Copiar enlace",
   "sitePage.marketplace.copied": "Copiado",

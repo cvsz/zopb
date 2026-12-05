@@ -55,8 +55,7 @@ export const messages = {
   "server.compatibility.safeModeTitle": "{name} 無法啟動",
   "server.compatibility.updateClientDescription": "該應用支援的協定版本比主機更舊，請先更新該應用再重試。",
   "server.compatibility.updateHostDescription": "主機支援的協定版本比該應用更舊，請先更新主機再重試。",
-  "server.compatibility.unsafeDataDescription":
-    "由於某個已知載荷無效，Zopb 中止了這次連線。目前工作區資料未被更改。",
+  "server.compatibility.unsafeDataDescription": "由於某個已知載荷無效，Zopb 中止了這次連線。目前工作區資料未被更改。",
   "server.compatibility.clientVersion": "用戶端版本",
   "server.compatibility.hostVersion": "主機版本",
   "server.compatibility.negotiatedProtocol": "協商協定",
@@ -244,8 +243,7 @@ export const messages = {
   "server.plan.status": "方案已結束，將於 {date} 刪除",
   "server.plan.deletedOn": "將於 {date} 刪除",
   "server.plan.dialogTitle": "別讓你的智慧體離開",
-  "server.plan.dialogDescription":
-    "{name} 已停止，因為方案已結束。{date}，Zopb 將刪除它的智慧體及其所有聊天和檔案。",
+  "server.plan.dialogDescription": "{name} 已停止，因為方案已結束。{date}，Zopb 將刪除它的智慧體及其所有聊天和檔案。",
   "server.plan.dialogDaysLeft": {
     one: "還剩 {count} 天",
     other: "還剩 {count} 天",
@@ -436,8 +434,7 @@ export const messages = {
     other: "此伺服器可以擁有的助手數。現在有 {count} 個助手。",
   },
   "server.settings.agentLimitDefault": "預設（{count}）",
-  "server.settings.agentLimitOldApps":
-    "當此伺服器上的助手超過 {count} 個時，未更新的 Zopb 應用在更新前無法連線到它。",
+  "server.settings.agentLimitOldApps": "當此伺服器上的助手超過 {count} 個時，未更新的 Zopb 應用在更新前無法連線到它。",
   "server.settings.agentLimitLoadFailed": "無法載入此伺服器的助手數限制。",
   "server.settings.mediaApprovalCredits": "超過此數額時詢問",
   "server.settings.mediaApprovalCreditsUnit": "點數",
@@ -674,8 +671,7 @@ export const messages = {
   "server.update.status.upToDate": "{name} 上的 Zopb 已是最新版本。",
   "server.update.status.checkFailed": "{name} 無法檢查更新，請重試。",
   "server.update.status.downloadFailed": "{name} 無法下載更新，請重試。",
-  "server.update.status.installFailed":
-    "{name} 無法安裝更新。請確認那台電腦上沒有其他使用者正在執行 Zopb，然後重試。",
+  "server.update.status.installFailed": "{name} 無法安裝更新。請確認那台電腦上沒有其他使用者正在執行 Zopb，然後重試。",
   "server.update.releaseCheckFailed": "{name} 無法讀取發布資訊。請檢查主機網路連線後重試。",
   "server.update.releaseUnavailable": "目前版本不支援發布檢查。請聯絡主機管理員檢查相容版本。",
   "server.update.externalTitle": "安裝由主機控制",

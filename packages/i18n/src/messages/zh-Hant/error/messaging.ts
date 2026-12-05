@@ -8,8 +8,7 @@ export const messages = {
   "error.messaging.relayUnavailable": "Zopb 無法在這台電腦上接收 Slack 事件。請登入，為這台電腦命名後重試。",
   "error.messaging.discordNotConnected": "該 Discord 伺服器未連線。",
   "error.messaging.discordUnsupported": "這台電腦無法連線 Discord。",
-  "error.messaging.discordRelayUnavailable":
-    "Zopb 無法在這台電腦上接收 Discord 事件。請登入，為這台電腦命名後重試。",
+  "error.messaging.discordRelayUnavailable": "Zopb 無法在這台電腦上接收 Discord 事件。請登入，為這台電腦命名後重試。",
   "error.messaging.discordRolesUnsupported": "Zopb 暫時無法列出 Discord 角色，請稍後重試。",
   "error.messaging.telegramNotConnected": "該 Telegram 聊天未連線。",
   "error.messaging.telegramUnsupported": "這台電腦無法連線 Telegram。",

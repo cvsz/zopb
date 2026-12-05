@@ -1,5 +1,5 @@
-import type { AgentTasksSnapshot } from "@zopb/contracts/ipc";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import type { AgentTasksSnapshot } from "@zopb/contracts/ipc";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { Typography } from "heroui-native";
 import { useEffect, useRef, useState } from "react";

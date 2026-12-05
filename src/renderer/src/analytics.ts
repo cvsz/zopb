@@ -1,3 +1,4 @@
+import { OpenPanelBase, type OpenPanelOptions } from "@openpanel/web";
 import { isKeyOnlyProvider } from "@zopb/contracts/agent-providers";
 import {
   BILLING_CURRENCIES,
@@ -26,7 +27,6 @@ import {
 import { isBoolean, isDynamicRecord, isFunction, isNumber, isOneOf, isString } from "@zopb/contracts/runtime-values";
 import { normalizeEmailAddress } from "@zopb/contracts/validation";
 import { ANALYTICS_GENERATIONS } from "@zopb/telemetry";
-import { OpenPanelBase, type OpenPanelOptions } from "@openpanel/web";
 import {
   ANALYTICS_SCHEMA_VERSION,
   configureDesktopReports,

@@ -63,8 +63,7 @@ export const messages = {
   "mobile.auth.email.developmentCode": "開發驗證碼：{code}",
   "mobile.auth.email.error.invalidEmail": "請輸入有效的電子郵件地址。",
   "mobile.auth.email.error.wait": "請稍後再請求新的驗證碼。",
-  "mobile.auth.email.error.deliveryUnconfirmed":
-    "Zopb 無法確認驗證碼是否已傳送。請先檢查傳送狀態，再發送新的驗證碼。",
+  "mobile.auth.email.error.deliveryUnconfirmed": "Zopb 無法確認驗證碼是否已傳送。請先檢查傳送狀態，再發送新的驗證碼。",
   "mobile.auth.email.error.sendFailed": "Zopb 無法傳送驗證碼，請重試。",
   "mobile.auth.email.error.codeIncorrect": "驗證碼不正確，請重試。",
   "mobile.auth.email.error.codeExpired": "該驗證碼已過期，請傳送新的驗證碼。",

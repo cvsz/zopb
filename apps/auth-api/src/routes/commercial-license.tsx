@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/solid-router";
 import { CommercialLicensePage } from "../components/legal/CommercialLicensePage";
 import { COMMERCIAL_LICENSE_META, COMMERCIAL_LICENSE_ROUTE } from "../lib/commercial-license";
-import { ZOPB_X_HANDLE, type PageSocialImage, pageSocialImageMeta } from "../lib/site-metadata";
+import { type PageSocialImage, pageSocialImageMeta, ZOPB_X_HANDLE } from "../lib/site-metadata";
 
 const COMMERCIAL_LICENSE_SOCIAL_IMAGE: PageSocialImage = {
   path: "/social/commercial-license.jpg",

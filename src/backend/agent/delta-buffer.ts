@@ -1,7 +1,7 @@
 import type { AgentEvent, ConversationSnapshot } from "@zopb/contracts/ipc";
 import { createZopbLogger, toLogValue } from "@zopb/logging";
-import type { ZopbDatabase, StreamingMessageWrite } from "../zopb-database";
 import { perfCount } from "../perf-probe-hooks";
+import type { StreamingMessageWrite, ZopbDatabase } from "../zopb-database";
 import type { ConversationRuntime } from "./conversation-runtime";
 
 const logger = createZopbLogger("delta-buffer");

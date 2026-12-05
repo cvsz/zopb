@@ -112,8 +112,7 @@ export const messages = {
   "settings.useGpu.description":
     "כדאי לכבות אם ב-Dynamic Island או במעגן הסוכנים מופיעים כתמים שחורים. בלי זה האנימציות פחות חלקות.",
   "settings.useGpu.restartTitle": "נדרשת הפעלה מחדש",
-  "settings.useGpu.restartDescription":
-    "Zopb ישתמש בבחירה הזו אחרי הפעלה מחדש. ההפעלה מחדש תתבצע כשהסוכנים לא עובדים.",
+  "settings.useGpu.restartDescription": "Zopb ישתמש בבחירה הזו אחרי הפעלה מחדש. ההפעלה מחדש תתבצע כשהסוכנים לא עובדים.",
   "settings.useGpu.restart": "הפעלה מחדש של Zopb",
   "settings.externalLinks.title": "פתיחת קישורים חיצוניים ב",
   "settings.externalLinks.description":

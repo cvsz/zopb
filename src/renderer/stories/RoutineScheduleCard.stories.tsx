@@ -1,9 +1,6 @@
 import type { AgentMessage } from "@zopb/ui/data";
 import { ChatMessageRow } from "@zopb/ui/features/conversation/ChatMessageRow";
-import {
-  RoutineScheduleCard,
-  type RoutineScheduleCardProps,
-} from "@zopb/ui/features/conversation/RoutineScheduleCard";
+import { RoutineScheduleCard, type RoutineScheduleCardProps } from "@zopb/ui/features/conversation/RoutineScheduleCard";
 import { ROUTINE_WORKDAYS, type RoutineScheduleDraft } from "@zopb/ui/features/conversation/routine-schedule-draft";
 import { createSignal } from "solid-js";
 import { fn } from "storybook/test";

@@ -8,9 +8,9 @@ import type { ConversationSnapshot } from "@zopb/contracts/ipc";
 import { afterEach, describe, expect, it } from "vitest";
 import { ConversationReadStore } from "./conversation-read-store";
 import { runCauseEffect } from "./effect-boundary";
+import { directThreadId, TeamChatStore } from "./team-chat-store";
 import { ZopbDatabase } from "./zopb-database";
 import { migrateZopbDatabase } from "./zopb-database-schema";
-import { directThreadId, TeamChatStore } from "./team-chat-store";
 
 const roots: string[] = [];
 

@@ -228,8 +228,7 @@ export const messages = {
   "connector.discord.accessTitle": "Wie Zopb kan gebruiken",
   "connector.discord.accessDescription": "Zopb antwoordt alleen deze mensen. Het negeert vermeldingen van anderen.",
   "connector.discord.accessEveryone": "Iedereen op de server",
-  "connector.discord.accessEveryoneDescription":
-    "Iedereen die kan posten in een kanaal dat Zopb ziet, kan het noemen.",
+  "connector.discord.accessEveryoneDescription": "Iedereen die kan posten in een kanaal dat Zopb ziet, kan het noemen.",
   "connector.discord.accessRoles": "Leden met {roles}",
   "connector.discord.accessChoose": "Kies rollen",
   "connector.discord.accessDialogTitle": "Wie kan Zopb gebruiken in {workspace}?",

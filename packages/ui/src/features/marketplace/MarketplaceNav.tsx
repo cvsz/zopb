@@ -1,6 +1,6 @@
+import { Dynamic } from "@solidjs/web";
 import { Blocks, BookOpen, Bot, Button, TriangleAlert } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import { Dynamic } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import type { BrowseLists } from "./MarketplaceBrowse";
 import { AppMark } from "./MarketplaceParts";

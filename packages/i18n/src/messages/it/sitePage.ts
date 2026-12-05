@@ -81,8 +81,7 @@ export const messages = {
   "sitePage.nearSign.passkeyName": "Wallet crypto Zopb",
   "sitePage.nearSign.failure.cancelled": "Hai annullato la richiesta. Non è stato firmato nulla.",
   "sitePage.nearSign.failure.noPasskey": "Questo browser non può usare le passkey. Apri il link in un altro browser.",
-  "sitePage.nearSign.failure.wrongSite":
-    "Questa richiesta di passkey è per un altro sito. Avviala di nuovo in Zopb.",
+  "sitePage.nearSign.failure.wrongSite": "Questa richiesta di passkey è per un altro sito. Avviala di nuovo in Zopb.",
   "sitePage.nearSign.failure.keyType": "Zopb non può usare questo tipo di passkey. Prova con un’altra passkey.",
   "sitePage.nearSign.failure.tooLarge": "La firma è troppo grande per essere inviata a Zopb.",
   "sitePage.nearSign.failure.failed": "La firma non è stata completata. Riprova.",

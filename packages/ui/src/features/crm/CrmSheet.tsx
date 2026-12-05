@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { CrmPrivateField } from "@zopb/contracts/ipc";
 import {
   ArrowDown,
@@ -25,7 +26,6 @@ import {
 } from "@zopb/ui";
 import { PanelResizer } from "@zopb/ui/components/PanelResizer";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, createUniqueId, For, onCleanup, Show } from "solid-js";
 import { COLUMN_MAX_WIDTH, COLUMN_MIN_WIDTH, matches, parseNumber, type SheetRange, type SheetSort } from "./crm-model";
 

@@ -1,3 +1,4 @@
+import type { QueryClient } from "@tanstack/react-query";
 import type {
   AgentEvent,
   AgentTask,
@@ -6,7 +7,6 @@ import type {
   ConversationSnapshot,
   TeamRealtimeEvent,
 } from "@zopb/contracts/ipc";
-import type { QueryClient } from "@tanstack/react-query";
 import { type QueryScope, queryKeys } from "./query-keys";
 
 type TaskDelta = Extract<AgentEvent, { type: "agent-task-conversation-delta" }>;

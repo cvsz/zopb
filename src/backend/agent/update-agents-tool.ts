@@ -10,7 +10,6 @@ import { createZopbLogger } from "@zopb/logging";
 import { Effect } from "effect";
 import type { DynamicToolCallParams } from "../protocol";
 import { agentReasoningEffort, requestedRuntime, requestedToolModel, requireRunnableChange } from "./model-tools";
-import type { ZopbToolRouterHooks } from "./zopb-tool-router";
 import {
   profileToolErrorMessage,
   restrictionInput,
@@ -20,6 +19,7 @@ import {
 import { type ZopbToolResponse, zopbToolResult } from "./routine-tools";
 import { ToolOperationFailed, toolStep } from "./tool-operation";
 import { unknownAgentMessage } from "./unknown-agent";
+import type { ZopbToolRouterHooks } from "./zopb-tool-router";
 
 const logger = createZopbLogger("update-agents-tool");
 

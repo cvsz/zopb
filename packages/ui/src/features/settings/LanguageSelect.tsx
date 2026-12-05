@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   APP_LANGUAGE_OPTIONS,
   type AppLanguage,
@@ -5,7 +6,6 @@ import {
   appLanguageOption,
 } from "@zopb/i18n/languages";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { useText } from "../../text";
 
 const options: AppLanguageOption[] = [...APP_LANGUAGE_OPTIONS];

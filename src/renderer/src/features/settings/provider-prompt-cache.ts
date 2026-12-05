@@ -1,4 +1,4 @@
-import type { ZopbDesktopApi, PromptCacheTtl } from "@zopb/contracts/ipc";
+import type { PromptCacheTtl, ZopbDesktopApi } from "@zopb/contracts/ipc";
 import type {
   ProviderCacheExpiryCompaction,
   ProviderPromptCache,

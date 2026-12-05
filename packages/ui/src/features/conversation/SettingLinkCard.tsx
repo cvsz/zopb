@@ -1,5 +1,5 @@
-import { Button, ChevronRight, Settings } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Button, ChevronRight, Settings } from "@zopb/ui";
 import { For, Show } from "solid-js";
 import { useText } from "../../text";
 import { UiBlockCard } from "./ui-blocks/UiBlockCard";

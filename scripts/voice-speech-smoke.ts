@@ -2,12 +2,7 @@ import { fork } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import {
-  DEFAULT_SPEECH_SETTINGS,
-  type SpeechAudio,
-  type SpeechLanguage,
-  type SpeechVoice,
-} from "@zopb/contracts/ipc";
+import { DEFAULT_SPEECH_SETTINGS, type SpeechAudio, type SpeechLanguage, type SpeechVoice } from "@zopb/contracts/ipc";
 import { createZopbLogger } from "@zopb/logging";
 import { Effect } from "effect";
 import { SpeechPreferenceStore } from "../src/main/speech-preference-store";

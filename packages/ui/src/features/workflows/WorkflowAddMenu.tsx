@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { WorkflowNodeKind } from "@zopb/contracts/ipc";
 import type { AppTextKey, AppTranslate } from "@zopb/i18n";
 import {
@@ -22,7 +23,6 @@ import {
   UserCheck,
   Zap,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { For, Show } from "solid-js";
 import { useText } from "../../text";
 import { PickerActions, type PickerGroup, PickerHeading, type PickerOption, PickerRow } from "./WorkflowPicker";

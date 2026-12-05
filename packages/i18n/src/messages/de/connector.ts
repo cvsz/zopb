@@ -136,16 +136,14 @@ export const messages = {
   "connector.slack.orchestratorDoesAnswer": "Veröffentlicht die Antwort im Slack-Thread",
   "connector.slack.orchestratorModel": "Modell",
   "connector.slack.doneTitle": "Zopb ist in {workspace}",
-  "connector.slack.doneDescription":
-    "Erwähne @Zopb in einem öffentlichen Kanal oder sende ihm eine Direktnachricht.",
+  "connector.slack.doneDescription": "Erwähne @Zopb in einem öffentlichen Kanal oder sende ihm eine Direktnachricht.",
   "connector.slack.done": "Fertig",
   "connector.slack.disconnectTitle": "{workspace} trennen?",
   "connector.slack.disconnectDescription":
     "Zopb antwortet nicht mehr in {workspace} und entfernt sein Slack-Token von diesem Computer.",
   "connector.slack.disconnectDescriptionHost":
     "Zopb antwortet nicht mehr in {workspace} und entfernt sein Slack-Token von {host}.",
-  "connector.slack.disconnectEffect":
-    "Personen in {workspace} können deine Agenten nicht mehr über @Zopb erreichen.",
+  "connector.slack.disconnectEffect": "Personen in {workspace} können deine Agenten nicht mehr über @Zopb erreichen.",
   "connector.slack.removeEffectKept": "Die Unterhaltungen und der Slack Orchestrator bleiben in Zopb erhalten.",
   "connector.slack.removeEffectDeleted": "Der Slack Orchestrator und seine Unterhaltungen werden aus Zopb gelöscht.",
   "connector.slack.keep": "Verbunden lassen",
@@ -222,8 +220,7 @@ export const messages = {
     "Zopb antwortet nicht mehr in {workspace} und entfernt die Discord-Verbindung von diesem Computer.",
   "connector.discord.disconnectDescriptionHost":
     "Zopb antwortet nicht mehr in {workspace} und entfernt die Discord-Verbindung von {host}.",
-  "connector.discord.disconnectEffect":
-    "Personen in {workspace} können deine Agenten nicht mehr über @Zopb erreichen.",
+  "connector.discord.disconnectEffect": "Personen in {workspace} können deine Agenten nicht mehr über @Zopb erreichen.",
   "connector.discord.removeEffectKept": "Die Unterhaltungen und der Discord Orchestrator bleiben in Zopb erhalten.",
   "connector.discord.removeEffectDeleted":
     "Der Discord Orchestrator und seine Unterhaltungen werden aus Zopb gelöscht.",

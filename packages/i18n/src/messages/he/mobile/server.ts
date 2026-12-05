@@ -7,8 +7,7 @@ export const messages = {
   "mobile.server.remoteDesktop.unlockPrompt": "יש לבטל את הנעילה כדי לשלוט במחשב",
   "mobile.server.remoteDesktop.connecting": "מתחבר למחשב…",
   "mobile.server.remoteDesktop.unsupported": "השרת הזה לא יכול לשתף את המסך שלו. יש לעדכן את Zopb במחשב.",
-  "mobile.server.remoteDesktop.notReady":
-    "שולחן עבודה מרוחק לא הוגדר במחשב הזה. יש להגדיר אותו ב-Zopb במחשב, בהגדרות.",
+  "mobile.server.remoteDesktop.notReady": "שולחן עבודה מרוחק לא הוגדר במחשב הזה. יש להגדיר אותו ב-Zopb במחשב, בהגדרות.",
   "mobile.server.remoteDesktop.offline": "השרת לא מחובר. אפשר לנסות שוב כשהוא יהיה מקוון.",
   "mobile.server.remoteDesktop.appUpdate": "יש לעדכן את האפליקציה כדי לשלוט במחשב.",
   "mobile.server.remoteDesktop.streamNotReady": "המחשב לא שלח את המסך שלו. אפשר לנסות שוב.",
@@ -206,8 +205,7 @@ export const messages = {
   "mobile.server.local.open": "פתיחת השרת",
   "mobile.server.local.ownerOnly": "רק הבעלים יכול ליצור שרת במחשב הזה.",
   "mobile.server.local.unsupported": "יש לעדכן את Zopb במחשב הזה כדי ליצור בו שרת.",
-  "mobile.server.local.deleteOffline":
-    "רק המחשב של השרת הזה יכול למחוק אותו. יש לפתוח את Zopb באותו מחשב ולנסות שוב.",
+  "mobile.server.local.deleteOffline": "רק המחשב של השרת הזה יכול למחוק אותו. יש לפתוח את Zopb באותו מחשב ולנסות שוב.",
   "mobile.server.hosted.intro.title": "הסוכנים שלך, תמיד פעילים",
   "mobile.server.hosted.intro.description":
     "שרת ענן מריץ את הסוכנים והשגרות שלך גם כשהמחשב כבוי. Zopb מגדיר אותו ומשאיר אותו פעיל.",
@@ -1133,8 +1131,7 @@ export const messages = {
   "mobile.server.connectors.slack.note":
     "Zopb מצטרף בעצמו לכל ערוץ ציבורי, ולכל ערוץ חדש. לערוץ פרטי יש להזמין אותו: /invite @Zopb.",
   "mobile.server.connectors.slack.disconnectTitle": "לנתק את {workspace}?",
-  "mobile.server.connectors.slack.disconnectBody":
-    "Zopb מפסיק לענות ב-{workspace} ומסיר את אסימון Slack שלו מ-{host}.",
+  "mobile.server.connectors.slack.disconnectBody": "Zopb מפסיק לענות ב-{workspace} ומסיר את אסימון Slack שלו מ-{host}.",
   "mobile.server.connectors.slack.disconnectKept": "השיחות ו-Slack Orchestrator נשארים ב-Zopb.",
   "mobile.server.connectors.slack.disconnectDeleted": "Slack Orchestrator והשיחות שלו נמחקים מ-Zopb.",
   "mobile.server.connectors.slack.agentPromptTitle": "להוסיף את Slack Orchestrator?",
@@ -1290,8 +1287,7 @@ export const messages = {
   "mobile.server.connectors.whatsapp.failedTimeout": "תוקף הקוד פג לפני שהטלפון השתמש בו.",
   "mobile.server.connectors.whatsapp.failedRefused": "WhatsApp דחה את הקישור. יש להמתין כמה דקות ולנסות שוב.",
   "mobile.server.connectors.whatsapp.failedBusy": "קישור אחר מתבצע. יש להמתין לסיומו ולנסות שוב.",
-  "mobile.server.connectors.whatsapp.failedUnavailable":
-    "Zopb לא מצליח להגיע ל-WhatsApp. יש לבדוק את חיבור האינטרנט.",
+  "mobile.server.connectors.whatsapp.failedUnavailable": "Zopb לא מצליח להגיע ל-WhatsApp. יש לבדוק את חיבור האינטרנט.",
   "mobile.server.connectors.whatsapp.tryAgain": "ניסיון חוזר",
   "mobile.server.connectors.whatsapp.agentStepDescription":
     "הסוכן החדש הזה עונה על ההודעות ל-Zopb ב-{number} ובכל מספר שיקושר בהמשך.",
@@ -1889,8 +1885,7 @@ export const messages = {
   "mobile.server.update.managedTitle": "Host Manager שולט בעדכונים",
   "mobile.server.update.managedDescription": "Zopb Host Manager מעדכן את {name}. יש לפנות למנהל המארח.",
   "mobile.server.update.unsupportedTitle": "{name} לא יכול לעדכן את עצמו",
-  "mobile.server.update.unsupportedDescription":
-    "לבנייה הזו של Zopb אין מנגנון עדכון. יש להתקין גרסה חדשה ב-{name}.",
+  "mobile.server.update.unsupportedDescription": "לבנייה הזו של Zopb אין מנגנון עדכון. יש להתקין גרסה חדשה ב-{name}.",
   "mobile.server.update.restarting": "מופעל מחדש…",
   "mobile.server.update.loadFailed": "סטטוס העדכון של {name} לא נטען.",
   "mobile.server.update.dialog.offerTitle": "עדכון {name} ל-Zopb {version}",

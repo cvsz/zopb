@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { AppLogo, type MobilePlatformLogoVariant, PlatformLogo } from "@zopb/brand";
 import type { AppTextKey } from "@zopb/i18n";
 import {
@@ -21,7 +22,6 @@ import {
   Text,
   X,
 } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, Match, onCleanup, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { ANDROID_PLAY_STORE_URL } from "../mobile-app/android-play-store";

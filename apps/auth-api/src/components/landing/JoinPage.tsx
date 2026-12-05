@@ -1,5 +1,5 @@
 import { AppLogo } from "@zopb/brand";
-import { createWebAppInvitePath, ZOPB_INVITE_ORIGIN, toZopbInviteUrl } from "@zopb/contracts/invite-links";
+import { createWebAppInvitePath, toZopbInviteUrl, ZOPB_INVITE_ORIGIN } from "@zopb/contracts/invite-links";
 import { createSignal, For, onSettled, Show } from "solid-js";
 import { landingAnalytics } from "../../lib/analytics";
 import { detectDownloadPlatform } from "../../lib/download-platforms";

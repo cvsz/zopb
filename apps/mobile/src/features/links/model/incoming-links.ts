@@ -1,7 +1,7 @@
 import {
   createAgentTemplateShareUrl,
-  ZOPB_AGENT_TEMPLATE_PATH_PREFIX,
   parseAgentTemplateUrl,
+  ZOPB_AGENT_TEMPLATE_PATH_PREFIX,
 } from "@zopb/contracts/agent-template-links";
 import { parseInviteUrl, selfHostedApiOrigin } from "@zopb/contracts/invite-links";
 import { parseMobileConnectUrl } from "@zopb/contracts/mobile-connect";

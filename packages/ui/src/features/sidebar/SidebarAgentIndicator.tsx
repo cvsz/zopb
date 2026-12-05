@@ -1,5 +1,5 @@
-import { Clock3, MessageCircleQuestionMark, MousePointer2, ShieldCheck, X } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Clock3, MessageCircleQuestionMark, MousePointer2, ShieldCheck, X } from "@zopb/ui";
 import { createEffect, createMemo, createSignal, onSettled, Show, untrack } from "solid-js";
 import type { AvatarMood } from "../../bloub-avatar";
 import { TypingDots } from "../../components/TypingDots";

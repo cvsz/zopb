@@ -517,8 +517,7 @@ export const messages = {
   "mobile.server.settings.timezoneSaveFailed": "Nie udało się zapisać strefy czasowej. Spróbuj ponownie.",
   "mobile.server.settings.timezoneUnavailable":
     "Połącz się z tym serwerem jako właściciel lub administrator, aby zmienić jego strefę czasową.",
-  "mobile.server.settings.timezoneUnsupported":
-    "Zaktualizuj Zopb na tym serwerze, aby zmienić tu jego strefę czasową.",
+  "mobile.server.settings.timezoneUnsupported": "Zaktualizuj Zopb na tym serwerze, aby zmienić tu jego strefę czasową.",
   "mobile.server.settings.signalHomeAutomatic": "Automatycznie",
   "mobile.server.settings.signalHomeNearest": "Najbliższy serwer Signal",
   "mobile.server.settings.signalHomeInUse": "W użyciu: {name}",
@@ -582,8 +581,7 @@ export const messages = {
   "mobile.server.settings.turnLimitUnlimited": "Bez limitu",
   "mobile.server.settings.turnLimitsLoadFailed": "Nie udało się wczytać limitów wątków tego serwera.",
   "mobile.server.settings.turnLimitsSaveFailed": "Nie udało się zapisać limitu wątków. Spróbuj ponownie.",
-  "mobile.server.settings.turnLimitsUnsupported":
-    "Zaktualizuj Zopb na tym serwerze, aby zmienić tu jego limit wątków.",
+  "mobile.server.settings.turnLimitsUnsupported": "Zaktualizuj Zopb na tym serwerze, aby zmienić tu jego limit wątków.",
   "mobile.server.settings.agentTaskLimit": "Równoległe wątki na agenta",
   "mobile.server.settings.agentTaskLimitDescription":
     "Ile wątków może jednocześnie prowadzić każdy agent, który nie ma własnego limitu.",
@@ -772,8 +770,7 @@ export const messages = {
   "mobile.server.browserProxies.change": "Zmień serwer proxy",
   "mobile.server.browserProxies.choiceHint":
     "„Automatycznie” używa ustawień proxy komputera, na którym działa serwer. Zmiana zamyka otwarte karty profilu.",
-  "mobile.server.browserProxies.shareHint":
-    "Aby użyć swojego komputera, udostępnij go w aplikacji Zopb na komputer.",
+  "mobile.server.browserProxies.shareHint": "Aby użyć swojego komputera, udostępnij go w aplikacji Zopb na komputer.",
   "mobile.server.route.connectors": "Konektory",
   "mobile.server.connectors.unavailable":
     "Połącz się z tym serwerem jako właściciel lub administrator, aby zarządzać jego konektorami.",
@@ -951,8 +948,7 @@ export const messages = {
     other: "Możesz połączyć maksymalnie {count} obszaru roboczego.",
   },
   "mobile.server.connectors.slack.workspaceTitle": "Obszar roboczy",
-  "mobile.server.connectors.slack.workspaceDescription":
-    "Ludzie oznaczają @Zopb lub wysyłają mu wiadomość prywatną.",
+  "mobile.server.connectors.slack.workspaceDescription": "Ludzie oznaczają @Zopb lub wysyłają mu wiadomość prywatną.",
   "mobile.server.connectors.slack.missingScopes":
     "Zopb nie ma tych uprawnień w Slacku: {scopes}. Odłącz obszar roboczy, a potem połącz go ponownie.",
   "mobile.server.connectors.slack.retryAt": "Slack poprosił Zopb o czekanie. Kolejna próba o {time}.",
@@ -1024,8 +1020,7 @@ export const messages = {
   "mobile.server.connectors.discord.disconnectBody":
     "Zopb przestaje odpowiadać na serwerze {workspace} i usuwa połączenie z Discord z serwera {host}.",
   "mobile.server.connectors.discord.disconnectKept": "Rozmowy i Discord Orchestrator zostają w Zopb.",
-  "mobile.server.connectors.discord.disconnectDeleted":
-    "Discord Orchestrator i jego rozmowy zostaną usunięte z Zopb.",
+  "mobile.server.connectors.discord.disconnectDeleted": "Discord Orchestrator i jego rozmowy zostaną usunięte z Zopb.",
   "mobile.server.connectors.discord.agentPromptTitle": "Dodać Discord Orchestrator?",
   "mobile.server.connectors.discord.agentPromptBody":
     "Ten nowy agent odpowiada na wszystko, co ludzie wysyłają do @Zopb w obszarze roboczym {workspace}.",
@@ -1072,8 +1067,7 @@ export const messages = {
     "Dodaj Telegram Orchestrator, inaczej Telegram nie dostanie odpowiedzi.",
   "mobile.server.connectors.telegram.addAgent": "Dodaj Telegram Orchestrator",
   "mobile.server.connectors.telegram.disconnectTitle": "Odłączyć {chat}?",
-  "mobile.server.connectors.telegram.disconnectBody":
-    "Bot Zopb opuści czat {chat}, a Zopb przestanie tam odpowiadać.",
+  "mobile.server.connectors.telegram.disconnectBody": "Bot Zopb opuści czat {chat}, a Zopb przestanie tam odpowiadać.",
   "mobile.server.connectors.telegram.disconnectKept": "Rozmowy i Telegram Orchestrator zostają w Zopb.",
   "mobile.server.connectors.telegram.disconnectDeleted":
     "To ostatni czat, więc Telegram Orchestrator i jego rozmowy zostaną usunięte z Zopb.",
@@ -1319,8 +1313,7 @@ export const messages = {
     "Agenci rozkładają się na konta z największym pozostałym użyciem. Agent zmienia konto tylko wtedy, gdy inne konto ma dużo więcej zapasu.",
   "mobile.server.providers.accountsPooledHint":
     "Agenci współdzielą te konta. Nowe konto loguje się na swojej stronie na tym telefonie.",
-  "mobile.server.providers.accountsPooledOnComputer":
-    "Agenci współdzielą te konta. Dodaj konto w Zopb na komputerze.",
+  "mobile.server.providers.accountsPooledOnComputer": "Agenci współdzielą te konta. Dodaj konto w Zopb na komputerze.",
   "mobile.server.providers.inUse": "W użyciu",
   "mobile.server.providers.notInPool": "Poza pulą",
   "mobile.server.providers.leaveOutOfPool": "Wyłącz z puli",
@@ -1425,8 +1418,7 @@ export const messages = {
   "mobile.server.mcp.unsupported": "Zaktualizuj Zopb na tym serwerze, aby zarządzać tutaj jego serwerami MCP.",
   "mobile.server.mcp.unavailable":
     "Połącz się z tym serwerem jako właściciel lub administrator, aby zarządzać jego serwerami MCP.",
-  "mobile.server.mcp.accessUnsupported":
-    "Zaktualizuj Zopb na tym serwerze, aby wybrać, kto dostaje jego serwery MCP.",
+  "mobile.server.mcp.accessUnsupported": "Zaktualizuj Zopb na tym serwerze, aby wybrać, kto dostaje jego serwery MCP.",
   "mobile.server.mcp.loading": "Wczytywanie serwerów MCP…",
   "mobile.server.mcp.gone": "Tego serwera MCP nie ma już na tym serwerze.",
   "mobile.server.mcp.addTitle": "Dodaj serwer MCP",

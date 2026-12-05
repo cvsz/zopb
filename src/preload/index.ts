@@ -112,11 +112,11 @@ import {
   IPC_ENDPOINTS,
   type IpcEndpointGroup,
   LOCAL_SERVER_ID,
-  type ZopbDesktopApi,
   type RequestEndpoint,
   type ServerScope,
   type ServerSummary,
   type Untyped,
+  type ZopbDesktopApi,
 } from "@zopb/contracts/ipc";
 import {
   decodeAgentWebhookSecret,

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import {
   Archive,
@@ -12,7 +13,6 @@ import {
   X,
 } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, flush, onSettled, Show } from "solid-js";
 import { modelPickerFit } from "../model-picker-fit";
 import { ThreadStatusText, ThreadTabIcon, threadAttention } from "./ThreadStatusMark";

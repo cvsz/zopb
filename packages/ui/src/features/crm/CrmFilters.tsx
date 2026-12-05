@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { CrmCustomer, CrmPayment, CrmTone } from "@zopb/contracts/ipc";
 import {
   Badge,
@@ -19,7 +20,6 @@ import {
 } from "@zopb/ui";
 import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, For, flush, onCleanup, Show } from "solid-js";
 import { createMenuSearch } from "../../components/createMenuSearch";
 import { createScrollFades } from "../../components/createScrollFades";

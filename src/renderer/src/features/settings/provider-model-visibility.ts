@@ -1,12 +1,9 @@
-import type { AgentModelId, AgentProviderId, ZopbDesktopApi, ProviderModelVisibility } from "@zopb/contracts/ipc";
+import type { AgentModelId, AgentProviderId, ProviderModelVisibility, ZopbDesktopApi } from "@zopb/contracts/ipc";
 import type { ProviderModelVisibilityControl } from "@zopb/ui/features/settings/ProviderSettingsPage";
 import { useText } from "@zopb/ui/text";
 import { createEffect, createStore, untrack } from "solid-js";
 
-export type HostModelVisibilityCalls = Pick<
-  ZopbDesktopApi["hostAdmin"],
-  "getModelVisibility" | "setModelVisibility"
->;
+export type HostModelVisibilityCalls = Pick<ZopbDesktopApi["hostAdmin"], "getModelVisibility" | "setModelVisibility">;
 
 export interface HostModelVisibilityOptions {
   calls?: HostModelVisibilityCalls;

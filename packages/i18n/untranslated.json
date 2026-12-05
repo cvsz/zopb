@@ -309,22 +309,7 @@
     "tr",
     "zh"
   ],
-  "billing.credits.activity.zopb": [
-    "ar",
-    "de",
-    "es",
-    "fr",
-    "he",
-    "it",
-    "ja",
-    "ko",
-    "nl",
-    "pl",
-    "pt",
-    "ru",
-    "tr",
-    "zh"
-  ],
+  "billing.credits.activity.zopb": ["ar", "de", "es", "fr", "he", "it", "ja", "ko", "nl", "pl", "pt", "ru", "tr", "zh"],
   "billing.credits.activity.ownerCredits": [
     "ar",
     "de",

@@ -1,8 +1,5 @@
 import type { CentralAuthState } from "@zopb/contracts/ipc";
-import {
-  CLIENT_BROWSER_CAPABILITY,
-  type ClientBrowserPresence,
-} from "@zopb/contracts/team-protocol/client-browser-v1";
+import { CLIENT_BROWSER_CAPABILITY, type ClientBrowserPresence } from "@zopb/contracts/team-protocol/client-browser-v1";
 import { sourceText } from "@zopb/i18n";
 import type { RemoteTeamHost } from "@zopb/team-client/remote-directory";
 import { useText } from "@zopb/ui/text";

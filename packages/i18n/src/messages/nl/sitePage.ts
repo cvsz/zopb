@@ -30,8 +30,7 @@ export const messages = {
   "sitePage.connect.openApp": "Zopb openen",
   "sitePage.connect.tryAgainApp": "Opnieuw proberen in Zopb",
   "sitePage.connect.tryAgainBrowser": "Opnieuw proberen in browser",
-  "sitePage.connect.doneInWebClient":
-    "Je Zopb-tabblad rondt de verbinding met {name} af. Je kunt dit tabblad sluiten.",
+  "sitePage.connect.doneInWebClient": "Je Zopb-tabblad rondt de verbinding met {name} af. Je kunt dit tabblad sluiten.",
   "sitePage.connect.doneInApp": "Zopb rondt de verbinding met {name} af op je computer.",
   "sitePage.connect.failure.cancelled": "De verbinding met {name} is geannuleerd. Er is niets gewijzigd.",
   "sitePage.connect.failure.expired": "Het inloggen bij {name} is verlopen. Begin de verbinding opnieuw.",
@@ -211,8 +210,7 @@ export const messages = {
   "sitePage.marketplace.agents.description":
     "Agents die anderen in Zopb hebben gemaakt. Voeg er een toe aan Zopb, met zijn vaardigheden en routines.",
   "sitePage.marketplace.skills.title": "Vaardigheden — Zopb Marktplaats",
-  "sitePage.marketplace.skills.description":
-    "Vaardigheden die een Zopb-agent kan gebruiken. Voeg er een toe aan Zopb.",
+  "sitePage.marketplace.skills.description": "Vaardigheden die een Zopb-agent kan gebruiken. Voeg er een toe aan Zopb.",
   "sitePage.marketplace.apps.title": "Apps — Zopb Marktplaats",
   "sitePage.marketplace.apps.description":
     "Apps en tools die een Zopb-agent kan gebruiken. Open een app in Zopb en kies daar waarmee hij verbindt.",

@@ -568,8 +568,7 @@ export const messages = {
   "chat.feedbackSent.composerFilled": "Het verzoek staat in je berichtveld. Vul het aan en stuur het dan.",
   "chat.feedbackSent.keep": "Bewaren",
   "chat.feedbackSent.removing": "Verwijderen…",
-  "chat.feedbackSent.removeFailed":
-    "Zopb kon hem niet verwijderen. Controleer je verbinding en probeer het opnieuw.",
+  "chat.feedbackSent.removeFailed": "Zopb kon hem niet verwijderen. Controleer je verbinding en probeer het opnieuw.",
   "chat.feedbackSent.removeSignedOut": "Log in bij Zopb om hem te verwijderen.",
   "chat.feedbackSent.removeNotYours":
     "Zopb kan deze melding niet verwijderen. Hij is verstuurd voordat meldingen verwijderd konden worden, of met een ander account.",

@@ -567,8 +567,7 @@ export const messages = {
   "chat.feedbackSent.removeSignedOut": "Connectez-vous à Zopb pour le supprimer.",
   "chat.feedbackSent.removeNotYours":
     "Zopb ne peut pas supprimer ce rapport. Il a été envoyé avant que la suppression soit possible, ou avec un autre compte.",
-  "chat.feedbackSent.removeUnavailable":
-    "Zopb ne peut pas supprimer de rapports pour le moment. Réessayez plus tard.",
+  "chat.feedbackSent.removeUnavailable": "Zopb ne peut pas supprimer de rapports pour le moment. Réessayez plus tard.",
   "chat.feedbackSent.removeLimited": "Trop de tentatives. Attendez une minute, puis réessayez.",
   "chat.feedbackSent.removeNotFound": "Zopb ne trouve pas ce rapport dans la conversation.",
   "chat.feedbackSent.removeMoved":

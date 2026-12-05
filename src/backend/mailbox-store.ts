@@ -57,9 +57,9 @@ import { routineNameInLimit } from "./database/legacy-conversation-message";
 import { type MailboxRowLookup, mailboxReactionRowKey } from "./database/mailbox-projection";
 import { MailboxDeliveryGate } from "./mailbox-delivery-gate";
 import { runIdOrigins } from "./message-run-ids";
-import type { ZopbDatabase } from "./zopb-database";
 import { isRecord } from "./protocol";
 import { recordRestartActivity } from "./restart-activity";
+import type { ZopbDatabase } from "./zopb-database";
 
 const logger = createZopbLogger("mailbox-store");
 const MAX_ATTACHMENTS = INPUT_LIMITS.attachments;

@@ -306,8 +306,7 @@
   filter: none;
   transform: scale(0.92);
   transition-duration:
-    var(--zopb-duration-normal), var(--zopb-duration-island-content-exit),
-    var(--zopb-duration-island-content-exit);
+    var(--zopb-duration-normal), var(--zopb-duration-island-content-exit), var(--zopb-duration-island-content-exit);
   transition-timing-function:
     var(--zopb-ease-out), var(--dynamic-island-shared-ease), var(--dynamic-island-shared-ease);
 }

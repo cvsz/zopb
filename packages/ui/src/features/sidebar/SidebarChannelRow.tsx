@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { coordinatorText } from "@zopb/contracts/coordinator-text";
 import type { ChannelSummary } from "@zopb/contracts/ipc";
 import { Badge, buttonVariants, ContextMenu } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createSignal, Show } from "solid-js";
 import { useText } from "../../text";
 import { ChannelAvatar } from "../channels/ChannelAvatar";

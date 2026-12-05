@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   REFERRAL_FILTERS,
   REFERRAL_PAGE_SIZE,
@@ -39,7 +40,6 @@ import {
   UserRound,
 } from "@zopb/ui";
 import { PlushMascot } from "@zopb/ui/plush-loader";
-import type { JSX } from "@solidjs/web";
 import { For, Match, Show, Switch } from "solid-js";
 import { useText } from "../../text";
 import { formatMinorMoney } from "../billing/money";

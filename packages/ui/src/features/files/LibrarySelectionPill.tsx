@@ -1,8 +1,8 @@
+import type { JSX } from "@solidjs/web";
 import { Button, Download, Trash2 } from "@zopb/ui";
 import { contentIn, MorphPill } from "@zopb/ui/morph-pill";
 import { useText } from "@zopb/ui/text";
 import { prefersReducedMotion } from "@zopb/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createMemo, Match, Show, Switch } from "solid-js";
 
 export type LibraryBatchAction = "delete" | "save";

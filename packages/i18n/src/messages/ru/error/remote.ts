@@ -73,10 +73,8 @@ export const messages = {
   "error.remote.inviteAcceptedOtherHost": "Служба аккаунтов приняла другой хост.",
   "error.remote.inviteIdentityChanged": "Идентификатор хоста приглашения изменился во время принятия.",
   "error.remote.localServerRemove": "Локальный сервер нельзя удалить.",
-  "error.remote.desktopSetupHostUpdate":
-    "Обновите Zopb на хосте, чтобы проверить настройку удалённого рабочего стола.",
-  "error.remote.desktopTestHostUpdate":
-    "Обновите Zopb на хосте, чтобы проверить настройку удалённого рабочего стола.",
+  "error.remote.desktopSetupHostUpdate": "Обновите Zopb на хосте, чтобы проверить настройку удалённого рабочего стола.",
+  "error.remote.desktopTestHostUpdate": "Обновите Zopb на хосте, чтобы проверить настройку удалённого рабочего стола.",
   "error.remote.viewerProxyUnavailable": "Локальный прокси просмотра удалённого рабочего стола недоступен.",
   "error.remote.viewerTransportInvalid": "Транспорт просмотра удалённого рабочего стола некорректен.",
   "error.remote.viewerProxyNoPort": "Локальный прокси просмотра удалённого рабочего стола не получил порт.",
@@ -187,8 +185,7 @@ export const messages = {
   "error.remote.signalInvalidMessage": "Signal вернул некорректное сообщение.",
   "error.remote.sessionInvalid": "Удалённая сессия некорректна.",
   "error.remote.ticketInvalid": "Билет подключения некорректен.",
-  "error.remote.mobileUpdateRequired":
-    "Обновите Zopb Mobile или приложение для компьютера, прежде чем подключаться.",
+  "error.remote.mobileUpdateRequired": "Обновите Zopb Mobile или приложение для компьютера, прежде чем подключаться.",
   "error.remote.connectionStepFailed": "Не удалось выполнить этот шаг подключения.",
   "error.remote.signalNotConnected": "Signal не подключён.",
   "error.remote.signalFrameUnreadable": "Signal прислал кадр, который этот узел не может прочитать.",

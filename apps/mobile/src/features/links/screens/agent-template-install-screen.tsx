@@ -1,6 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import { type AgentTemplateDetail, canAdministerServer, type RoutineSchedule } from "@zopb/contracts/ipc";
 import type { MobileTextKey } from "@zopb/i18n/mobile";
-import { useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { usePreventRemove } from "expo-router/react-navigation";
 import { Button, Typography } from "heroui-native";

@@ -1,5 +1,5 @@
-import { KeyboardShortcutsSettings } from "@zopb/ui/features/settings/KeyboardShortcutsSettings";
 import type { JSX } from "@solidjs/web";
+import { KeyboardShortcutsSettings } from "@zopb/ui/features/settings/KeyboardShortcutsSettings";
 import {
   resetShortcuts,
   setShortcut,

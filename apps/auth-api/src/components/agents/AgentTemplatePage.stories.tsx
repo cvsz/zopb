@@ -1,6 +1,6 @@
-import type { AgentTemplateDetail } from "@zopb/contracts/ipc";
 import type { JSX } from "@solidjs/web";
 import { createRootRoute, createRoute, createRouter, RouterContextProvider } from "@tanstack/solid-router";
+import type { AgentTemplateDetail } from "@zopb/contracts/ipc";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import "../../styles.css";
 import samplePhoto from "../../../public/icon-512x512.png";

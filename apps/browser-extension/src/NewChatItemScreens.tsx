@@ -1,8 +1,8 @@
+import type { JSX } from "@solidjs/web";
 import type { ChannelDraft } from "@zopb/contracts/ipc";
 import { Alert, AlertDescription, ArrowLeft, Button, Checkbox, Field, Input, Search } from "@zopb/ui";
 import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createMemo, createStore, For, Show } from "solid-js";
 import { avatarAgent } from "./agent-look";
 import type { Workspace } from "./workspace";

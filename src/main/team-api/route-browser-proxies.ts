@@ -3,10 +3,7 @@ import {
   parseSaveBrowserProxyInput,
   parseSetBrowserProfileProxyInput,
 } from "@zopb/contracts/ipc";
-import {
-  BROWSER_PROXIES_CAPABILITY,
-  BROWSER_PROXIES_ROUTES,
-} from "@zopb/contracts/team-protocol/browser-proxies-v1";
+import { BROWSER_PROXIES_CAPABILITY, BROWSER_PROXIES_ROUTES } from "@zopb/contracts/team-protocol/browser-proxies-v1";
 import { sourceText } from "@zopb/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import { BrowserProfileRejectedError } from "../browser-profile-service";

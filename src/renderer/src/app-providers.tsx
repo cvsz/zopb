@@ -1,10 +1,10 @@
+import type { JSX } from "@solidjs/web";
 import {
   type ChatWindowTarget,
   type DashboardWindowTarget,
   type EmailWindowTarget,
   LOCAL_SERVER_ID,
 } from "@zopb/contracts/ipc";
-import type { JSX } from "@solidjs/web";
 import { type ParentProps, Show, untrack } from "solid-js";
 import { AnsweredPromptsProvider } from "./answered-prompts";
 import { AppBootstrap } from "./app-bootstrap";

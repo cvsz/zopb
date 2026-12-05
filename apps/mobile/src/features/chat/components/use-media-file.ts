@@ -1,6 +1,6 @@
+import { hashKey, type QueryClient, type QueryKey, useQuery } from "@tanstack/react-query";
 import { attachmentFileExtension } from "@zopb/contracts/attachment-files";
 import type { AttachmentSummary } from "@zopb/contracts/ipc";
-import { hashKey, type QueryClient, type QueryKey, useQuery } from "@tanstack/react-query";
 import { File } from "expo-file-system";
 import { useMemo } from "react";
 import { create } from "zustand";

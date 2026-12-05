@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { AppTextKey } from "@zopb/i18n";
 import { Bot, Button, Image, Plus, Send, Sparkles, Zap } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, onSettled, Show } from "solid-js";
 import { useText } from "../../text";
 import { prefersReducedMotion } from "../../utils";

@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import { ArrowBigUp, ChevronUp, Command, CornerDownLeft, Kbd, Option } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { For } from "solid-js";
 import { type TalkKeyBinding, type TalkKeySymbol, talkKeyParts } from "./talk-key";
 

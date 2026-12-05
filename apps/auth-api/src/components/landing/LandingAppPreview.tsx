@@ -1,7 +1,4 @@
-import {
-  LANDING_PREVIEW_READY_MESSAGE,
-  LANDING_PREVIEW_START_MESSAGE,
-} from "@zopb/contracts/landing-preview-messages";
+import { LANDING_PREVIEW_READY_MESSAGE, LANDING_PREVIEW_START_MESSAGE } from "@zopb/contracts/landing-preview-messages";
 import { prefersReducedMotion } from "@zopb/ui/utils";
 import { onSettled } from "solid-js";
 import { useLandingText } from "./LandingText";

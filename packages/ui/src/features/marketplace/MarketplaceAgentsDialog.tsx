@@ -1,10 +1,10 @@
+import type { JSX } from "@solidjs/web";
 import { INPUT_LIMITS } from "@zopb/contracts/input-limits";
 import { assignedSkillCount } from "@zopb/contracts/ipc";
 import { Badge, Button, Checkbox, Dialog, IconButton, Input, Plus, Search, Text, X } from "@zopb/ui";
 import { createScrollFades } from "@zopb/ui/components/createScrollFades";
 import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createSignal, createStore, createUniqueId, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { SkillMark } from "./MarketplaceParts";
 import type { MarketplaceAgent, MarketplaceModel, MarketplaceSkillRef } from "./marketplace-model";

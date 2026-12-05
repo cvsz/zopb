@@ -1,18 +1,10 @@
 import { type CustomServerPlan, optionalCustomServerPayment } from "@zopb/contracts/custom-server-plans";
 import { type HostKeyHandover, optionalHostKeyHandovers } from "@zopb/contracts/host-key-handover";
 import { inviteUseCount, isPermanentInvite } from "@zopb/contracts/invite-links";
-import {
-  type AvatarColor,
-  type CentralAuthUser,
-  isAvatarColor,
-  type MobileConnectedDevice,
-} from "@zopb/contracts/ipc";
+import { type AvatarColor, type CentralAuthUser, isAvatarColor, type MobileConnectedDevice } from "@zopb/contracts/ipc";
 import { decodeRecord, requiredString } from "@zopb/contracts/ipc-decoding";
 import { type DynamicRecord, isBoolean, isNumber, isString } from "@zopb/contracts/runtime-values";
-import {
-  optionalServerAppearanceField,
-  type ServerAppearance,
-} from "@zopb/contracts/team-protocol/host-appearance-v1";
+import { optionalServerAppearanceField, type ServerAppearance } from "@zopb/contracts/team-protocol/host-appearance-v1";
 
 export interface RegisteredRemoteHost {
   hostId: string;

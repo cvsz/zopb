@@ -1,5 +1,3 @@
-import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@zopb/brand/app-logo-shape";
-import { heatLevel, heatmapMonths, heatmapWeeks, type ProfileStats } from "@zopb/team-client/profile-stats";
 import {
   ClipOp,
   ImageFormat,
@@ -12,6 +10,8 @@ import {
   StrokeCap,
   StrokeJoin,
 } from "@shopify/react-native-skia";
+import { APP_LOGO_CORNER, APP_LOGO_EYE_POINTS, APP_LOGO_SIZE } from "@zopb/brand/app-logo-shape";
+import { heatLevel, heatmapMonths, heatmapWeeks, type ProfileStats } from "@zopb/team-client/profile-stats";
 import { File, Paths } from "expo-file-system";
 import { APP_FONT } from "@/shared/lib/app-font";
 import { nameInitials } from "@/shared/lib/name-initials";

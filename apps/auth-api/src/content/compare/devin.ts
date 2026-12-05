@@ -98,8 +98,7 @@ export const DEVIN_COMPARISON: Comparison = {
     {
       icon: "tag",
       topic: "Price and account",
-      zopb:
-        "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
+      zopb: "Free for noncommercial use; commercial use needs a license. Your agents use the plans you already pay for.",
       rival:
         "Free with a light quota. Pro is $20 a month, Max is $200 a month and Teams is $80 a month in shared on-demand credits for up to 100 users. You need a Devin account.",
       better: "zopb",

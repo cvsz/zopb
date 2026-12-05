@@ -1,5 +1,5 @@
-import { Badge, Heading, Text } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { Badge, Heading, Text } from "@zopb/ui";
 import { createEffect, createSignal, For } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

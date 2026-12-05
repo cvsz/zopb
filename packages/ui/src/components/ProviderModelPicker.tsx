@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { ProviderLogo } from "@zopb/brand";
 import type {
   AccountUsage,
@@ -53,7 +54,6 @@ import {
 } from "@zopb/ui";
 import { ContentExitMotion } from "@zopb/ui/menu-motion";
 import { cx } from "@zopb/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
 import { formatUsageReset, usageWindowLabel } from "../features/account/account-usage-view";
 import { currentText, type TextValue, useText } from "../text";

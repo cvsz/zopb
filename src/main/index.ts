@@ -42,8 +42,8 @@ import { localTimezone } from "../backend/agent/routine-tools";
 import { replaceInvalidLinuxSystemLanguages } from "../backend/browser-policy";
 import { setDiskRestoreProbe } from "../backend/disk-restore";
 import { runCauseEffect } from "../backend/effect-boundary";
-import { LATEST_SCHEMA_VERSION, NewerDatabaseError } from "../backend/zopb-database-schema";
 import { perfTime } from "../backend/perf-probe-hooks";
+import { LATEST_SCHEMA_VERSION, NewerDatabaseError } from "../backend/zopb-database-schema";
 import { OWNER_NOTIFICATION_KEY } from "./agent-notification-level-store";
 import { watchAppArchive } from "./app-archive-watch";
 import { readAppVariant, resolveAppIconPath, resolveLogoColorIconPath, resolveMenuBarIconPath } from "./app-icon";
@@ -284,8 +284,7 @@ try {
 const commandLineUserDataDirectory = app.commandLine.getSwitchValue("user-data-dir").trim();
 const developmentProfile = !app.isPackaged ? readDevelopmentProfile(process.env.ZOPB_DEV_PROFILE) : null;
 const developmentRemoteRole =
-  !app.isPackaged &&
-  (process.env.ZOPB_DEV_REMOTE_ROLE === "host" || process.env.ZOPB_DEV_REMOTE_ROLE === "client")
+  !app.isPackaged && (process.env.ZOPB_DEV_REMOTE_ROLE === "host" || process.env.ZOPB_DEV_REMOTE_ROLE === "client")
     ? process.env.ZOPB_DEV_REMOTE_ROLE
     : null;
 const developmentTestClientEnabled = !app.isPackaged && process.env.ZOPB_DEV_TEST_CLIENT_ENABLED === "1";
@@ -332,10 +331,7 @@ if (commandLineUserDataDirectory) {
     "userData",
     join(
       app.getPath("appData"),
-      developmentUserDataName(
-        developmentProfile ?? "app",
-        readDevelopmentInstanceId(process.env.ZOPB_DEV_INSTANCE_ID),
-      ),
+      developmentUserDataName(developmentProfile ?? "app", readDevelopmentInstanceId(process.env.ZOPB_DEV_INSTANCE_ID)),
     ),
   );
 }

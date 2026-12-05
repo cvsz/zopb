@@ -1,10 +1,7 @@
 import type { AgentModelId, AgentProviderId, HostDefaultProvider, ZopbDesktopApi } from "@zopb/contracts/ipc";
 import { createEffect, createSignal, untrack } from "solid-js";
 
-type HostDefaultProviderCalls = Pick<
-  ZopbDesktopApi["providerAdmin"],
-  "hostDefaultProvider" | "setHostDefaultProvider"
->;
+type HostDefaultProviderCalls = Pick<ZopbDesktopApi["providerAdmin"], "hostDefaultProvider" | "setHostDefaultProvider">;
 
 export interface HostDefaultProviderOptions {
   calls?: HostDefaultProviderCalls;

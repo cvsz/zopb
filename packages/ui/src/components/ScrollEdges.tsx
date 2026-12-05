@@ -1,5 +1,5 @@
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, IconButton } from "@zopb/ui";
 import type { JSX } from "@solidjs/web";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, IconButton } from "@zopb/ui";
 import { createStore, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { useText } from "../text";
 import { cx } from "../utils";

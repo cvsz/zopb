@@ -18,8 +18,8 @@ import { Effect, Result, Schema } from "effect";
 import type { AgentClient } from "../agent-client";
 import type { AgentStore } from "../agent-store";
 import { causeHelpers } from "../effect-boundary";
-import type { PendingHostedSiteTerminalEvent } from "../zopb-database";
 import { type AppServerRequest, type DynamicToolCallParams, isRecord, type RequestId } from "../protocol";
+import type { PendingHostedSiteTerminalEvent } from "../zopb-database";
 import type { ConversationRuntime } from "./conversation-runtime";
 import {
   type HostedSiteMutationTool,
@@ -29,7 +29,7 @@ import {
   hostedSiteEventMessageId,
   hostedSiteTool,
 } from "./hosted-site-events";
-import { type ZopbToolResponse, zopbToolFailure, zopbToolResult, siteToolString } from "./routine-tools";
+import { siteToolString, type ZopbToolResponse, zopbToolFailure, zopbToolResult } from "./routine-tools";
 import { checkAgentFolders, workspaceWritableRoots } from "./workspace-sandbox";
 
 export interface AgentHostedSites {

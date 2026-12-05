@@ -106,10 +106,7 @@ const PLUSH_AND_FLAT_SEEDS = ["agent-alpha", "agent-beta", "agent-gamma", "agent
 
 export const SizesAndMoods: AgentStory = {
   render: () => (
-    <div
-      class="grid gap-6 p-8"
-      style={{ background: "var(--zopb-bg-canvas)", color: "var(--zopb-text-primary)" }}
-    >
+    <div class="grid gap-6 p-8" style={{ background: "var(--zopb-bg-canvas)", color: "var(--zopb-text-primary)" }}>
       {AVATAR_MOODS.map((mood) => (
         <section class="grid gap-3" aria-label={`${mood} avatar sizes`}>
           <strong class="text-sm capitalize">{mood}</strong>
@@ -135,10 +132,7 @@ export const SizesAndMoods: AgentStory = {
 
 export const PlushAndFlat: AgentStory = {
   render: () => (
-    <div
-      class="grid gap-6 p-8"
-      style={{ background: "var(--zopb-bg-canvas)", color: "var(--zopb-text-primary)" }}
-    >
+    <div class="grid gap-6 p-8" style={{ background: "var(--zopb-bg-canvas)", color: "var(--zopb-text-primary)" }}>
       {PLUSH_AND_FLAT_SEEDS.map((seed) => {
         const profile = bloubAvatarProfile(seed, null);
         return (

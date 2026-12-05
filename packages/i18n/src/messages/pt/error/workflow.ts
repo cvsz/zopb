@@ -15,8 +15,7 @@ export const messages = {
     "Este servidor não oferece suporte a fluxos de trabalho. Atualize o Zopb no computador que o executa.",
   "error.workflow.newerSteps":
     "Este fluxo de trabalho tem etapas de uma versão mais recente do Zopb. Atualize o Zopb para alterá-lo.",
-  "error.workflow.nodeUnsupported":
-    "Esta versão do Zopb ainda não pode executar etapas de imagem, arquivo e mensagem.",
+  "error.workflow.nodeUnsupported": "Esta versão do Zopb ainda não pode executar etapas de imagem, arquivo e mensagem.",
   "error.workflow.approvalAlone":
     "Uma etapa de aprovação não pode ser executada sozinha. Execute o fluxo de trabalho ou execute-o a partir desta etapa.",
   "error.workflow.interrupted": "O Zopb parou enquanto esta etapa era executada. Execute-a novamente.",

@@ -18,10 +18,7 @@ import {
   type TeamRole,
 } from "@zopb/contracts/ipc";
 import type { DynamicRecord } from "@zopb/contracts/runtime-values";
-import {
-  CHANNEL_PICTURE_CAPABILITY,
-  CHANNEL_PICTURE_ROUTES,
-} from "@zopb/contracts/team-protocol/channel-picture-v1";
+import { CHANNEL_PICTURE_CAPABILITY, CHANNEL_PICTURE_ROUTES } from "@zopb/contracts/team-protocol/channel-picture-v1";
 import { CHANNEL_ROUTES, channelRequest, isChannelSettingsRoute } from "@zopb/contracts/team-protocol/channels-v1";
 import {
   CHANNEL_PAGE_TASKS_CAPABILITY,

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { fileReferenceName } from "@zopb/brand/file-reference";
 import { attachmentMimeTypeForName, playableMediaKind } from "@zopb/contracts/attachment-files";
 import { removeAttachmentReferences } from "@zopb/contracts/attachment-references";
@@ -23,7 +24,6 @@ import {
   Wallpaper,
 } from "@zopb/ui";
 import { prefersReducedMotion } from "@zopb/ui/utils";
-import type { JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

@@ -1,8 +1,5 @@
 import { hostBrowsingMemory } from "@zopb/contracts/ipc";
-import {
-  BROWSING_MEMORY_CAPABILITY,
-  BROWSING_MEMORY_ROUTES,
-} from "@zopb/contracts/team-protocol/browsing-memory-v1";
+import { BROWSING_MEMORY_CAPABILITY, BROWSING_MEMORY_ROUTES } from "@zopb/contracts/team-protocol/browsing-memory-v1";
 import { sourceText } from "@zopb/i18n/source";
 import { runCauseEffect } from "../../backend/effect-boundary";
 import type { TeamApiAdmin } from "./dependencies";

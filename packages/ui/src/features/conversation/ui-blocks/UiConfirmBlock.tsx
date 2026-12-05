@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   UI_BLOCK_LIMITS,
   UI_CONFIRM_EDIT_ACTION_ID,
@@ -8,7 +9,6 @@ import {
   uiConfirmPreviewEditable,
 } from "@zopb/contracts/ui-blocks";
 import { Button, NativeSelect, Textarea } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createUniqueId, For, flush, Match, onSettled, Show, Switch } from "solid-js";
 import { useText } from "../../../text";
 import { cx } from "../../../utils";

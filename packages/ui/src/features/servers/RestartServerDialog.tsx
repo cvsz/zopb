@@ -1,6 +1,6 @@
+import type { JSX } from "@solidjs/web";
 import type { ServerSummary } from "@zopb/contracts/ipc";
 import { ConfirmDialog, Spinner, toast } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, For, onCleanup, Show, untrack } from "solid-js";
 import { CircleCheck, CircleDot, RotateCcw, TriangleAlert } from "../../icons";
 import { useText } from "../../text";

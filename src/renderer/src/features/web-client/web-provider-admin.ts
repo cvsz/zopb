@@ -38,10 +38,7 @@ import { PROVIDER_ACCOUNT_MODELS_CAPABILITY } from "@zopb/contracts/team-protoco
 import { PROVIDER_ACCOUNT_POOL_MODELS_CAPABILITY } from "@zopb/contracts/team-protocol/provider-account-pool-models-v1";
 import { PROVIDER_ACCOUNT_POOL_STRATEGY_CAPABILITY } from "@zopb/contracts/team-protocol/provider-account-pool-strategy-v1";
 import { PROVIDER_ACCOUNT_POOL_CAPABILITY } from "@zopb/contracts/team-protocol/provider-account-pool-v1";
-import {
-  type ProviderAccountRelay,
-  providerAccountRelay,
-} from "@zopb/contracts/team-protocol/provider-account-relays";
+import { type ProviderAccountRelay, providerAccountRelay } from "@zopb/contracts/team-protocol/provider-account-relays";
 import { PROVIDER_ACCOUNTS_EVENTS_CAPABILITY } from "@zopb/contracts/team-protocol/provider-accounts-events-v1";
 import { PROVIDER_ACCOUNTS_CAPABILITY } from "@zopb/contracts/team-protocol/provider-accounts-v1";
 import {

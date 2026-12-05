@@ -9,15 +9,15 @@ export function WhatsAppAIAgent() {
         give work to your agents, and send the results of routines to a WhatsApp chat.
       </p>
       <p>
-        The messages go directly between Zopb and WhatsApp. No Zopb service sees them. The AI provider of the
-        agent gets the messages that it needs for the task.
+        The messages go directly between Zopb and WhatsApp. No Zopb service sees them. The AI provider of the agent gets
+        the messages that it needs for the task.
       </p>
 
       <h2>Before you start: personal number or a separate number</h2>
       <p>
-        Zopb links to WhatsApp as a linked device, as WhatsApp Web does. WhatsApp does not officially support this
-        kind of client, and it can block numbers that it sees as automated. A number that you use only for Zopb is
-        safer than your personal number.
+        Zopb links to WhatsApp as a linked device, as WhatsApp Web does. WhatsApp does not officially support this kind
+        of client, and it can block numbers that it sees as automated. A number that you use only for Zopb is safer than
+        your personal number.
       </p>
       <p>When you link a number, you choose its kind:</p>
       <ul>
@@ -27,8 +27,8 @@ export function WhatsAppAIAgent() {
         </li>
         <li>
           <strong>A number only for Zopb.</strong> Your “Message yourself” chat and the people that you allow reach
-          Zopb. When an unknown person writes, Zopb replies with a code. The person gives you the code, and you
-          approve them in Zopb.
+          Zopb. When an unknown person writes, Zopb replies with a code. The person gives you the code, and you approve
+          them in Zopb.
         </li>
       </ul>
 
@@ -84,9 +84,9 @@ export function WhatsAppAIAgent() {
       </p>
       <p>
         In a group, the agents answer only when someone mentions the linked number or replies to one of its messages. To
-        let your agents read a chat but never write in it, set the contact or group to <strong>Read only</strong>.
-        Zopb then saves the messages of that chat, with their authors and files, so that your agents can read them.
-        It sends no replies, no reactions and no “Working on it…” messages there.
+        let your agents read a chat but never write in it, set the contact or group to <strong>Read only</strong>. Zopb
+        then saves the messages of that chat, with their authors and files, so that your agents can read them. It sends
+        no replies, no reactions and no “Working on it…” messages there.
       </p>
 
       <h2>Send routine results to WhatsApp</h2>
@@ -109,8 +109,8 @@ export function WhatsAppAIAgent() {
 
       <h2>When WhatsApp needs attention</h2>
       <p>
-        When Zopb cannot reach WhatsApp on a number, the number shows <strong>Needs attention</strong> in
-        Marketplace. Select <strong>Reconnect</strong>. If WhatsApp removed Zopb from the linked devices, select{" "}
+        When Zopb cannot reach WhatsApp on a number, the number shows <strong>Needs attention</strong> in Marketplace.
+        Select <strong>Reconnect</strong>. If WhatsApp removed Zopb from the linked devices, select{" "}
         <strong>Link again</strong>. Use <strong>Pause</strong> to stop the answers for a time, and{" "}
         <strong>Disconnect</strong> to remove the number.
       </p>

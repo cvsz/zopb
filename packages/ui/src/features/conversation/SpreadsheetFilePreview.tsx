@@ -1,9 +1,5 @@
 import { OfficePreviewTooLargeError } from "@zopb/contracts/office-zip";
-import {
-  parseSpreadsheet,
-  SPREADSHEET_MAX_COLUMNS,
-  SPREADSHEET_MAX_ROWS,
-} from "@zopb/contracts/spreadsheet-workbook";
+import { parseSpreadsheet, SPREADSHEET_MAX_COLUMNS, SPREADSHEET_MAX_ROWS } from "@zopb/contracts/spreadsheet-workbook";
 import { Button } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
 import { createMemo, createSignal, For, Show } from "solid-js";

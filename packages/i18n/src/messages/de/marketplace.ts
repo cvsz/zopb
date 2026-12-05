@@ -151,8 +151,7 @@ export const messages = {
   "marketplace.xApp.agentDoesNoPost": "Postet nie auf X: Die Antwort wartet in seinem Chat",
   "marketplace.xApp.addAgent": "Agenten hinzufügen",
   "marketplace.xApp.doneTitle": "X ist bereit",
-  "marketplace.xApp.doneDescription":
-    "Antworte auf X auf einen Post und erwähne @zopb_. Die Antwort wartet im X-Chat.",
+  "marketplace.xApp.doneDescription": "Antworte auf X auf einen Post und erwähne @zopb_. Die Antwort wartet im X-Chat.",
   "marketplace.app.onePasswordCategory": "Verwaltung von Anmeldungen und Zugangsdaten",
   "marketplace.app.yourApps": "Deine Apps",
   "marketplace.app.off": "Aus",

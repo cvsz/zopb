@@ -1,4 +1,4 @@
-import type { IdleRestartTarget, ZopbDesktopApi, UpdateStatus } from "@zopb/contracts/ipc";
+import type { IdleRestartTarget, UpdateStatus, ZopbDesktopApi } from "@zopb/contracts/ipc";
 
 export interface UpdatesPort {
   update: Pick<

@@ -1,7 +1,7 @@
-import { AppLogo, ProviderLogo } from "@zopb/brand";
 import type { JSX } from "@solidjs/web";
+import { AppLogo, ProviderLogo } from "@zopb/brand";
 import { For, Show } from "solid-js";
-import type { ComparePage, ZopbPlan, RoundupApp } from "../../content/compare/comparison";
+import type { ComparePage, RoundupApp, ZopbPlan } from "../../content/compare/comparison";
 import { formatArticleDate } from "../../lib/content-collection";
 import { EXTERNAL_LINK_REL } from "../../lib/landing-links";
 import { createLandingReveal } from "../landing/createLandingReveal";

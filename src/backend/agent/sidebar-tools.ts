@@ -52,9 +52,7 @@ export const handleSidebarTool = Effect.fn("SidebarTools.handle")(function* (
     case "assign_agent_section": {
       const assignment = yield* toolStep(() => assignAgentSectionToolSchema.parse(args));
       if (!agentIds().has(assignment.agentId) && !channelIds().has(assignment.agentId))
-        return zopbToolFailure(
-          "Unknown agent or channel. Use an id from zopb.list_agents or zopb.list_channels.",
-        );
+        return zopbToolFailure("Unknown agent or channel. Use an id from zopb.list_agents or zopb.list_channels.");
       action = { type: "assign", ...assignment };
       break;
     }

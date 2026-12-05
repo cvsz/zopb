@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type {
   ConversationSubagent,
   ConversationSubagentStatus,
@@ -25,7 +26,6 @@ import {
 } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
 import { prefersReducedMotion } from "@zopb/ui/utils";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createMemo, createSignal, createUniqueId, For, Match, Show, Switch } from "solid-js";
 import { ActivityShine } from "./ActivityShine";
 

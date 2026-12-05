@@ -1,6 +1,6 @@
+import { type JSX, Portal } from "@solidjs/web";
 import { PageHeader, type PageHeaderParent } from "@zopb/ui/features/window/PageHeader";
 import { cx, prefersReducedMotion } from "@zopb/ui/utils";
-import { type JSX, Portal } from "@solidjs/web";
 import { createEffect, createSignal, createUniqueId, onCleanup, Show, untrack } from "solid-js";
 
 export interface SettingsPagePlacement {

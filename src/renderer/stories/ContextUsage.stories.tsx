@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { ArrowUp, Button, Mic, Plus } from "@zopb/ui";
 import type { AgentMessage } from "@zopb/ui/data";
 import { ChatMessageRow } from "@zopb/ui/features/conversation/ChatMessageRow";
@@ -9,7 +10,6 @@ import {
   ContextUsageMeter,
   type ContextUsageView,
 } from "@zopb/ui/features/conversation/ContextUsage";
-import type { JSX } from "@solidjs/web";
 import { createSignal, For, Show } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";

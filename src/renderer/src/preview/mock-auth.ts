@@ -123,8 +123,7 @@ export function createMockAuth(options: MockAuthOptions, { emit }: MockRuntime) 
       return clone(authState);
     },
     createMobileConnect: async () => ({
-      qrData:
-        "zopb://mobile-connect?api=https%3A%2F%2Fapi.zopb.zeaz.dev&ticket=preview-mobile-ticket_1234567890abcdef",
+      qrData: "zopb://mobile-connect?api=https%3A%2F%2Fapi.zopb.zeaz.dev&ticket=preview-mobile-ticket_1234567890abcdef",
       expiresAt: Date.now() + 120_000,
     }),
     cancelMobileConnect: async () => undefined,

@@ -155,11 +155,7 @@ const valid: [string, (value: unknown) => unknown, unknown][] = [
     decodeVoiceServerProbe,
     { ok: false, field: "apiKey", message: "studio.local:8000 refused the API key." },
   ],
-  [
-    "app info",
-    decodeAppInfo,
-    { name: "Zopb", version: "1.0.0", platform: "darwin", variant: "dev" } satisfies AppInfo,
-  ],
+  ["app info", decodeAppInfo, { name: "Zopb", version: "1.0.0", platform: "darwin", variant: "dev" } satisfies AppInfo],
   [
     "app info with an install ID",
     decodeAppInfo,
@@ -486,11 +482,7 @@ const malformed: [string, (value: unknown) => unknown, unknown][] = [
     decodeVoiceServerProbe,
     { ok: true, models: { transcription: [""], speech: [], voices: [] } },
   ],
-  [
-    "app info on an unknown platform",
-    decodeAppInfo,
-    { name: "Zopb", version: "1", platform: "aix", variant: "dev" },
-  ],
+  ["app info on an unknown platform", decodeAppInfo, { name: "Zopb", version: "1", platform: "aix", variant: "dev" }],
   [
     "setup state with an unknown provider",
     decodeAppSetupState,

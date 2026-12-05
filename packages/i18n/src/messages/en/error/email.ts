@@ -6,8 +6,7 @@ export const messages = defineMessages("error.email", {
   "error.email.auth": "The mail server does not accept this user name and password.",
   "error.email.appPassword":
     "This provider needs an app password, not your normal password. Make an app password in your account settings and use it here.",
-  "error.email.oauthOnly":
-    "This provider accepts only its own sign-in, not a password. Zopb cannot connect to it yet.",
+  "error.email.oauthOnly": "This provider accepts only its own sign-in, not a password. Zopb cannot connect to it yet.",
   "error.email.network":
     "Zopb cannot connect to the mail server. Check the server name, the port and the internet connection.",
   "error.email.tls":

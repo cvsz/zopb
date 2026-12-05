@@ -18,8 +18,7 @@ export const messages = {
   "status.provider.endpointRetryRefused": "{host} 上的「{provider}」不接受連線。Zopb 正在重試：第 {attempt} 次。",
   "status.provider.endpointRetryCertificate":
     "{host} 上的「{provider}」的安全證書不受信任。Zopb 正在重試：第 {attempt} 次。",
-  "status.provider.endpointRetryUnreachable":
-    "Zopb 無法連線到 {host} 上的「{provider}」。正在重試：第 {attempt} 次。",
+  "status.provider.endpointRetryUnreachable": "Zopb 無法連線到 {host} 上的「{provider}」。正在重試：第 {attempt} 次。",
   "status.provider.modelRetryRecovered": "模型供應商已恢復響應。",
   "status.provider.modelAttemptRetried": "模型在完成前停止了。{provider} 已重新嘗試。",
   "status.provider.retryRecovered": "{provider} 已重新從其伺服器收到響應。",

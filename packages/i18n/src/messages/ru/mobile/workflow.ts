@@ -180,8 +180,7 @@ export const messages = {
   "mobile.workflow.step.questionHint": "Запуск ждёт, пока вы не одобрите или не отклоните. Вы получите уведомление.",
   "mobile.workflow.step.text": "Текст",
   "mobile.workflow.step.sendTo": "Куда отправить",
-  "mobile.workflow.step.channelHint":
-    "Место в мессенджере выбирает владелец или администратор в Zopb на компьютере.",
+  "mobile.workflow.step.channelHint": "Место в мессенджере выбирает владелец или администратор в Zopb на компьютере.",
   "mobile.workflow.step.chatChannelHint": "Владелец или администратор выбирает канал в Zopb на компьютере.",
   "mobile.workflow.problem.noTitle": "Введите название.",
   "mobile.workflow.problem.noAgent": "Выберите агента",
@@ -408,8 +407,7 @@ export const messages = {
   "mobile.workflow.github.reason.notPlanned": "Не планируется",
   "mobile.workflow.discord.hostOnly":
     "Серверы Discord есть только на компьютере, где работает Zopb. Измените этот шаг в Zopb на этом компьютере.",
-  "mobile.workflow.discord.triggerComputerOnly":
-    "Измените этот триггер в Zopb на компьютере, который его запускает.",
+  "mobile.workflow.discord.triggerComputerOnly": "Измените этот триггер в Zopb на компьютере, который его запускает.",
   "mobile.workflow.discord.outputSummary": "Discord · {action}",
   "mobile.workflow.discord.server": "Сервер",
   "mobile.workflow.discord.event": "Событие",

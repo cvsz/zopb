@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import { ProviderLogo } from "@zopb/brand";
 import type { AgentProviderId } from "@zopb/contracts/ipc";
 import { Button, Progress, TOAST_DURATION, toast } from "@zopb/ui";
@@ -8,7 +9,6 @@ import {
   presentProviderUpdate,
 } from "@zopb/ui/features/provider-updates/provider-update";
 import { currentText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,

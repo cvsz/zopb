@@ -1,9 +1,6 @@
 import { ACP_AGENT_PRESETS } from "@zopb/contracts/ipc";
 import { CustomAcpAgentDialog } from "@zopb/ui/features/custom-providers/CustomAcpAgentDialog";
-import {
-  type CustomAcpAgentDraft,
-  savedAcpAgentDraft,
-} from "@zopb/ui/features/custom-providers/custom-acp-agent-form";
+import { type CustomAcpAgentDraft, savedAcpAgentDraft } from "@zopb/ui/features/custom-providers/custom-acp-agent-form";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 

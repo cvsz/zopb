@@ -1,7 +1,7 @@
+import type { JSX } from "@solidjs/web";
 import { type AgentProviderId, agentProviderName } from "@zopb/contracts/agent-providers";
 import type { AppFormat } from "@zopb/i18n";
 import { Button, ErrorReference, Info, TriangleAlert } from "@zopb/ui";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, Show } from "solid-js";
 import { createCodeSignInFallback } from "../../components/createCodeSignInFallback";
 import { useText } from "../../text";

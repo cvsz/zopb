@@ -38,8 +38,7 @@ export const messages = {
   "status.messaging.discordOrchestratorTitle": "Antwortet in Discord und fragt das Team",
   "status.messaging.integrationsSection": "Integrationen",
   "status.messaging.signInReceived": "Zopb hat die Slack-Installation empfangen. Du kannst diesen Tab schließen.",
-  "status.messaging.signInUnknown":
-    "Zopb hat diese Slack-Installation nicht gestartet. Starte sie erneut in Zopb.",
+  "status.messaging.signInUnknown": "Zopb hat diese Slack-Installation nicht gestartet. Starte sie erneut in Zopb.",
   "status.messaging.telegramNoAgent":
     "Hier kann noch kein Agent antworten. Öffne in Zopb Marktplatz > Apps > Telegram und klicke auf Agenten hinzufügen.",
   "status.messaging.telegramLinked":

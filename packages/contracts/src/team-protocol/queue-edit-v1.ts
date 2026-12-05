@@ -15,9 +15,7 @@ export type QueueEditRequest =
       attachmentDraftIds: string[];
     };
 export function isQueueEditRoute(method: string, path: string): boolean {
-  return (
-    method === "POST" && /^\/v1\/agents\/[^/]+\/queue\/edit$/u.test(new URL(path, "http://zopb.invalid").pathname)
-  );
+  return method === "POST" && /^\/v1\/agents\/[^/]+\/queue\/edit$/u.test(new URL(path, "http://zopb.invalid").pathname);
 }
 export function decodeQueueEditRequest(value: unknown): QueueEditRequest {
   if (!isDynamicRecord(value) || !isIdentifier(value.deliveryId) || !isIdentifier(value.editId))

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { type ZopbDesktopApi, SPEECH_VOICES, type SpeechVoice } from "@zopb/contracts/ipc";
+import { SPEECH_VOICES, type SpeechVoice, type ZopbDesktopApi } from "@zopb/contracts/ipc";
 import { translateFor } from "@zopb/i18n";
 import { createZopbLogger } from "@zopb/logging";
 import type { Page } from "playwright-core";

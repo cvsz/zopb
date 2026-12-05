@@ -1,12 +1,10 @@
+import { render, screen } from "@solidjs/testing-library";
 import { CHAT_HTML_PREVIEW_POLICY } from "@zopb/contracts/chat-preview";
 import { MarkdownMessageText } from "@zopb/ui/features/conversation/MarkdownMessageText";
-import { render, screen } from "@solidjs/testing-library";
 import { expect, it, vi } from "vitest";
 
 it("shows agent HTML in a frame that runs no scripts and loads nothing from a server", async () => {
-  const body = ["```html", '<img src="https://example.com/pixel.png"><script>parent.zopb</script>', "```"].join(
-    "\n",
-  );
+  const body = ["```html", '<img src="https://example.com/pixel.png"><script>parent.zopb</script>', "```"].join("\n");
   render(() => <MarkdownMessageText body={body} agents={[]} onSelectAgent={vi.fn()} onOpenLink={vi.fn()} />);
 
   const frame = await screen.findByTitle("HTML preview");

@@ -596,8 +596,7 @@ export const messages = defineMessages("error.provider", {
   "error.provider.accountKeySignedOut":
     "{provider} no longer accepts the API key of this account. Give the account a new key.",
   "error.provider.accountInUse": "An agent on this account is working. Try again when the agent stops.",
-  "error.provider.accountsReadOnly":
-    "The saved provider accounts cannot be read. Update Zopb before you change them.",
+  "error.provider.accountsReadOnly": "The saved provider accounts cannot be read. Update Zopb before you change them.",
   "error.provider.accountSignedOut": "This {provider} account is signed out. Sign in again.",
   "error.provider.sessionSettingUnavailable": "This setting is not available in the current provider session.",
   "error.provider.sessionSettingInvalid": "This value is not available for the setting.",

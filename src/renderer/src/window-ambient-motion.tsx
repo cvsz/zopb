@@ -1,5 +1,5 @@
-import { AMBIENT_MOTION_PAUSED_ATTRIBUTE, AmbientMotion } from "@zopb/ui/ambient-motion";
 import type { JSX } from "@solidjs/web";
+import { AMBIENT_MOTION_PAUSED_ATTRIBUTE, AmbientMotion } from "@zopb/ui/ambient-motion";
 import { createEffect, createMemo, createSignal, onSettled } from "solid-js";
 import { usePlatform } from "./platform";
 

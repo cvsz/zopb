@@ -46,8 +46,8 @@ export function CommercialLicense() {
         on a renewal date.
       </p>
       <p>
-        1.10 "Zopb" means the AI coworker workspace software released by the Licensor, including its agents, tools,
-        and admin panel. "Zopb" and "Software" are used interchangeably.
+        1.10 "Zopb" means the AI coworker workspace software released by the Licensor, including its agents, tools, and
+        admin panel. "Zopb" and "Software" are used interchangeably.
       </p>
       <p>
         1.11 "Competing Product" means a product or service whose primary function is to let users create, run, or
@@ -179,9 +179,9 @@ export function CommercialLicense() {
       <p>
         3.7 No access to content. Zopb runs on the Licensee's own infrastructure or on a hosted Server chosen by the
         Licensee. The Licensor does not receive the Licensee's conversations, files, prompts, or the commands executed
-        by Zopb. The license check transmits only the data described in clause 3.2. Where hosting is purchased
-        through the Licensor, the Server is operated by a third-party hosting provider. The Licensor has no access to
-        the data stored on it.
+        by Zopb. The license check transmits only the data described in clause 3.2. Where hosting is purchased through
+        the Licensor, the Server is operated by a third-party hosting provider. The Licensor has no access to the data
+        stored on it.
       </p>
 
       <h2>4. Support</h2>
@@ -197,18 +197,18 @@ export function CommercialLicense() {
 
       <h2>5. Restrictions</h2>
       <p>
-        5.1 Hosting for third parties. The Licensee may host Zopb, provide Zopb, or give access to it to third
-        parties as a hosted or managed service. Every individual who signs in to Zopb through such a service must
-        hold a paid Seat of the Licensee and is billed accordingly.
+        5.1 Hosting for third parties. The Licensee may host Zopb, provide Zopb, or give access to it to third parties
+        as a hosted or managed service. Every individual who signs in to Zopb through such a service must hold a paid
+        Seat of the Licensee and is billed accordingly.
       </p>
       <p>
         5.2 Embedding. Embedding Zopb in a product offered to third parties requires the Licensor's prior written
         consent.
       </p>
       <p>
-        5.3 Flow-down. Where the Licensee provides Zopb or access to it under clause 5.1, it shall require each of
-        its customers to agree to terms no less protective of the Licensor than this license, and it remains responsible
-        for its customers' compliance.
+        5.3 Flow-down. Where the Licensee provides Zopb or access to it under clause 5.1, it shall require each of its
+        customers to agree to terms no less protective of the Licensor than this license, and it remains responsible for
+        its customers' compliance.
       </p>
       <p>
         5.4 Notices. The Licensee shall not remove, obscure, or alter any copyright, license, or trademark notice in
@@ -220,10 +220,10 @@ export function CommercialLicense() {
       </p>
       <p>5.6 Seats. In Commercial Use, the Licensee shall not share a Seat between individuals (see clause 2.2).</p>
       <p>
-        5.7 Integrations. The Licensee may connect Zopb to any third-party software it uses in its business,
-        including messaging, collaboration, and other services. Such a connection is not provision of Zopb to a third
-        party under clause 5.1 provided that Zopb is not made available through such a connection to the general
-        public or to persons outside the Licensee's organisation.
+        5.7 Integrations. The Licensee may connect Zopb to any third-party software it uses in its business, including
+        messaging, collaboration, and other services. Such a connection is not provision of Zopb to a third party under
+        clause 5.1 provided that Zopb is not made available through such a connection to the general public or to
+        persons outside the Licensee's organisation.
       </p>
 
       <h2>6. Intellectual Property</h2>
@@ -240,14 +240,14 @@ export function CommercialLicense() {
         that are not contributed may not be distributed to third parties in Commercial Use.
       </p>
       <p>
-        6.3 Trademarks. The Licensee may refer to Zopb by name to state that it uses Zopb, provided that it does
-        not alter the name or logo, does not suggest endorsement by the Licensor, and follows the trademark guidelines
+        6.3 Trademarks. The Licensee may refer to Zopb by name to state that it uses Zopb, provided that it does not
+        alter the name or logo, does not suggest endorsement by the Licensor, and follows the trademark guidelines
         published at <Link to="/brand">zopb.zeaz.dev/branding</Link>, as updated from time to time. All rights in the
         Zopb name and logo remain with the Licensor.
       </p>
       <p>
-        6.4 Outputs. "Output" means any text, file, code, data, or other result generated by Zopb or its agents at
-        the Licensee's instruction. The Licensor does not claim any rights in the Output. The Licensor makes no warranty
+        6.4 Outputs. "Output" means any text, file, code, data, or other result generated by Zopb or its agents at the
+        Licensee's instruction. The Licensor does not claim any rights in the Output. The Licensor makes no warranty
         that the Output is protected by copyright or other intellectual property rights, or that it does not infringe
         third-party rights. The Licensee is responsible for reviewing and using the Output in compliance with law.
       </p>
@@ -282,9 +282,8 @@ export function CommercialLicense() {
 
       <h2>8. Warranty and Liability</h2>
       <p>
-        8.1 Disclaimer. Zopb is provided "as is", without warranty of any kind, express or implied, including
-        warranties of merchantability, fitness for a particular purpose, and non-infringement, to the extent permitted
-        by law.
+        8.1 Disclaimer. Zopb is provided "as is", without warranty of any kind, express or implied, including warranties
+        of merchantability, fitness for a particular purpose, and non-infringement, to the extent permitted by law.
       </p>
       <p>
         8.2 Excluded damages. Neither party is liable for indirect, incidental, special, or consequential damages, or
@@ -320,11 +319,10 @@ export function CommercialLicense() {
       <p>
         9.1 Indemnification. Neither party is obliged to indemnify the other party for third-party claims under this
         license, except that the Licensee shall indemnify and hold harmless the Licensor against third-party claims
-        arising from the Licensee's hosting of Zopb, from the provision of Zopb or access to it to third parties
-        under clause 5.1 or 5.2, from Output under clause 6.4, or from any use of Zopb by the Licensee or its users
-        in breach of this license or applicable law, including claims relating to data processed on the Licensee's
-        Servers. This obligation does not apply to the extent such claims arise from the Licensor's breach of this
-        license.
+        arising from the Licensee's hosting of Zopb, from the provision of Zopb or access to it to third parties under
+        clause 5.1 or 5.2, from Output under clause 6.4, or from any use of Zopb by the Licensee or its users in breach
+        of this license or applicable law, including claims relating to data processed on the Licensee's Servers. This
+        obligation does not apply to the extent such claims arise from the Licensor's breach of this license.
       </p>
 
       <h2>10. Renewal and Termination</h2>
@@ -345,11 +343,11 @@ export function CommercialLicense() {
         at the end of the Billing Period in which the notice period ends.
       </p>
       <p>
-        10.6 Effect of termination. On termination, the Licensee shall stop using Zopb under this license and shall
-        stop providing access to Zopb to any third party under clause 5.1, and the Licensor may deactivate the
-        license. If the Licensor terminates this license under clause 10.4, the Licensee is not entitled to a refund of
-        any Fees paid, and Fees due up to the end of the current Billing Period remain payable. This clause does not
-        affect any use governed by the Non-Commercial License. Clause 7.6 applies to personal data.
+        10.6 Effect of termination. On termination, the Licensee shall stop using Zopb under this license and shall stop
+        providing access to Zopb to any third party under clause 5.1, and the Licensor may deactivate the license. If
+        the Licensor terminates this license under clause 10.4, the Licensee is not entitled to a refund of any Fees
+        paid, and Fees due up to the end of the current Billing Period remain payable. This clause does not affect any
+        use governed by the Non-Commercial License. Clause 7.6 applies to personal data.
       </p>
 
       <h2>11. Governing Law and Jurisdiction</h2>

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import {
   canSendFromEmailAddress,
   type DraftAttachment,
@@ -29,7 +30,6 @@ import {
   WandSparkles,
 } from "@zopb/ui";
 import { useText } from "@zopb/ui/text";
-import type { JSX } from "@solidjs/web";
 import { createEffect, createSignal, createStore, For, onCleanup, onSettled, Show, untrack } from "solid-js";
 import { appendVoiceTranscript } from "../../voice-recording";
 import { ComposerAttachmentRow } from "../conversation/ComposerAttachmentRow";
