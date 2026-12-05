@@ -1,5 +1,16 @@
 import { createHash } from "node:crypto";
-import { mkdir, mkdtemp, readdir, readFile, rename, rm, stat, writeFile } from "node:fs/promises";
+import {
+  copyFile,
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  rename,
+  rm,
+  stat,
+  unlink,
+  writeFile,
+} from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join, parse, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -702,7 +713,7 @@ async function removeRecursive(dir: string): Promise<void> {
     if (entry.isDirectory()) await removeRecursive(p);
     else await unlink(p);
   }
-  await rmdir(dir);
+  await rm(dir, { recursive: true });
 }
 
 async function publishStaging(staging: string, output: string): Promise<void> {
