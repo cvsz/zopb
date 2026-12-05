@@ -686,10 +686,34 @@ function validateOutputTarget(output: string): void {
   if (forbidden.has(output)) throw new Error(`Refusing to use unsafe output directory: ${output}`);
 }
 
+async function copyRecursive(src: string, dest: string): Promise<void> {
+  await mkdir(dest, { recursive: true });
+  for (const entry of await readdir(src, { withFileTypes: true })) {
+    const s = join(src, entry.name);
+    const d = join(dest, entry.name);
+    if (entry.isDirectory()) await copyRecursive(s, d);
+    else await copyFile(s, d);
+  }
+}
+
+async function removeRecursive(dir: string): Promise<void> {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) await removeRecursive(p);
+    else await unlink(p);
+  }
+  await rmdir(dir);
+}
+
 async function publishStaging(staging: string, output: string): Promise<void> {
   await mkdir(dirname(output), { recursive: true });
   if (!(await pathExists(output))) {
-    await rename(staging, output);
+    try {
+      await rename(staging, output);
+    } catch {
+      await copyRecursive(staging, output);
+      await removeRecursive(staging);
+    }
     return;
   }
   const [stagedFiles, outputFiles] = await Promise.all([listRelativeFiles(staging), listRelativeFiles(output)]);
