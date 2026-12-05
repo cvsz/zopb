@@ -12,8 +12,10 @@ coverage/
 *.local
 .env
 .env.*
+.env.cloudflare
 .dev.vars
 .dev.vars.*
+.env.keys
 !.env.example
 !apps/auth-api/.env.production
 !apps/auth-api/.env.dev
