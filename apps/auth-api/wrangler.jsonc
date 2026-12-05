@@ -20,11 +20,11 @@
   "routes": [
     {
       "pattern": "zopb.zeaz.dev/*",
-      "zone_id": "bac5e044ba951c390229f0e93673ebd3"
+      "zone_id": "92d9bfd6cbe3c327519d520e56268cba"
     },
     {
       "pattern": "www.zopb.zeaz.dev/*",
-      "zone_id": "bac5e044ba951c390229f0e93673ebd3"
+      "zone_id": "92d9bfd6cbe3c327519d520e56268cba"
     },
     {
       "pattern": "api.zopb.zeaz.dev",
@@ -145,13 +145,13 @@
     {
       "binding": "DB",
       "database_name": "zopb-auth",
-      "database_id": "0cf7e5c1-63ad-4089-810a-e9eb67dd863d",
+      "database_id": "68797510-8598-4d40-b9e2-8914b2ffd344",
       "migrations_dir": "migrations"
     },
     {
       "binding": "BILLING_DB",
       "database_name": "zopb-billing",
-      "database_id": "8c184820-1d86-43e4-9a6d-72b416465d85",
+      "database_id": "02ce99cc-8f62-4bbe-95eb-b52b9057ca6b",
       "migrations_dir": "migrations-billing"
     }
   ],
@@ -296,13 +296,13 @@
         {
           "binding": "DB",
           "database_name": "zopb-auth-test",
-          "database_id": "38f1a836-6c70-44bb-bbf3-f0bbc5b766b3",
+          "database_id": "e7c1cae4-2211-4aa1-9644-a99450f9f4e7",
           "migrations_dir": "migrations"
         },
         {
           "binding": "BILLING_DB",
           "database_name": "zopb-billing-test",
-          "database_id": "c65cbc47-5ffc-467f-8d35-cac7950c6b02",
+          "database_id": "4c418f91-b438-4257-be8b-48c60392dc0a",
           "migrations_dir": "migrations-billing"
         }
       ],
@@ -471,13 +471,13 @@
         {
           "binding": "DB",
           "database_name": "zopb-auth-test",
-          "database_id": "38f1a836-6c70-44bb-bbf3-f0bbc5b766b3",
+          "database_id": "e7c1cae4-2211-4aa1-9644-a99450f9f4e7",
           "migrations_dir": "migrations"
         },
         {
           "binding": "BILLING_DB",
           "database_name": "zopb-billing-test",
-          "database_id": "c65cbc47-5ffc-467f-8d35-cac7950c6b02",
+          "database_id": "4c418f91-b438-4257-be8b-48c60392dc0a",
           "migrations_dir": "migrations-billing"
         }
       ],
