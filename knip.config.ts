@@ -14,6 +14,9 @@ const config: KnipConfig = {
     "packages/contracts/src/team-protocol/provider-aware-codec.ts": ["exports", "types"],
     "src/backend/migrations/[0-9]*.ts": ["exports"],
     "apps/auth-api/src/lib/plugin-catalog.generated.ts": ["exports", "types"],
+    "src/renderer/src/preview/landing-fixtures.ts": ["unused"],
+    "src/renderer/src/preview/mock-zopb.ts": ["types"],
+    "packages/ui/src/features/dynamic-island/ZopbDynamicIsland.tsx": ["unused", "entry"],
   },
   ignoreBinaries: [
     "java",
@@ -66,7 +69,6 @@ const config: KnipConfig = {
         "expo",
         "@noble/hashes",
         "@cacheable/node-cache",
-        "@hapi/boom",
         "@noble/curves",
         "async-mutex",
         "long",
@@ -107,7 +109,6 @@ const config: KnipConfig = {
         "@expo/config-plugins",
         "expo-device-hub",
         "@expo/plist",
-        "expo-symbols",
       ],
     },
     "remote/api": {
