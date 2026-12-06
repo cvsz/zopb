@@ -6,7 +6,7 @@ description: Deliver an over-the-air (OTA) update of the OpenBot mobile app with
 # Release a mobile OTA update
 
 An OTA update sends a new JavaScript bundle to the phones of a store build, through
-`apps/mobile-updates` at `https://updates.openbot.run`. There is no store review. A bad update
+`apps/mobile-updates` at `https://updates.zopb.run`. There is no store review. A bad update
 reaches each phone at its next cold start. Read
 [the OTA section of the mobile README](../../../apps/mobile/README.md#over-the-air-updates) first.
 
@@ -99,7 +99,7 @@ Use a subagent per area when the range is large. Check the evidence in each repo
 7. Confirm that the notes are live, for each platform:
 
    ```bash
-   curl -s "https://openbot.run/v1/mobile/changelog?platform=ios&after=<store version>" | jq '.releases[].version'
+   curl -s "https://zopb.run/v1/mobile/changelog?platform=ios&after=<store version>" | jq '.releases[].version'
    ```
 
    The new version must be in the list.

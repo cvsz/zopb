@@ -17,7 +17,7 @@ permissions: {}
 jobs:
   canary:
     name: Newest provider CLIs
-    if: github.repository == 'nightly-labs/openbot'
+    if: github.repository == 'nightly-labs/zopb'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -42,13 +42,13 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: provider-cli-canary
-          path: .openbot-build/provider-cli-canary/
+          path: .zopb-build/provider-cli-canary/
           if-no-files-found: ignore
 
   alert:
     name: Report a failed canary
     needs: canary
-    if: always() && github.repository == 'nightly-labs/openbot'
+    if: always() && github.repository == 'nightly-labs/zopb'
     concurrency:
       group: provider-cli-canary-alert
       cancel-in-progress: false

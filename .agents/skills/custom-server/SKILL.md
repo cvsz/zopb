@@ -18,7 +18,7 @@ they do. This skill adds the rules for an agent.
 - Take only a VPS with no reference. Never take a VPS with a reference, also `pool`. The
   command refuses both.
 - The repository is public. Do not write a customer name, an email, an address or a VPS ID in a
-  commit, a PR, an issue or a document. Logs go in `.openbot-build/custom/`, which git ignores.
+  commit, a PR, an issue or a document. Logs go in `.zopb-build/custom/`, which git ignores.
 - Never print a token or a password. Load the environment as the docs say, with the root `.env.keys`
   of the main checkout: a worktree has none.
 - `--apply` changes production. Show the plan of the dry run and get the developer's approval first.
@@ -36,7 +36,7 @@ they do. This skill adds the rules for an agent.
 2. Run the command without `--apply`. Show the plan: the reference, the hostname, the server
    name and the offer. Do not show the email in a message that other people can read.
 3. After approval, run it with `--apply`, and write the output to
-   `.openbot-build/custom/run-<VPS ID>.log`.
+   `.zopb-build/custom/run-<VPS ID>.log`.
 4. When it stops, read the error and run the same command again. It continues from the step where it
    stopped. Known causes, both temporary:
    - A Leaseweb API call times out.
@@ -46,11 +46,11 @@ they do. This skill adds the rules for an agent.
    Stop and tell the developer when the command says that another account is signed in.
 
    Two resume traps:
-   - The bootstrap check stops `openbot.service` on purpose. When a run stops there, the next run
+   - The bootstrap check stops `zopb.service` on purpose. When a run stops there, the next run
      reads no account (it reads the account only while the service runs), installs again, and the
      install refuses: "This server is signed in to an account". First run
-     `runuser -u <service user> -- openbot status` on the VPS. When it shows the owner, start
-     `openbot.service` and run the command again.
+     `runuser -u <service user> -- zopb status` on the VPS. When it shows the owner, start
+     `zopb.service` and run the command again.
    - A resumed run that finds the install, the bootstrap and the hostname done does not restart the
      VPS. When the first run stopped before its restart, run
      `bun scripts/hosting/leaseweb-bootstrap-e2e.ts --host=root@<address> --restart=yes`.
@@ -62,8 +62,8 @@ they do. This skill adds the rules for an agent.
 ## A server from a Docker instance
 
 A container keeps its keyring in `~/.local/share/keyrings` and its password in
-`~/.config/openbot-container/keyring-password`. `openbot-hosted-server` reads
-`/srv/openbot-hosted/keyrings` and `~/.config/openbot-hosted/keyring-password`. When you copy the
+`~/.config/zopb-container/keyring-password`. `zopb-hosted-server` reads
+`/srv/zopb-hosted/keyrings` and `~/.config/zopb-hosted/keyring-password`. When you copy the
 home of a container to a VPS, move the new keyring folder aside and copy both files of the container
 there. Otherwise the start stops with "The keyring exists, but its password file is missing.", or
 the provider accounts do not decrypt.

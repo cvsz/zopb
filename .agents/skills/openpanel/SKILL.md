@@ -5,7 +5,7 @@ description: Query OpenBot product analytics (events, sessions, profiles, funnel
 
 # OpenPanel analytics
 
-`scripts/openpanel.ts` calls the OpenPanel MCP server at `https://analytics.openbot.run/api/mcp`.
+`scripts/openpanel.ts` calls the OpenPanel MCP server at `https://analytics.zopb.run/api/mcp`.
 The token is a `root` client. It reads analytics and makes, changes and deletes dashboards and
 reports (`create_dashboard`, `create_report`, `update_report_layout`, `delete_dashboard` and others).
 `apps/auth-api/.env.dev` and `apps/auth-api/.env.production` hold the same token as
@@ -25,14 +25,14 @@ When the key is not in the shell, use the root `.env.keys` of the main checkout.
 
 ```sh
 MAIN="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
-./node_modules/.bin/dotenvx run -q -f apps/auth-api/.env.dev -fk "$MAIN/.env.keys" -- bun scripts/openpanel.ts call list_event_names '{"projectId":"openbot"}'
+./node_modules/.bin/dotenvx run -q -f apps/auth-api/.env.dev -fk "$MAIN/.env.keys" -- bun scripts/openpanel.ts call list_event_names '{"projectId":"zopb"}'
 ```
 
 If no key is available, stop and ask the developer. Never print the token, a key, or `.env.keys`.
 
 ## Use
 
-- Every tool needs `"projectId": "openbot"`. Nightly, Infeld and other products share the
+- Every tool needs `"projectId": "zopb"`. Nightly, Infeld and other products share the
   organization, and the token can change their dashboards too: do not touch them.
 - Event names and properties are in [ANALYTICS.md](../../../ANALYTICS.md). Call `list_event_names`
   or `list_event_properties` when a name is not there.
@@ -74,7 +74,7 @@ If no key is available, stop and ask the developer. Never print the token, a key
 The MCP tools have no percentiles, and `query_events` returns about 12 rows. For p50, p90, p99 and
 other aggregations, use `scripts/openpanel-sql.ts`. It runs read-only SQL on the OpenPanel ClickHouse
 through an SSH tunnel to `sui-alexandria` (your SSH key must work there). The ClickHouse user
-`openbot_readonly` can only `SELECT` from `events`: the `openpanel.events` rows of project `openbot`.
+`zopb_readonly` can only `SELECT` from `events`: the `openpanel.events` rows of project `zopb`.
 Other products and the other tables are not visible. The server stops a query after 120 s, 4 GiB of
 memory or 100,000 result rows, gives it 4 threads, and allows 300 queries per hour.
 `OPENPANEL_CLICKHOUSE_USER` and `OPENPANEL_CLICKHOUSE_PASSWORD` are in both env files.
@@ -115,7 +115,7 @@ SQL query "SELECT properties['model'] AS model, count() AS n FROM events
 ## Erase a person's data
 
 When a person asks to remove their data, use `scripts/openpanel-erase.ts`. It finds their account
-IDs in D1 (`openbot-auth`) and their OpenPanel profiles by email. Then it deletes the profiles, the
+IDs in D1 (`zopb-auth`) and their OpenPanel profiles by email. Then it deletes the profiles, the
 backup profile tables and the per-profile summary tables, and makes their events and sessions
 anonymous (`profile_id = device_id`), so counts and charts stay the same. A table with `profile_id`
 in its sorting key (an old backup) cannot be changed, so it loses these rows. It also deletes the
@@ -211,7 +211,7 @@ the old client.
 
 ## Rotate the ClickHouse password
 
-Make a random password. Put its SHA-256 hex in `<password_sha256_hex>` of user `openbot_readonly` in
+Make a random password. Put its SHA-256 hex in `<password_sha256_hex>` of user `zopb_readonly` in
 `/root/openpanel/self-hosting/clickhouse/clickhouse-user-config.xml` on `sui-alexandria` (back up the
 file first, and write it in place: Docker mounts this one file, so a new inode is not seen).
 ClickHouse reloads `users.d` without a restart. Encrypt the password as `OPENPANEL_CLICKHOUSE_PASSWORD`

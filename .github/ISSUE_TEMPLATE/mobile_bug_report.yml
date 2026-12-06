@@ -41,7 +41,7 @@ body:
         - App Store
         - TestFlight
         - Google Play
-        - APK from openbot.run
+        - APK from zopb.run
         - Built from source
         - Other
     validations:

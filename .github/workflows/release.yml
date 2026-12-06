@@ -121,16 +121,16 @@ jobs:
           join_status="$(curl --silent --show-error --retry 5 --retry-all-errors \
             --max-redirs 0 --dump-header "$verification_dir/join.headers" \
             --output "$verification_dir/join.html" --write-out '%{http_code}' \
-            https://openbot.run/join)"
+            https://zopb.run/join)"
           test "$join_status" = "200"
           tr -d '\r' < "$verification_dir/join.headers" | grep -Eiq '^cache-control:.*no-store'
           association_status="$(curl --silent --show-error --retry 5 --retry-all-errors \
             --max-redirs 0 --dump-header "$verification_dir/association.headers" \
             --output "$verification_dir/association.json" --write-out '%{http_code}' \
-            https://openbot.run/.well-known/apple-app-site-association)"
+            https://zopb.run/.well-known/apple-app-site-association)"
           test "$association_status" = "200"
           tr -d '\r' < "$verification_dir/association.headers" | grep -Eiq '^content-type: application/json'
-          jq -e '.applinks.details == [{"appID":"ZTRDTUL87R.app.openbot.desktop","paths":["/join"]},{"appID":"ZTRDTUL87R.run.openbot.mobile","paths":["/join","/agents/*"]},{"appID":"8A47NKRZSJ.run.openbot.mobile","paths":["/join","/agents/*"]}]' \
+          jq -e '.applinks.details == [{"appID":"ZTRDTUL87R.app.zopb.desktop","paths":["/join"]},{"appID":"ZTRDTUL87R.run.zopb.mobile","paths":["/join","/agents/*"]},{"appID":"8A47NKRZSJ.run.zopb.mobile","paths":["/join","/agents/*"]}]' \
             "$verification_dir/association.json" >/dev/null
 
   host-signing:
@@ -171,8 +171,8 @@ jobs:
           # place the comparison runs: it gets there with the package already built and notarized.
           probe="$host_signing_dir/pkg-probe"
           mkdir -p "$probe/root/usr/local/bin"
-          cp /usr/bin/true "$probe/root/usr/local/bin/openbot-signing-probe"
-          /usr/bin/pkgbuild --root "$probe/root" --identifier app.openbot.host.signing-probe \
+          cp /usr/bin/true "$probe/root/usr/local/bin/zopb-signing-probe"
+          /usr/bin/pkgbuild --root "$probe/root" --identifier app.zopb.host.signing-probe \
             --version 0.0.0 --install-location / --ownership recommended \
             --sign "$HOST_INSTALLER_IDENTITY" --keychain "$HOST_SIGNING_KEYCHAIN" "$probe/probe.pkg"
           HOST_PROBE_PKG="$probe/probe.pkg" bun -e '
@@ -238,7 +238,7 @@ jobs:
           [Console]::OutputEncoding = [Text.Encoding]::UTF8
           $options = bun -e 'const { parse } = require("yaml"); const config = parse(require("fs").readFileSync("electron-builder.windows-signing.yml", "utf8")); console.log(JSON.stringify(config.win.azureSignOptions))' | ConvertFrom-Json
           Install-Module -Name TrustedSigning -MinimumVersion 0.5.0 -Force -Repository PSGallery -Scope CurrentUser
-          $probe = Join-Path $env:RUNNER_TEMP "openbot-signing-probe"
+          $probe = Join-Path $env:RUNNER_TEMP "zopb-signing-probe"
           New-Item -ItemType Directory -Force -Path $probe | Out-Null
           Set-Content -LiteralPath "$probe/probe.cs" -Value "class Probe { static void Main() {} }"
           & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo "/out:$probe\probe.exe" "$probe\probe.cs"
@@ -434,17 +434,17 @@ jobs:
           verify_provider_signature build/claude/mac/${{ matrix.arch }}/bin/claude Q6L2SF6YDW
           verify_provider_signature build/grok/mac/${{ matrix.arch }}/bin/grok 5Y6N3AJ54S
           test -f "$app_path/Contents/embedded.provisionprofile"
-          codesign -d --entitlements :- "$app_path" > "$RUNNER_TEMP/openbot-entitlements.plist"
-          test -s "$RUNNER_TEMP/openbot-entitlements.plist"
-          plutil -lint "$RUNNER_TEMP/openbot-entitlements.plist"
+          codesign -d --entitlements :- "$app_path" > "$RUNNER_TEMP/zopb-entitlements.plist"
+          test -s "$RUNNER_TEMP/zopb-entitlements.plist"
+          plutil -lint "$RUNNER_TEMP/zopb-entitlements.plist"
           /usr/libexec/PlistBuddy -c 'Print :com.apple.developer.associated-domains:0' \
-            "$RUNNER_TEMP/openbot-entitlements.plist" | grep -Fx 'applinks:openbot.run'
+            "$RUNNER_TEMP/zopb-entitlements.plist" | grep -Fx 'applinks:zopb.run'
           /usr/libexec/PlistBuddy -c 'Print :com.apple.developer.team-identifier' \
-            "$RUNNER_TEMP/openbot-entitlements.plist" | grep -Fx 'ZTRDTUL87R'
+            "$RUNNER_TEMP/zopb-entitlements.plist" | grep -Fx 'ZTRDTUL87R'
           /usr/libexec/PlistBuddy -c 'Print :com.apple.security.device.audio-input' \
-            "$RUNNER_TEMP/openbot-entitlements.plist" | grep -Fx 'true'
+            "$RUNNER_TEMP/zopb-entitlements.plist" | grep -Fx 'true'
           /usr/libexec/PlistBuddy -c 'Print :com.apple.security.automation.apple-events' \
-            "$RUNNER_TEMP/openbot-entitlements.plist" | grep -Fx 'true'
+            "$RUNNER_TEMP/zopb-entitlements.plist" | grep -Fx 'true'
           plutil -extract NSUserActivityTypes.0 raw "$app_path/Contents/Info.plist" \
             | grep -Fx 'NSUserActivityTypeBrowsingWeb'
           plutil -extract ElectronTeamID raw "$app_path/Contents/Info.plist" | grep -Fx 'ZTRDTUL87R'
@@ -482,10 +482,10 @@ jobs:
           fi
           # v0.1.21 shipped only an ARM64 ZIP, so only that one has a size to stay under.
           if [[ "${{ matrix.arch }}" != "arm64" ]]; then exit 0; fi
-          mkdir -p "$RUNNER_TEMP/openbot-0.1.21"
+          mkdir -p "$RUNNER_TEMP/zopb-0.1.21"
           gh release download v0.1.21 --repo "$GITHUB_REPOSITORY" --pattern '*.zip' \
-            --dir "$RUNNER_TEMP/openbot-0.1.21"
-          old_zips=("$RUNNER_TEMP/openbot-0.1.21"/*.zip)
+            --dir "$RUNNER_TEMP/zopb-0.1.21"
+          old_zips=("$RUNNER_TEMP/zopb-0.1.21"/*.zip)
           if (( ${#old_zips[@]} != 1 )); then
             echo "Expected one macOS ZIP in v0.1.21." >&2
             exit 1
@@ -506,8 +506,8 @@ jobs:
       - name: Test native tenant setup
         if: matrix.arch == 'arm64'
         run: |
-          xcrun swiftc -parse-as-library -D TENANT_SETUP_TESTS scripts/macos-tenant-setup.swift scripts/macos-tenant-setup-tests.swift -o "$RUNNER_TEMP/openbot-tenant-setup-tests"
-          "$RUNNER_TEMP/openbot-tenant-setup-tests"
+          xcrun swiftc -parse-as-library -D TENANT_SETUP_TESTS scripts/macos-tenant-setup.swift scripts/macos-tenant-setup-tests.swift -o "$RUNNER_TEMP/zopb-tenant-setup-tests"
+          "$RUNNER_TEMP/zopb-tenant-setup-tests"
 
       - name: Build, sign, notarize, and verify Host installer
         if: matrix.arch == 'arm64'
@@ -525,10 +525,10 @@ jobs:
           source scripts/host-signing-keychain.sh
           bun scripts/build-host-installer.ts
           host_pkg="dist/OpenBot-Host-$RELEASE_VERSION-arm64.pkg"
-          xcrun notarytool store-credentials openbot-host-release --keychain "$HOST_SIGNING_KEYCHAIN" \
+          xcrun notarytool store-credentials zopb-host-release --keychain "$HOST_SIGNING_KEYCHAIN" \
             --apple-id "$APPLE_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD" --team-id "$APPLE_TEAM_ID"
           xcrun notarytool submit "$host_pkg" --keychain "$HOST_SIGNING_KEYCHAIN" \
-            --keychain-profile openbot-host-release --wait --timeout 20m --output-format json > "$host_signing_dir/notarization.json"
+            --keychain-profile zopb-host-release --wait --timeout 20m --output-format json > "$host_signing_dir/notarization.json"
           jq -e '.status == "Accepted"' "$host_signing_dir/notarization.json" >/dev/null
           # The connection to Apple's ticket service can drop, as in the app check.
           for attempt in 1 2 3 4 5; do
@@ -636,7 +636,7 @@ jobs:
           bun scripts/install-claude-runtime.ts win32 x64
           bun scripts/install-grok-runtime.ts win32 x64
 
-      # Azure Artifact Signing: the `openbot-release-signing` app registration in the Synthetify
+      # Azure Artifact Signing: the `zopb-release-signing` app registration in the Synthetify
       # tenant holds the Signer role on the SYNTHETIFY certificate profile only. These IDs are not
       # secrets; the federated credential admits only this repository's `release` environment.
       - name: Log in to Azure Artifact Signing
@@ -835,15 +835,15 @@ jobs:
           set -euo pipefail
           sudo chown root:root "dist/$SUFFIX-unpacked/chrome-sandbox"
           sudo chmod 4755 "dist/$SUFFIX-unpacked/chrome-sandbox"
-          sudo tee /etc/apparmor.d/openbot-verify >/dev/null <<PROFILE
+          sudo tee /etc/apparmor.d/zopb-verify >/dev/null <<PROFILE
           abi <abi/4.0>,
           include <tunables/global>
 
-          profile openbot-verify "$GITHUB_WORKSPACE/dist/$SUFFIX-unpacked/openbot" flags=(unconfined) {
+          profile zopb-verify "$GITHUB_WORKSPACE/dist/$SUFFIX-unpacked/zopb" flags=(unconfined) {
             userns,
           }
           PROFILE
-          sudo apparmor_parser -r /etc/apparmor.d/openbot-verify
+          sudo apparmor_parser -r /etc/apparmor.d/zopb-verify
         env:
           SUFFIX: ${{ matrix.suffix }}
 
@@ -891,8 +891,8 @@ jobs:
             sleep 1
           done
           mountPoint=$(head -n 1 "$output")
-          if [ -z "$mountPoint" ] || [ ! -x "$mountPoint/openbot" ]; then
-            echo "The AppImage did not mount with fusermount3, or its mount has no openbot executable." >&2
+          if [ -z "$mountPoint" ] || [ ! -x "$mountPoint/zopb" ]; then
+            echo "The AppImage did not mount with fusermount3, or its mount has no zopb executable." >&2
             cat "$output" >&2
             exit 1
           fi
@@ -905,8 +905,8 @@ jobs:
       - name: Upgrade from the previous release
         run: |
           set -euo pipefail
-          sudo install -m 0644 build/linux/openbot.apparmor /etc/apparmor.d/openbot
-          sudo apparmor_parser -r /etc/apparmor.d/openbot
+          sudo install -m 0644 build/linux/zopb.apparmor /etc/apparmor.d/zopb
+          sudo apparmor_parser -r /etc/apparmor.d/zopb
           sudo install -d -o "$(id -u)" -g "$(id -g)" /opt/OpenBot
           xvfb-run -a bun scripts/release-upgrade-e2e.ts "$SUFFIX"
         env:
@@ -1020,7 +1020,7 @@ jobs:
           done
           docker build "${add_hosts[@]}" --file docker/Dockerfile --platform "$PLATFORM" \
             --build-arg "VERSION=$RELEASE_VERSION" --build-arg "REVISION=$GITHUB_SHA" \
-            --tag openbot:release image
+            --tag zopb:release image
         env:
           PLATFORM: ${{ matrix.platform }}
 
@@ -1030,27 +1030,27 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          trap 'docker logs openbot' ERR
-          docker run --detach --name openbot --shm-size 1g \
-            --security-opt seccomp=docker/seccomp.json --security-opt no-new-privileges:true openbot:release
+          trap 'docker logs zopb' ERR
+          docker run --detach --name zopb --shm-size 1g \
+            --security-opt seccomp=docker/seccomp.json --security-opt no-new-privileges:true zopb:release
           # The socket opens before the account state loads, so wait for that state too.
           status=
           for _ in $(seq 1 120); do
-            if docker exec openbot test -S /run/openbot/control.sock; then
-              status=$(docker exec openbot openbot status)
+            if docker exec zopb test -S /run/zopb/control.sock; then
+              status=$(docker exec zopb zopb status)
               grep -Fxq "Account: loading" <<<"$status" || break
             fi
             sleep 1
           done
           echo "$status"
           grep -Fxq "OpenBot $RELEASE_VERSION" <<<"$status"
-          grep -Fxq "Account: signed out. Sign in with: openbot login" <<<"$status"
-          docker stop --time 60 openbot
-          test "$(docker inspect openbot --format '{{.State.ExitCode}}')" = 0
+          grep -Fxq "Account: signed out. Sign in with: zopb login" <<<"$status"
+          docker stop --time 60 zopb
+          test "$(docker inspect zopb --format '{{.State.ExitCode}}')" = 0
 
       - name: Save the image
         shell: bash
-        run: docker save openbot:release | gzip --fast > "openbot-image-$SUFFIX.tar.gz"
+        run: docker save zopb:release | gzip --fast > "zopb-image-$SUFFIX.tar.gz"
         env:
           SUFFIX: ${{ matrix.suffix }}
 
@@ -1058,7 +1058,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: docker-${{ matrix.suffix }}
-          path: openbot-image-${{ matrix.suffix }}.tar.gz
+          path: zopb-image-${{ matrix.suffix }}.tar.gz
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
@@ -1277,10 +1277,10 @@ jobs:
           printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           for pair in linux:amd64 linux-arm64:arm64; do
             suffix=${pair%%:*} architecture=${pair#*:}
-            gunzip --stdout "images/openbot-image-$suffix.tar.gz" | docker load
-            docker tag openbot:release "$IMAGE:$RELEASE_VERSION-$architecture"
+            gunzip --stdout "images/zopb-image-$suffix.tar.gz" | docker load
+            docker tag zopb:release "$IMAGE:$RELEASE_VERSION-$architecture"
             docker push "$IMAGE:$RELEASE_VERSION-$architecture"
-            docker rmi openbot:release
+            docker rmi zopb:release
           done
           docker buildx imagetools create \
             --tag "$IMAGE:$RELEASE_VERSION" --tag "$IMAGE:v$RELEASE_VERSION" \

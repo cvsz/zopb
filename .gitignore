@@ -37,8 +37,8 @@ Shared/
 !apps/mobile/src/shared/
 !apps/mobile/src/shared/**
 index-*.css
-.openbot-browser-test/
-.openbot-build/
+.zopb-browser-test/
+.zopb-build/
 /scripts/provider-live/.e2e/
 /apps/auth-api/src/vendor/laser-flow/
 .worktrees/
@@ -60,4 +60,4 @@ keys
 *firebase-adminsdk*.json
 /TASKS.md
 
-.openbot/
+.zopb/

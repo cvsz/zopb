@@ -106,7 +106,7 @@ cannot show it, or when the user asks for PR evidence. Then use
   applies to `--wait-for`.
 - `dev:automation` cannot close a window, run a script, press a key or
   right-click. For these, use CDP on the instance's `remoteDebuggingPort`,
-  for example a short `playwright-core` script in `.openbot-build/` with
+  for example a short `playwright-core` script in `.zopb-build/` with
   `chromium.connectOverCDP`. End it with `process.exit(0)`, not
   `browser.close()`.
 - A snapshot stops at 20,000 characters. A menu or dialog in a portal at
@@ -150,7 +150,7 @@ Limits of the local stack:
   offers are hidden. This is not a regression.
 - Chromium fake-microphone switches cannot reach the dev app. For voice
   input, run `bun run voice:prepare` (runtime and model, in
-  `.openbot-build/voice/`), then replace
+  `.zopb-build/voice/`), then replace
   `navigator.mediaDevices.getUserMedia` over CDP with a Web Audio stream
   that plays a WAV file. Assert one word of the transcript, not the exact
   phrase.
@@ -181,7 +181,7 @@ or a run of many turns.
 - Stop each stack you started with `bun run dev:stop`. Leave a stack that
   was live before you started.
 - Never kill by process pattern. Kill only a PID that you started.
-- Screenshots, if any, stay in `.openbot-build/dev-automation/`. Do not commit
+- Screenshots, if any, stay in `.zopb-build/dev-automation/`. Do not commit
   them.
 
 ## Step 5 — Report

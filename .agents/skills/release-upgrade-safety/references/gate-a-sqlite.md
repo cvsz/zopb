@@ -1,12 +1,12 @@
 # Gate A — SQLite schema — `src/backend/migrations/`
 
-Triggered by a change to `src/backend/migrations/`, `src/backend/openbot-database-schema.ts`,
-`src/backend/openbot-database-schema-history.json`, `src/backend/database/`, or to one of the files
+Triggered by a change to `src/backend/migrations/`, `src/backend/zopb-database-schema.ts`,
+`src/backend/zopb-database-schema-history.json`, `src/backend/database/`, or to one of the files
 that enforce this gate: `scripts/check-frozen-migrations.ts`, `scripts/frozen-migrations.ts` and the
 `check:migrations` step in `.github/workflows/ci.yml`.
 
 Each migration is one frozen file `src/backend/migrations/<4-digit version>-<name>.ts`.
-`migrations/registry.ts` lists them in order, and `openbot-database-schema.ts` imports `MIGRATIONS`
+`migrations/registry.ts` lists them in order, and `zopb-database-schema.ts` imports `MIGRATIONS`
 from it. [src/backend/AGENTS.md](../../../../src/backend/AGENTS.md#frozen-migrations) has the rules.
 
 ## The mechanical half: `check:migrations`
@@ -21,7 +21,7 @@ It compares the folder with the release tag and stops on each of these:
   are the only exceptions; `runtime-values.ts` and the helpers in a migration file are frozen);
 - a new migration with a version at or below the newest released version, a gap or a repeated
   version, or a file name and `version`/`name` fields that do not agree;
-- an import other than `node:*`, `@openbot/logging`, `./runtime-values`, an earlier migration, or
+- an import other than `node:*`, `@zopb/logging`, `./runtime-values`, an earlier migration, or
   `import type` from `./migration`.
 
 A green result prints `Migrations are frozen: <tag>, <n> released files unchanged.`. Make sure
@@ -43,7 +43,7 @@ stays green, and after the tag every later audit starts from the weakened versio
 - **`registry.ts` is not frozen.** Read its hunks. A removed or reordered entry is a migration that
   never runs on a new database, or that runs in the wrong order. `validateMigrationRegistry` throws
   only on a gap.
-- **A migration that runs DDL needs its entry in `openbot-database-schema-history.json` in the same
+- **A migration that runs DDL needs its entry in `zopb-database-schema-history.json` in the same
   change.** A new database runs each `MIGRATIONS` entry from the v8 baseline, so there is no second
   schema to update. Older releases built a new database from a separate `LATEST_SCHEMA_SQL`; those
   databases are in `src/backend/released-schemas/releases.json`, and
@@ -55,11 +55,11 @@ stays green, and after the tag every later audit starts from the weakened versio
   Read its body for a `DELETE`, a table rebuild or a `VACUUM` (`vacuumAfterCommit`). An empty test
   database does not show the effect.
 - Make sure that the downgrade guard still names the new `LATEST_SCHEMA_VERSION`. The test is
-  "rejects a database created by a newer application" in `src/backend/openbot-database.test.ts`.
+  "rejects a database created by a newer application" in `src/backend/zopb-database.test.ts`.
 
 ```bash
-bun run test:desktop -- src/backend/openbot-database-schema-parity.test.ts
-bun run test:desktop -- src/backend/openbot-database.test.ts
+bun run test:desktop -- src/backend/zopb-database-schema-parity.test.ts
+bun run test:desktop -- src/backend/zopb-database.test.ts
 ```
 
 The parity test makes a new database from an empty file, compares its normalised `sqlite_master`

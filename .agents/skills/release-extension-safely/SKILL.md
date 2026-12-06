@@ -62,9 +62,9 @@ Read the last version that the store published from the public package. Do not g
 records it.
 
 ```bash
-curl -sSL -o /tmp/openbot-public.crx \
+curl -sSL -o /tmp/zopb-public.crx \
   'https://clients2.google.com/service/update2/crx?response=redirect&prodversion=142.0&acceptformat=crx3&x=id%3Deggdpikcggoicfcfdpdihfkinajchpfj%26uc'
-unzip -p /tmp/openbot-public.crx manifest.json | jq -r .version
+unzip -p /tmp/zopb-public.crx manifest.json | jq -r .version
 ```
 
 The range is `v<last published>..v<new version>`. The new version must be a released tag that
@@ -84,7 +84,7 @@ git diff --name-status v<last>..v<new> -- apps/browser-extension packages/contra
 Then find what the extension imports from outside these paths, and add it:
 
 ```bash
-git grep --no-color -h -o -E "from \"(@openbot/[a-z0-9-]+|\.\./\.\./[^\"]+)" -- apps/browser-extension | sort -u
+git grep --no-color -h -o -E "from \"(@zopb/[a-z0-9-]+|\.\./\.\./[^\"]+)" -- apps/browser-extension | sort -u
 ```
 
 Route each changed file to a gate, or dismiss it with a reason that you can state. `packages/ui`
@@ -150,7 +150,7 @@ The loop alone must list files: `extension-storage.ts` and `client-browser-messa
 An empty list means a wrong tag or a broken pattern. Stop and fix the command.
 
 - A renamed or removed key, or a `.v1` → `.v2` change, needs a read of the old key in the new
-  version, or a written reason that the loss is acceptable. Else **stop**. `openbot.session.v1`
+  version, or a written reason that the loss is acceptable. Else **stop**. `zopb.session.v1`
   loss signs every user out.
 - A decoder (`decode*`, `isDynamicRecord` checks) that now refuses a shape that `v<last>` wrote is a
   **stop**. Find the old writer in `v<last>` and compare.
@@ -179,7 +179,7 @@ Triggered by `packages/contracts/src/team-protocol/`, `packages/team-client/`,
   The list must have `/v1/mobile-auth/session` and `/v2/remote/hosts/` routes. Run it on `v<last>`
   too, and compare. For each route that is new in the range, put `x` in place of each `${...}` part
   and check that production has it now:
-  `curl -s -o /dev/null -w '%{http_code}\n' -X OPTIONS https://api.openbot.run<route>`. A `404` is a
+  `curl -s -o /dev/null -w '%{http_code}\n' -X OPTIONS https://api.zopb.run<route>`. A `404` is a
   **stop**: deploy the account service first. Do not deploy it from this skill.
 
 ### E. Store policy and privacy
@@ -201,7 +201,7 @@ Always triggered. The fakes do not prove that the zip works in Chrome.
 
 Run `bun scripts/browser-extension-e2e.ts --agent=<agent id> --auth-api=<url>` against this
 worktree's `bun run dev` stack (the `smoke` skill starts it). It writes its report under
-`.openbot-build/`. Then load `apps/browser-extension/dist` from the production build with
+`.zopb-build/`. Then load `apps/browser-extension/dist` from the production build with
 **Load unpacked** in a Chrome profile of its own, and check that the side panel opens and shows the
 sign-in screen. A failure that the range causes is a **stop**. A dev stack that does not start is
 **needs a human**.
@@ -233,7 +233,7 @@ To check a zip without the store, run the workflow on a branch with no inputs, o
 
 The workflow uploads the zip with `archive: false`, so `gh run download` unpacks it into a folder
 named like the zip. To get the zip itself, run
-`gh api repos/nightly-labs/openbot/actions/artifacts/<artifact-id>/zip > openbot-extension.zip`.
+`gh api repos/nightly-labs/zopb/actions/artifacts/<artifact-id>/zip > zopb-extension.zip`.
 
 ## Step 4 — report and hand off
 

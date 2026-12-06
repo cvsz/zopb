@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      CI_RUNNER: ${{ vars.CI_SELF_HOSTED == 'true' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && 'openbot-ci' || 'ubuntu-latest' }}
+      CI_RUNNER: ${{ vars.CI_SELF_HOSTED == 'true' && (github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]')) && 'zopb-ci' || 'ubuntu-latest' }}
     permissions:
       contents: read
       actions: read
@@ -131,7 +131,7 @@ jobs:
           GITHUB_MAX: 18
           OVERFLOW_JOBS: 8
         run: |
-          if [ "$CI_RUNNER" != openbot-ci ]; then
+          if [ "$CI_RUNNER" != zopb-ci ]; then
             echo "runner=$CI_RUNNER" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -140,13 +140,13 @@ jobs:
           hosted=0
           for id in $(for status in queued in_progress; do api "runs?status=$status&per_page=100"; done | jq -r --argjson self "$RUN_ID" '.workflow_runs[] | select(.id != $self) | .id' | sort -u); do
             read -r waiting running < <(api "runs/$id/jobs?filter=latest&per_page=100" | jq -r '[
-              ([.jobs[] | select(.status == "queued" and any(.labels[]; . == "openbot-ci" or . == "openbot-ci-big"))] | length),
-              ([.jobs[] | select((.status == "queued" or .status == "in_progress") and all(.labels[]; . != "openbot-ci" and . != "openbot-ci-big" and . != "self-hosted"))] | length)
+              ([.jobs[] | select(.status == "queued" and any(.labels[]; . == "zopb-ci" or . == "zopb-ci-big"))] | length),
+              ([.jobs[] | select((.status == "queued" or .status == "in_progress") and all(.labels[]; . != "zopb-ci" and . != "zopb-ci-big" and . != "self-hosted"))] | length)
             ] | @tsv')
             backlog=$((backlog + waiting))
             hosted=$((hosted + running))
           done
-          runner=openbot-ci
+          runner=zopb-ci
           if [ "$backlog" -ge "$BACKLOG_MIN" ] && [ $((hosted + OVERFLOW_JOBS)) -le "$GITHUB_MAX" ]; then
             runner=ubuntu-latest
           fi
@@ -206,7 +206,7 @@ jobs:
     name: Check
     needs: detect
     if: ${{ (!cancelled() && (needs.detect.result != 'success' || needs.detect.outputs.code == 'true' || needs.detect.outputs.docs == 'true')) && !contains(fromJSON(needs.detect.outputs.passed || '[]'), 'check') }}
-    runs-on: ${{ fromJSON(needs.detect.outputs.ci_runner == 'openbot-ci' && '["openbot-ci-big"]' || '["ubuntu-latest"]') }}
+    runs-on: ${{ fromJSON(needs.detect.outputs.ci_runner == 'zopb-ci' && '["zopb-ci-big"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 60
     env:
       CODE: ${{ needs.detect.result != 'success' || needs.detect.outputs.code == 'true' }}
@@ -297,7 +297,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(needs.detect.outputs.ci_runner == 'openbot-ci' && '[1, 2]' || '[0]') }}
+        shard: ${{ fromJSON(needs.detect.outputs.ci_runner == 'zopb-ci' && '[1, 2]' || '[0]') }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -359,7 +359,7 @@ jobs:
     name: Tests (desktop)
     needs: detect
     if: ${{ (needs.detect.outputs.code == 'true') && !contains(fromJSON(needs.detect.outputs.passed || '[]'), 'tests-desktop') }}
-    runs-on: ${{ fromJSON(needs.detect.outputs.overflow_runner == 'openbot-ci' && '["openbot-ci-big"]' || '["ubuntu-latest"]') }}
+    runs-on: ${{ fromJSON(needs.detect.outputs.overflow_runner == 'zopb-ci' && '["zopb-ci-big"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 15
     steps:
       - name: Check out repository
@@ -390,7 +390,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(needs.detect.outputs.ci_runner == 'openbot-ci' && '[1, 2, 3]' || '[0]') }}
+        shard: ${{ fromJSON(needs.detect.outputs.ci_runner == 'zopb-ci' && '[1, 2, 3]' || '[0]') }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -505,28 +505,28 @@ jobs:
         with:
           name: signal-security-e2e-${{ matrix.shard }}
           path: |
-            .openbot-build/signal-security-e2e/
-            .openbot-build/signal-cross-home/
-            .openbot-build/signal-host-home-check/
-            .openbot-build/client-home-watch/
-            .openbot-build/web-hidden-host-peers-e2e/
-            .openbot-build/remote-peer-signal-home-e2e/
-            .openbot-build/browser-extension-reconnect-backoff-e2e/
-            .openbot-build/host-live-client/
-            .openbot-build/account-live-presence-client/
-            .openbot-build/signal-handoff/
-            .openbot-build/signal-ingress-any-home/
-            .openbot-build/signal-worker-spread/
-            .openbot-build/signal-home-stop-gate/
-            .openbot-build/signal-ingress-resume/
-            .openbot-build/ingress-combined-tickets-e2e/
-            .openbot-build/signal-host-home-ingress/
-            .openbot-build/revocation-latency-e2e/
-            .openbot-build/auth-event-push/
-            .openbot-build/host-signal-home-follow-e2e/
-            .openbot-build/remote-protocol-e2e/
-            .openbot-build/d1-request-session-e2e/
-            .openbot-build/account-access-token/
+            .zopb-build/signal-security-e2e/
+            .zopb-build/signal-cross-home/
+            .zopb-build/signal-host-home-check/
+            .zopb-build/client-home-watch/
+            .zopb-build/web-hidden-host-peers-e2e/
+            .zopb-build/remote-peer-signal-home-e2e/
+            .zopb-build/browser-extension-reconnect-backoff-e2e/
+            .zopb-build/host-live-client/
+            .zopb-build/account-live-presence-client/
+            .zopb-build/signal-handoff/
+            .zopb-build/signal-ingress-any-home/
+            .zopb-build/signal-worker-spread/
+            .zopb-build/signal-home-stop-gate/
+            .zopb-build/signal-ingress-resume/
+            .zopb-build/ingress-combined-tickets-e2e/
+            .zopb-build/signal-host-home-ingress/
+            .zopb-build/revocation-latency-e2e/
+            .zopb-build/auth-event-push/
+            .zopb-build/host-signal-home-follow-e2e/
+            .zopb-build/remote-protocol-e2e/
+            .zopb-build/d1-request-session-e2e/
+            .zopb-build/account-access-token/
           if-no-files-found: ignore
 
       - name: Remember that this job passed
@@ -621,7 +621,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: automation-cli-e2e
-          path: .openbot-build/automation-cli-e2e/
+          path: .zopb-build/automation-cli-e2e/
           if-no-files-found: ignore
 
       - name: Upload the Team API routes E2E report
@@ -630,14 +630,14 @@ jobs:
         with:
           name: team-api-routes-e2e
           path: |
-            .openbot-build/team-api-routes-e2e/
-            .openbot-build/crm-team-api-e2e/
-            .openbot-build/watch-relay-host-e2e/
-            .openbot-build/live-activity-send-window-e2e/
-            .openbot-build/sync/
-            .openbot-build/remote-server-sync-e2e/
-            .openbot-build/remote-server-sync-webrtc-e2e/
-            .openbot-build/release-version-comparator-e2e.json
+            .zopb-build/team-api-routes-e2e/
+            .zopb-build/crm-team-api-e2e/
+            .zopb-build/watch-relay-host-e2e/
+            .zopb-build/live-activity-send-window-e2e/
+            .zopb-build/sync/
+            .zopb-build/remote-server-sync-e2e/
+            .zopb-build/remote-server-sync-webrtc-e2e/
+            .zopb-build/release-version-comparator-e2e.json
           if-no-files-found: ignore
 
       - name: Remember that this job passed
@@ -659,7 +659,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(needs.detect.outputs.ci_runner == 'openbot-ci' && '[1, 2, 3]' || '[0]') }}
+        shard: ${{ fromJSON(needs.detect.outputs.ci_runner == 'zopb-ci' && '[1, 2, 3]' || '[0]') }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -1257,141 +1257,141 @@ jobs:
         with:
           name: reverse-actions-e2e-${{ matrix.shard }}
           path: |
-            .openbot-build/agent-terminal-e2e/
-            .openbot-build/team-api-legacy-clients-e2e/
-            .openbot-build/team-api-backpressure-e2e/
-            .openbot-build/team-protocol-v10-e2e/
-            .openbot-build/team-webrtc-wire-parity-e2e/
-            .openbot-build/remote-viewer-proxy-e2e/
-            .openbot-build/server-safe-mode-e2e/
-            .openbot-build/team-session-revoke-e2e/
-            .openbot-build/sign-in-relay-paste-e2e/
-            .openbot-build/sign-in-relay-replay-e2e/
-            .openbot-build/mcp-member-access-e2e/
-            .openbot-build/server-mute-e2e/
-            .openbot-build/desktop-notifications-e2e/
-            .openbot-build/push-notification-away-e2e/
-            .openbot-build/user-answer-turn-e2e/
-            .openbot-build/computer-activity-e2e/
-            .openbot-build/live-update-android-e2e/
-            .openbot-build/notification-summary-e2e/
-            .openbot-build/thread-notifications-e2e/
-            .openbot-build/routine-pause-resume-e2e/
-            .openbot-build/routine-timezone-move-e2e/
-            .openbot-build/routine-overnight-window-e2e/
-            .openbot-build/agent-waits-tools-e2e/
-            .openbot-build/agent-waits-side-thread-e2e/
-            .openbot-build/browser-takeover-deadline-e2e/
-            .openbot-build/agent-hide-restore-e2e/
-            .openbot-build/agent-create-retry-e2e/
-            .openbot-build/update-host-takeover-e2e/
-            .openbot-build/mac-staged-update-quit-e2e/
-            .openbot-build/hosted-update-idle-wait-e2e/
-            .openbot-build/hosted-stuck-setup-restart-e2e/
-            .openbot-build/hosted-watchdog-e2e/
-            .openbot-build/messaging-pause-resume-e2e/
-            .openbot-build/messaging-discord-access-e2e/
-            .openbot-build/messaging-discord-embeds-e2e/
-            .openbot-build/messaging-place-history-e2e/
-            .openbot-build/messaging-telegram-mentions-e2e/
-            .openbot-build/messaging-slack-ping-reply-e2e/
-            .openbot-build/turn-input-e2e/
-            .openbot-build/zero-filled-settings-e2e/
-            .openbot-build/provider-update-busy-e2e/
-            .openbot-build/provider-update-automatic-e2e/
-            .openbot-build/provider-runtime-remove-e2e/
-            .openbot-build/provider-exit-session-e2e/
-            .openbot-build/acp-subagents-e2e/
-            .openbot-build/memory-changes-e2e/
-            .openbot-build/codex-subagent-steps-e2e/
-            .openbot-build/subagent-status-e2e/
-            .openbot-build/codex-hung-app-server-e2e/
-            .openbot-build/codex-midturn-compaction-e2e/
-            .openbot-build/codex-missing-rollout-e2e/
-            .openbot-build/codex-idle-thread-release-e2e/
-            .openbot-build/codex-usage-metering-e2e/
-            .openbot-build/codex-usage-reset-e2e/
-            .openbot-build/codex-capacity-retry-e2e/
-            .openbot-build/codex-lost-steer-e2e/
-            .openbot-build/usage-read-pacing-e2e/
-            .openbot-build/routine-fresh-session-e2e/
-            .openbot-build/routine-report-failure-e2e/
-            .openbot-build/routine-skipped-runs-report-e2e/
-            .openbot-build/agent-webhook-routine-e2e/
-            .openbot-build/agent-channel-manage-e2e/
-            .openbot-build/agent-channel-create-e2e/
-            .openbot-build/library-folders-e2e/
-            .openbot-build/workflow-folders-e2e/
-            .openbot-build/agent-workflow-gate-e2e/
-            .openbot-build/pinned-message-agent-tool-e2e/
-            .openbot-build/messaging-owner-card-e2e/
-            .openbot-build/agent-profile-accounts-e2e/
-            .openbot-build/browser-profile-agents-e2e/
-            .openbot-build/agent-browser-profile-tool-e2e/
-            .openbot-build/agent-folders-tool-e2e/
-            .openbot-build/agent-delete-tool-e2e/
-            .openbot-build/agent-commit-co-author-tool-e2e/
-            .openbot-build/claude-usage-resume-e2e/
-            .openbot-build/claude-background-hold-e2e/
-            .openbot-build/claude-turn-context-e2e/
-            .openbot-build/claude-late-steer-e2e/
-            .openbot-build/claude-steer-now-e2e/
-            .openbot-build/question-steer-order-e2e/
-            .openbot-build/steer-before-turn-id-e2e/
-            .openbot-build/provider-session-reuse-e2e/
-            .openbot-build/backup-model-failover-e2e/
-            .openbot-build/codex-empty-lead-turn-e2e/
-            .openbot-build/zip-attachment-e2e/
-            .openbot-build/mp4-attachment-e2e/
-            .openbot-build/svg-attachment-e2e/
-            .openbot-build/any-file-attachment-e2e/
-            .openbot-build/agent-mcp-tools-e2e/
-            .openbot-build/mcp-server-unreadable-row-e2e/
-            .openbot-build/agent-update-agents-e2e/
-            .openbot-build/antigravity-usage-e2e/
-            .openbot-build/antigravity-accounts-e2e/
-            .openbot-build/antigravity-usage-metering-e2e/
-            .openbot-build/antigravity-quota-failover-e2e/
-            .openbot-build/antigravity-failing-session-e2e/
-            .openbot-build/antigravity-verification-link-e2e/
-            .openbot-build/workflow-model-steps-e2e/
-            .openbot-build/credit-media-workflow-e2e/
-            .openbot-build/credit-media-agent-tools-e2e/
-            .openbot-build/credit-media-analytics-e2e/
-            .openbot-build/workflow-paid-media-e2e/
-            .openbot-build/credit-media-payer-switch-e2e/
-            .openbot-build/workflow-discord-e2e/
-            .openbot-build/workflow-telegram-e2e/
-            .openbot-build/workflow-slack-e2e/
-            .openbot-build/workflow-channel-output-e2e/
-            .openbot-build/workflow-agent-tools-e2e/
-            .openbot-build/workflow-join-e2e/
-            .openbot-build/workflow-agent-step-e2e/
-            .openbot-build/workflow-answers-e2e/
-            .openbot-build/workflow-output-templates-e2e/
-            .openbot-build/workflow-trigger-fields-e2e/
-            .openbot-build/workflow-file-codec-e2e/
-            .openbot-build/workflow-format-e2e/
-            .openbot-build/provider-image-mime-e2e/
-            .openbot-build/workflow-step-settings-e2e/
-            .openbot-build/workflow-team-api-e2e/
-            .openbot-build/instance-transfer-everything-e2e/
-            .openbot-build/discord-github-files-e2e/
-            .openbot-build/opencode-usage-metering-e2e/
-            .openbot-build/claude-api-key-e2e/
-            .openbot-build/claude-stored-sign-in-e2e/
-            .openbot-build/cursor-usage-e2e/
-            .openbot-build/cursor-key-accounts-e2e/
-            .openbot-build/opencode-go-usage-e2e/
-            .openbot-build/pi-sign-in-watch-e2e/
-            .openbot-build/provider-launch-order-e2e/
-            .openbot-build/agent-api-keys-e2e/
-            .openbot-build/remote-connect-analytics-e2e/
-            .openbot-build/mobile-reconnect-e2e/
-            .openbot-build/mobile-native-team-transport-e2e/
-            .openbot-build/mobile-agent-list-e2e/
-            .openbot-build/memory-review-e2e/
-            .openbot-build/skill-revision-e2e.json
+            .zopb-build/agent-terminal-e2e/
+            .zopb-build/team-api-legacy-clients-e2e/
+            .zopb-build/team-api-backpressure-e2e/
+            .zopb-build/team-protocol-v10-e2e/
+            .zopb-build/team-webrtc-wire-parity-e2e/
+            .zopb-build/remote-viewer-proxy-e2e/
+            .zopb-build/server-safe-mode-e2e/
+            .zopb-build/team-session-revoke-e2e/
+            .zopb-build/sign-in-relay-paste-e2e/
+            .zopb-build/sign-in-relay-replay-e2e/
+            .zopb-build/mcp-member-access-e2e/
+            .zopb-build/server-mute-e2e/
+            .zopb-build/desktop-notifications-e2e/
+            .zopb-build/push-notification-away-e2e/
+            .zopb-build/user-answer-turn-e2e/
+            .zopb-build/computer-activity-e2e/
+            .zopb-build/live-update-android-e2e/
+            .zopb-build/notification-summary-e2e/
+            .zopb-build/thread-notifications-e2e/
+            .zopb-build/routine-pause-resume-e2e/
+            .zopb-build/routine-timezone-move-e2e/
+            .zopb-build/routine-overnight-window-e2e/
+            .zopb-build/agent-waits-tools-e2e/
+            .zopb-build/agent-waits-side-thread-e2e/
+            .zopb-build/browser-takeover-deadline-e2e/
+            .zopb-build/agent-hide-restore-e2e/
+            .zopb-build/agent-create-retry-e2e/
+            .zopb-build/update-host-takeover-e2e/
+            .zopb-build/mac-staged-update-quit-e2e/
+            .zopb-build/hosted-update-idle-wait-e2e/
+            .zopb-build/hosted-stuck-setup-restart-e2e/
+            .zopb-build/hosted-watchdog-e2e/
+            .zopb-build/messaging-pause-resume-e2e/
+            .zopb-build/messaging-discord-access-e2e/
+            .zopb-build/messaging-discord-embeds-e2e/
+            .zopb-build/messaging-place-history-e2e/
+            .zopb-build/messaging-telegram-mentions-e2e/
+            .zopb-build/messaging-slack-ping-reply-e2e/
+            .zopb-build/turn-input-e2e/
+            .zopb-build/zero-filled-settings-e2e/
+            .zopb-build/provider-update-busy-e2e/
+            .zopb-build/provider-update-automatic-e2e/
+            .zopb-build/provider-runtime-remove-e2e/
+            .zopb-build/provider-exit-session-e2e/
+            .zopb-build/acp-subagents-e2e/
+            .zopb-build/memory-changes-e2e/
+            .zopb-build/codex-subagent-steps-e2e/
+            .zopb-build/subagent-status-e2e/
+            .zopb-build/codex-hung-app-server-e2e/
+            .zopb-build/codex-midturn-compaction-e2e/
+            .zopb-build/codex-missing-rollout-e2e/
+            .zopb-build/codex-idle-thread-release-e2e/
+            .zopb-build/codex-usage-metering-e2e/
+            .zopb-build/codex-usage-reset-e2e/
+            .zopb-build/codex-capacity-retry-e2e/
+            .zopb-build/codex-lost-steer-e2e/
+            .zopb-build/usage-read-pacing-e2e/
+            .zopb-build/routine-fresh-session-e2e/
+            .zopb-build/routine-report-failure-e2e/
+            .zopb-build/routine-skipped-runs-report-e2e/
+            .zopb-build/agent-webhook-routine-e2e/
+            .zopb-build/agent-channel-manage-e2e/
+            .zopb-build/agent-channel-create-e2e/
+            .zopb-build/library-folders-e2e/
+            .zopb-build/workflow-folders-e2e/
+            .zopb-build/agent-workflow-gate-e2e/
+            .zopb-build/pinned-message-agent-tool-e2e/
+            .zopb-build/messaging-owner-card-e2e/
+            .zopb-build/agent-profile-accounts-e2e/
+            .zopb-build/browser-profile-agents-e2e/
+            .zopb-build/agent-browser-profile-tool-e2e/
+            .zopb-build/agent-folders-tool-e2e/
+            .zopb-build/agent-delete-tool-e2e/
+            .zopb-build/agent-commit-co-author-tool-e2e/
+            .zopb-build/claude-usage-resume-e2e/
+            .zopb-build/claude-background-hold-e2e/
+            .zopb-build/claude-turn-context-e2e/
+            .zopb-build/claude-late-steer-e2e/
+            .zopb-build/claude-steer-now-e2e/
+            .zopb-build/question-steer-order-e2e/
+            .zopb-build/steer-before-turn-id-e2e/
+            .zopb-build/provider-session-reuse-e2e/
+            .zopb-build/backup-model-failover-e2e/
+            .zopb-build/codex-empty-lead-turn-e2e/
+            .zopb-build/zip-attachment-e2e/
+            .zopb-build/mp4-attachment-e2e/
+            .zopb-build/svg-attachment-e2e/
+            .zopb-build/any-file-attachment-e2e/
+            .zopb-build/agent-mcp-tools-e2e/
+            .zopb-build/mcp-server-unreadable-row-e2e/
+            .zopb-build/agent-update-agents-e2e/
+            .zopb-build/antigravity-usage-e2e/
+            .zopb-build/antigravity-accounts-e2e/
+            .zopb-build/antigravity-usage-metering-e2e/
+            .zopb-build/antigravity-quota-failover-e2e/
+            .zopb-build/antigravity-failing-session-e2e/
+            .zopb-build/antigravity-verification-link-e2e/
+            .zopb-build/workflow-model-steps-e2e/
+            .zopb-build/credit-media-workflow-e2e/
+            .zopb-build/credit-media-agent-tools-e2e/
+            .zopb-build/credit-media-analytics-e2e/
+            .zopb-build/workflow-paid-media-e2e/
+            .zopb-build/credit-media-payer-switch-e2e/
+            .zopb-build/workflow-discord-e2e/
+            .zopb-build/workflow-telegram-e2e/
+            .zopb-build/workflow-slack-e2e/
+            .zopb-build/workflow-channel-output-e2e/
+            .zopb-build/workflow-agent-tools-e2e/
+            .zopb-build/workflow-join-e2e/
+            .zopb-build/workflow-agent-step-e2e/
+            .zopb-build/workflow-answers-e2e/
+            .zopb-build/workflow-output-templates-e2e/
+            .zopb-build/workflow-trigger-fields-e2e/
+            .zopb-build/workflow-file-codec-e2e/
+            .zopb-build/workflow-format-e2e/
+            .zopb-build/provider-image-mime-e2e/
+            .zopb-build/workflow-step-settings-e2e/
+            .zopb-build/workflow-team-api-e2e/
+            .zopb-build/instance-transfer-everything-e2e/
+            .zopb-build/discord-github-files-e2e/
+            .zopb-build/opencode-usage-metering-e2e/
+            .zopb-build/claude-api-key-e2e/
+            .zopb-build/claude-stored-sign-in-e2e/
+            .zopb-build/cursor-usage-e2e/
+            .zopb-build/cursor-key-accounts-e2e/
+            .zopb-build/opencode-go-usage-e2e/
+            .zopb-build/pi-sign-in-watch-e2e/
+            .zopb-build/provider-launch-order-e2e/
+            .zopb-build/agent-api-keys-e2e/
+            .zopb-build/remote-connect-analytics-e2e/
+            .zopb-build/mobile-reconnect-e2e/
+            .zopb-build/mobile-native-team-transport-e2e/
+            .zopb-build/mobile-agent-list-e2e/
+            .zopb-build/memory-review-e2e/
+            .zopb-build/skill-revision-e2e.json
           if-no-files-found: ignore
 
       - name: Remember that this job passed
@@ -1413,7 +1413,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(needs.detect.outputs.ci_runner == 'openbot-ci' && '[1, 2]' || '[0]') }}
+        shard: ${{ fromJSON(needs.detect.outputs.ci_runner == 'zopb-ci' && '[1, 2]' || '[0]') }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -1577,43 +1577,43 @@ jobs:
         with:
           name: provider-fakes-e2e-${{ matrix.shard }}
           path: |
-            .openbot-build/custom-acp-agent-e2e/
-            .openbot-build/custom-acp-agent-login-path-e2e/
-            .openbot-build/codex-login-path-e2e/
-            .openbot-build/antigravity-login-path-e2e/
-            .openbot-build/antigravity-mcp-load-failure-e2e/
-            .openbot-build/antigravity-expired-token-e2e/
-            .openbot-build/antigravity-tool-filter-e2e/
-            .openbot-build/acp-additional-directories-e2e/
-            .openbot-build/acp-flavor-e2e/
-            .openbot-build/acp-mcp-server-names-e2e/
-            .openbot-build/copilot-mcp-relay-e2e/
-            .openbot-build/acp-turn-stall-e2e/
-            .openbot-build/agent-database-host-start-e2e/
-            .openbot-build/versioned-json-stores-e2e/
-            .openbot-build/acp-instructions-once-e2e/
-            .openbot-build/acp-audio-input-e2e/
-            .openbot-build/antigravity-steer-e2e/
-            .openbot-build/devin-steer-e2e/
-            .openbot-build/grok-steer-e2e/
-            .openbot-build/opencode-steer-e2e/
-            .openbot-build/custom-agent-steer-e2e/
-            .openbot-build/grok-question-e2e/
-            .openbot-build/grok-partial-model-list-e2e/
-            .openbot-build/pi-steer-e2e/
-            .openbot-build/pi-idle-release-e2e/
-            .openbot-build/muse-instructions-once-e2e/
-            .openbot-build/provider-conformance-e2e/
-            .openbot-build/opencode-expired-key-e2e/
-            .openbot-build/opencode-downgraded-session-e2e/
-            .openbot-build/opencode-service-failure-e2e/
-            .openbot-build/opencode-thought-interleave-e2e/
-            .openbot-build/opencode-background-turn-e2e/
-            .openbot-build/cursor-stream-closed-e2e/
-            .openbot-build/cursor-model-set-e2e/
-            .openbot-build/cline-free-models-e2e/
-            .openbot-build/cline-plan-limit-failover-e2e/
-            .openbot-build/provider-transcript-replay-e2e/
+            .zopb-build/custom-acp-agent-e2e/
+            .zopb-build/custom-acp-agent-login-path-e2e/
+            .zopb-build/codex-login-path-e2e/
+            .zopb-build/antigravity-login-path-e2e/
+            .zopb-build/antigravity-mcp-load-failure-e2e/
+            .zopb-build/antigravity-expired-token-e2e/
+            .zopb-build/antigravity-tool-filter-e2e/
+            .zopb-build/acp-additional-directories-e2e/
+            .zopb-build/acp-flavor-e2e/
+            .zopb-build/acp-mcp-server-names-e2e/
+            .zopb-build/copilot-mcp-relay-e2e/
+            .zopb-build/acp-turn-stall-e2e/
+            .zopb-build/agent-database-host-start-e2e/
+            .zopb-build/versioned-json-stores-e2e/
+            .zopb-build/acp-instructions-once-e2e/
+            .zopb-build/acp-audio-input-e2e/
+            .zopb-build/antigravity-steer-e2e/
+            .zopb-build/devin-steer-e2e/
+            .zopb-build/grok-steer-e2e/
+            .zopb-build/opencode-steer-e2e/
+            .zopb-build/custom-agent-steer-e2e/
+            .zopb-build/grok-question-e2e/
+            .zopb-build/grok-partial-model-list-e2e/
+            .zopb-build/pi-steer-e2e/
+            .zopb-build/pi-idle-release-e2e/
+            .zopb-build/muse-instructions-once-e2e/
+            .zopb-build/provider-conformance-e2e/
+            .zopb-build/opencode-expired-key-e2e/
+            .zopb-build/opencode-downgraded-session-e2e/
+            .zopb-build/opencode-service-failure-e2e/
+            .zopb-build/opencode-thought-interleave-e2e/
+            .zopb-build/opencode-background-turn-e2e/
+            .zopb-build/cursor-stream-closed-e2e/
+            .zopb-build/cursor-model-set-e2e/
+            .zopb-build/cline-free-models-e2e/
+            .zopb-build/cline-plan-limit-failover-e2e/
+            .zopb-build/provider-transcript-replay-e2e/
           if-no-files-found: ignore
 
       - name: Remember that this job passed
@@ -1700,7 +1700,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: live-activity-send-window-report-surfaces
-          path: .openbot-build/live-activity-send-window-e2e/
+          path: .zopb-build/live-activity-send-window-e2e/
           if-no-files-found: ignore
           retention-days: 7
 
@@ -1713,7 +1713,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: mobile-share-sender-e2e
-          path: .openbot-build/mobile-share-sender-e2e/report.json
+          path: .zopb-build/mobile-share-sender-e2e/report.json
           if-no-files-found: ignore
 
       - name: Run the mobile stream reconcile E2E test
@@ -1725,7 +1725,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: mobile-stream-reconcile-e2e
-          path: .openbot-build/mobile-stream-reconcile-e2e/report.json
+          path: .zopb-build/mobile-stream-reconcile-e2e/report.json
           if-no-files-found: ignore
 
       - name: Run the mobile update server E2E test
@@ -1751,9 +1751,9 @@ jobs:
         with:
           name: mobile-ota-e2e
           path: |
-            .openbot-build/mobile-ota-e2e/report.json
-            .openbot-build/mobile-ota-release-notes-e2e.json
-            .openbot-build/mobile-release-announcement-e2e.json
+            .zopb-build/mobile-ota-e2e/report.json
+            .zopb-build/mobile-ota-release-notes-e2e.json
+            .zopb-build/mobile-release-announcement-e2e.json
           if-no-files-found: ignore
 
       - name: Remember that this job passed
@@ -1825,12 +1825,12 @@ jobs:
     name: API
     needs: detect
     if: ${{ (needs.detect.outputs.api == 'true') && !contains(fromJSON(needs.detect.outputs.passed || '[]'), 'api') }}
-    runs-on: ${{ fromJSON(needs.detect.outputs.ci_runner == 'openbot-ci' && ((matrix.shard == 1 || matrix.shard == 5) && '["openbot-ci-big"]' || '["openbot-ci"]') || '["ubuntu-latest"]') }}
+    runs-on: ${{ fromJSON(needs.detect.outputs.ci_runner == 'zopb-ci' && ((matrix.shard == 1 || matrix.shard == 5) && '["zopb-ci-big"]' || '["zopb-ci"]') || '["ubuntu-latest"]') }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(needs.detect.outputs.ci_runner == 'openbot-ci' && '[1, 2, 3, 4, 5]' || '[0]') }}
+        shard: ${{ fromJSON(needs.detect.outputs.ci_runner == 'zopb-ci' && '[1, 2, 3, 4, 5]' || '[0]') }}
     permissions:
       contents: read
     steps:
@@ -1850,7 +1850,7 @@ jobs:
         if: steps.beam.outputs.present == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: nightly-labs/openbot-laser-flow
+          repository: nightly-labs/zopb-laser-flow
           ssh-key: ${{ secrets.LASER_FLOW_DEPLOY_KEY }}
           path: apps/auth-api/src/vendor/laser-flow
           persist-credentials: false
@@ -1908,7 +1908,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: revocation-latency-report
-          path: .openbot-build/revocation-latency-e2e/
+          path: .zopb-build/revocation-latency-e2e/
           if-no-files-found: ignore
           retention-days: 7
       - name: Run the auth event push E2E test
@@ -1919,7 +1919,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: auth-event-push-report
-          path: .openbot-build/auth-event-push/report.json
+          path: .zopb-build/auth-event-push/report.json
           if-no-files-found: ignore
           retention-days: 7
 
@@ -1928,7 +1928,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: worker-cost-report
-          path: .openbot-build/worker-cost/report.json
+          path: .zopb-build/worker-cost/report.json
           if-no-files-found: ignore
           retention-days: 7
 
@@ -1940,7 +1940,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: host-truth-shadow-report
-          path: .openbot-build/host-truth-shadow/report.json
+          path: .zopb-build/host-truth-shadow/report.json
           if-no-files-found: ignore
           retention-days: 7
 
@@ -1952,7 +1952,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: ticket-truth-report
-          path: .openbot-build/ticket-truth/report.json
+          path: .zopb-build/ticket-truth/report.json
           if-no-files-found: ignore
           retention-days: 7
 
@@ -1964,7 +1964,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: host-truth-source-report
-          path: .openbot-build/host-truth-source/report.json
+          path: .zopb-build/host-truth-source/report.json
           if-no-files-found: ignore
           retention-days: 7
 
@@ -1976,7 +1976,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: billing-d1-dual-write-report
-          path: .openbot-build/billing-d1-dual-write/report.json
+          path: .zopb-build/billing-d1-dual-write/report.json
           if-no-files-found: ignore
           retention-days: 7
 
@@ -1990,7 +1990,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: live-activity-send-window-report-api
-          path: .openbot-build/live-activity-send-window-e2e/
+          path: .zopb-build/live-activity-send-window-e2e/
           if-no-files-found: ignore
           retention-days: 7
 
@@ -2007,7 +2007,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: session-truth-shadow-report
-          path: .openbot-build/session-truth-shadow/report.json
+          path: .zopb-build/session-truth-shadow/report.json
           if-no-files-found: ignore
           retention-days: 7
 
@@ -2020,7 +2020,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: activity-truth-report
-          path: .openbot-build/activity-truth/report.json
+          path: .zopb-build/activity-truth/report.json
           if-no-files-found: ignore
           retention-days: 7
 
@@ -2033,7 +2033,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: billing-object-report
-          path: .openbot-build/billing-object/report.json
+          path: .zopb-build/billing-object/report.json
           if-no-files-found: ignore
           retention-days: 7
 
@@ -2046,7 +2046,7 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: billing-d1-split-report
-          path: .openbot-build/billing-d1-split/report.json
+          path: .zopb-build/billing-d1-split/report.json
           if-no-files-found: ignore
           retention-days: 7
 
@@ -2060,7 +2060,7 @@ jobs:
     name: Storybook build
     needs: detect
     if: ${{ (needs.detect.outputs.storybook == 'true') && !contains(fromJSON(needs.detect.outputs.passed || '[]'), 'storybook') }}
-    runs-on: ${{ fromJSON(needs.detect.outputs.overflow_runner == 'openbot-ci' && '["openbot-ci-big"]' || '["ubuntu-latest"]') }}
+    runs-on: ${{ fromJSON(needs.detect.outputs.overflow_runner == 'zopb-ci' && '["zopb-ci-big"]' || '["ubuntu-latest"]') }}
     timeout-minutes: 15
     steps:
       - name: Check out repository
@@ -2134,7 +2134,7 @@ jobs:
       - name: Check out the home page beam
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: nightly-labs/openbot-laser-flow
+          repository: nightly-labs/zopb-laser-flow
           ssh-key: ${{ secrets.LASER_FLOW_DEPLOY_KEY }}
           path: apps/auth-api/src/vendor/laser-flow
           persist-credentials: false
@@ -2215,7 +2215,7 @@ jobs:
           B2_WORKER_KEY_ID_EU: ${{ secrets.B2_WORKER_KEY_ID_EU }}
           B2_WORKER_APPLICATION_KEY_EU: ${{ secrets.B2_WORKER_APPLICATION_KEY_EU }}
         run: |
-          secrets_path="$RUNNER_TEMP/openbot-worker-secrets.json"
+          secrets_path="$RUNNER_TEMP/zopb-worker-secrets.json"
           umask 077
           SECRETS_PATH="$secrets_path" bun -e '
             const smtp = process.env.EMAIL_SMTP_PASSWORD;
@@ -2382,22 +2382,22 @@ jobs:
               fail "$3 has no response header that matches '$2'."
             fi
           }
-          curl --fail --silent --show-error --retry 5 --retry-all-errors https://openbot.run/ >/dev/null
+          curl --fail --silent --show-error --retry 5 --retry-all-errors https://zopb.run/ >/dev/null
           join_status="$(curl --silent --show-error --retry 5 --retry-all-errors \
             --max-redirs 0 --dump-header "$verification_dir/join.headers" \
             --output "$verification_dir/join.html" --write-out '%{http_code}' \
-            https://openbot.run/join)"
-          require_status "$join_status" 200 https://openbot.run/join
-          require_header "$verification_dir/join.headers" '^cache-control:.*no-store' https://openbot.run/join
-          require_header "$verification_dir/join.headers" '^referrer-policy:.*no-referrer' https://openbot.run/join
-          association_url=https://openbot.run/.well-known/apple-app-site-association
+            https://zopb.run/join)"
+          require_status "$join_status" 200 https://zopb.run/join
+          require_header "$verification_dir/join.headers" '^cache-control:.*no-store' https://zopb.run/join
+          require_header "$verification_dir/join.headers" '^referrer-policy:.*no-referrer' https://zopb.run/join
+          association_url=https://zopb.run/.well-known/apple-app-site-association
           association_status="$(curl --silent --show-error --retry 5 --retry-all-errors \
             --max-redirs 0 --dump-header "$verification_dir/association.headers" \
             --output "$verification_dir/association.json" --write-out '%{http_code}' \
             "$association_url")"
           require_status "$association_status" 200 "$association_url"
           require_header "$verification_dir/association.headers" '^content-type: application/json' "$association_url"
-          if ! jq -e '.applinks.details == [{"appID":"ZTRDTUL87R.app.openbot.desktop","paths":["/join"]},{"appID":"ZTRDTUL87R.run.openbot.mobile","paths":["/join","/agents/*"]},{"appID":"8A47NKRZSJ.run.openbot.mobile","paths":["/join","/agents/*"]}]' \
+          if ! jq -e '.applinks.details == [{"appID":"ZTRDTUL87R.app.zopb.desktop","paths":["/join"]},{"appID":"ZTRDTUL87R.run.zopb.mobile","paths":["/join","/agents/*"]},{"appID":"8A47NKRZSJ.run.zopb.mobile","paths":["/join","/agents/*"]}]' \
             "$verification_dir/association.json" >/dev/null; then
             echo "Response headers of $association_url:"
             tr -d '\r' < "$verification_dir/association.headers"
@@ -2406,9 +2406,9 @@ jobs:
             echo
             fail "$association_url does not have the expected applinks.details."
           fi
-          curl --fail --silent --show-error --retry 5 --retry-all-errors https://api.openbot.run/health/live >/dev/null
-          curl --fail --silent --show-error --retry 5 --retry-all-errors https://api.openbot.run/health/ready >/dev/null
-          site_url=https://deployment-smoke-check.openbot.site/
+          curl --fail --silent --show-error --retry 5 --retry-all-errors https://api.zopb.run/health/live >/dev/null
+          curl --fail --silent --show-error --retry 5 --retry-all-errors https://api.zopb.run/health/ready >/dev/null
+          site_url=https://deployment-smoke-check.zopb.site/
           site_status="$(curl --silent --show-error --retry 5 --retry-all-errors \
             --max-redirs 0 --dump-header "$verification_dir/site-router.headers" \
             --output "$verification_dir/site-router.txt" --write-out '%{http_code}' \
