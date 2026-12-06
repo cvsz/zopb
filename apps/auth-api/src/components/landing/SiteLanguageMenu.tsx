@@ -17,7 +17,7 @@ const LANGUAGE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 function rememberLanguage(locale: SiteLocale) {
   const secure = location.protocol === "https:" ? "; Secure" : "";
-  document.cookie = `${SITE_LOCALE_COOKIE}=${locale}; Path=/; Max-Age=${LANGUAGE_COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
+  window.document.cookie = `${SITE_LOCALE_COOKIE}=${locale}; Path=/; Max-Age=${LANGUAGE_COOKIE_MAX_AGE}; SameSite=Lax${secure}`;
 }
 
 function withoutTrailingSlash(path: string): string {
