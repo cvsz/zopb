@@ -100,7 +100,7 @@ export function usageSeriesColor(provider: string): string {
   return seriesColors[provider] ?? otherSeriesColor;
 }
 function providerOrder(provider: string): number {
-  const index = AGENT_PROVIDERS.indexOf(provider);
+  const index = AGENT_PROVIDERS.indexOf(provider as AgentProviderId);
   return index === -1 ? AGENT_PROVIDERS.length : index;
 }
 export function usageSeriesColors(providers: Iterable<string>): (provider: string) => string {
