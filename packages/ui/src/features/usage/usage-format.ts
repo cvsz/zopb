@@ -96,14 +96,14 @@ const extraSeriesColors = [
 ] as const;
 const otherSeriesColor = "var(--zopb-chart-series-other)";
 
-export function usageSeriesColor(provider: AgentProviderId): string {
+export function usageSeriesColor(provider: string): string {
   return seriesColors[provider] ?? otherSeriesColor;
 }
 function providerOrder(provider: AgentProviderId): number {
   const index = AGENT_PROVIDERS.indexOf(provider);
   return index === -1 ? AGENT_PROVIDERS.length : index;
 }
-export function usageSeriesColors(providers: Iterable<AgentProviderId>): (provider: AgentProviderId) => string {
+export function usageSeriesColors(providers: Iterable<string>): (provider: string) => string {
   const extras = [...new Set(providers)]
     .filter((provider) => !(provider in seriesColors))
     .sort((a, b) => providerOrder(a) - providerOrder(b) || a.localeCompare(b));
