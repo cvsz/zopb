@@ -18,7 +18,7 @@
   color: var(--zopb-text-primary);
   font-size: var(--zopb-text-md);
   line-height: var(--zopb-leading-md);
-  pointer-events: none !important;
+  pointer-events: none;
 }
 
 [data-popper-positioner]:has(> .sidebar-wait-tooltip, > .sidebar-name-tooltip) {

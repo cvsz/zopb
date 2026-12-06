@@ -497,7 +497,7 @@ export class HostTruthTables {
     if (!session) return { state: "missing" };
     if (session.expires_at <= now) return { state: "closed" };
     const [membership] = this.#sql.exec<HostTruthMembership>(MEMBERSHIP_ROW, session.membership_id).toArray();
-    if (!membership || membership.status !== "active" || membership.user_id !== session.user_id) {
+    if (membership?.status !== "active" || membership.user_id !== session.user_id) {
       return { state: "inactive" };
     }
     return {

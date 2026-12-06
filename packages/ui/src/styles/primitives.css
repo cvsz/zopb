@@ -2447,7 +2447,7 @@ html.ui-textarea-resizing {
 :root[data-zopb-no-blur] *,
 :root[data-zopb-no-blur] *::before,
 :root[data-zopb-no-blur] *::after {
-  backdrop-filter: none !important;
+  backdrop-filter: none;
 }
 
 .ui-dialog-overlay {

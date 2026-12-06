@@ -32,6 +32,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .t-stagger-line {
-    transition: none !important;
+    transition: none;
   }
 }
