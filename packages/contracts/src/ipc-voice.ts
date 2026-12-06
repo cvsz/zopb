@@ -548,8 +548,8 @@ const SPEECH_SPEED_CYCLE: readonly SpeechSpeed[] = [
 export function nextSpeechSpeed(speed: number): SpeechSpeed {
   if (!isSpeechSpeed(speed)) return 1;
   const index = SPEECH_SPEED_CYCLE.indexOf(speed);
-  // biome-ignore lint/nursery/noUnsafeTypeAssertion: index is guaranteed valid by isSpeechSpeed check
-  return SPEECH_SPEED_CYCLE[(index + 1) % SPEECH_SPEED_CYCLE.length] as SpeechSpeed;
+  if (index === -1) return 1;
+  return SPEECH_SPEED_CYCLE[(index + 1) % SPEECH_SPEED_CYCLE.length];
 }
 
 export interface SpeechSettings {
