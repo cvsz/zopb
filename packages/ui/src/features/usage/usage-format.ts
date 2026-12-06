@@ -99,7 +99,7 @@ const otherSeriesColor = "var(--zopb-chart-series-other)";
 export function usageSeriesColor(provider: string): string {
   return seriesColors[provider] ?? otherSeriesColor;
 }
-function providerOrder(provider: AgentProviderId): number {
+function providerOrder(provider: string): number {
   const index = AGENT_PROVIDERS.indexOf(provider);
   return index === -1 ? AGENT_PROVIDERS.length : index;
 }
