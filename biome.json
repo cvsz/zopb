@@ -73,7 +73,8 @@
       },
       "style": {
         "noNonNullAssertion": "error",
-        "useAsConstAssertion": "error"
+        "useAsConstAssertion": "error",
+        "noDescendingSpecificity": "off"
       },
       "suspicious": {
         "noExplicitAny": "error",
