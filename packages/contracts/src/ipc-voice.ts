@@ -549,7 +549,7 @@ export function nextSpeechSpeed(speed: number): SpeechSpeed {
   if (!isSpeechSpeed(speed)) return 1;
   const index = SPEECH_SPEED_CYCLE.indexOf(speed);
   if (index === -1) return 1;
-  return SPEECH_SPEED_CYCLE[(index + 1) % SPEECH_SPEED_CYCLE.length];
+  return SPEECH_SPEED_CYCLE[(index + 1) % SPEECH_SPEED_CYCLE.length] ?? 1;
 }
 
 export interface SpeechSettings {

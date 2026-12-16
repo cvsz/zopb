@@ -1,6 +1,5 @@
 import type { AnalyticsModel } from "@zopb/contracts/ipc";
-import type { AGENT_PROVIDERS, AgentProviderId } from "@zopb/contracts/ipc";
-import { agentProviderName, analyticsTokens, isAgentProvider } from "@zopb/contracts/ipc";
+import { AGENT_PROVIDERS, agentProviderName, analyticsTokens, isAgentProvider } from "@zopb/contracts/ipc";
 import type { AppTextKey } from "@zopb/i18n";
 import type { UsageSeriesRow } from "@zopb/team-client/usage-series";
 import { currentText, type TextValue } from "../../text";
@@ -95,7 +94,7 @@ export function usageSeriesColor(provider: string): string {
   return seriesColors[provider] ?? otherSeriesColor;
 }
 function providerOrder(provider: string): number {
-  const index = AGENT_PROVIDERS.indexOf(provider as AgentProviderId);
+  const index = isAgentProvider(provider) ? AGENT_PROVIDERS.indexOf(provider) : -1;
   return index === -1 ? AGENT_PROVIDERS.length : index;
 }
 export function usageSeriesColors(providers: Iterable<string>): (provider: string) => string {
