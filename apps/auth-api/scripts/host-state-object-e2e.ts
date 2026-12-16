@@ -12,7 +12,7 @@ const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
 const OUT = join(ROOT, ".zopb-build", "host-state-object-e2e");
 const MIGRATIONS = join(APP, "migrations");
-const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
+const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.exe" : "wrangler");
 const RECHECK_MS = 10 * 60_000;
 const OLD_OBJECT_CALL_LIMIT_MS = 1_000;
 

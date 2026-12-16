@@ -13,7 +13,7 @@ import { getPlatformProxy } from "wrangler";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const OUT_DIR = join(ROOT, ".zopb-build", "d1-replica-reads-all-e2e");
-const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
+const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.exe" : "wrangler");
 const API = "https://account.zopb.test";
 const GATEWAY = "https://zopb-media-gateway.internal";
 const REQUESTS_PER_TYPE = 10;

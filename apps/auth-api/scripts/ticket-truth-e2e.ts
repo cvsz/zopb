@@ -12,7 +12,7 @@ const APP = join(ROOT, "apps", "auth-api");
 const OUT = join(ROOT, ".zopb-build", "ticket-truth");
 const MIGRATIONS = join(APP, "migrations");
 const ENTRY = join(APP, "scripts", "ticket-truth-worker.ts");
-const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
+const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.exe" : "wrangler");
 const FAR_FUTURE = 4_102_444_800_000;
 const READ: Omit<ProbeOptions, "ticketMode"> = { sample: "1000000" };
 

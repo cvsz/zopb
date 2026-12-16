@@ -43,6 +43,7 @@ import { resolvePackageBin } from "./package-bin";
 import { prepareDevelopmentEnvironment } from "./prepare-dev-environment";
 
 const logger = createZopbLogger("dev-services");
+const DEVELOPMENT_SERVICE_READY_TIMEOUT_MS = 120_000;
 
 export type DevelopmentService = "api" | "remote" | "app" | "test-client";
 type DevelopmentTarget = Exclude<DevelopmentService, "remote"> | "all";
@@ -112,7 +113,7 @@ export function createDevelopmentServiceSpec(
     return {
       name,
       executable: process.execPath,
-      args: ["run", "--cwd", join(projectRoot, "apps", "auth-api"), "dev"],
+      args: ["--no-install", "run", "--cwd", join(projectRoot, "apps", "auth-api"), "dev"],
       cwd: projectRoot,
       env: { ...childEnvironment },
     };
@@ -134,7 +135,7 @@ export function createDevelopmentServiceSpec(
   return {
     name,
     executable: electronVite,
-    args: ["dev", "--watch", "--outDir", outputDirectory, "--entry", join(outputDirectory, "main", "start.js")],
+    args: ["dev", "--outDir", outputDirectory, "--entry", join(outputDirectory, "main", "start.js")],
     cwd: projectRoot,
     env: {
       ...childEnvironment,
@@ -256,7 +257,10 @@ async function readHostingDeveloperKey(): Promise<string> {
 
 function prepareVoiceRuntime(): void {
   try {
-    execFileSync(process.execPath, ["run", "voice:prepare-runtime"], {
+    // Dev startup must not trigger Bun's package auto-installer. Dependencies
+    // are prepared explicitly by the developer; missing voice assets remain a
+    // non-fatal local-dev warning handled below.
+    execFileSync(process.execPath, ["--no-install", "run", "voice:prepare-runtime"], {
       cwd: projectRoot,
       stdio: "inherit",
       timeout: 300_000,
@@ -663,7 +667,7 @@ function isPrivateIpv4(address: string): boolean {
 async function waitForDevelopmentApi(portValue: string | undefined, child: ChildProcess): Promise<void> {
   const port = readPort(portValue);
   if (!port) throw new Error("The development API port is missing.");
-  const deadline = Date.now() + 30_000;
+  const deadline = Date.now() + DEVELOPMENT_SERVICE_READY_TIMEOUT_MS;
   while (Date.now() < deadline) {
     if (child.exitCode !== null) throw new Error("The development Auth API stopped before it became ready.");
     try {
@@ -680,7 +684,7 @@ async function waitForDevelopmentApi(portValue: string | undefined, child: Child
 async function waitForDevelopmentRemote(portValue: string | undefined, child: ChildProcess): Promise<void> {
   const port = readPort(portValue);
   if (!port) throw new Error("The development Signal health port is missing.");
-  const deadline = Date.now() + 30_000;
+  const deadline = Date.now() + DEVELOPMENT_SERVICE_READY_TIMEOUT_MS;
   while (Date.now() < deadline) {
     if (child.exitCode !== null) throw new Error("The development Signal service stopped before it became ready.");
     try {

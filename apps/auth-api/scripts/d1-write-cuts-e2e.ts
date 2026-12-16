@@ -8,7 +8,7 @@ import { getPlatformProxy } from "wrangler";
 const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const OUT = join(ROOT, ".zopb-build", "d1-write-cuts-e2e");
-const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
+const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.exe" : "wrangler");
 const SIGNAL_EVENTS_URL = "https://signal.test/internal/auth-events";
 const SECRET = "webhook-secret";
 const ENTRY_URL = "wss://signal.test/v1/signal";

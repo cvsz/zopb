@@ -13,7 +13,7 @@ const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const SOURCE = join(ROOT, "apps", "auth-api");
 const OUT_DIR = join(ROOT, ".zopb-build", "sign-in-code-format");
-const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
+const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.exe" : "wrangler");
 const CODES = 300;
 const ALPHABET = `[${ONE_TIME_CODE_ALPHABET}]`;
 const FORMAT = new RegExp(`^${ALPHABET}{4}-${ALPHABET}{4}$`, "u");

@@ -10,7 +10,7 @@ const run = promisify(execFile);
 const APP = resolve(import.meta.dirname, "..");
 const ROOT = resolve(APP, "../..");
 const OUT = join(ROOT, ".zopb-build", "uploaded-content");
-const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
+const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.exe" : "wrangler");
 const PROBE_WORKER = join(APP, "scripts", "uploaded-content-worker.ts");
 
 function isCheck(value: unknown): value is UploadedContentCheck {

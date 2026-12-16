@@ -183,5 +183,12 @@ export function developmentSettingsForService(
 ): NodeJS.ProcessEnv {
   if (service === "api") return withoutDecryptionKeys(environment);
   if (service !== "remote") return {};
-  return Object.fromEntries(Object.entries(environment).filter(([key]) => SIGNAL_SETTINGS.has(key)));
+  // Remote development needs both the signal-specific credentials and the
+  // non-account runtime settings (ports, local TLS mode, TURN, and secrets).
+  // Keep account credentials filtered by developmentChildEnvironment below.
+  return Object.fromEntries(
+    Object.entries(withoutDecryptionKeys(environment)).filter(
+      ([key]) => !ACCOUNT_SETTINGS.test(key) || SIGNAL_SETTINGS.has(key),
+    ),
+  );
 }

@@ -13,7 +13,7 @@ const APP = join(ROOT, "apps", "auth-api");
 const PROBE_WORKER = join(APP, "scripts", "access-token-revoke-worker.ts");
 const FILE_ROUTE_SHIM = join(APP, "scripts", "file-route-shim.ts");
 const MIGRATIONS = join(APP, "migrations");
-const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
+const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.exe" : "wrangler");
 const OUT = join(ROOT, ".zopb-build", "access-token-revoke");
 const FAR_FUTURE = 4_102_444_800_000;
 const LIFETIME_MINUTES = 30;
@@ -315,7 +315,7 @@ async function open(credential: string): Promise<LiveClient> {
 }
 
 let ticketCount = 0;
-async function liveTicket(client: LiveClient, remoteSessionId: string): Promise<LiveMessage | string> {
+async function liveTicket(client: LiveClient, remoteSessionId: string): Promise<LiveMessage> {
   ticketCount += 1;
   const id = `ticket-${ticketCount}`;
   client.socket.send(

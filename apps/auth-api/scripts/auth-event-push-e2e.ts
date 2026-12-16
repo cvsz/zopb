@@ -32,7 +32,7 @@ const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
 const OUT = join(ROOT, ".zopb-build", "auth-event-push");
 const MIGRATIONS = join(APP, "migrations");
-const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
+const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.exe" : "wrangler");
 const FAR_FUTURE = 4_102_444_800_000;
 const WAIT_MS = 20_000;
 const RETRY_MS = 60_000;

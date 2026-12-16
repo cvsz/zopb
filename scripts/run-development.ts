@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -11,6 +12,20 @@ import {
 import { resolvePackageBin } from "./package-bin";
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
+
+function standaloneRemoteDevelopmentEnvironment(environment: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const remote = { ...developmentSettingsForService(environment, "remote") };
+  remote.REMOTE_TLS_DISABLED ??= "true";
+  remote.REMOTE_SIGNAL_HOST ??= "127.0.0.1";
+  remote.REMOTE_SIGNAL_PORT ??= "8081";
+  remote.REMOTE_HEALTH_HOST ??= "127.0.0.1";
+  remote.REMOTE_HEALTH_PORT ??= "8080";
+  remote.REMOTE_CONTROL_PLANE_URL ??= `http://127.0.0.1:${remote.ZOPB_API_PORT ?? "3100"}`;
+  remote.REMOTE_SESSION_SECRET ??= randomBytes(32).toString("hex");
+  remote.TURN_SHARED_SECRET ??= randomBytes(32).toString("hex");
+  remote.TURN_HOST ??= "127.0.0.1";
+  return remote;
+}
 
 async function main(): Promise<void> {
   const [mode, ...extra] = process.argv.slice(2).filter((argument) => argument !== "--");
@@ -29,7 +44,7 @@ async function main(): Promise<void> {
     args = ["dev", ...extra];
     cwd = join(projectRoot, "apps/auth-api");
   } else if (mode === "remote") {
-    args = ["run", "--cwd", join(projectRoot, "remote/api"), "dev", ...extra];
+    args = ["--no-install", "run", "--cwd", join(projectRoot, "remote/api"), "dev", ...extra];
   } else if (mode === "deploy-test") {
     args = [join(projectRoot, "scripts/deploy-auth-api.ts"), "--env", "test", ...extra];
   } else {
@@ -42,9 +57,11 @@ async function main(): Promise<void> {
   const child = spawn(executable, args, {
     cwd,
     env:
-      mode === "api" || mode === "remote"
+      mode === "api"
         ? developmentChildEnvironment({ ...developmentSettingsForService(environment, mode), ...process.env }, mode)
-        : environment,
+        : mode === "remote"
+          ? developmentChildEnvironment(standaloneRemoteDevelopmentEnvironment(environment), mode)
+          : environment,
     stdio: "inherit",
   });
   const terminate = () => child.kill("SIGTERM");

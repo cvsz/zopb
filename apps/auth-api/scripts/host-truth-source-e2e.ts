@@ -13,7 +13,7 @@ const APP = join(ROOT, "apps", "auth-api");
 const OUT = join(ROOT, ".zopb-build", "host-truth-source");
 const MIGRATIONS = join(APP, "migrations");
 const ENTRY = join(APP, "scripts", "host-truth-source-worker.ts");
-const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
+const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.exe" : "wrangler");
 const FAR_FUTURE = 4_102_444_800_000;
 const OUTBOX_GAP_MS = 5 * 60_000;
 const ANSWER_MAX_AGE_MS = 60_000;

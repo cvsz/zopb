@@ -2,7 +2,7 @@
 
 import { randomUUID } from "node:crypto";
 import { mkdtemp, rm, stat, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { platform, tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { sortConversationMessages } from "@zopb/contracts/conversation-order";
@@ -125,7 +125,9 @@ describe("ZopbDatabase", () => {
     expect(database.connection.prepare("PRAGMA journal_mode").get()).toMatchObject({
       journal_mode: "wal",
     });
-    expect((await stat(database.path)).mode & 0o777).toBe(0o600);
+    if (platform() !== "win32") {
+      expect((await stat(database.path)).mode & 0o777).toBe(0o600);
+    }
     expect(database.connection.prepare("SELECT version FROM schema_migrations ORDER BY version").all()).toEqual([
       { version: 8 },
       { version: 9 },

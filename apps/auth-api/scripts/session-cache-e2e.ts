@@ -11,7 +11,7 @@ const run = promisify(execFile);
 const ROOT = resolve(import.meta.dirname, "../../..");
 const OUT = join(ROOT, ".zopb-build", "session-cache-e2e");
 const APP = join(ROOT, "apps", "auth-api");
-const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.cmd" : "wrangler");
+const WRANGLER = join(ROOT, "node_modules", ".bin", process.platform === "win32" ? "wrangler.exe" : "wrangler");
 const BASELINE_REF = process.env.SESSION_CACHE_E2E_BASELINE ?? "origin/main";
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
