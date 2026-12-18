@@ -2182,7 +2182,7 @@ the [root changelog](../../CHANGELOG.md).
 - Live Activities cut a long code span with emoji at the correct length. Before, the cut could split
   an emoji into half a character, and the text stopped too early.
 - Live Activities show a reply that starts with inline code in three backticks, such as
-  ```` ```npm install``` first ````. Before, that line disappeared and the next lines showed as code.
+  ` ```npm install``` first `. Before, that line disappeared and the next lines showed as code.
 - On Android, selected text in the message box and other text fields stays visible in light and dark mode.
 - Show long model names in full in the model menu on Android. A long name goes onto more than one line.
 - Open chats faster on Android. The latest messages show while the chat slides in.

@@ -1,4 +1,4 @@
-Pod::Spec.new do |s|
+﻿Pod::Spec.new do |s|
   s.name           = 'ZopbThemeSnapshot'
   s.version        = '1.0.0'
   s.summary        = 'Window picture for the Zopb theme change'

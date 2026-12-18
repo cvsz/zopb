@@ -1,4 +1,4 @@
-Pod::Spec.new do |s|
+﻿Pod::Spec.new do |s|
   s.name           = 'ZopbAppIcon'
   s.version        = '1.0.0'
   s.summary        = 'App icon selection for Zopb'

@@ -1,4 +1,4 @@
-require 'digest'
+﻿require 'digest'
 require 'fileutils'
 
 # The official sherpa-onnx iOS build, the version that desktop pins in scripts/prepare-voice.ts. It is

@@ -1,4 +1,4 @@
-Pod::Spec.new do |s|
+﻿Pod::Spec.new do |s|
   s.name           = 'ZopbBackgroundRefresh'
   s.version        = '1.0.0'
   s.summary        = 'Background App Refresh for Zopb'

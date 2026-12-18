@@ -1,4 +1,4 @@
-Pod::Spec.new do |s|
+﻿Pod::Spec.new do |s|
   s.name           = 'ZopbRemoteViewerProxy'
   s.version        = '1.0.0'
   s.summary        = 'Loopback HTTP and WebSocket server for the Zopb remote desktop viewer'

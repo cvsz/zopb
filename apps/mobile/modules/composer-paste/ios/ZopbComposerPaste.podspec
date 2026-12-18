@@ -1,4 +1,4 @@
-Pod::Spec.new do |s|
+﻿Pod::Spec.new do |s|
   s.name           = 'ZopbComposerPaste'
   s.version        = '1.0.0'
   s.summary        = 'File paste for the Zopb chat composer'

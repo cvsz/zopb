@@ -1,4 +1,4 @@
-Pod::Spec.new do |s|
+﻿Pod::Spec.new do |s|
   s.name           = 'ZopbBrowserKeys'
   s.version        = '1.0.0'
   s.summary        = 'Hardware keyboard input for the Zopb browser view'

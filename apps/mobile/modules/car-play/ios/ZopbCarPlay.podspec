@@ -1,4 +1,4 @@
-Pod::Spec.new do |s|
+﻿Pod::Spec.new do |s|
   s.name           = 'ZopbCarPlay'
   s.version        = '1.0.0'
   s.summary        = 'The Zopb CarPlay app and its link to JavaScript'

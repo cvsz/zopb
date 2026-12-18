@@ -1,4 +1,4 @@
-Pod::Spec.new do |s|
+﻿Pod::Spec.new do |s|
   s.name           = 'ZopbWatch'
   s.version        = '1.0.0'
   s.summary        = 'The link between the Zopb Apple Watch app and JavaScript'

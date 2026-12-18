@@ -105,7 +105,7 @@ together are one record — a saved-and-draft form pair, a `data`/`loaded`/`load
 phase plus the numbers only one phase uses, several `Record`s keyed by the same `agentId`. Declare the
 shape up front, so replacing one field re-renders only what read that field;
 `packages/ui/src/features/custom-providers/CustomProviderDialog.tsx` is the form version. Keep the setter private
-behind named mutations where the store *is* a module's or a hook's exported surface, as `app-stored-values.ts` does. Inside a
+behind named mutations where the store _is_ a module's or a hook's exported surface, as `app-stored-values.ts` does. Inside a
 component, write the field where it changes — `setPanels((state) => { state.x = value; })` at the
 call site, as `ServerGeneralSection.tsx` does — and let a named mutation there earn its name: more than one
 field, a guard or a side effect, or enough call sites that the name deduplicates something. A
@@ -126,7 +126,7 @@ or a small extension. The shared layer is `packages/ui/src` over patched Kobalte
 extend a primitive there rather than copying one into a feature, and update its story when it gains
 a visual or interactive state. Build from scratch only after the search comes up empty, and keep it
 reusable. The [Zaidan catalog](https://zaidan.carere.dev/docs/components) is a source of reference
-*patterns*, not a dependency — it is not installed here; adapt its source to this repository's
+_patterns_, not a dependency — it is not installed here; adapt its source to this repository's
 SolidJS conventions, tokens, typography, spacing, icons and accessibility requirements.
 
 A story that shows a feature in context renders the real `App` (`ZopbPlayground`, or
@@ -171,12 +171,12 @@ their boundaries.
 `*.test.tsx` renders JSX in jsdom; `*.dom.test.ts` is the narrow case of needing a DOM without a
 component. Needing either for logic means the logic is not separable from the DOM yet.
 
-| Barrier | Use it for |
-| --- | --- |
-| `await screen.findByRole(role, { name })` | The normal case. It retries until the element exists, so it *is* the wait — a `getBy*` after a manual wait is the same query with a worse failure message. |
-| `await screen.findByText(...)` | Copy that is a product contract and has no accessible role of its own. |
-| `vi.waitFor(() => expect(spy)...)` | A call that produces no visible change — an analytics event, an IPC invoke. |
-| `vi.useFakeTimers()` + `vi.advanceTimersByTime(n)` | A debounce or a poll interval. Advancing the clock is input, not waiting. |
+| Barrier                                            | Use it for                                                                                                                                                 |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `await screen.findByRole(role, { name })`          | The normal case. It retries until the element exists, so it _is_ the wait — a `getBy*` after a manual wait is the same query with a worse failure message. |
+| `await screen.findByText(...)`                     | Copy that is a product contract and has no accessible role of its own.                                                                                     |
+| `vi.waitFor(() => expect(spy)...)`                 | A call that produces no visible change — an analytics event, an IPC invoke.                                                                                |
+| `vi.useFakeTimers()` + `vi.advanceTimersByTime(n)` | A debounce or a poll interval. Advancing the clock is input, not waiting.                                                                                  |
 
 Never raise a `vi.waitFor` timeout to make a test pass: that is the sleep the `no-sleep-in-tests`
 rule rejected, one layer down. Find the barrier, or add one. Animation timing is not a barrier and

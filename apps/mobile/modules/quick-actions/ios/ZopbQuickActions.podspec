@@ -1,4 +1,4 @@
-Pod::Spec.new do |s|
+﻿Pod::Spec.new do |s|
   s.name           = 'ZopbQuickActions'
   s.version        = '1.0.0'
   s.summary        = 'Home Screen quick actions for Zopb'

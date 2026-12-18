@@ -1,4 +1,4 @@
-Pod::Spec.new do |s|
+﻿Pod::Spec.new do |s|
   s.name           = 'ZopbPushKeys'
   s.version        = '1.0.0'
   s.summary        = 'Atomic writes of the Zopb notification keys'

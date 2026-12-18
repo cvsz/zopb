@@ -1,4 +1,4 @@
-Pod::Spec.new do |s|
+﻿Pod::Spec.new do |s|
   s.name           = 'ZopbShortcuts'
   s.version        = '1.0.0'
   s.summary        = 'The link between the Zopb shortcuts and JavaScript'

@@ -1,4 +1,4 @@
-Pod::Spec.new do |s|
+﻿Pod::Spec.new do |s|
   s.name           = 'ZopbRendererTeardown'
   s.version        = '1.0.0'
   s.summary        = 'Safe React Native renderer teardown for Zopb'
