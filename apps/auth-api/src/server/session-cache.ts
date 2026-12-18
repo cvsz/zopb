@@ -1,4 +1,4 @@
-import { Effect } from "effect";
+﻿import { Effect } from "effect";
 import { sha256 } from "./crypto";
 import { observedD1Session } from "./observed-d1";
 import type { AuthUser } from "./types";

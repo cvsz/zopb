@@ -1,4 +1,4 @@
-import { Effect } from "effect";
+﻿import { Effect } from "effect";
 import { sha256 } from "./crypto";
 
 const CACHE_NAME = "truth-answers";

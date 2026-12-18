@@ -1,4 +1,4 @@
-import { createHash, createHmac } from "node:crypto";
+﻿import { createHash, createHmac } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -355,7 +355,7 @@ function render(format: NonNullable<Subscription["format"]>, event: WebhookEvent
   }
   const tail = `\n<${link}>`;
   let content = [`**${headline}**`, ...lines].join("\n");
-  if (content.length + tail.length > DISCORD_LIMIT) content = `${content.slice(0, DISCORD_LIMIT - tail.length - 1)}…`;
+  if (content.length + tail.length > DISCORD_LIMIT) content = `${content.slice(0, DISCORD_LIMIT - tail.length - 1)}โ€ฆ`;
   return JSON.stringify({ content: `${content}${tail}`, allowed_mentions: { parse: [] } });
 }
 

@@ -185,7 +185,7 @@ async function main(): Promise<void> {
         );
         await row.first().waitFor();
         await page.waitForFunction(() => !document.querySelector(".email-row[aria-current][data-unread]"));
-        const before = countOf(await inboxPlace.innerText());
+        const before = countOf((await inboxPlace.textContent()) || "0");
         const ms = await timed(async () => {
           await page.keyboard.press("u");
           await page.waitForFunction(

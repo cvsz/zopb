@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/solid-router";
+﻿import { Link } from "@tanstack/solid-router";
 import { CLA_PDF_PATH } from "../lib/cla";
 
 const LICENSES_EMAIL = "licenses@zopb.zeaz.dev";
@@ -40,10 +40,10 @@ export function Cla() {
 
       <h2>Contributor Type (select one)</h2>
       <ul>
-        <li>Individual Contributor – a natural person contributing on their own behalf.</li>
+        <li>Individual Contributor โ€“ a natural person contributing on their own behalf.</li>
         <li>
-          Corporate Contributor – a legal entity contributing through its authorised representative, employees, or other
-          persons acting on its behalf.
+          Corporate Contributor โ€“ a legal entity contributing through its authorised representative, employees, or
+          other persons acting on its behalf.
         </li>
       </ul>
 

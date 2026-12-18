@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/solid-router";
+﻿import { createFileRoute } from "@tanstack/solid-router";
 import { Effect } from "effect";
 import { sendContactMessage } from "../../server/contact-message";
 import { runApiResponse } from "../../server/effect-runtime";

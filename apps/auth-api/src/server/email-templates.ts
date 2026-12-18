@@ -1,4 +1,4 @@
-import type { BillingCurrency, BillingPlanId } from "@zopb/contracts/billing";
+﻿import type { BillingCurrency, BillingPlanId } from "@zopb/contracts/billing";
 import { LICENSE_DEVICES_PER_USER, type LicensePlan, type LicenseTier } from "@zopb/contracts/license";
 import { ZOPB_DOWNLOAD_PAGE_LINKS, ZOPB_LINKS } from "../lib/landing-links";
 
@@ -209,7 +209,7 @@ export function renderOwnerTransferEmail(input: OwnerTransferEmailInput): Render
 export function renderContactMessageEmail(input: ContactMessageEmailInput): RenderedEmail {
   const sender = input.name ? `${input.name} <${input.email}>` : input.email;
   const fullSubject = `${input.topic} from ${input.name ?? input.email}`;
-  const subject = fullSubject.length > 150 ? `${fullSubject.slice(0, 149)}…` : fullSubject;
+  const subject = fullSubject.length > 150 ? `${fullSubject.slice(0, 149)}โ€ฆ` : fullSubject;
   const preheader = input.message.slice(0, 120);
   const footer = `Sent from the contact form on zopb.zeaz.dev. Reply to this email to answer ${input.email}.`;
   return {
@@ -311,7 +311,7 @@ function renderLicenseWelcome(input: LicenseWelcomeEmailInput): RenderedEmail {
   const active = "Your license is active. You can use Zopb for work now.";
   const team =
     input.plan.tier === "team"
-      ? "Invite your teammates from your server’s Members settings. The license counts each person once."
+      ? "Invite your teammates from your serverโ€s Members settings. The license counts each person once."
       : "Your license covers you. Change to the Team license when you invite teammates.";
   const devices = `Each user can use Zopb on up to ${LICENSE_DEVICES_PER_USER} devices.`;
   const reply = "If something does not work, or you have an idea, reply to this email. I read every reply.";
@@ -492,10 +492,10 @@ function textBody(lines: string[], footer: string): string {
     footer,
     "",
     "-- ",
-    `Zopb · ${SITE_URL}`,
+    `Zopb ยท ${SITE_URL}`,
     FOOTER_LINKS.slice(1)
       .map((link) => `${link.label}: ${link.href}`)
-      .join(" · "),
+      .join(" ยท "),
   ].join("\r\n");
 }
 
@@ -587,7 +587,7 @@ function footerLinks(): string {
   return FOOTER_LINKS.map(
     (link) =>
       `<a href="${link.href}" style="color:${COLOR.faint};text-decoration:underline;">${escapeHtml(link.label)}</a>`,
-  ).join(`<span aria-hidden="true">&nbsp;&nbsp;·&nbsp;&nbsp;</span>`);
+  ).join(`<span aria-hidden="true">&nbsp;&nbsp;ยท&nbsp;&nbsp;</span>`);
 }
 
 function heading(html: string, options: { gap?: number } = {}): string {

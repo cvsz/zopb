@@ -1,4 +1,4 @@
-import { ANDROID_APK_AVAILABLE } from "./android-apk";
+﻿import { ANDROID_APK_AVAILABLE } from "./android-apk";
 import { DOWNLOAD_PLATFORM_ORDER, type DownloadPlatform } from "./download-platforms";
 import { faqStructuredData, type LandingQuestion } from "./landing-faq";
 import {
@@ -163,7 +163,7 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
     ],
     installSteps: [
       {
-        text: "Download the DMG for your Mac. To find which one you need, open the Apple menu and choose About This Mac: a “Chip” line means Apple silicon, a “Processor” line means Intel.",
+        text: "Download the DMG for your Mac. To find which one you need, open the Apple menu and choose About This Mac: a โ€Chipโ€ line means Apple silicon, a โ€Processorโ€ line means Intel.",
       },
       { text: "Open the DMG and drag Zopb to the Applications folder." },
       {
@@ -213,7 +213,7 @@ export const DOWNLOAD_PAGES: Record<DownloadPagePlatform, DownloadPageContent> =
     installSteps: [
       { text: "Download the installer." },
       {
-        text: "Run the installer. For a new release, Windows can show “Windows protected your PC”. Select More info, make sure that the publisher is SYNTHETIFY LABS, then select Run anyway.",
+        text: "Run the installer. For a new release, Windows can show โ€Windows protected your PCโ€. Select More info, make sure that the publisher is SYNTHETIFY LABS, then select Run anyway.",
       },
       { text: "The installer installs Zopb for your user and opens it. Later, open it from the Start menu." },
       CONNECT_STEP,

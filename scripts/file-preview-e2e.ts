@@ -61,7 +61,7 @@ try {
   results.push("A page in the opaque origin can use localStorage and sessionStorage.");
   await panel.getByRole("button", { name: "Show HTML source", exact: true }).click();
   await frameElement.waitFor({ state: "detached" });
-  assert.ok((await panel.innerText()).includes("<script>"));
+  assert.ok(((await panel.textContent()) || "").includes("<script>"));
   await panel.getByRole("button", { name: "Show HTML source", exact: true }).click();
   await frameElement.waitFor();
   assert.equal(await frameElement.getAttribute("src"), address);
@@ -70,7 +70,8 @@ try {
   const agentName = await page
     .getByRole("main", { name: "Conversation" })
     .getByRole("heading", { level: 1 })
-    .innerText();
+    .textContent()
+    .then((t) => t?.trim() || "Unnamed");
   const chats = page.getByRole("navigation", { name: "Chat list" });
   await chats.getByRole("button").filter({ hasNotText: agentName }).first().click();
   await panel.waitFor({ state: "detached" });

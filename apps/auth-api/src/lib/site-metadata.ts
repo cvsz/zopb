@@ -1,4 +1,4 @@
-import { faqStructuredData, type LandingQuestion } from "./landing-faq";
+﻿import { faqStructuredData, type LandingQuestion } from "./landing-faq";
 import { ZOPB_ALTERNATE_DOWNLOAD_LINKS, ZOPB_DOWNLOAD_LINKS, ZOPB_LINKS } from "./landing-links";
 
 export const ZOPB_SITE_URL = "https://zopb.zeaz.dev/";

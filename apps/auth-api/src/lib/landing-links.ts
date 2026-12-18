@@ -1,4 +1,4 @@
-import type { FooterColumnId, FooterTextId } from "./site-text";
+﻿import type { FooterColumnId, FooterTextId } from "./site-text";
 
 export const EXTERNAL_LINK_REL = "noopener noreferrer";
 

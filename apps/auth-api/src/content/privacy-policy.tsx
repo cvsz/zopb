@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/solid-router";
+﻿import { Link } from "@tanstack/solid-router";
 
 const PRIVACY_EMAIL = "privacy@zopb.zeaz.dev";
 
@@ -62,14 +62,14 @@ export function PrivacyPolicy() {
       </p>
       <ul>
         <li>
-          <strong>Zopb as a Data Processor</strong> – Zopb acts as a Data Processor when it processes personal data on
+          <strong>Zopb as a Data Processor</strong> โ€“ Zopb acts as a Data Processor when it processes personal data on
           behalf of customers who act as Data Controllers, particularly in connection with hosted server services. In
           such cases, Zopb processes personal data in accordance with the customer's documented instructions and
           applicable data protection laws.
         </li>
         <li>
-          <strong>Zopb as Data Controller</strong> – Zopb acts as a Data Controller when it determines the purposes and
-          means of processing personal data in connection with the operation and provision of the Services. This
+          <strong>Zopb as Data Controller</strong> โ€“ Zopb acts as a Data Controller when it determines the purposes
+          and means of processing personal data in connection with the operation and provision of the Services. This
           includes managing user accounts, authentication, subscriptions, payments, customer support, platform security,
           and service analytics.
         </li>
@@ -97,26 +97,26 @@ export function PrivacyPolicy() {
       <p>When users access or interact with the Services, Zopb may process the following information:</p>
       <ul>
         <li>
-          <strong>Technical and device information</strong> – application version, operating system, device type,
+          <strong>Technical and device information</strong> โ€“ application version, operating system, device type,
           browser information, connection status, and other technical information necessary for the operation and
           security of the Services.
         </li>
         <li>
-          <strong>Usage and performance information</strong> – information about application activity, feature usage,
+          <strong>Usage and performance information</strong> โ€“ information about application activity, feature usage,
           agent operations, task execution, system performance, error categories, response times, and other operational
           events.
         </li>
         <li>
-          <strong>Account and session information</strong> – account identifiers, session identifiers, authentication
+          <strong>Account and session information</strong> โ€“ account identifiers, session identifiers, authentication
           status, login timestamps, security events, and information required to maintain secure access to the Services.
         </li>
         <li>
-          <strong>Website analytics and attribution information</strong> – visited public pages, selected interactions,
-          download events, campaign parameters, referring domains, and information about how users discover and interact
-          with the Zopb website.
+          <strong>Website analytics and attribution information</strong> โ€“ visited public pages, selected
+          interactions, download events, campaign parameters, referring domains, and information about how users
+          discover and interact with the Zopb website.
         </li>
         <li>
-          <strong>Security information</strong> – IP addresses and other network information processed where necessary
+          <strong>Security information</strong> โ€“ IP addresses and other network information processed where necessary
           for authentication, protection against unauthorised access, abuse prevention, and service security.
         </li>
       </ul>
@@ -156,27 +156,27 @@ export function PrivacyPolicy() {
       <p>Zopb may collect and process personal data provided directly by users, including:</p>
       <ul>
         <li>
-          <strong>Account information</strong> – email address, display name, optional profile picture, and other
+          <strong>Account information</strong> โ€“ email address, display name, optional profile picture, and other
           information required to create and manage an Zopb account.
         </li>
         <li>
-          <strong>Authentication information</strong> – information necessary to verify identity, including email
+          <strong>Authentication information</strong> โ€“ information necessary to verify identity, including email
           verification requests, authentication codes, session records, and related security information.
         </li>
         <li>
-          <strong>Team and collaboration information</strong> – team memberships, assigned roles, invitations, server
+          <strong>Team and collaboration information</strong> โ€“ team memberships, assigned roles, invitations, server
           associations, and information necessary to manage access to shared environments.
         </li>
         <li>
-          <strong>Subscription and billing information</strong> – subscription plans, billing periods, payment status,
+          <strong>Subscription and billing information</strong> โ€“ subscription plans, billing periods, payment status,
           transaction references, and information required to administer paid Services.
         </li>
         <li>
-          <strong>Support and communication information</strong> – information voluntarily provided when contacting
+          <strong>Support and communication information</strong> โ€“ information voluntarily provided when contacting
           Zopb, requesting assistance, reporting a problem, or communicating with us.
         </li>
         <li>
-          <strong>Marketplace and publicly shared information</strong> – agent templates, descriptions, instructions,
+          <strong>Marketplace and publicly shared information</strong> โ€“ agent templates, descriptions, instructions,
           skills, publication details, profile information, and other content users choose to publish or share through
           supported features.
         </li>
@@ -289,24 +289,24 @@ export function PrivacyPolicy() {
       </p>
       <ul>
         <li>
-          <strong>Performance of a Contract – Article 6(1)(b) GDPR</strong> – where processing is necessary to provide
-          the Services, manage user accounts, enable authentication and access to platform functionalities, administer
-          subscriptions and payments, or fulfil our contractual obligations.
+          <strong>Performance of a Contract โ€“ Article 6(1)(b) GDPR</strong> โ€“ where processing is necessary to
+          provide the Services, manage user accounts, enable authentication and access to platform functionalities,
+          administer subscriptions and payments, or fulfil our contractual obligations.
         </li>
         <li>
-          <strong>Legitimate Interests – Article 6(1)(f) GDPR</strong> – where processing is necessary to operate,
+          <strong>Legitimate Interests โ€“ Article 6(1)(f) GDPR</strong> โ€“ where processing is necessary to operate,
           maintain, secure, improve, and develop the Services, prevent fraud and unauthorised access, monitor technical
           performance, respond to inquiries, protect our legal interests, or generate anonymised operational statistics,
           provided that such interests are not overridden by your rights and freedoms.
         </li>
         <li>
-          <strong>Consent – Article 6(1)(a) GDPR</strong> – where processing requires your prior consent, including
+          <strong>Consent โ€“ Article 6(1)(a) GDPR</strong> โ€“ where processing requires your prior consent, including
           non-essential analytics technologies, marketing communications, or other optional processing activities. You
           may withdraw your consent at any time without affecting the lawfulness of processing carried out before
           withdrawal.
         </li>
         <li>
-          <strong>Legal Obligations – Article 6(1)(c) GDPR</strong> – where processing is necessary to comply with
+          <strong>Legal Obligations โ€“ Article 6(1)(c) GDPR</strong> โ€“ where processing is necessary to comply with
           applicable legal, regulatory, tax, or accounting requirements.
         </li>
       </ul>
@@ -413,40 +413,40 @@ export function PrivacyPolicy() {
       </p>
       <ul>
         <li>
-          <strong>Service Providers</strong> – third-party providers that support the operation, maintenance, and
+          <strong>Service Providers</strong> โ€“ third-party providers that support the operation, maintenance, and
           security of the Services, including cloud infrastructure, hosted servers, authentication, payment processing,
           email delivery, technical support, and communication services. These providers include Cloudflare, Dedale AI,
           Corp. (operating as boat), Leaseweb, Contabo, Backblaze, and Stripe.
         </li>
         <li>
-          <strong>Third-Party AI Providers</strong> – external AI providers, including OpenAI, Anthropic, Google, xAI,
+          <strong>Third-Party AI Providers</strong> โ€“ external AI providers, including OpenAI, Anthropic, Google, xAI,
           and other supported providers selected or configured by users. Customer Data necessary to perform requested
           tasks may be transmitted to these providers, including prompts, conversation context, documents, and other
           relevant information. Such information is processed in accordance with the applicable contractual arrangements
           and privacy policies of the respective providers.
         </li>
         <li>
-          <strong>Third-Party Integrations</strong> – external applications, platforms, or services that users choose to
-          connect to Zopb, including Slack, Discord, Telegram, GitHub, and other supported integrations. Information
+          <strong>Third-Party Integrations</strong> โ€“ external applications, platforms, or services that users choose
+          to connect to Zopb, including Slack, Discord, Telegram, GitHub, and other supported integrations. Information
           shared with these services depends on the functionalities enabled by users and is subject to the applicable
           terms and privacy policies of the relevant providers.
         </li>
         <li>
-          <strong>Authorised Users and Team Members</strong> – where users enable collaboration or shared access,
+          <strong>Authorised Users and Team Members</strong> โ€“ where users enable collaboration or shared access,
           certain information, including conversations, files, agent activities, and workspace content, may be
           accessible to other authorised users in accordance with their assigned roles and permissions.
         </li>
         <li>
-          <strong>Professional Advisors</strong> – legal, tax, accounting, auditing, and other professional advisors who
-          are bound by applicable confidentiality obligations.
+          <strong>Professional Advisors</strong> โ€“ legal, tax, accounting, auditing, and other professional advisors
+          who are bound by applicable confidentiality obligations.
         </li>
         <li>
-          <strong>Competent Authorities</strong> – courts, regulatory authorities, law enforcement agencies, or other
+          <strong>Competent Authorities</strong> โ€“ courts, regulatory authorities, law enforcement agencies, or other
           public bodies where disclosure is required by applicable law or is necessary to establish, exercise, or defend
           legal claims.
         </li>
         <li>
-          <strong>Corporate Transactions</strong> – prospective or actual purchasers, investors, lenders, or other
+          <strong>Corporate Transactions</strong> โ€“ prospective or actual purchasers, investors, lenders, or other
           parties involved in a merger, acquisition, financing, restructuring, or sale of all or part of our business,
           subject to appropriate confidentiality and data protection safeguards.
         </li>
@@ -470,27 +470,27 @@ export function PrivacyPolicy() {
       </p>
       <ul>
         <li>
-          <strong>Cloudflare</strong> – provides infrastructure and security services supporting the operation of the
+          <strong>Cloudflare</strong> โ€“ provides infrastructure and security services supporting the operation of the
           Zopb website and related online functionalities.
         </li>
         <li>
-          <strong>Dedale AI, Corp. (operating as boat)</strong> – provides cloud-based virtual server infrastructure
+          <strong>Dedale AI, Corp. (operating as boat)</strong> โ€“ provides cloud-based virtual server infrastructure
           used to host Zopb Hosted Server environments.
         </li>
         <li>
-          <strong>Leaseweb Netherlands B.V. and Leaseweb USA, Inc.</strong> – provide virtual servers in the Netherlands
-          and in the United States used to host Zopb Hosted Server environments.
+          <strong>Leaseweb Netherlands B.V. and Leaseweb USA, Inc.</strong> โ€“ provide virtual servers in the
+          Netherlands and in the United States used to host Zopb Hosted Server environments.
         </li>
         <li>
-          <strong>Contabo GmbH</strong> – provides virtual servers in Germany used to host Zopb Hosted Server
+          <strong>Contabo GmbH</strong> โ€“ provides virtual servers in Germany used to host Zopb Hosted Server
           environments.
         </li>
         <li>
-          <strong>Backblaze, Inc.</strong> – stores encrypted archives of Hosted Servers whose subscription ended, in
+          <strong>Backblaze, Inc.</strong> โ€“ stores encrypted archives of Hosted Servers whose subscription ended, in
           its European Union region, until the archive is deleted. Backblaze does not receive the key to the archive.
         </li>
         <li>
-          <strong>Stripe</strong> – processes payments and manages subscriptions for paid Services.
+          <strong>Stripe</strong> โ€“ processes payments and manages subscriptions for paid Services.
         </li>
       </ul>
       <p>
@@ -540,23 +540,23 @@ export function PrivacyPolicy() {
       </p>
       <ul>
         <li>
-          Gmail – email messages, attachments, labels, threads, and related metadata, including sender, recipient,
+          Gmail โ€“ email messages, attachments, labels, threads, and related metadata, including sender, recipient,
           subject, and date information.
         </li>
         <li>
-          Google Drive – files and folders stored in the user's Google Drive, together with their names, types, and
+          Google Drive โ€“ files and folders stored in the user's Google Drive, together with their names, types, and
           related metadata.
         </li>
         <li>
-          Google Docs, Google Sheets, and Google Slides – the contents of documents, spreadsheets, and presentations,
+          Google Docs, Google Sheets, and Google Slides โ€“ the contents of documents, spreadsheets, and presentations,
           including text, data, and comments.
         </li>
         <li>
-          Google Calendar – calendars, events, event descriptions, attendees, reminders, and availability information.
+          Google Calendar โ€“ calendars, events, event descriptions, attendees, reminders, and availability information.
         </li>
         <li>
-          Google account information – the email address and name associated with the connected Google account, used to
-          identify the connection.
+          Google account information โ€“ the email address and name associated with the connected Google account, used
+          to identify the connection.
         </li>
       </ul>
       <p>Users decide which Google services to connect and may use the Services without connecting a Google account.</p>
@@ -790,34 +790,34 @@ export function PrivacyPolicy() {
       <p>Retention periods depend on the nature of the data, the purpose of processing, and the Services used:</p>
       <ul>
         <li>
-          <strong>Account and Profile Data</strong> – retained for as long as the user maintains an active account. Upon
-          account deletion, personal data associated with the account is deleted, unless further retention is necessary
-          to comply with legal obligations or protect legitimate interests.
+          <strong>Account and Profile Data</strong> โ€“ retained for as long as the user maintains an active account.
+          Upon account deletion, personal data associated with the account is deleted, unless further retention is
+          necessary to comply with legal obligations or protect legitimate interests.
         </li>
         <li>
-          <strong>Authentication and Security Data</strong> – retained for as long as necessary to maintain secure
+          <strong>Authentication and Security Data</strong> โ€“ retained for as long as necessary to maintain secure
           access to the Services. Expired or consumed authentication records are generally deleted within 24 hours after
           becoming inactive. Active sessions remain valid until they are terminated or revoked.
         </li>
         <li>
-          <strong>Subscription and Payment Data</strong> – retained for as long as necessary to manage subscriptions,
+          <strong>Subscription and Payment Data</strong> โ€“ retained for as long as necessary to manage subscriptions,
           maintain billing records, comply with accounting and tax obligations, and resolve payment-related disputes.
           Payment information processed independently by Stripe is subject to Stripe's applicable retention policies.
         </li>
         <li>
-          <strong>Analytics and Technical Data</strong> – personal data collected for analytics and technical purposes
+          <strong>Analytics and Technical Data</strong> โ€“ personal data collected for analytics and technical purposes
           is retained only for as long as necessary for the relevant processing activities. Product analytics data is
           anonymised and separated from individual user identities, except for information necessary for authentication,
           approximate location data, and payment or subscription management. Once effectively anonymised, such
           information no longer constitutes personal data under the GDPR.
         </li>
         <li>
-          <strong>Publicly Shared Content</strong> – agent templates and other content published through the Services
+          <strong>Publicly Shared Content</strong> โ€“ agent templates and other content published through the Services
           remain available until removed or unpublished by the user. Limited technical records may be retained where
           necessary to maintain the integrity and security of the Services.
         </li>
         <li>
-          <strong>Support and Communication Data</strong> – retained for as long as necessary to respond to inquiries,
+          <strong>Support and Communication Data</strong> โ€“ retained for as long as necessary to respond to inquiries,
           resolve reported issues, and fulfil any applicable legal obligations.
         </li>
       </ul>

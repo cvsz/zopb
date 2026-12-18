@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+﻿import { readdirSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -379,7 +379,7 @@ async function run() {
     : undefined;
   check(
     "a refused order fails the run with the reason of Contabo, and no instance and no row is added",
-    refusedMessage === "Contabo order failed: 400 · sshKeys must be an array; period is invalid" &&
+    refusedMessage === "Contabo order failed: 400 ยท sshKeys must be an array; period is invalid" &&
       contabo.instances.size === instancesBeforeRefused &&
       rows().length === rowsBeforeRefused,
     { refusedMessage, instances: contabo.instances.size - instancesBeforeRefused },

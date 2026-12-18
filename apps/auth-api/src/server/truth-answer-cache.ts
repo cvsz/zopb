@@ -1,4 +1,4 @@
-import { Effect, Option, Schema } from "effect";
+﻿import { Effect, Option, Schema } from "effect";
 import { sha256 } from "./crypto";
 
 export interface TruthAnswerCache {

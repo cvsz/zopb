@@ -607,7 +607,7 @@ try {
     await composerAdd.click();
     await sideQuestionItem.click();
     await tabsBecome(page, ["Agent settings", "Files", "Side question*"]);
-    const draftAfterClose = (await box.innerText()).trim();
+    const draftAfterClose = ((await box.textContent()) || "").trim();
     check(
       "side question: closing the tab deletes the question",
       same(afterQuestion, ["Agent settings", "Files*"]) && draftAfterClose === "",

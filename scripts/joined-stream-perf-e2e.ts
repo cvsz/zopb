@@ -172,7 +172,7 @@ async function signIn(page: Page): Promise<void> {
     if (!(await notice.isVisible()) && (await send.isVisible()) && (await send.isEnabled())) await send.click();
   }
   await notice.waitFor({ timeout: 1_000 });
-  const code = (await notice.innerText()).slice(prefix.length).replaceAll("-", "").trim();
+  const code = ((await notice.textContent()) || "").slice(prefix.length).replaceAll("-", "").trim();
   assert.ok(code.length > 0, "The account service showed no development code.");
   await page.keyboard.type(code);
   if (!webHostId) return;

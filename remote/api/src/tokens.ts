@@ -608,7 +608,6 @@ export class RemoteTokenService {
   importTrustedResumeTokens(
     entries: readonly TrustedResumeTokenEntry[],
     refused: (entry: TrustedResumeTokenEntry[1]) => boolean,
-    // biome-ignore lint/nursery/noMisleadingReturnType: import count is a non-negative integer
   ): number {
     const nowSeconds = Math.floor(Date.now() / 1_000);
     this.#pruneTrustedResumeTokensOnSchedule(nowSeconds);

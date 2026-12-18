@@ -2080,7 +2080,7 @@ function logCause(error: unknown, depth = 0): LogValue {
 
 function withoutHome(text: string): string {
   const home = homedir();
-  return home.length > 1 ? text.replaceAll(home, "~") : text;
+  return home.length > 1 ? text.replaceAll(home, "~").replaceAll("\\", "/") : text;
 }
 
 function unexplainedFailureText(stage: RuntimeTaskStage): string {

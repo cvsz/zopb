@@ -143,7 +143,7 @@ function parseReleases(value: unknown): Releases {
         name,
         known
           ? {
-              date: known.date < release.date ? known.date : release.date,
+              date: known.date <= release.date ? known.date : release.date,
               family: known.family || release.family,
               agentReady: known.agentReady || release.agentReady,
             }

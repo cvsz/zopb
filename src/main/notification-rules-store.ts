@@ -154,7 +154,7 @@ function limitExceptions(exceptions: readonly NotificationException[]): Notifica
   const kept = [...exceptions];
   while (kept.length > NOTIFICATION_EXCEPTION_LIMIT) {
     const oldest = kept.findIndex((exception) => exception.scope !== "server");
-    kept.splice(oldest < 0 ? 0 : oldest, 1);
+    kept.splice(Math.max(oldest, 0), 1);
   }
   return kept;
 }

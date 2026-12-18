@@ -1,4 +1,4 @@
-import { Effect, Result, Schema } from "effect";
+﻿import { Effect, Result, Schema } from "effect";
 
 class PluginIconError extends Schema.TaggedError<PluginIconError>()("PluginIconError", {}) {}
 

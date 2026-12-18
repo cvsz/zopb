@@ -1,4 +1,4 @@
-import type { NearOwnerAction } from "@zopb/contracts/ipc";
+﻿import type { NearOwnerAction } from "@zopb/contracts/ipc";
 import { WEB_NEAR_SIGNATURE_PATH } from "@zopb/contracts/web-near-signature";
 import { ZOPB_SITE_URL } from "./site-metadata";
 

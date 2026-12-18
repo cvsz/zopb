@@ -1,4 +1,4 @@
-import { isAvatarMimeType, isValidAvatarImage } from "@zopb/contracts/avatar-images";
+﻿import { isAvatarMimeType, isValidAvatarImage } from "@zopb/contracts/avatar-images";
 import { AVATAR_IMAGE_LIMITS } from "@zopb/contracts/input-limits";
 import { isUuidV4 } from "@zopb/contracts/validation";
 import { Effect, Result, Schema } from "effect";

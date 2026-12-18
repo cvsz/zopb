@@ -1,4 +1,4 @@
-import solidPlugin from "@solidjs/vite-plugin";
+﻿import solidPlugin from "@solidjs/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { build, defineConfig, type Plugin } from "vite";
 import rootPackage from "../../package.json" with { type: "json" };

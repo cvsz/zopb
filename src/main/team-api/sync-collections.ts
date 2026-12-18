@@ -76,7 +76,12 @@ export function teamSyncViewerKey(viewer: TeamSyncViewer): string {
 }
 
 function encodedList(body: unknown, field: string | null): unknown[] {
-  const list = field === null ? body : isDynamicRecord(body) ? body[field] : undefined;
+  if (field === null) {
+    if (!Array.isArray(body)) throw new Error("Team sync response has no list.");
+    return body;
+  }
+  if (!isDynamicRecord(body)) throw new Error("Team sync response has no list.");
+  const list = body[field];
   if (!Array.isArray(list)) throw new Error("Team sync response has no list.");
   return list;
 }

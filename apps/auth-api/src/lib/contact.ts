@@ -1,4 +1,4 @@
-export const CONTACT_ROUTE = "/contact";
+﻿export const CONTACT_ROUTE = "/contact";
 
 export const CONTACT_SOCIAL_IMAGE_PATH = "/social/contact.jpg";
 

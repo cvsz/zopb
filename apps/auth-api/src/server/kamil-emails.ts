@@ -1,4 +1,4 @@
-import { escapeHtml, type RenderedEmail } from "./email-templates";
+﻿import { escapeHtml, type RenderedEmail } from "./email-templates";
 
 export const KAMIL_EMAIL_MESSAGES = ["welcome", "company", "feedback", "upgraded"] as const;
 export const KAMIL_EMAIL_DIRECTIONS = ["banner", "card", "letter", "editorial"] as const;
@@ -45,7 +45,7 @@ const WIDTH = 600;
 const COPY: Record<KamilEmailLocale, LocaleCopy> = {
   en: {
     signoff: "Best,",
-    role: "Customer Success · Zopb",
+    role: "Customer Success ยท Zopb",
     messages: {
       welcome: {
         subject: "How do you like Zopb so far?",
@@ -94,49 +94,49 @@ const COPY: Record<KamilEmailLocale, LocaleCopy> = {
   },
   pl: {
     signoff: "Pozdrawiam,",
-    role: "Obsługa klienta · Zopb",
+    role: "Obsลuga klienta ยท Zopb",
     messages: {
       welcome: {
-        subject: "Jak Ci się podoba Zopb?",
+        subject: "Jak Ci siฤ podoba Zopb?",
         from: CUSTOMERS,
-        greeting: "Cześć,",
+        greeting: "Czeลฤ,",
         paragraphs: [
-          ["Dziękuję za wybranie Zopba!"],
-          ["Chciałem zapytać, jakie są Twoje pierwsze wrażenia?", "Czy pojawiły się jakieś problemy lub trudności?"],
-          ["Jeśli trafisz na błąd, odpisz proszę na tego maila."],
+          ["Dziฤkujฤ za wybranie Zopba!"],
+          ["Chciaลem zapytaฤ, jakie sฤ… Twoje pierwsze wraลผenia?", "Czy pojawiลy siฤ jakieล problemy lub trudnoลci?"],
+          ["Jeลli trafisz na bลฤ…d, odpisz proszฤ na tego maila."],
         ],
       },
       company: {
         subject: "Witamy w Zopb dla firm",
         from: LICENSES,
-        greeting: "Cześć,",
+        greeting: "Czeลฤ,",
         paragraphs: [
-          ["Dziękuję, że Twoja firma wybrała Zopba. Jestem Kamil i chciałem przywitać Cię osobiście."],
+          ["Dziฤkujฤ, ลผe Twoja firma wybraลa Zopba. Jestem Kamil i chciaลem przywitaฤ Ciฤ osobiลcie."],
           [
-            "Jeśli na starcie pojawią się pytania, trafisz na problem albo chcesz podzielić się opinią, po prostu odpisz na tego maila. Chętnie pomogę.",
+            "Jeลli na starcie pojawiฤ… siฤ pytania, trafisz na problem albo chcesz podzieliฤ siฤ opiniฤ…, po prostu odpisz na tego maila. Chฤtnie pomogฤ.",
           ],
         ],
       },
       feedback: {
-        subject: "Jak sprawdza się Twój serwer Zopb?",
+        subject: "Jak sprawdza siฤ Twรณj serwer Zopb?",
         from: CUSTOMERS,
-        greeting: "Cześć,",
+        greeting: "Czeลฤ,",
         paragraphs: [
-          ["Minęło już trochę czasu od zakupu Twojego serwera. Chciałem zapytać, jak się sprawdza."],
+          ["Minฤลo juลผ trochฤ czasu od zakupu Twojego serwera. Chciaลem zapytaฤ, jak siฤ sprawdza."],
           [
-            "Co działa dobrze, a co możemy poprawić? Jeśli pojawił się problem albo czegoś brakuje, po prostu odpisz na tego maila. Czytam każdą odpowiedź.",
+            "Co dziaลa dobrze, a co moลผemy poprawiฤ? Jeลli pojawiล siฤ problem albo czegoล brakuje, po prostu odpisz na tego maila. Czytam kaลผdฤ… odpowiedลบ.",
           ],
         ],
       },
       upgraded: {
-        subject: "Serwery Zopba zostały ulepszone",
+        subject: "Serwery Zopba zostaลy ulepszone",
         from: CUSTOMERS,
-        greeting: "Cześć,",
+        greeting: "Czeลฤ,",
         paragraphs: [
           [
-            "Zmieniliśmy dostawcę infrastruktury serwerowej. Twój serwer powinien działać znacznie szybciej, a cena się nie zmienia.",
+            "Zmieniliลmy dostawcฤ infrastruktury serwerowej. Twรณj serwer powinien dziaลaฤ znacznie szybciej, a cena siฤ nie zmienia.",
           ],
-          ["Chętnie dowiem się, jak u Ciebie działa. Po prostu odpisz na tego maila."],
+          ["Chฤtnie dowiem siฤ, jak u Ciebie dziaลa. Po prostu odpisz na tego maila."],
         ],
       },
     },

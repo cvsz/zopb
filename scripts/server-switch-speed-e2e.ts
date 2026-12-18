@@ -100,7 +100,7 @@ async function armProbe(page: Page, expected: { shown: string; hidden: string | 
       );
     const named = (name: string) =>
       [...document.querySelectorAll<HTMLElement>("button, a, [role='button'], [role='treeitem']")].filter(
-        (element) => element.innerText.trim().split("\n")[0]?.trim() === name,
+        (element) => element.textContent.trim().split("\n")[0]?.trim() === name,
       );
     const usable = (element: HTMLElement) => {
       const box = element.getBoundingClientRect();

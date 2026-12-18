@@ -1182,8 +1182,8 @@ function pageSnapshot(input: { text: number; elements: number; interactive: stri
     const payment = tokens.some((token) => token.startsWith("cc-"));
     const name = clean(
       element.getAttribute("aria-label") ||
-        (field?.labels?.[0]?.innerText ?? "") ||
-        element.innerText ||
+        (field?.labels?.[0]?.textContent ?? "") ||
+        element.textContent ||
         element.getAttribute("placeholder") ||
         element.getAttribute("title") ||
         (field && (field.type === "submit" || field.type === "button") ? field.value : ""),
@@ -1205,7 +1205,7 @@ function pageSnapshot(input: { text: number; elements: number; interactive: stri
       `[${ref}] ${role} "${name}"${value ? ` value="${value}"` : ""}${flags.length ? ` (${flags.join(", ")})` : ""}${href}`,
     );
   }
-  const text = (document.body?.innerText ?? "").replace(/\n{3,}/g, "\n\n").trim();
+  const text = (document.body?.textContent ?? "").replace(/\n{3,}/g, "\n\n").trim();
   return {
     title: document.title,
     url: location.href,
@@ -1384,7 +1384,7 @@ function pageViewport(_input: null) {
 }
 
 function pageHasText(text: string) {
-  return { found: (document.body?.innerText ?? "").toLowerCase().includes(text.toLowerCase()) };
+  return { found: (document.body?.textContent ?? "").toLowerCase().includes(text.toLowerCase()) };
 }
 
 function pageLocate(input: { target: ClientBrowserTarget; focus: boolean; interactive: string }) {
@@ -1397,7 +1397,7 @@ function pageLocate(input: { target: ClientBrowserTarget; focus: boolean; intera
   const nameOf = (element: Element) =>
     (
       element.getAttribute("aria-label") ||
-      (element instanceof HTMLElement ? element.innerText : "") ||
+      (element instanceof HTMLElement ? element.textContent : "") ||
       (element instanceof HTMLInputElement ? element.value || element.placeholder : "") ||
       element.getAttribute("title") ||
       ""

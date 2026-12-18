@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+﻿import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { createZopbLogger, registerSecretValue } from "@zopb/logging";
@@ -365,7 +365,7 @@ function formFields(body: string): Map<string, string> {
 
 const plainText = (text: string) => {
   const clean = text.replace(/<!--[\s\S]*?-->/g, "").trim();
-  return clean.length > MAX_TEXT ? `${clean.slice(0, MAX_TEXT - 1)}…` : clean;
+  return clean.length > MAX_TEXT ? `${clean.slice(0, MAX_TEXT - 1)}โ€ฆ` : clean;
 };
 
 const STAGES: readonly Stage[] = [
@@ -380,7 +380,7 @@ const STAGES: readonly Stage[] = [
 
 function stagedUpdate(at: string, text: string, fallback: Stage): IncidentUpdate | null {
   const body = plainText(text);
-  const match = /^\**\s*([a-z]+)\s*\**\s*[:.\-–—]\s*\**\s*/i.exec(body);
+  const match = /^\**\s*([a-z]+)\s*\**\s*[:.\-โ€“โ€”]\s*\**\s*/i.exec(body);
   const word = match?.[1]?.toLowerCase();
   const stage = STAGES.find((item) => item === word);
   const rest = stage && match ? body.slice(match[0].length).trim() : body;

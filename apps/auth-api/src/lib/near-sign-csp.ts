@@ -1,4 +1,4 @@
-export const NEAR_SIGN_PATH = "/near/sign";
+﻿export const NEAR_SIGN_PATH = "/near/sign";
 const NEAR_PASSKEY_WALLET_HOST = "nearintents.zopb.zeaz.dev";
 
 export function passkeyWalletHostResponse(request: Request, siteUrl: string): Response | null {

@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/solid-router";
+﻿import { Link } from "@tanstack/solid-router";
 
 const CONTACT_EMAIL = "hello@zopb.zeaz.dev";
 const PRICING_LABEL = "http://zopb.zeaz.dev/pricing";
@@ -64,9 +64,9 @@ export function Terms() {
       </p>
       <p>Zopb offers two Commercial License plans:</p>
       <ul>
-        <li>Starter License – intended for one individual user (one Seat).</li>
+        <li>Starter License โ€“ intended for one individual user (one Seat).</li>
         <li>
-          Team License – intended for teams of at least two individual users (a minimum of two Seats), with the option
+          Team License โ€“ intended for teams of at least two individual users (a minimum of two Seats), with the option
           to purchase additional Seats.
         </li>
       </ul>
@@ -119,7 +119,7 @@ export function Terms() {
         account, which is taken off the user's next invoices. For a yearly invoice, the credit is given in 12 equal
         parts, one part every 30 days after the payment. For other invoices, the credit starts when that account pays a
         second time, at the first renewal of its plan. Credit from the payments before that renewal is given at the
-        renewal, and no credit is given if the plan stops before it. Credit collects until it reaches US$20 (€17, 67 zł
+        renewal, and no credit is given if the plan stops before it. Credit collects until it reaches US$20 (โฌ17, 67 zล
         or R$100), and then goes to the user's Stripe account. Credit has no cash value and is not paid out. When a
         payment is refunded or a dispute is lost, the credit from that payment is taken back, up to the credit that
         remains. A user cannot use the user's own link. A person who signs in can also enter an invite link or code at

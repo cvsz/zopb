@@ -344,7 +344,7 @@ async function typingCheck(page: Page, ids: Record<keyof typeof AGENTS, string>)
     .catch(() => false);
   await page.keyboard.type(TYPED_TEXT);
   const editor = page.locator(".composer-wrap .composer [contenteditable='true']").first();
-  const composerText = (await editor.innerText()).trim();
+  const composerText = ((await editor.textContent()) || "").trim();
   const focusInComposer = (await focusInside(page, ".composer-wrap .composer")) === true;
   const askAnsweredByTyping = asksAnswered() > answeredBefore;
   await editor.press(`${process.platform === "darwin" ? "Meta" : "Control"}+A`);

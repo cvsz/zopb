@@ -1,4 +1,4 @@
-import { AppLogo } from "@zopb/brand";
+﻿import { AppLogo } from "@zopb/brand";
 import ChevronDown from "lucide-solid/icons/chevron-down";
 import Rss from "lucide-solid/icons/rss";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
@@ -103,16 +103,16 @@ function ServiceTags(props: { ids: readonly ServiceId[] }) {
 
 function incidentWhen(incident: Incident, now: string) {
   if (incident.kind === "maintenance" && Date.parse(incident.startedAt) > Date.parse(now)) {
-    return `Scheduled ${formatDayTime(incident.startedAt)}${incident.resolvedAt ? ` – ${formatTime(incident.resolvedAt)}` : ""}`;
+    return `Scheduled ${formatDayTime(incident.startedAt)}${incident.resolvedAt ? ` โ€“ ${formatTime(incident.resolvedAt)}` : ""}`;
   }
   if (incident.resolvedAt === null || Date.parse(incident.resolvedAt) > Date.parse(now)) {
-    return `Started ${formatDayTime(incident.startedAt)} · ${formatDuration(incident.startedAt, now)} so far`;
+    return `Started ${formatDayTime(incident.startedAt)} ยท ${formatDuration(incident.startedAt, now)} so far`;
   }
   const sameDay = incident.startedAt.slice(0, 10) === incident.resolvedAt.slice(0, 10);
   const range = sameDay
-    ? `${formatDay(incident.startedAt)}, ${formatClock(incident.startedAt)} – ${formatTime(incident.resolvedAt)}`
-    : `${formatDayTime(incident.startedAt)} – ${formatDayTime(incident.resolvedAt)}`;
-  return `${range} · ${formatDuration(incident.startedAt, incident.resolvedAt)}`;
+    ? `${formatDay(incident.startedAt)}, ${formatClock(incident.startedAt)} โ€“ ${formatTime(incident.resolvedAt)}`
+    : `${formatDayTime(incident.startedAt)} โ€“ ${formatDayTime(incident.resolvedAt)}`;
+  return `${range} ยท ${formatDuration(incident.startedAt, incident.resolvedAt)}`;
 }
 
 function byMonth(incidents: readonly Incident[]) {
@@ -130,7 +130,7 @@ function checkedText(checkedAt: string | null, now: string) {
   if (checkedAt === null) return "Not checked yet";
   const sameDay = checkedAt.slice(0, 10) === now.slice(0, 10);
   const text = `Checked ${sameDay ? formatTime(checkedAt) : formatDayTime(checkedAt)}`;
-  return Date.parse(now) - Date.parse(checkedAt) > LATE_CHECK_MS ? `${text} · Checks are late` : text;
+  return Date.parse(now) - Date.parse(checkedAt) > LATE_CHECK_MS ? `${text} ยท Checks are late` : text;
 }
 
 export function StatusPage(props: StatusPageProps) {
@@ -356,7 +356,7 @@ function HistoryRow(props: { incident: Incident; now: string }) {
         <ChevronDown class="status-incident-chevron" aria-hidden="true" />
       </button>
       <p class="status-muted status-incident-meta">
-        {incidentWhen(props.incident, props.now)} · {props.incident.components.map(serviceName).join(", ")}
+        {incidentWhen(props.incident, props.now)} ยท {props.incident.components.map(serviceName).join(", ")}
       </p>
       <Show when={open()}>
         <div id={bodyId} class="status-incident-body">

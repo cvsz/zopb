@@ -36,7 +36,7 @@ export async function signInDevHost(page: Page, api: string, out: string): Promi
     await page.screenshot({ path: resolve(out, "web-failure.png") }).catch(() => undefined);
     throw new Error("The account service showed no development code.", { cause: error });
   });
-  const code = (await notice.innerText()).slice(prefix.length).replaceAll("-", "").trim();
+  const code = ((await notice.textContent()) || "").slice(prefix.length).replaceAll("-", "").trim();
   assert.ok(code.length > 0, "The account service showed no development code.");
   await page.keyboard.type(code);
 }

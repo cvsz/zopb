@@ -64,7 +64,7 @@ function withoutMention(text: string): string {
 
 function composerText(composer: Element): string {
   if (composer instanceof HTMLTextAreaElement) return composer.value;
-  return composer instanceof HTMLElement ? composer.innerText : (composer.textContent ?? "");
+  return composer instanceof HTMLElement ? composer.textContent : (composer.textContent ?? "");
 }
 
 const X_EPOCH_MS = 1_288_834_974_657;
@@ -170,7 +170,7 @@ const webAddress = (value: string) => /^https?:\/\//u.test(value);
 
 function readPost(element: Element): XPost {
   const author = query(element, "postAuthor");
-  const authorText = author instanceof HTMLElement ? author.innerText : (author?.textContent ?? "");
+  const authorText = author instanceof HTMLElement ? author.textContent : (author?.textContent ?? "");
   const handle = authorText.match(/@[A-Za-z0-9_]{1,15}/u)?.[0] ?? "";
   const firstLine = (authorText.split("\n")[0] ?? "").replace(handle, "").trim();
   const link = query(element, "postLink");
@@ -183,8 +183,8 @@ function readPost(element: Element): XPost {
     handle: clip(handle, X_PAYLOAD_LIMITS.name),
     time: clip(time, X_PAYLOAD_LIMITS.name),
     url: href.length <= X_PAYLOAD_LIMITS.url && webAddress(href) ? href : "",
-    text: clip(text instanceof HTMLElement ? text.innerText : "", X_PAYLOAD_LIMITS.text),
-    article: clip(article instanceof HTMLElement ? article.innerText : "", X_PAYLOAD_LIMITS.text),
+    text: clip(text instanceof HTMLElement ? text.textContent : "", X_PAYLOAD_LIMITS.text),
+    article: clip(article instanceof HTMLElement ? article.textContent : "", X_PAYLOAD_LIMITS.text),
     media: queryAll(element, "media")
       .map((image) => (image instanceof HTMLImageElement ? image.src : ""))
       .filter((source) => source.length <= X_PAYLOAD_LIMITS.url && webAddress(source))

@@ -1,4 +1,4 @@
-import { newerAccountBookmark } from "@zopb/contracts/account-bookmark";
+﻿import { newerAccountBookmark } from "@zopb/contracts/account-bookmark";
 import type { RemoteMemberRole } from "@zopb/contracts/signal-protocol/ticket";
 import { Duration, Effect, Fiber, Option, Schema } from "effect";
 import type { AccountLive } from "./account-live-object";

@@ -165,7 +165,7 @@ try {
   await inlineCounter.waitFor({ timeout: UI_WAIT_MS });
   await inlineFrame.scrollIntoViewIfNeeded();
   await clickInPage(inlineFrame, inlineCounter);
-  const inlineCount = await inlineCounter.innerText();
+  const inlineCount = await inlineCounter.textContent();
   assert.equal(inlineCount, "Count: 1", "The page in the chat does not run its script.");
   await shot("inline", conversation(desktop));
 
@@ -194,7 +194,7 @@ try {
     Boolean,
     UI_WAIT_MS,
   );
-  const countAfter = await inlineCounter.innerText();
+  const countAfter = ((await inlineCounter.textContent()) || "").trim();
   report.fullScreen = { countBefore: inlineCount, countAfter, closedWithEscape };
   assert.equal(countAfter, "Count: 2", "The page loaded again in full screen.");
 
@@ -225,7 +225,7 @@ try {
   report.inline = { framesInChat, count: inlineCount, quoteId: inlineQuoteId, openedInPanel: true };
   await desktop.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
   for (let click = 0; click < 3; click += 1) await clickInPage(frame, counter);
-  assert.equal(await counter.innerText(), "Count: 3");
+  assert.equal(await counter.textContent(), "Count: 3");
   await shot("panel", desktop.locator("body"));
 
   await clickInPage(frame, page.getByRole("img", { name: "Chart" }));
@@ -242,14 +242,17 @@ try {
   await waitFor(
     desktop,
     "the composer holds the page's text",
-    () => composer(desktop).innerText(),
-    (text) => text.includes(PICK_TEXT),
+    () =>
+      composer(desktop)
+        .textContent()
+        .then((t) => t || ""),
+    (text: string) => text.includes(PICK_TEXT),
     UI_WAIT_MS,
   );
   const replyingToPage = (await conversation(desktop).getByText(english("composer.reply.toAgent")).count()) > 0;
   const messagesAfter = (await client.read(channel.id)).messages.length;
   report.pick = {
-    composerText: await composer(desktop).innerText(),
+    composerText: ((await composer(desktop).textContent()) || "").trim(),
     replyingToPage,
     messagesBefore,
     messagesAfter,

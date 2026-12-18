@@ -1,4 +1,4 @@
-import { licensePeriodAmount } from "@zopb/contracts/license";
+﻿import { licensePeriodAmount } from "@zopb/contracts/license";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import {
   type LicenseEmailInput,

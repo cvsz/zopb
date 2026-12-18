@@ -147,7 +147,7 @@ try {
   const editorFrame = page.frames().find((frame) => frame.url() === "about:srcdoc");
   assert.ok(editorFrame);
   assert.equal(
-    await editorFrame.evaluate(() => document.body.innerText.trim()),
+    await editorFrame.evaluate(() => document.body.textContent.trim()),
     `${typed}!`,
     "Typing reached the frame editor.",
   );
@@ -192,7 +192,7 @@ try {
     "Typing in a srcdoc frame inside the cross-origin frame asks the site approval for that origin.",
   );
   const innerFrame = reportFrame.childFrames()[0];
-  assert.equal(await innerFrame?.evaluate(() => document.body.innerText.trim()), "Inner text");
+  assert.equal(await innerFrame?.evaluate(() => document.body.textContent.trim()), "Inner text");
   report.passed = true;
 } finally {
   writeFileSync(resolve(OUT, "report.json"), `${JSON.stringify(report, null, 2)}\n`);

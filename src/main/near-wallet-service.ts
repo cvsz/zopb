@@ -803,7 +803,7 @@ export class NearWalletService implements NearWallet {
   ): Effect.Effect<GenerateIntentResponse, NearOperationError> {
     return Effect.gen({ self: this }, function* () {
       const api = yield* this.#partnerClient();
-      return yield* nearCall((signal) => api.generateIntent<Type>(request, { idempotencyKey: newKey(), signal }));
+      return yield* nearCall((signal) => api.generateIntent<IntentType>(request, { idempotencyKey: newKey(), signal }));
     });
   }
 

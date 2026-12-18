@@ -15,7 +15,7 @@ export type DevelopmentCommandRunner = (
   options: { cwd: string; stdio: "inherit"; env?: NodeJS.ProcessEnv },
 ) => void;
 
-export const supportedBunVersion = "1.4.2";
+export const supportedBunVersion = "1.4.5";
 
 const INSTALL_STAMP = join("node_modules", ".zopb-install-stamp");
 const LOCAL_D1_STATE = join("apps", "auth-api", ".wrangler", "state", "v3", "d1");

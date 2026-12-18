@@ -73,8 +73,8 @@ import { Route as NearSignRouteImport } from './routes/near/sign'
 import { Route as NearSignedRouteImport } from './routes/near/signed'
 import { Route as NewsIndexRouteImport } from './routes/news/index'
 import { Route as NewsSlugRouteImport } from './routes/news/$slug'
-import { Route as NewsZopbVsGrokbotRouteImport } from './routes/news/zopb-vs-grokbot'
 import { Route as NewsRssDotxmlRouteImport } from './routes/news/rss[.]xml'
+import { Route as NewsZopbVsGrokbotRouteImport } from './routes/news/zopb-vs-grokbot'
 import { Route as OauthMcpCallbackRouteImport } from './routes/oauth/mcp-callback'
 import { Route as OauthMcpClientDotjsonRouteImport } from './routes/oauth/mcp-client[.]json'
 import { Route as PluginsIndexRouteImport } from './routes/plugins/index'
@@ -644,14 +644,14 @@ const NewsSlugRoute = NewsSlugRouteImport.update({
   path: '/news/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const NewsZopbVsGrokbotRoute = NewsZopbVsGrokbotRouteImport.update({
-  id: '/news/zopb-vs-grokbot',
-  path: '/news/zopb-vs-grokbot',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const NewsRssDotxmlRoute = NewsRssDotxmlRouteImport.update({
   id: '/news/rss.xml',
   path: '/news/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsZopbVsGrokbotRoute = NewsZopbVsGrokbotRouteImport.update({
+  id: '/news/zopb-vs-grokbot',
+  path: '/news/zopb-vs-grokbot',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OauthMcpCallbackRoute = OauthMcpCallbackRouteImport.update({
@@ -2055,8 +2055,8 @@ export interface FileRoutesByFullPath {
   '/near/sign': typeof NearSignRoute
   '/near/signed': typeof NearSignedRoute
   '/news/$slug': typeof NewsSlugRoute
-  '/news/zopb-vs-grokbot': typeof NewsZopbVsGrokbotRoute
   '/news/rss.xml': typeof NewsRssDotxmlRoute
+  '/news/zopb-vs-grokbot': typeof NewsZopbVsGrokbotRoute
   '/oauth/mcp-callback': typeof OauthMcpCallbackRoute
   '/oauth/mcp-client.json': typeof OauthMcpClientDotjsonRoute
   '/plugins/$slug': typeof PluginsSlugRoute
@@ -2370,8 +2370,8 @@ export interface FileRoutesByTo {
   '/near/sign': typeof NearSignRoute
   '/near/signed': typeof NearSignedRoute
   '/news/$slug': typeof NewsSlugRoute
-  '/news/zopb-vs-grokbot': typeof NewsZopbVsGrokbotRoute
   '/news/rss.xml': typeof NewsRssDotxmlRoute
+  '/news/zopb-vs-grokbot': typeof NewsZopbVsGrokbotRoute
   '/oauth/mcp-callback': typeof OauthMcpCallbackRoute
   '/oauth/mcp-client.json': typeof OauthMcpClientDotjsonRoute
   '/plugins/$slug': typeof PluginsSlugRoute
@@ -2689,8 +2689,8 @@ export interface FileRoutesById {
   '/near/sign': typeof NearSignRoute
   '/near/signed': typeof NearSignedRoute
   '/news/$slug': typeof NewsSlugRoute
-  '/news/zopb-vs-grokbot': typeof NewsZopbVsGrokbotRoute
   '/news/rss.xml': typeof NewsRssDotxmlRoute
+  '/news/zopb-vs-grokbot': typeof NewsZopbVsGrokbotRoute
   '/oauth/mcp-callback': typeof OauthMcpCallbackRoute
   '/oauth/mcp-client.json': typeof OauthMcpClientDotjsonRoute
   '/plugins/$slug': typeof PluginsSlugRoute
@@ -3007,8 +3007,8 @@ export interface FileRouteTypes {
     | '/near/sign'
     | '/near/signed'
     | '/news/$slug'
-    | '/news/zopb-vs-grokbot'
     | '/news/rss.xml'
+    | '/news/zopb-vs-grokbot'
     | '/oauth/mcp-callback'
     | '/oauth/mcp-client.json'
     | '/plugins/$slug'
@@ -3322,8 +3322,8 @@ export interface FileRouteTypes {
     | '/near/sign'
     | '/near/signed'
     | '/news/$slug'
-    | '/news/zopb-vs-grokbot'
     | '/news/rss.xml'
+    | '/news/zopb-vs-grokbot'
     | '/oauth/mcp-callback'
     | '/oauth/mcp-client.json'
     | '/plugins/$slug'
@@ -3640,8 +3640,8 @@ export interface FileRouteTypes {
     | '/near/sign'
     | '/near/signed'
     | '/news/$slug'
-    | '/news/zopb-vs-grokbot'
     | '/news/rss.xml'
+    | '/news/zopb-vs-grokbot'
     | '/oauth/mcp-callback'
     | '/oauth/mcp-client.json'
     | '/plugins/$slug'
@@ -3942,8 +3942,8 @@ export interface RootRouteChildren {
   NearSignRoute: typeof NearSignRoute
   NearSignedRoute: typeof NearSignedRoute
   NewsSlugRoute: typeof NewsSlugRoute
-  NewsZopbVsGrokbotRoute: typeof NewsZopbVsGrokbotRoute
   NewsRssDotxmlRoute: typeof NewsRssDotxmlRoute
+  NewsZopbVsGrokbotRoute: typeof NewsZopbVsGrokbotRoute
   OauthMcpCallbackRoute: typeof OauthMcpCallbackRoute
   OauthMcpClientDotjsonRoute: typeof OauthMcpClientDotjsonRoute
   PluginsSlugRoute: typeof PluginsSlugRoute
@@ -4567,18 +4567,18 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof NewsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/news/zopb-vs-grokbot': {
-      id: '/news/zopb-vs-grokbot'
-      path: '/news/zopb-vs-grokbot'
-      fullPath: '/news/zopb-vs-grokbot'
-      preLoaderRoute: typeof NewsZopbVsGrokbotRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/news/rss.xml': {
       id: '/news/rss.xml'
       path: '/news/rss.xml'
       fullPath: '/news/rss.xml'
       preLoaderRoute: typeof NewsRssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news/zopb-vs-grokbot': {
+      id: '/news/zopb-vs-grokbot'
+      path: '/news/zopb-vs-grokbot'
+      fullPath: '/news/zopb-vs-grokbot'
+      preLoaderRoute: typeof NewsZopbVsGrokbotRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/oauth/mcp-callback': {
@@ -6731,8 +6731,8 @@ const rootRouteChildren: RootRouteChildren = {
   NearSignRoute: NearSignRoute,
   NearSignedRoute: NearSignedRoute,
   NewsSlugRoute: NewsSlugRoute,
-  NewsZopbVsGrokbotRoute: NewsZopbVsGrokbotRoute,
   NewsRssDotxmlRoute: NewsRssDotxmlRoute,
+  NewsZopbVsGrokbotRoute: NewsZopbVsGrokbotRoute,
   OauthMcpCallbackRoute: OauthMcpCallbackRoute,
   OauthMcpClientDotjsonRoute: OauthMcpClientDotjsonRoute,
   PluginsSlugRoute: PluginsSlugRoute,

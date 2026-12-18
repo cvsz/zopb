@@ -54,7 +54,7 @@ try {
     .getByRole("navigation", { name: "Location" })
     .getByRole("button", { name: "Apps", exact: true });
   const kinds = marketplace.getByRole("navigation", { name: "Marketplace content types" }).getByRole("button");
-  assert.equal((await kinds.first().innerText()).trim(), "Apps");
+  assert.equal(((await kinds.first().textContent()) || "").trim(), "Apps");
   assert.equal(await kinds.first().getAttribute("aria-current"), "page");
   steps.push("page opens on Apps");
   await marketplace.locator(".marketplace-app-row-hit").first().click();

@@ -1,4 +1,4 @@
-import type { JSX } from "@solidjs/web";
+﻿import type { JSX } from "@solidjs/web";
 import { AppLogo } from "@zopb/brand";
 import type { MarketplaceAgentSummary } from "@zopb/contracts/ipc";
 import { ShieldCheck } from "@zopb/ui/icons";
@@ -12,7 +12,7 @@ const AgentAvatar = lazy(() =>
 const SHARE_HOST = "zopb.zeaz.dev";
 
 function shareTitle(agent: MarketplaceAgentSummary): string {
-  return `${agent.name} — Zopb agent`;
+  return `${agent.name} โ€” Zopb agent`;
 }
 
 export function ShareCard(props: { agent: MarketplaceAgentSummary }): JSX.Element {
