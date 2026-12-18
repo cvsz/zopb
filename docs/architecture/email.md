@@ -7,14 +7,14 @@ settings, the tags and the sender rules.
 
 ## Parts
 
-| Part | Files |
-| --- | --- |
-| Contract | [`ipc-email.ts`](../../packages/contracts/src/ipc-email.ts), Team API [`email-v1.ts`](../../packages/contracts/src/team-protocol/email-v1.ts) |
-| Service | [`src/main/email/`](../../src/main/email/): `createEmailService` in `email-service.ts` |
-| IPC | [`email-inputs.ts`](../../src/main/ipc/email-inputs.ts), [`email-handlers.ts`](../../src/main/ipc/email-handlers.ts), [`email-decoding.ts`](../../src/preload/email-decoding.ts) |
-| Host route | [`route-email.ts`](../../src/main/team-api/route-email.ts) |
-| Shared UI | [`packages/ui/src/features/email/`](../../packages/ui/src/features/email/) |
-| Renderer | [`src/renderer/src/features/email/`](../../src/renderer/src/features/email/), web client [`web-email.ts`](../../src/renderer/src/features/web-client/web-email.ts) |
+| Part       | Files                                                                                                                                                                            |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Contract   | [`ipc-email.ts`](../../packages/contracts/src/ipc-email.ts), Team API [`email-v1.ts`](../../packages/contracts/src/team-protocol/email-v1.ts)                                    |
+| Service    | [`src/main/email/`](../../src/main/email/): `createEmailService` in `email-service.ts`                                                                                           |
+| IPC        | [`email-inputs.ts`](../../src/main/ipc/email-inputs.ts), [`email-handlers.ts`](../../src/main/ipc/email-handlers.ts), [`email-decoding.ts`](../../src/preload/email-decoding.ts) |
+| Host route | [`route-email.ts`](../../src/main/team-api/route-email.ts)                                                                                                                       |
+| Shared UI  | [`packages/ui/src/features/email/`](../../packages/ui/src/features/email/)                                                                                                       |
+| Renderer   | [`src/renderer/src/features/email/`](../../src/renderer/src/features/email/), web client [`web-email.ts`](../../src/renderer/src/features/web-client/web-email.ts)               |
 
 `EmailHost` in `email-port.ts` is the one interface of the page. The desktop calls
 `window.zopb.email.*` with the server ID. The web client posts to `EMAIL_ROUTES`.
@@ -157,16 +157,16 @@ Each request uses HTTPS only, a 5 s deadline and a size limit. The parser takes 
 Only the folder lists, the first pages (see Sync) and the thread results are written to disk. All
 other caches are in memory only.
 
-| Cache | Where | Key | Size | Notes |
-| --- | --- | --- | --- | --- |
-| Folder lists | Main (`email-sync.ts`) | account | all accounts | Each folder has a version from `STATUS`: `UIDVALIDITY`, messages, unseen, `UIDNEXT` and `HIGHESTMODSEQ`. |
-| First pages | Main (`email-sync.ts`) | account, folder, flag, tag | 400 | The page of a list without search or `before`, with the folder version when it loaded. Thread summaries are made when the page is read, so tag and alias changes need no fetch. |
-| List rows | Main | account, folder, `UIDVALIDITY`, UID | 5,000 | A cached row fetches only its flags again. |
-| Read messages | Main | account, folder, `UIDVALIDITY`, UID | 120 | A thread fetches only the flags of cached messages. For the others, one `FETCH` gets the headers, the structure and the first 256 KB of the source. A larger source up to 5 MB is fetched again in batches of 8 MB. |
-| Thread results | Main (`email-thread-cache.ts`) | account, drafts, message refs | 400 and 48 MB | The read messages of a thread, with the `UIDVALIDITY` and the version of each folder that it read. |
-| Next pages | Main | account, folder, flag, tag, `before` | 60 | A page with `before`, valid while the folder version is the same, and for at most 60 s when the version cannot show flag changes. An own edit drops all pages of the account. |
-| Place lists | Renderer | mailbox filter and place, no search | 30 | A place shows its last list at once. It refreshes the list when it is older than 15 s or after `email-changed`. Flag, tag, move and Mark all as read edits change the cached lists too. |
-| Threads | Renderer | thread key and its message refs | 40 | A cached thread shows at once. It loads again when it is older than 30 s or when `email-changed` comes. |
+| Cache          | Where                          | Key                                  | Size          | Notes                                                                                                                                                                                                               |
+| -------------- | ------------------------------ | ------------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Folder lists   | Main (`email-sync.ts`)         | account                              | all accounts  | Each folder has a version from `STATUS`: `UIDVALIDITY`, messages, unseen, `UIDNEXT` and `HIGHESTMODSEQ`.                                                                                                            |
+| First pages    | Main (`email-sync.ts`)         | account, folder, flag, tag           | 400           | The page of a list without search or `before`, with the folder version when it loaded. Thread summaries are made when the page is read, so tag and alias changes need no fetch.                                     |
+| List rows      | Main                           | account, folder, `UIDVALIDITY`, UID  | 5,000         | A cached row fetches only its flags again.                                                                                                                                                                          |
+| Read messages  | Main                           | account, folder, `UIDVALIDITY`, UID  | 120           | A thread fetches only the flags of cached messages. For the others, one `FETCH` gets the headers, the structure and the first 256 KB of the source. A larger source up to 5 MB is fetched again in batches of 8 MB. |
+| Thread results | Main (`email-thread-cache.ts`) | account, drafts, message refs        | 400 and 48 MB | The read messages of a thread, with the `UIDVALIDITY` and the version of each folder that it read.                                                                                                                  |
+| Next pages     | Main                           | account, folder, flag, tag, `before` | 60            | A page with `before`, valid while the folder version is the same, and for at most 60 s when the version cannot show flag changes. An own edit drops all pages of the account.                                       |
+| Place lists    | Renderer                       | mailbox filter and place, no search  | 30            | A place shows its last list at once. It refreshes the list when it is older than 15 s or after `email-changed`. Flag, tag, move and Mark all as read edits change the cached lists too.                             |
+| Threads        | Renderer                       | thread key and its message refs      | 40            | A cached thread shows at once. It loads again when it is older than 30 s or when `email-changed` comes.                                                                                                             |
 
 A message is the same for each UID in one `UIDVALIDITY`, so only its flags can change. When you
 remove or add the mailbox, or after a resync, the page clears its caches. Remove also clears the main
@@ -289,10 +289,10 @@ Drafts stay in the IMAP Drafts folder of the account. Zopb keeps no copy in SQLi
 
 ## Provider differences
 
-| Topic | Rule |
-| --- | --- |
-| Sent mail | The service APPENDs the sent message to the Sent folder with `\Seen`, unless the server has `X-GM-EXT-1` (Gmail saves sent mail itself): `EmailAccount.savesSent`. |
-| Archive | The folder with the `\Archive` role. Gmail: `\All`. Else an `Archive` folder that the service makes once. |
+| Topic               | Rule                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sent mail           | The service APPENDs the sent message to the Sent folder with `\Seen`, unless the server has `X-GM-EXT-1` (Gmail saves sent mail itself): `EmailAccount.savesSent`.                                                                                                                                                                                                                                                                                                  |
+| Archive             | The folder with the `\Archive` role. Gmail: `\All`. Else an `Archive` folder that the service makes once.                                                                                                                                                                                                                                                                                                                                                           |
 | Replies in a thread | A thread also reads the messages in the Sent folder whose `In-Reply-To` or `References` name the thread (the 10 newest IDs), and in Drafts for the thread view. Sent and Drafts are searched in parallel, on their own pooled clients, and a folder with no messages in the folder list is not searched. When the list gave the message IDs of all thread refs, the search starts with the read of the thread; it is done again only when the read gives other IDs. |
 
 ## Joined servers

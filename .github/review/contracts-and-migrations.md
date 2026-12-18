@@ -1,10 +1,13 @@
 ---
+
 include:
-  - "src/backend/zopb-database-schema.ts"
-  - "src/backend/zopb-database.ts"
-  - "src/backend/database/**"
-  - "apps/auth-api/migrations/**"
-  - "packages/contracts/**"
+
+- "src/backend/zopb-database-schema.ts"
+- "src/backend/zopb-database.ts"
+- "src/backend/database/**"
+- "apps/auth-api/migrations/**"
+- "packages/contracts/**"
+
 ---
 
 ## Contracts and migrations review

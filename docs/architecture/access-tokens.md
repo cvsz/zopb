@@ -9,11 +9,11 @@ derives from `SITE_REPORT_HASH_SECRET`.
 
 The Worker var `ACCESS_TOKEN_LIFETIME_MINUTES` sets the lifetime.
 
-| Value | Lifetime |
-| --- | --- |
-| not set | 10 min |
-| an integer from 10 to 30 | that number of minutes |
-| any other value (empty, `9`, `31`, `20.5`, text) | 10 min |
+| Value                                            | Lifetime               |
+| ------------------------------------------------ | ---------------------- |
+| not set                                          | 10 min                 |
+| an integer from 10 to 30                         | that number of minutes |
+| any other value (empty, `9`, `31`, `20.5`, text) | 10 min                 |
 
 The expiry is never later than the expiry of the auth session.
 
@@ -23,9 +23,9 @@ for 80% of its life (`expiresAt - issuedAt`), and for at most 1 h. So a longer l
 client change:
 
 | Lifetime | New token after | Token requests in 1 h at 1 request each 30 s |
-| --- | --- | --- |
-| 10 min | 8 min | 8 |
-| 30 min | 24 min | 3 |
+| -------- | --------------- | -------------------------------------------- |
+| 10 min   | 8 min           | 8                                            |
+| 30 min   | 24 min          | 3                                            |
 
 `bun run test:account-access-token` checks both rows with the real client.
 
@@ -39,14 +39,14 @@ the session cookie and gets no access tokens.
 A revoked sign-in must stop working in 60 s or less with each lifetime. The signature check alone
 never accepts a token: each path also reads the auth session.
 
-| Path | Check | Refuses a revoked token |
-| --- | --- | --- |
-| Account API routes (`requestUser`) | `authenticateSessionId`: the session cache, which reads the change list, or in `read` mode the session truth object with its change guard | in 60 s or less |
-| `POST /v2/remote/sessions/<id>/ticket` | `checkAccessToken`, then `findSignedInSession` in D1 | at once |
-| Live socket upgrade (`/v1/live`) | `authenticateSessionId` | in 60 s or less |
-| Live ticket request on an open socket | `findSignedInSession` in D1 | at once |
-| Open live socket | revoke push, see [Account live socket](account-live.md#revoke-push) | at once for a revoke by the Worker; at the next `*/1` cron run for a direct D1 write |
-| Expired token (any route) | signature and expiry only, returns 401 `access_token_expired` | not a revocation check |
+| Path                                   | Check                                                                                                                                     | Refuses a revoked token                                                              |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Account API routes (`requestUser`)     | `authenticateSessionId`: the session cache, which reads the change list, or in `read` mode the session truth object with its change guard | in 60 s or less                                                                      |
+| `POST /v2/remote/sessions/<id>/ticket` | `checkAccessToken`, then `findSignedInSession` in D1                                                                                      | at once                                                                              |
+| Live socket upgrade (`/v1/live`)       | `authenticateSessionId`                                                                                                                   | in 60 s or less                                                                      |
+| Live ticket request on an open socket  | `findSignedInSession` in D1                                                                                                               | at once                                                                              |
+| Open live socket                       | revoke push, see [Account live socket](account-live.md#revoke-push)                                                                       | at once for a revoke by the Worker; at the next `*/1` cron run for a direct D1 write |
+| Expired token (any route)              | signature and expiry only, returns 401 `access_token_expired`                                                                             | not a revocation check                                                               |
 
 `bun run test:access-token-revoke` runs these paths on a local Worker with a 30 min lifetime. It
 revokes one sign-in by logout and one by a direct D1 write, and records how long each path took to

@@ -9,17 +9,17 @@ A skill follows the [Agent Skills specification](https://agentskills.io/specific
 `<name>/` with a `SKILL.md` file. The YAML frontmatter has `name`, which is the folder name, and a
 `description` of 1 to 1024 characters. Each provider CLI finds skills in its own folders:
 
-| Folder | Written by | Read by |
-| --- | --- | --- |
-| `<workspace>/.agents/skills/` | Zopb, the user, the agent | Codex, Grok, OpenCode, Gemini, Cursor, Cline, Pi, Muse, custom agents |
-| `<workspace>/.claude/skills/` | Zopb, the user, the agent | Claude Code, OpenCode, Cursor |
-| `<workspace>/.opencode/skills/` | the user, the agent | OpenCode |
-| `<workspace>/.gemini/skills/` | the user, the agent | Gemini |
-| `<workspace>/.cursor/skills/` | the user, the agent | Cursor |
-| `<workspace>/.cline/skills/`, `<workspace>/.clinerules/skills/` | the user, the agent | Cline |
-| `~/.agents/skills/` | the user | Codex, Grok, OpenCode, Cursor, Cline, Pi; Claude through Zopb (see below) |
-| `~/.claude/skills/` | the user | Claude Code, OpenCode, Grok, Cursor |
-| `~/.codex/skills/`, `~/.config/opencode/skills/` | the user | Codex, OpenCode |
+| Folder                                                          | Written by                | Read by                                                                   |
+| --------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------- |
+| `<workspace>/.agents/skills/`                                   | Zopb, the user, the agent | Codex, Grok, OpenCode, Gemini, Cursor, Cline, Pi, Muse, custom agents     |
+| `<workspace>/.claude/skills/`                                   | Zopb, the user, the agent | Claude Code, OpenCode, Cursor                                             |
+| `<workspace>/.opencode/skills/`                                 | the user, the agent       | OpenCode                                                                  |
+| `<workspace>/.gemini/skills/`                                   | the user, the agent       | Gemini                                                                    |
+| `<workspace>/.cursor/skills/`                                   | the user, the agent       | Cursor                                                                    |
+| `<workspace>/.cline/skills/`, `<workspace>/.clinerules/skills/` | the user, the agent       | Cline                                                                     |
+| `~/.agents/skills/`                                             | the user                  | Codex, Grok, OpenCode, Cursor, Cline, Pi; Claude through Zopb (see below) |
+| `~/.claude/skills/`                                             | the user                  | Claude Code, OpenCode, Grok, Cursor                                       |
+| `~/.codex/skills/`, `~/.config/opencode/skills/`                | the user                  | Codex, OpenCode                                                           |
 
 A confined agent (Grok, OpenCode, Gemini, Cursor, Cline, Pi, Muse or a custom agent, not in Full access) cannot write the workspace
 skill folders: `src/backend/process-confinement.ts` protects them as project settings.
@@ -226,6 +226,7 @@ user token, so a user creates only where GitHub lets that user create. When an i
 granted the permission, the proxy adds an explanation to the `create_repository` error that the
 agent can give to the user. With no key it answers 503, and the desktop keeps the user token.
 `src/main/github-bot-tokens.ts` renews the set ten minutes before the first token expires.
+
 - `git`: the helper runs with `useHttpPath`, and takes the bot token for the repository from
   `provider-state/github/repositories`, or else the computer's own git login,
   or else the user token.

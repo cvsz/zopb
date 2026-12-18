@@ -1,11 +1,11 @@
-#!/usr/bin/env bash
-# build-all.sh — Build Zopb for all platforms
+﻿#!/usr/bin/env bash
+# build-all.sh โ€” Build Zopb for all platforms
 #
 # Usage: bash build-all.sh [platform]
 #   platform: all (default), desktop, mobile, cloudflare, remote-desktop, marketplace
 #
 # Prerequisites:
-#   - Native Linux, macOS, or Windows (NOT WSL2 — bun install fails on WSL UNC paths)
+#   - Native Linux, macOS, or Windows (NOT WSL2 โ€” bun install fails on WSL UNC paths)
 #   - bun installed
 #   - Cloudflare API token (for worker deployment)
 #   - Xcode + CocoaPods (for iOS builds on macOS)
@@ -28,22 +28,22 @@ echo "  Platform: $PLATFORM"
 echo "============================================"
 echo ""
 
-# ── Helper ─────────────────────────────────────────────────────────────────
+# โ”€โ”€ Helper โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€
 check_cmd() {
   if ! command -v "$1" >/dev/null 2>&1; then
-    echo "  [SKIP] $1 not found — skipping $2"
+    echo "  [SKIP] $1 not found โ€” skipping $2"
     return 1
   fi
   return 0
 }
 
-# ── 1. Install dependencies ────────────────────────────────────────────────
+# โ”€โ”€ 1. Install dependencies โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€
 install_deps() {
   echo "[1/6] Installing dependencies..."
   if command -v bun >/dev/null 2>&1; then
     echo "  Using bun..."
     bun install --frozen-lockfile 2>&1 | tail -3 || {
-      echo "  [ERROR] bun install failed. WSL2 not supported — use native OS."
+      echo "  [ERROR] bun install failed. WSL2 not supported โ€” use native OS."
       return 1
     }
   else
@@ -52,7 +52,7 @@ install_deps() {
   fi
 }
 
-# ── 2. Desktop builds ──────────────────────────────────────────────────────
+# โ”€โ”€ 2. Desktop builds โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€
 build_desktop() {
   echo ""
   echo "[2/6] Building Desktop (Electron)..."
@@ -82,7 +82,7 @@ build_desktop() {
     bun run dist:mac 2>&1 | tail -5 || echo "  [WARN] macOS dist failed"
     bun run dist:release 2>&1 | tail -5 || echo "  [WARN] macOS release failed"
   else
-    echo "  [SKIP] macOS dist — requires macOS host"
+    echo "  [SKIP] macOS dist โ€” requires macOS host"
   fi
 
   # Windows
@@ -90,7 +90,7 @@ build_desktop() {
     echo "  Building Windows (NSIS x64)..."
     bun run dist:win 2>&1 | tail -5 || echo "  [WARN] Windows dist failed"
   else
-    echo "  [SKIP] Windows dist — requires Windows host"
+    echo "  [SKIP] Windows dist โ€” requires Windows host"
   fi
 
   # Linux x64
@@ -100,11 +100,11 @@ build_desktop() {
     echo "  Building Linux ARM64 (AppImage)..."
     bun run dist:linux:arm64 2>&1 | tail -5 || echo "  [WARN] Linux ARM64 dist failed"
   else
-    echo "  [SKIP] Linux dist — requires Linux host"
+    echo "  [SKIP] Linux dist โ€” requires Linux host"
   fi
 }
 
-# ── 3. Mobile builds ───────────────────────────────────────────────────────
+# โ”€โ”€ 3. Mobile builds โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€
 build_mobile() {
   echo ""
   echo "[3/6] Building Mobile (Expo)..."
@@ -114,7 +114,7 @@ build_mobile() {
     echo "  Building Android (local)..."
     (cd apps/mobile && bun run android:build:local 2>&1 | tail -5) || echo "  [WARN] Android build failed"
   else
-    echo "  [SKIP] Android build — adb not found"
+    echo "  [SKIP] Android build โ€” adb not found"
   fi
 
   # iOS (macOS only)
@@ -122,22 +122,22 @@ build_mobile() {
     echo "  Building iOS (local)..."
     (cd apps/mobile && bun run ios:build:local 2>&1 | tail -5) || echo "  [WARN] iOS build failed"
   else
-    echo "  [SKIP] iOS build — requires macOS + Xcode"
+    echo "  [SKIP] iOS build โ€” requires macOS + Xcode"
   fi
 }
 
-# ── 4. Cloudflare Workers ──────────────────────────────────────────────────
+# โ”€โ”€ 4. Cloudflare Workers โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€
 build_cloudflare() {
   echo ""
   echo "[4/6] Deploying Cloudflare Workers..."
 
   if ! check_cmd "wrangler" "wrangler CLI"; then
-    echo "  [SKIP] wrangler not found — install: npm i -g wrangler"
+    echo "  [SKIP] wrangler not found โ€” install: npm i -g wrangler"
     return
   fi
 
   echo "  Authenticating..."
-  npx wrangler whoami 2>&1 | tail -3 || echo "  [WARN] not authenticated — run: wrangler login"
+  npx wrangler whoami 2>&1 | tail -3 || echo "  [WARN] not authenticated โ€” run: wrangler login"
 
   echo "  Deploying auth-api (zopb-auth-api)..."
   (cd apps/auth-api && npx wrangler deploy --name zopb-auth-api 2>&1 | tail -5) || echo "  [WARN] auth-api deploy failed"
@@ -153,7 +153,7 @@ build_cloudflare() {
   (cd apps/auth-api && npx wrangler d1 migrations apply zopb-billing --remote 2>&1 | tail -3) || echo "  [WARN] zopb-billing migration failed"
 }
 
-# ── 5. Remote Desktop Runtime ──────────────────────────────────────────────
+# โ”€โ”€ 5. Remote Desktop Runtime โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€
 build_remote_desktop() {
   echo ""
   echo "[5/6] Building Remote Desktop Runtime..."
@@ -165,7 +165,7 @@ build_remote_desktop() {
   bun run package:remote-desktop-runtime 2>&1 | tail -5 || echo "  [WARN] remote-desktop-runtime package failed"
 }
 
-# ── 6. Marketplace Catalog ─────────────────────────────────────────────────
+# โ”€โ”€ 6. Marketplace Catalog โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€
 build_marketplace() {
   echo ""
   echo "[6/6] Building Marketplace Catalog..."
@@ -177,7 +177,7 @@ build_marketplace() {
   bun run marketplace:build:plugins 2>&1 | tail -5 || echo "  [WARN] plugin catalog build failed"
 }
 
-# ── Main ───────────────────────────────────────────────────────────────────
+# โ”€โ”€ Main โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€โ”€
 case "$PLATFORM" in
   all)
     install_deps || exit 1
@@ -214,7 +214,7 @@ esac
 
 echo ""
 echo "============================================"
-echo "  Build complete — $PLATFORM"
+echo "  Build complete โ€” $PLATFORM"
 echo "============================================"
 echo ""
 echo "Output locations:"

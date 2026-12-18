@@ -1,11 +1,11 @@
-# Launch Zopb in Slack (production)
+﻿# Launch Zopb in Slack (production)
 
 Checked against Slack docs and the Slack API Terms of Service on 2026-09-30. Sources are at the end.
 
 ## The design
 
 One Slack app, `Zopb`, for every workspace. A workspace installs it one time from Zopb
-(**Marketplace → Apps → Slack → Connect Slack**), and the workspace is linked to that
+(**Marketplace โ’ Apps โ’ Slack โ’ Connect Slack**), and the workspace is linked to that
 Zopb server. People mention @Zopb in a channel or send it a direct message. The Slack
 Orchestrator, an agent that the connect dialog adds, receives each new request, gives the work to the
 agent that fits best, and posts the answer in the thread. Every answer comes from Zopb, with the
@@ -79,8 +79,7 @@ Do the steps in this order:
          `A0C5H5C95NH`. To add the development app, change the repository file with `-fk .env.keys`,
          then copy it to the server.
    - [ ] Deploy as `docs/remote-session-deployment.md` says, with `remote/nginx/signal.zopb.zeaz.dev.conf`.
-   - [ ] `POST https://signal.zopb.zeaz.dev/v1/slack/events` without a signature gives 401, not 404 or
-         503.
+   - [ ] `POST https://signal.zopb.zeaz.dev/v1/slack/events` without a signature gives 401, not 404 or 503.
 5. **Slack app settings** for `A0C5H5C95NH`:
    - [ ] Verify the request URL in **Event Subscriptions** and **Interactivity**.
    - [ ] **Manage Distribution**: turn on distribution, unlisted, for the pilot.
@@ -120,16 +119,16 @@ Then the same with production, in the unlisted pilot.
 
 ## Status
 
-| Item | State |
-| --- | --- |
-| Slack CLI login | `hello` in `zopbdev` (`T0C5B1XG542`) |
-| Apps | `A0C5H5C95NH` (production), `A0C5G5XGS83` (development). Zopb manifest and icons applied on 2026-10-01. Distribution off. |
-| Old apps | `A0C5K4J6AUW`, `A0C5QNZTWLC` in `zopb-dev` (`T0C5443H7CP`). Not used, not deleted. |
-| Code | #1152 merged on 2026-10-01 (`e9c04806`). No desktop release has it yet. |
-| Worker | Deployed by CI with D1 `0025`. Slack secrets set, and the JWKS lists `zopb-slack-route-1`. GitHub `REMOTE_TICKET_PUBLIC_JWKS` has the route key. |
-| Signal | Release `e9c04806` on `sui-alexandria`, with `SLACK_SIGNING_SECRET` for both apps and the `/v1/slack/` nginx block. Rollback image `zopb-remote-api:before-slack`. |
-| End-to-end | A dev build of `main` connected a workspace on production on 2026-10-01 and answered in Slack. The `zopb://` return reached the installed release, so the link was sent to the dev app by hand. |
-| Not done | Request URL check in the production app settings, distribution, device checks after the Signal restart, desktop release. |
+| Item            | State                                                                                                                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Slack CLI login | `hello` in `zopbdev` (`T0C5B1XG542`)                                                                                                                                                            |
+| Apps            | `A0C5H5C95NH` (production), `A0C5G5XGS83` (development). Zopb manifest and icons applied on 2026-10-01. Distribution off.                                                                       |
+| Old apps        | `A0C5K4J6AUW`, `A0C5QNZTWLC` in `zopb-dev` (`T0C5443H7CP`). Not used, not deleted.                                                                                                              |
+| Code            | #1152 merged on 2026-10-01 (`e9c04806`). No desktop release has it yet.                                                                                                                         |
+| Worker          | Deployed by CI with D1 `0025`. Slack secrets set, and the JWKS lists `zopb-slack-route-1`. GitHub `REMOTE_TICKET_PUBLIC_JWKS` has the route key.                                                |
+| Signal          | Release `e9c04806` on `sui-alexandria`, with `SLACK_SIGNING_SECRET` for both apps and the `/v1/slack/` nginx block. Rollback image `zopb-remote-api:before-slack`.                              |
+| End-to-end      | A dev build of `main` connected a workspace on production on 2026-10-01 and answered in Slack. The `zopb://` return reached the installed release, so the link was sent to the dev app by hand. |
+| Not done        | Request URL check in the production app settings, distribution, device checks after the Signal restart, desktop release.                                                                        |
 
 ## Sources
 

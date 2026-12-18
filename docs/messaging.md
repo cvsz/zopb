@@ -230,9 +230,11 @@ development app's signing secret.
 
 1. Install `cloudflared` (`brew install cloudflared`).
 2. Write `.env.slack-dev` in the worktree root. Git ignores it.
+
    ```
    ZOPB_DEV_SLACK_SIGNING_SECRET='…'
    ```
+
    The value is the signing secret of `Zopb (dev)` (`A0C5G5XGS83`), under **Basic Information**
    at <https://api.slack.com/apps>.
 3. Export `SLACK_ROUTE_PRIVATE_JWK` in the shell with the same value as
@@ -252,15 +254,15 @@ the same computer does not get it. Not confirmed: this install end to end.
 
 The workspace row says what is wrong.
 
-| Problem | Cause | Action |
-| --- | --- | --- |
-| Token not accepted | Slack refused the token, or Zopb was uninstalled from the workspace. | **Connect Slack** again. |
-| Missing permissions | The install has fewer scopes than Zopb asks for. | **Disconnect**, then **Connect Slack** again. |
-| Waiting for Slack | Slack rate-limited Zopb. | Nothing. The host tries again at the time shown. |
-| Tokens unreadable | The host cannot decrypt the stored token. | **Disconnect**, then **Connect Slack** again. |
-| Reconnecting | The host lost the connection. | Nothing, or **Reconnect** after the network is back. |
-| Cannot receive events | This computer cannot reach Signal: it is signed out, has no name, or Signal is down. | Sign in, name this computer in **Server settings**, keep Zopb open. |
-| "Another Zopb server already answers this Slack workspace" | Another account connected the workspace. | Disconnect it on that server, then try again. |
+| Problem                                                    | Cause                                                                                | Action                                                              |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Token not accepted                                         | Slack refused the token, or Zopb was uninstalled from the workspace.                 | **Connect Slack** again.                                            |
+| Missing permissions                                        | The install has fewer scopes than Zopb asks for.                                     | **Disconnect**, then **Connect Slack** again.                       |
+| Waiting for Slack                                          | Slack rate-limited Zopb.                                                             | Nothing. The host tries again at the time shown.                    |
+| Tokens unreadable                                          | The host cannot decrypt the stored token.                                            | **Disconnect**, then **Connect Slack** again.                       |
+| Reconnecting                                               | The host lost the connection.                                                        | Nothing, or **Reconnect** after the network is back.                |
+| Cannot receive events                                      | This computer cannot reach Signal: it is signed out, has no name, or Signal is down. | Sign in, name this computer in **Server settings**, keep Zopb open. |
+| "Another Zopb server already answers this Slack workspace" | Another account connected the workspace.                                             | Disconnect it on that server, then try again.                       |
 
 ## Workspace memories
 
@@ -397,12 +399,12 @@ core changes:
   can name them.
 - `requiredCredential` names the stored value without which a connection does not start.
 
-| Platform | Transport | Conversation key | Notes |
-| --- | --- | --- | --- |
-| Slack | The Events API through Signal | `thread_ts`, or the message `ts` that starts a thread | Implemented. |
-| Discord | The Gateway in Signal (`@discordjs/ws`), which passes mentions to the host; calls go through Signal | The id of the first message of a reply chain | Implemented. No privileged intent. |
-| Telegram | The webhook of the one Zopb bot through Signal, which holds the token | `message_thread_id`, the topic in a forum, `dm` in a direct chat | Implemented. No history API: the host keeps what the bot sees, in memory. |
-| WhatsApp | A linked device: this computer's own socket to WhatsApp (vendored Baileys, `packages/whatsapp`) | `dm` in a direct chat; in a group, the id of the message that mentioned the number | Implemented. No history: the host saves what it saw for 90 days (`projection_messaging_history`). Sender rules in `whatsapp-senders.ts`. |
+| Platform | Transport                                                                                           | Conversation key                                                                   | Notes                                                                                                                                    |
+| -------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Slack    | The Events API through Signal                                                                       | `thread_ts`, or the message `ts` that starts a thread                              | Implemented.                                                                                                                             |
+| Discord  | The Gateway in Signal (`@discordjs/ws`), which passes mentions to the host; calls go through Signal | The id of the first message of a reply chain                                       | Implemented. No privileged intent.                                                                                                       |
+| Telegram | The webhook of the one Zopb bot through Signal, which holds the token                               | `message_thread_id`, the topic in a forum, `dm` in a direct chat                   | Implemented. No history API: the host keeps what the bot sees, in memory.                                                                |
+| WhatsApp | A linked device: this computer's own socket to WhatsApp (vendored Baileys, `packages/whatsapp`)     | `dm` in a direct chat; in a group, the id of the message that mentioned the number | Implemented. No history: the host saves what it saw for 90 days (`projection_messaging_history`). Sender rules in `whatsapp-senders.ts`. |
 
 Then add the platform to `MESSAGING_PLATFORMS`, a page in Marketplace → Apps, and its i18n
 keys. The database needs no migration: `platform` has no `CHECK`.

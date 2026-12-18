@@ -27,12 +27,12 @@ The contracts package defines released Team API schemas and codecs used by prelo
 
 ## Commands you will need
 
-| Purpose | Command | Expected result |
-|---|---|---|
-| Contract typecheck | `bun run typecheck:contracts` | exit 0 |
-| Protocol E2E | `bun run test:team-protocol-v10` | report passes |
-| Legacy protocol E2E | `bun run test:team-legacy-clients` | report passes |
-| Changed-file lint | `bunx biome check --max-diagnostics=none packages/contracts <new-test-file>` | exit 0 |
+| Purpose             | Command                                                                      | Expected result |
+| ------------------- | ---------------------------------------------------------------------------- | --------------- |
+| Contract typecheck  | `bun run typecheck:contracts`                                                | exit 0          |
+| Protocol E2E        | `bun run test:team-protocol-v10`                                             | report passes   |
+| Legacy protocol E2E | `bun run test:team-legacy-clients`                                           | report passes   |
+| Changed-file lint   | `bunx biome check --max-diagnostics=none packages/contracts <new-test-file>` | exit 0          |
 
 ## Scope
 

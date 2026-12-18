@@ -55,12 +55,12 @@ See [Phone app](self-hosted-server.md#phone-app).
 
 The options in both examples are necessary:
 
-| Option | Why |
-| --- | --- |
+| Option                 | Why                                                                                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `seccomp=seccomp.json` | The Electron sandbox makes user namespaces. The default seccomp profile of Docker refuses them, and the container stops with a message. See [Security](#security). |
-| `--shm-size 1g` | Chromium uses shared memory. The Docker default of 64 MB is too small. When `/dev/shm` is smaller than 1 GiB, Chromium uses `/tmp`, which is slower. |
-| `--stop-timeout 60` | Zopb stops its agents and closes its database before it exits. |
-| `-v zopb-data:/data` | All data is in `/data`. Without a volume, it goes away with the container. |
+| `--shm-size 1g`        | Chromium uses shared memory. The Docker default of 64 MB is too small. When `/dev/shm` is smaller than 1 GiB, Chromium uses `/tmp`, which is slower.               |
+| `--stop-timeout 60`    | Zopb stops its agents and closes its database before it exits.                                                                                                     |
+| `-v zopb-data:/data`   | All data is in `/data`. Without a volume, it goes away with the container.                                                                                         |
 
 For Amazon ECS, see [AWS ECS](aws-ecs.md).
 
@@ -101,13 +101,13 @@ Use it only on a host where you trust the other programs and users. Do not use i
 
 ## Tags
 
-| Tag | Image |
-| --- | --- |
-| `latest` | The newest release. |
-| `<version>`, for example `0.30.0` | One release. Use it to choose when to upgrade. |
-| `v<version>` | Alias for `<version>` in releases published after 0.31.0. Earlier releases use the tag without `v`. |
-| `sha-<commit>` | The release of that commit. |
-| `<version>-amd64`, `<version>-arm64` | One release for one architecture. |
+| Tag                                  | Image                                                                                               |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------- |
+| `latest`                             | The newest release.                                                                                 |
+| `<version>`, for example `0.30.0`    | One release. Use it to choose when to upgrade.                                                      |
+| `v<version>`                         | Alias for `<version>` in releases published after 0.31.0. Earlier releases use the tag without `v`. |
+| `sha-<commit>`                       | The release of that commit.                                                                         |
+| `<version>-amd64`, `<version>-arm64` | One release for one architecture.                                                                   |
 
 Public images need no GHCR sign-in. If `latest` or a version without `v` returns `denied`,
 `unauthorized` or `not found`, a maintainer must check the package visibility. See
@@ -118,13 +118,13 @@ Public images need no GHCR sign-in. If `latest` or a version without `v` returns
 `/data` is the home folder of the user `zopb` (UID 1000, GID 1000). Zopb and its agents run as
 that user and keep everything there:
 
-| Path | Contents |
-| --- | --- |
-| `/data/.config/Zopb` | The database `zopb.db`, logs, the downloaded provider runtimes and the browser data. |
-| `/data/Zopb` | The agent workspaces (`Agents`), `Shared` and `Downloads`. |
-| `/data/.local/share/keyrings`, `/data/.config/zopb-container` | The keyring and its password. The keyring has the key of the encrypted data in `/data`. |
-| `/data/.local/bin` | Programs that you or agents install, for example with `uv` or `pipx`. The image puts this folder on `PATH`. |
-| Other files in `/data` | Provider sign-ins and the files of agent tools, for example `~/.codex` and `~/.claude`. |
+| Path                                                          | Contents                                                                                                    |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `/data/.config/Zopb`                                          | The database `zopb.db`, logs, the downloaded provider runtimes and the browser data.                        |
+| `/data/Zopb`                                                  | The agent workspaces (`Agents`), `Shared` and `Downloads`.                                                  |
+| `/data/.local/share/keyrings`, `/data/.config/zopb-container` | The keyring and its password. The keyring has the key of the encrypted data in `/data`.                     |
+| `/data/.local/bin`                                            | Programs that you or agents install, for example with `uv` or `pipx`. The image puts this folder on `PATH`. |
+| Other files in `/data`                                        | Provider sign-ins and the files of agent tools, for example `~/.codex` and `~/.claude`.                     |
 
 An update makes a new container from the new image, so a package that you install outside `/data`,
 for example with `apt-get`, goes away. Install tools as the user `zopb` into `~/.local`. For
@@ -149,12 +149,12 @@ protect a home folder. To back it up, stop the container and copy the volume. An
 In the container, `zopb status`, `login`, `mobile-connect`, `logout`, `name` and `version` work as on a
 [self-hosted server](self-hosted-server.md#commands). Do the other tasks with Docker on the host:
 
-| Task | Command |
-| --- | --- |
-| Read the log | `docker logs zopb` |
-| Stop, start, restart | `docker stop zopb`, `docker start zopb`, `docker restart zopb` |
-| Upgrade | `docker compose pull && docker compose up -d`, or pull the image and make the container again with the same volume |
-| Remove | `docker exec zopb zopb logout`, then `docker stop zopb && docker rm zopb`. The data stays in the volume. `docker volume rm zopb-data` deletes it. |
+| Task                 | Command                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Read the log         | `docker logs zopb`                                                                                                                                |
+| Stop, start, restart | `docker stop zopb`, `docker start zopb`, `docker restart zopb`                                                                                    |
+| Upgrade              | `docker compose pull && docker compose up -d`, or pull the image and make the container again with the same volume                                |
+| Remove               | `docker exec zopb zopb logout`, then `docker stop zopb && docker rm zopb`. The data stays in the volume. `docker volume rm zopb-data` deletes it. |
 
 ## Several instances on one host
 
@@ -168,13 +168,13 @@ folder of the repository to the host, for example to `/opt/zopb-docker`, and run
 /opt/zopb-docker/instances/zopb-instance run main login
 ```
 
-| Path | Contents |
-| --- | --- |
-| `instances/<name>.env` | The name and the limits of the instance. Change `ZOPB_CPUS` or `ZOPB_MEM`, then run `zopb-instance up <name>`. `ZOPB_DISK` is for information only: a change to it does nothing. |
-| `/srv/zopb/<name>/data.img` | An ext4 image. Its size is the disk limit. `create` reserves all of it on the disk of the host, so the images can never need more space than the host has. |
-| `/srv/zopb/<name>/data` | The mount of the image, which is `/data` in the container. `/etc/fstab` mounts it before Docker starts. `X-fstrim.notrim` stops `fstrim.timer` from freeing the reserved space. |
-| `/srv/zopb/<name>/update-requests` | The update requests of the app. The container writes empty files here. It is a tmpfs of 64 KiB and 16 files, which `/etc/fstab` mounts. |
-| `/srv/zopb/<name>/update-status` | The state of an update, which root writes. The container can only read it. |
+| Path                               | Contents                                                                                                                                                                         |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `instances/<name>.env`             | The name and the limits of the instance. Change `ZOPB_CPUS` or `ZOPB_MEM`, then run `zopb-instance up <name>`. `ZOPB_DISK` is for information only: a change to it does nothing. |
+| `/srv/zopb/<name>/data.img`        | An ext4 image. Its size is the disk limit. `create` reserves all of it on the disk of the host, so the images can never need more space than the host has.                       |
+| `/srv/zopb/<name>/data`            | The mount of the image, which is `/data` in the container. `/etc/fstab` mounts it before Docker starts. `X-fstrim.notrim` stops `fstrim.timer` from freeing the reserved space.  |
+| `/srv/zopb/<name>/update-requests` | The update requests of the app. The container writes empty files here. It is a tmpfs of 64 KiB and 16 files, which `/etc/fstab` mounts.                                          |
+| `/srv/zopb/<name>/update-status`   | The state of an update, which root writes. The container can only read it.                                                                                                       |
 
 The container is `zopb-<name>`. Its root file system is read-only: the container layer is on the
 disk of the host, where Docker on ext4 cannot limit its size. Outside `/data`, the container writes
@@ -255,13 +255,13 @@ Agents have full access in their container, so the host limits what a container 
 - **Kernel.** The containers share the kernel of the host. For owners that you do not trust, use a
   host with no other services, or a virtual machine for each instance.
 
-| Task | Command |
-| --- | --- |
-| Show the instances | `zopb-instance list` |
-| Stop, start, restart | `zopb-instance down <name>`, `up <name>`, `restart <name>` |
-| Read the log | `zopb-instance logs <name> -f` (recent lines), or `/var/log/zopb/zopb-<name>.log*` (30 days) |
-| Upgrade | In the app (see [Updates from the app](#updates-from-the-app)), or `zopb-instance upgrade <name>` or `upgrade --all` |
-| `zopb` commands | `zopb-instance run <name> status`, `login`, `mobile-connect`, `name <name>` |
+| Task                 | Command                                                                                                                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Show the instances   | `zopb-instance list`                                                                                                                                                            |
+| Stop, start, restart | `zopb-instance down <name>`, `up <name>`, `restart <name>`                                                                                                                      |
+| Read the log         | `zopb-instance logs <name> -f` (recent lines), or `/var/log/zopb/zopb-<name>.log*` (30 days)                                                                                    |
+| Upgrade              | In the app (see [Updates from the app](#updates-from-the-app)), or `zopb-instance upgrade <name>` or `upgrade --all`                                                            |
+| `zopb` commands      | `zopb-instance run <name> status`, `login`, `mobile-connect`, `name <name>`                                                                                                     |
 | Make the disk larger | `down <name>`, `umount /srv/zopb/<name>/data`, `fallocate --length <new size> data.img`, `e2fsck -f data.img`, `resize2fs data.img`, `mount /srv/zopb/<name>/data`, `up <name>` |
 
 There is no command to remove an instance. To remove one and delete its data: `run <name> logout`,
@@ -309,25 +309,25 @@ echo ZOPB_BACKUP_DIR=/var/backups/zopb >>/opt/zopb-docker/instances/main.env
 /opt/zopb-docker/instances/zopb-instance backup main --verify
 ```
 
-| Setting | Use |
-| --- | --- |
-| `ZOPB_BACKUP_DIR` | The folder of the backups. Each instance has the folder `<name>` in it. It must not be in the data of an instance, because a backup has the keys of the instance. Use another disk, or copy the folder to another computer. |
-| `ZOPB_BACKUP_KEEP` | The number of complete backups to keep. The default is 7. An older backup is deleted only after a new one is complete, and with `--verify` only after the new one is verified. |
-| `ZOPB_BACKUP_MAX_AGE` | Hours. When the newest complete backup is older, `backups` shows it as overdue and exits with 1. |
-| `ZOPB_BACKUP_WORK` | The folder where `verify` unpacks a backup. The default is `/var/tmp`. It needs free space for the data, and the user of the data must be able to reach it. |
+| Setting               | Use                                                                                                                                                                                                                         |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ZOPB_BACKUP_DIR`     | The folder of the backups. Each instance has the folder `<name>` in it. It must not be in the data of an instance, because a backup has the keys of the instance. Use another disk, or copy the folder to another computer. |
+| `ZOPB_BACKUP_KEEP`    | The number of complete backups to keep. The default is 7. An older backup is deleted only after a new one is complete, and with `--verify` only after the new one is verified.                                              |
+| `ZOPB_BACKUP_MAX_AGE` | Hours. When the newest complete backup is older, `backups` shows it as overdue and exits with 1.                                                                                                                            |
+| `ZOPB_BACKUP_WORK`    | The folder where `verify` unpacks a backup. The default is `/var/tmp`. It needs free space for the data, and the user of the data must be able to reach it.                                                                 |
 
 A backup stops the container, waits until Zopb closes its databases, writes the archive and starts
 the container again. The instance is offline while the archive is written. The output and the status
 show how long. A running turn stops, as on a restart. Each backup is a folder `<UTC time>` with:
 
-| File | Contents |
-| --- | --- |
-| `data.tar.zst` | `/data` without `lost+found`. With `gzip` (`data.tar.gz`) when the host has no `zstd`. |
-| `manifest.json` | The Zopb version and image, the size, the checksum of the archive, the folders in `/data`, the stop and the time offline. |
-| `required.sha256` | The checksums of `zopb.db`, the keyring, its password and `agent-data.db`. |
-| `instance.env` | A copy of the env file of the instance. |
-| `SHA256SUMS` | The checksums of the other files. |
-| `verified.json` | The result of the last verification, when there is one. |
+| File              | Contents                                                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `data.tar.zst`    | `/data` without `lost+found`. With `gzip` (`data.tar.gz`) when the host has no `zstd`.                                    |
+| `manifest.json`   | The Zopb version and image, the size, the checksum of the archive, the folders in `/data`, the stop and the time offline. |
+| `required.sha256` | The checksums of `zopb.db`, the keyring, its password and `agent-data.db`.                                                |
+| `instance.env`    | A copy of the env file of the instance.                                                                                   |
+| `SHA256SUMS`      | The checksums of the other files.                                                                                         |
+| `verified.json`   | The result of the last verification, when there is one.                                                                   |
 
 The backup writes to `<UTC time>.partial` and renames the folder only when all files are written. A
 backup fails, and keeps the earlier backups, when a file cannot be read, the folder has less free space
@@ -479,14 +479,14 @@ share the CPU, disk and memory of the container with main.
 Pass these with `-e` or the `environment` of the Compose file, never in an image. Agents inherit the
 environment of Zopb, so they can read these values.
 
-| Variable | Use |
-| --- | --- |
-| `XAI_API_KEY`, `CURSOR_API_KEY`, `CLINE_API_KEY` | A provider API key. |
-| `ZOPB_CODEX_PATH`, `ZOPB_CLAUDE_PATH`, `ZOPB_GROK_PATH`, `ZOPB_OPENCODE_PATH`, `ZOPB_CURSOR_PATH`, `ZOPB_CLINE_PATH`, `ZOPB_KIMI_PATH`, `ZOPB_DEVIN_PATH`, `ZOPB_COPILOT_PATH`, `ZOPB_MISTRAL_PATH`, `ZOPB_ANTIGRAVITY_PATH`, `ZOPB_PI_PATH`, `ZOPB_MUSE_PATH`, `ZOPB_HERMES_PATH` | Another provider executable. Mount it read-only in the container. With `ZOPB_HERMES_PATH`, Zopb does not offer the Hermes download. |
-| `ZOPB_AUTH_API_URL` | Another account server, for example a [self-hosted account service](self-hosting.md). |
-| `ZOPB_REMOTE_SIGNAL_URL` | The Signal of a [self-hosted account service](self-hosting.md#4-start-the-app), as a `wss:` URL. Set it together with `ZOPB_AUTH_API_URL`. Without that variable, Zopb does not start. |
-| `ZOPB_DISPLAY_SIZE` | The size of the virtual display that computer use reads, as `WIDTHxHEIGHT` from 640x480 to 2576x2576. The default is 1280x800. A value that is not valid writes a warning in `docker logs`, and the container starts with 1280x800. See [Display size](self-hosted-server.md#display-size) for when to use 1920x1080. `docker/instances/compose.yaml` does not pass it, so an instance uses 1280x800. |
-| `ZOPB_SETUP_PAGE_PORT` | A port from 1024 to 65535 for the [setup page](umbrel.md#the-setup-page), which signs the server in from a browser. The Umbrel app sets it. Publish the port only behind a proxy that asks for a password: any client that reaches it can sign in a server that is signed out. |
+| Variable                                                                                                                                                                                                                                                                           | Use                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `XAI_API_KEY`, `CURSOR_API_KEY`, `CLINE_API_KEY`                                                                                                                                                                                                                                   | A provider API key.                                                                                                                                                                                                                                                                                                                                                                                   |
+| `ZOPB_CODEX_PATH`, `ZOPB_CLAUDE_PATH`, `ZOPB_GROK_PATH`, `ZOPB_OPENCODE_PATH`, `ZOPB_CURSOR_PATH`, `ZOPB_CLINE_PATH`, `ZOPB_KIMI_PATH`, `ZOPB_DEVIN_PATH`, `ZOPB_COPILOT_PATH`, `ZOPB_MISTRAL_PATH`, `ZOPB_ANTIGRAVITY_PATH`, `ZOPB_PI_PATH`, `ZOPB_MUSE_PATH`, `ZOPB_HERMES_PATH` | Another provider executable. Mount it read-only in the container. With `ZOPB_HERMES_PATH`, Zopb does not offer the Hermes download.                                                                                                                                                                                                                                                                   |
+| `ZOPB_AUTH_API_URL`                                                                                                                                                                                                                                                                | Another account server, for example a [self-hosted account service](self-hosting.md).                                                                                                                                                                                                                                                                                                                 |
+| `ZOPB_REMOTE_SIGNAL_URL`                                                                                                                                                                                                                                                           | The Signal of a [self-hosted account service](self-hosting.md#4-start-the-app), as a `wss:` URL. Set it together with `ZOPB_AUTH_API_URL`. Without that variable, Zopb does not start.                                                                                                                                                                                                                |
+| `ZOPB_DISPLAY_SIZE`                                                                                                                                                                                                                                                                | The size of the virtual display that computer use reads, as `WIDTHxHEIGHT` from 640x480 to 2576x2576. The default is 1280x800. A value that is not valid writes a warning in `docker logs`, and the container starts with 1280x800. See [Display size](self-hosted-server.md#display-size) for when to use 1920x1080. `docker/instances/compose.yaml` does not pass it, so an instance uses 1280x800. |
+| `ZOPB_SETUP_PAGE_PORT`                                                                                                                                                                                                                                                             | A port from 1024 to 65535 for the [setup page](umbrel.md#the-setup-page), which signs the server in from a browser. The Umbrel app sets it. Publish the port only behind a proxy that asks for a password: any client that reaches it can sign in a server that is signed out.                                                                                                                        |
 
 ## Security
 

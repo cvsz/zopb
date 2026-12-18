@@ -37,26 +37,26 @@ capability (`sync-v2`).
 
 ### Collections
 
-| Direction | Message | Use |
-| --- | --- | --- |
-| client → host | `sync-subscribe {collection, have, more}` | `have` is the list of `[key, version]` that the client holds. `more: true` on each chunk but the last. |
-| client → host | `sync-unsubscribe {collection}` | Stop the pushes. Also for a log. |
-| client → host | `sync-barrier {id}` | Ask for an answer after all pending changes. |
-| host → client | `sync-changes {collection, upserts, deletes, synced}` | `synced: true` on the last chunk of a diff. |
-| host → client | `sync-barrier {id}` | All changes before the barrier were sent. |
-| host → client | `sync-unavailable {collection}` | The host does not serve this name to this viewer. Use HTTP. Also for a log. |
+| Direction     | Message                                               | Use                                                                                                    |
+| ------------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| client → host | `sync-subscribe {collection, have, more}`             | `have` is the list of `[key, version]` that the client holds. `more: true` on each chunk but the last. |
+| client → host | `sync-unsubscribe {collection}`                       | Stop the pushes. Also for a log.                                                                       |
+| client → host | `sync-barrier {id}`                                   | Ask for an answer after all pending changes.                                                           |
+| host → client | `sync-changes {collection, upserts, deletes, synced}` | `synced: true` on the last chunk of a diff.                                                            |
+| host → client | `sync-barrier {id}`                                   | All changes before the barrier were sent.                                                              |
+| host → client | `sync-unavailable {collection}`                       | The host does not serve this name to this viewer. Use HTTP. Also for a log.                            |
 
 The version is the first 16 base64url characters of the SHA-256 of the row JSON. A client never
 makes a version.
 
 ### Logs
 
-| Direction | Message | Use |
-| --- | --- | --- |
-| client → host | `sync-log-subscribe {log, after, limit}` | `after` is the last cursor that the client got, or `null`. `limit` is the size of the first window. |
-| client → host | `sync-log-older {log, id, before, limit}` | Ask for the page before the `before` cursor. |
+| Direction     | Message                                                                                  | Use                                                                                                                                                                                                                                      |
+| ------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| client → host | `sync-log-subscribe {log, after, limit}`                                                 | `after` is the last cursor that the client got, or `null`. `limit` is the size of the first window.                                                                                                                                      |
+| client → host | `sync-log-older {log, id, before, limit}`                                                | Ask for the page before the `before` cursor.                                                                                                                                                                                             |
 | host → client | `sync-log-changes {log, rows, deletes, cursor, reset, olderCursor, synced, references?}` | With `reset: true` (on the first chunk) the client drops its rows and keeps these (the newest window). Without it, the client applies the rows and deletes. Each chunk has `cursor` and `olderCursor`. `synced: true` on the last chunk. |
-| host → client | `sync-log-page {log, id, rows, olderCursor, done, references?}` | The answer to `sync-log-older`. `done: true` on the last chunk. `olderCursor: null` means no older rows. |
+| host → client | `sync-log-page {log, id, rows, olderCursor, done, references?}`                          | The answer to `sync-log-older`. `done: true` on the last chunk. `olderCursor: null` means no older rows.                                                                                                                                 |
 
 A log row is `{key, order, value}`. `order` is a string that the host makes; the client sorts by
 `order`, then by `key`. A row can move: an update can change its `order`. The cursor is opaque to
@@ -87,7 +87,11 @@ interface SyncHostCollection<Viewer> {
   readonly name: string;
   readonly scoped: boolean;
   read(viewer: Viewer, param: string | null): MaybePromise<Iterable<readonly [string, unknown]> | null>;
-  readKeys?(viewer: Viewer, param: string | null, keys: readonly string[]): MaybePromise<Iterable<readonly [string, unknown | null]> | null>;
+  readKeys?(
+    viewer: Viewer,
+    param: string | null,
+    keys: readonly string[],
+  ): MaybePromise<Iterable<readonly [string, unknown | null]> | null>;
 }
 
 interface SyncHostLog<Viewer> {
@@ -148,23 +152,23 @@ a malformed message (close 1003).
 
 ## Collections and logs
 
-| Name | Kind | Key | Row | Capability | Host reload event |
-| --- | --- | --- | --- | --- | --- |
-| `channels.v1` | collection | channel ID | `ChannelSummary`, an item of `GET /v1/channels` | `channel-chats-v1` | `channels-changed` |
-| `agents.v1` | collection | agent ID | `ClientAgentSummary`, an item of `GET /v1/agents` | none | `agents-changed` |
-| `hidden-agents.v1` | collection | `snapshot` | `HiddenAgentsSnapshot`, the body of `POST /v1/hidden-agents` | `agent-hidden-v1` | `hidden-agents-changed` |
-| `sidebar-pins.v1` | collection | `snapshot` | `SidebarPinsSnapshot`, the body of `POST /v1/sidebar-pins` | `sidebar-pins-v1` | `sidebar-pins-changed` |
-| `sidebar-layout.v1` | collection | `snapshot` | `SidebarLayoutSnapshot`: the body of `POST /v1/sidebar-folders` with `sidebar-folders-v1`, else of `GET /v1/sidebar-layout` | none | `sidebar-folders-changed` or `sidebar-layout-changed` |
-| `notification-levels.v1` | collection | `snapshot` | `AgentNotificationLevelsSnapshot`, the body of `POST /v1/agent-notification-levels` | `agent-notification-levels-v1` | `agent-notification-levels-changed` |
-| `conversation-reads.v1` | collection | agent ID | `ConversationReadEntry`: a value of `GET /v1/agents/conversation-reads` with its key as `agentId` | none | `conversation-invalidated`, `conversation` |
-| `routines.v1:<agentId>` | collection | routine ID | `Routine`, an item of `GET /v1/agents/<id>/routines` | none | `routines-changed` |
-| `workflows.v1` | collection | workflow ID | `WorkflowSummary`, an item of `workflows` in `POST /v1/workflows/list` | `workflows-v1` | `workflows-changed` |
-| `crm-customers.v1` | collection | customer ID | `CrmCustomer`, an item of `customers` in `POST /v1/crm/customers` (all pages) | `crm-v1` and an owner or admin | `crm-changed` |
-| `queue.v1:<agentId>` | collection | `snapshot` | `QueueSnapshot`, the body of `GET /v1/agents/<id>/queue` | none | `queue-changed` |
-| `agent-messages.v1:<agentId>` | log | message ID | `ConversationMessage`, an item of `messages` in `GET /v1/agents/<id>/conversation-page` | none | `conversation`, `conversation-invalidated`, `turn-completed` |
-| `channel-messages.v1:<channelId>` | log | message ID | `ChannelMessage`, an item of `messages` in `POST /v1/channels/read` | `channel-chats-v1` | `channels-changed` |
-| `conversation-meta.v1:<agentId>` | collection | `snapshot` | `ConversationPageMeta`: the fields of the latest `GET /v1/agents/<id>/conversation-page` that are not messages | none | `conversation`, `conversation-invalidated`, `turn-started`, `turn-completed`, `queue-changed` |
-| `channel-meta.v1:<channelId>` | collection | `snapshot` | `ChannelPageMeta`: the body of `POST /v1/channels/read` without `messages` | `channel-chats-v1` | `channels-changed` (marks all channel metas) |
+| Name                              | Kind       | Key         | Row                                                                                                                         | Capability                     | Host reload event                                                                             |
+| --------------------------------- | ---------- | ----------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------- |
+| `channels.v1`                     | collection | channel ID  | `ChannelSummary`, an item of `GET /v1/channels`                                                                             | `channel-chats-v1`             | `channels-changed`                                                                            |
+| `agents.v1`                       | collection | agent ID    | `ClientAgentSummary`, an item of `GET /v1/agents`                                                                           | none                           | `agents-changed`                                                                              |
+| `hidden-agents.v1`                | collection | `snapshot`  | `HiddenAgentsSnapshot`, the body of `POST /v1/hidden-agents`                                                                | `agent-hidden-v1`              | `hidden-agents-changed`                                                                       |
+| `sidebar-pins.v1`                 | collection | `snapshot`  | `SidebarPinsSnapshot`, the body of `POST /v1/sidebar-pins`                                                                  | `sidebar-pins-v1`              | `sidebar-pins-changed`                                                                        |
+| `sidebar-layout.v1`               | collection | `snapshot`  | `SidebarLayoutSnapshot`: the body of `POST /v1/sidebar-folders` with `sidebar-folders-v1`, else of `GET /v1/sidebar-layout` | none                           | `sidebar-folders-changed` or `sidebar-layout-changed`                                         |
+| `notification-levels.v1`          | collection | `snapshot`  | `AgentNotificationLevelsSnapshot`, the body of `POST /v1/agent-notification-levels`                                         | `agent-notification-levels-v1` | `agent-notification-levels-changed`                                                           |
+| `conversation-reads.v1`           | collection | agent ID    | `ConversationReadEntry`: a value of `GET /v1/agents/conversation-reads` with its key as `agentId`                           | none                           | `conversation-invalidated`, `conversation`                                                    |
+| `routines.v1:<agentId>`           | collection | routine ID  | `Routine`, an item of `GET /v1/agents/<id>/routines`                                                                        | none                           | `routines-changed`                                                                            |
+| `workflows.v1`                    | collection | workflow ID | `WorkflowSummary`, an item of `workflows` in `POST /v1/workflows/list`                                                      | `workflows-v1`                 | `workflows-changed`                                                                           |
+| `crm-customers.v1`                | collection | customer ID | `CrmCustomer`, an item of `customers` in `POST /v1/crm/customers` (all pages)                                               | `crm-v1` and an owner or admin | `crm-changed`                                                                                 |
+| `queue.v1:<agentId>`              | collection | `snapshot`  | `QueueSnapshot`, the body of `GET /v1/agents/<id>/queue`                                                                    | none                           | `queue-changed`                                                                               |
+| `agent-messages.v1:<agentId>`     | log        | message ID  | `ConversationMessage`, an item of `messages` in `GET /v1/agents/<id>/conversation-page`                                     | none                           | `conversation`, `conversation-invalidated`, `turn-completed`                                  |
+| `channel-messages.v1:<channelId>` | log        | message ID  | `ChannelMessage`, an item of `messages` in `POST /v1/channels/read`                                                         | `channel-chats-v1`             | `channels-changed`                                                                            |
+| `conversation-meta.v1:<agentId>`  | collection | `snapshot`  | `ConversationPageMeta`: the fields of the latest `GET /v1/agents/<id>/conversation-page` that are not messages              | none                           | `conversation`, `conversation-invalidated`, `turn-started`, `turn-completed`, `queue-changed` |
+| `channel-meta.v1:<channelId>`     | collection | `snapshot`  | `ChannelPageMeta`: the body of `POST /v1/channels/read` without `messages`                                                  | `channel-chats-v1`             | `channels-changed` (marks all channel metas)                                                  |
 
 The specs, with the released row decoders, are in
 `packages/contracts/src/team-protocol/sync-collections.ts` and, for the logs,
@@ -288,12 +292,12 @@ Limits:
 
 ## Clients
 
-| Client | Owner of the sync client | Exposure |
-| --- | --- | --- |
-| Web client | `src/renderer/src/features/web-client/web-runtime.ts` | The runtime reads a handle when it is `synced`, and uses HTTP for each other status. |
-| Desktop with a joined server | `src/main/remote-server-sync.ts`, one per server, next to `RemoteServerManager` | The `remote` branch of each IPC read returns the synced copy. The event `agent:sync-changed {serverId, name}` tells the renderer to read again. |
-| Mobile | `apps/mobile/src/features/workspace/sync/`, one per server in `MobileWorkspaceProvider` | The stores read a handle when it is `synced`. The encrypted workspace cache shows the old copy until the handle is `synced`. |
-| Browser extension | `apps/browser-extension/src/workspace.ts`, one per open server | The side panel reads a handle when it is `synced`, and uses HTTP for each other status. The X agent lookup uses the synced agents. |
+| Client                       | Owner of the sync client                                                                | Exposure                                                                                                                                        |
+| ---------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Web client                   | `src/renderer/src/features/web-client/web-runtime.ts`                                   | The runtime reads a handle when it is `synced`, and uses HTTP for each other status.                                                            |
+| Desktop with a joined server | `src/main/remote-server-sync.ts`, one per server, next to `RemoteServerManager`         | The `remote` branch of each IPC read returns the synced copy. The event `agent:sync-changed {serverId, name}` tells the renderer to read again. |
+| Mobile                       | `apps/mobile/src/features/workspace/sync/`, one per server in `MobileWorkspaceProvider` | The stores read a handle when it is `synced`. The encrypted workspace cache shows the old copy until the handle is `synced`.                    |
+| Browser extension            | `apps/browser-extension/src/workspace.ts`, one per open server                          | The side panel reads a handle when it is `synced`, and uses HTTP for each other status. The X agent lookup uses the synced agents.              |
 
 The web client and the browser extension share `createClientSync`
 (`packages/team-client/src/client-sync.ts`). It opens the collections and logs, turns each change

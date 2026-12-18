@@ -1,4 +1,4 @@
-# Zopb Contributor License Agreement
+﻿# Zopb Contributor License Agreement
 
 Version: 2.0
 
@@ -42,8 +42,8 @@ Read this document carefully before signing and keep a copy for your records.
 
 ## Contributor Type (select one)
 
-- Individual Contributor – a natural person contributing on their own behalf.
-- Corporate Contributor – a legal entity contributing through its authorised representative,
+- Individual Contributor โ€“ a natural person contributing on their own behalf.
+- Corporate Contributor โ€“ a legal entity contributing through its authorised representative,
   employees, or other persons acting on its behalf.
 
 ## Contributor Details

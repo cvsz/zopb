@@ -1,4 +1,4 @@
-# `apps/auth-api`
+﻿# `apps/auth-api`
 
 The Cloudflare Worker behind accounts, avatars, host configuration, memberships, invitations and
 logical sessions. It never holds chats, files or commands.
@@ -20,11 +20,11 @@ is running against the new schema. Every migration must be backward compatible w
 takes production down between the two steps.
 
 One that cannot be backward compatible needs a test proving the old Worker tolerates the new schema,
-or a two-step release — expand the schema, deploy the Worker that uses it, then contract in a later
+or a two-step release โ€” expand the schema, deploy the Worker that uses it, then contract in a later
 change.
 
 This is a different rule from the one in `src/backend/AGENTS.md`. There, migrations are irreversible
-because they run on the user's own machine with no backup; here they are reversible but *raced*.
+because they run on the user's own machine with no backup; here they are reversible but _raced_.
 
 ## Worker runtime callbacks
 

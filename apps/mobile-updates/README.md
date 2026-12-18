@@ -1,4 +1,4 @@
-# Zopb mobile update server
+﻿# Zopb mobile update server
 
 This Worker gives the mobile app its over-the-air updates at `https://updates.zopb.zeaz.dev`. It
 answers the [Expo Updates protocol](https://docs.expo.dev/technical-specs/expo-updates-1/), version
@@ -10,10 +10,10 @@ How to publish, roll out and take back an update is in
 
 ## Routes
 
-| Route | Answer |
-| --- | --- |
-| `GET /manifest` | The update that the phone must run, as `multipart/mixed` with a signed `manifest` part, or a signed `directive` part that returns the phone to the bundle in its binary. `204` when the phone must keep what it runs. |
-| `GET /assets/<hash>` | A bundle or an asset. The name is the SHA-256 of the file, so the answer never changes and has a one-year cache time. |
+| Route                | Answer                                                                                                                                                                                                                |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /manifest`      | The update that the phone must run, as `multipart/mixed` with a signed `manifest` part, or a signed `directive` part that returns the phone to the bundle in its binary. `204` when the phone must keep what it runs. |
+| `GET /assets/<hash>` | A bundle or an asset. The name is the SHA-256 of the file, so the answer never changes and has a one-year cache time.                                                                                                 |
 
 The phone sends `expo-platform`, `expo-runtime-version` and `expo-channel-name`. One binary is one
 combination of these three values, and the server keeps one pointer for each binary.
@@ -23,10 +23,10 @@ combination of these three values, and the server keeps one pointer for each bin
 The private R2 bucket `zopb-mobile-updates` (binding `UPDATES`) has three kinds of objects.
 `src/protocol.ts` defines them, and `scripts/mobile-ota-lib.ts` writes them.
 
-| Key | Content |
-| --- | --- |
-| `assets/<sha256, base64url>` | One file of an update. |
-| `updates/<update id>.json` | The manifest text of one update and its signature. It never changes. |
+| Key                                                    | Content                                                                                                                                                          |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `assets/<sha256, base64url>`                           | One file of an update.                                                                                                                                           |
+| `updates/<update id>.json`                             | The manifest text of one update and its signature. It never changes.                                                                                             |
 | `pointers/<channel>/<platform>/<runtime version>.json` | What the phones of one binary get: an update with its rollout percentage and its base update, or the directive of a rollback. It also keeps the last 50 changes. |
 
 A publish writes the files first, then the update, then the pointer. So a phone never gets a

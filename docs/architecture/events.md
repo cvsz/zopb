@@ -11,16 +11,16 @@ The flow is: signed request → route → routine → run.
 
 ## Ownership
 
-| Data | Owner | Where |
-| --- | --- | --- |
-| Trigger, route ID, encrypted secret, URL | Host SQLite | `projection_routine_webhooks`, `projection_channel_routine_webhooks` |
-| Workflow trigger route ID, encrypted secret, URL | Host SQLite | `workflow_trigger_webhooks` (schema v46) |
-| Receipts (no body) | Host SQLite | `projection_webhook_receipts`, `workflow_webhook_receipts` |
-| GitHub deliveries (no body), runs per item, changes made | Host SQLite | `workflow_github_deliveries`, `workflow_github_runs`, `workflow_github_actions` (schema v49) |
-| GitHub repository → ingress socket | Signal memory | `SignalService` |
-| Routes to revoke on the relay | Host SQLite | `projection_webhook_route_revocations` |
-| Route ID → host and owner account, link time, revoke time | Account service D1 | `webhook_routes` |
-| Route ID → ingress socket | Signal memory | `SignalService` |
+| Data                                                      | Owner              | Where                                                                                        |
+| --------------------------------------------------------- | ------------------ | -------------------------------------------------------------------------------------------- |
+| Trigger, route ID, encrypted secret, URL                  | Host SQLite        | `projection_routine_webhooks`, `projection_channel_routine_webhooks`                         |
+| Workflow trigger route ID, encrypted secret, URL          | Host SQLite        | `workflow_trigger_webhooks` (schema v46)                                                     |
+| Receipts (no body)                                        | Host SQLite        | `projection_webhook_receipts`, `workflow_webhook_receipts`                                   |
+| GitHub deliveries (no body), runs per item, changes made  | Host SQLite        | `workflow_github_deliveries`, `workflow_github_runs`, `workflow_github_actions` (schema v49) |
+| GitHub repository → ingress socket                        | Signal memory      | `SignalService`                                                                              |
+| Routes to revoke on the relay                             | Host SQLite        | `projection_webhook_route_revocations`                                                       |
+| Route ID → host and owner account, link time, revoke time | Account service D1 | `webhook_routes`                                                                             |
+| Route ID → ingress socket                                 | Signal memory      | `SignalService`                                                                              |
 
 Schema v30 (`src/backend/zopb-database-schema.ts`) only adds these tables. Existing routines and
 runs do not change.
@@ -99,15 +99,15 @@ refuses such a frame and closes the socket. A workflow webhook still takes at mo
 
 The host (`HostEventsService.receive`) returns:
 
-| Status | Cause |
-| --- | --- |
-| 413 | Body larger than `WEBHOOK_DELIVERY_BODY_BYTES_LIMIT` (512 KiB), or the run instruction with the event is longer than `INPUT_LIMITS.messageText`; no receipt |
-| 404 | Unknown route, or the routine is no longer a webhook routine |
-| 401 | Bad timestamp, delivery ID, or signature (`verifyWebhookSignature`) |
-| 400 | Body is not UTF-8 JSON `{ type, occurredAt?, data? }` |
-| 202 | Run started, or ignored: `event-type`, `filter`, or `inactive` |
-| 200 | Duplicate delivery ID for this routine |
-| 503 | The host has no signed-in account or cannot decrypt the secret, the agent is held or being deleted, the channel is archived or held, or the handler failed |
+| Status | Cause                                                                                                                                                       |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 413    | Body larger than `WEBHOOK_DELIVERY_BODY_BYTES_LIMIT` (512 KiB), or the run instruction with the event is longer than `INPUT_LIMITS.messageText`; no receipt |
+| 404    | Unknown route, or the routine is no longer a webhook routine                                                                                                |
+| 401    | Bad timestamp, delivery ID, or signature (`verifyWebhookSignature`)                                                                                         |
+| 400    | Body is not UTF-8 JSON `{ type, occurredAt?, data? }`                                                                                                       |
+| 202    | Run started, or ignored: `event-type`, `filter`, or `inactive`                                                                                              |
+| 200    | Duplicate delivery ID for this routine                                                                                                                      |
+| 503    | The host has no signed-in account or cannot decrypt the secret, the agent is held or being deleted, the channel is archived or held, or the handler failed  |
 
 Verification comes before JSON decoding. The signature is
 `sha256=HMAC-SHA256(secret, "<timestamp>.<deliveryId>.<body>")`, compared in constant time. The

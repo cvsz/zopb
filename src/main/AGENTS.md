@@ -75,17 +75,17 @@ Errors that only a malformed payload or a programming error can cause stay Engli
 
 Keep `index.ts` as the dispatcher and lifecycle module. Do not move these responsibilities into it:
 
-| File | Owner of |
-| --- | --- |
-| `application-services.ts` | Service construction in dependency order |
-| `main-window.ts` | Every `BrowserWindow`, renderer URLs, menu, bounds recorder |
-| `main-window-state.ts` | Reading, resolving and debounce-writing saved window position |
-| `teardown-registry.ts` | Shutdown sequence |
-| `development-remote-bootstrap.ts` | Dev-only `ZOPB_DEV_REMOTE_ROLE` account and connection |
-| `session-configuration.ts` | Renderer CSP, bundle protocol, permissions, attachment/avatar/logo protocols |
-| `renderer-forwarders.ts` | Service events sent to the renderer |
-| `ipc/*-handlers.ts` | IPC endpoints by domain |
-| `start.ts` | The entry: loads `index.ts` and reports a damaged installation. It imports no installed package except `electron` |
+| File                              | Owner of                                                                                                          |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `application-services.ts`         | Service construction in dependency order                                                                          |
+| `main-window.ts`                  | Every `BrowserWindow`, renderer URLs, menu, bounds recorder                                                       |
+| `main-window-state.ts`            | Reading, resolving and debounce-writing saved window position                                                     |
+| `teardown-registry.ts`            | Shutdown sequence                                                                                                 |
+| `development-remote-bootstrap.ts` | Dev-only `ZOPB_DEV_REMOTE_ROLE` account and connection                                                            |
+| `session-configuration.ts`        | Renderer CSP, bundle protocol, permissions, attachment/avatar/logo protocols                                      |
+| `renderer-forwarders.ts`          | Service events sent to the renderer                                                                               |
+| `ipc/*-handlers.ts`               | IPC endpoints by domain                                                                                           |
+| `start.ts`                        | The entry: loads `index.ts` and reports a damaged installation. It imports no installed package except `electron` |
 
 Keep `createApplicationServices` as one function that only constructs services. Event wiring,
 `registerIpcHandlers`, `loadRenderer` and `app.on("activate")` stay in `index.ts`. Register each
@@ -102,14 +102,14 @@ window; callbacks that run later must read `getMainWindow()` again.
 new concerns in the matching module below, or a new sibling. Do not connect the request, event or
 error paths by importing each other.
 
-| Concern | Files |
-| --- | --- |
-| Stored server list and schema | `remote-server-store.ts`, `remote-server-stored-shape.ts` |
-| Team API requests | `remote-server-client.ts`, `remote-server-http.ts`, `remote-server-errors.ts`, `remote-attachment-cache.ts`, `remote-picture-cache.ts` |
-| User-visible connection failures | `remote-server-connection-status.ts`, `remote-server-connections.ts` |
-| Events and reconnects | `remote-server-event-stream.ts`, `remote-server-event-refresh.ts` |
-| Team directory, presence, host reconciliation | `remote-team-directory.ts`, `remote-server-presence.ts`, `remote-server-host-directory.ts` |
-| Host payload decoding | `remote-host-decoding.ts` and its five wire-area siblings |
+| Concern                                       | Files                                                                                                                                  |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Stored server list and schema                 | `remote-server-store.ts`, `remote-server-stored-shape.ts`                                                                              |
+| Team API requests                             | `remote-server-client.ts`, `remote-server-http.ts`, `remote-server-errors.ts`, `remote-attachment-cache.ts`, `remote-picture-cache.ts` |
+| User-visible connection failures              | `remote-server-connection-status.ts`, `remote-server-connections.ts`                                                                   |
+| Events and reconnects                         | `remote-server-event-stream.ts`, `remote-server-event-refresh.ts`                                                                      |
+| Team directory, presence, host reconciliation | `remote-team-directory.ts`, `remote-server-presence.ts`, `remote-server-host-directory.ts`                                             |
+| Host payload decoding                         | `remote-host-decoding.ts` and its five wire-area siblings                                                                              |
 
 ## Team API routes
 
@@ -118,13 +118,13 @@ one file per domain. Each exports `route*(context, deps)` with narrow `*RouteDep
 explicit `Promise<RouteOutcome>` return type. Finish each route with `return "unmatched"`; the
 return type enforces this without a test.
 
-| Concern | Files in `team-api/` |
-| --- | --- |
-| Shared error, dependencies, parsing, context | `http-error.ts`, `dependencies.ts`, `request-helpers.ts`, `request-context.ts` |
-| Members, invitations, sessions, presence, authenticated account routes | `route-team.ts` |
-| Screen, direct requests, browser, files | `route-remote-screen.ts`, `route-direct.ts`, `route-browser.ts`, `route-files.ts` |
-| Agent collection and the only `/v1/agents/:agentId` route regex | `route-agents.ts` |
-| Agent sub-resources, owned by `route-agents.ts` | `route-agent-memories.ts`, `route-agent-routines.ts`, `route-agent-conversation.ts`, `route-agent-queue.ts` |
+| Concern                                                                | Files in `team-api/`                                                                                        |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Shared error, dependencies, parsing, context                           | `http-error.ts`, `dependencies.ts`, `request-helpers.ts`, `request-context.ts`                              |
+| Members, invitations, sessions, presence, authenticated account routes | `route-team.ts`                                                                                             |
+| Screen, direct requests, browser, files                                | `route-remote-screen.ts`, `route-direct.ts`, `route-browser.ts`, `route-files.ts`                           |
+| Agent collection and the only `/v1/agents/:agentId` route regex        | `route-agents.ts`                                                                                           |
+| Agent sub-resources, owned by `route-agents.ts`                        | `route-agent-memories.ts`, `route-agent-routines.ts`, `route-agent-conversation.ts`, `route-agent-queue.ts` |
 
 Preserve these released wire rules:
 

@@ -58,11 +58,11 @@ permitted. For your own use case, Anthropic tells you to
 
 ### Risk by use
 
-| Use | Risk with a Claude subscription |
-| --- | --- |
-| Your own work on your own computer | Not clear. You sign in to the unmodified CLI on Anthropic's page, which Anthropic permits. But Zopb is an Agent SDK product, and Connect starts the Claude.ai login from Zopb. Agents that run without you can go past "ordinary, individual usage". |
-| Code sign-in on a host from another computer | Higher. Zopb carries the sign-in code from your browser to the host. |
-| Team members use Claude agents on your host | High. Other people's requests use one person's plan. |
+| Use                                          | Risk with a Claude subscription                                                                                                                                                                                                                      |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Your own work on your own computer           | Not clear. You sign in to the unmodified CLI on Anthropic's page, which Anthropic permits. But Zopb is an Agent SDK product, and Connect starts the Claude.ai login from Zopb. Agents that run without you can go past "ordinary, individual usage". |
+| Code sign-in on a host from another computer | Higher. Zopb carries the sign-in code from your browser to the host.                                                                                                                                                                                 |
+| Team members use Claude agents on your host  | High. Other people's requests use one person's plan.                                                                                                                                                                                                 |
 
 An Anthropic API key, Amazon Bedrock, Google Cloud's Agent Platform or Microsoft Foundry is the
 method that Anthropic tells Agent SDK products to use. The CLI uses it before a subscription sign-in

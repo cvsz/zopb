@@ -300,12 +300,12 @@ stored home, so its clients go to the entry with it.
 Four Leaseweb VPS machines give hosts far from Helsinki a nearer Signal and TURN relay. Each is a
 home like `a` and `b`, but it never holds the entry while `a` or `b` answers.
 
-| Home | Machine | Address | Names | Place |
-| --- | --- | --- | --- | --- |
-| `us` | `zopb-signal-us` (Leaseweb VPS 12728289, SFO-12, same reference) | `23.106.44.143` | `signal-us`, `turn-us` | San Jose |
-| `au` | `zopb-signal-au` (Leaseweb VPS 12728295, SYD-12, same reference) | `23.106.243.56` | `signal-au`, `turn-au` | Sydney |
-| `sg` | `zopb-signal-sg` (Leaseweb VPS 12731038, `ap-southeast-1`, same reference) | `172.255.212.149` | `signal-sg`, `turn-sg` | Singapore |
-| `sfo` | `zopb-signal-us-2` (Leaseweb VPS 12737284, SFO-12) | `108.62.160.3` | `signal-sfo`, `turn-sfo` | San Jose |
+| Home  | Machine                                                                    | Address           | Names                    | Place     |
+| ----- | -------------------------------------------------------------------------- | ----------------- | ------------------------ | --------- |
+| `us`  | `zopb-signal-us` (Leaseweb VPS 12728289, SFO-12, same reference)           | `23.106.44.143`   | `signal-us`, `turn-us`   | San Jose  |
+| `au`  | `zopb-signal-au` (Leaseweb VPS 12728295, SYD-12, same reference)           | `23.106.243.56`   | `signal-au`, `turn-au`   | Sydney    |
+| `sg`  | `zopb-signal-sg` (Leaseweb VPS 12731038, `ap-southeast-1`, same reference) | `172.255.212.149` | `signal-sg`, `turn-sg`   | Singapore |
+| `sfo` | `zopb-signal-us-2` (Leaseweb VPS 12737284, SFO-12)                         | `108.62.160.3`    | `signal-sfo`, `turn-sfo` | San Jose  |
 
 The AU plan has a 5 TB monthly traffic pack, and the US, SG and SFO plans have 30 TB. Only the outgoing
 traffic counts against it: Leaseweb bills a VPS on its outgoing traffic only, and calculates the

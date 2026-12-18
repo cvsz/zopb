@@ -42,18 +42,18 @@ does not depend on the machine. Developer decision, 2026-11-20. `leaseweb-pool.t
 
 ## Parts
 
-| Part | Where | Job |
-| --- | --- | --- |
-| Account Worker | `apps/auth-api/src/server/hosted-server-service.ts`, `boat-client.ts` | Creates, restarts and deletes sandboxes. Stores state in D1 (`0023_hosted_servers.sql`, `0028_hosted_server_lifecycle.sql`). |
-| Server template | `scripts/hosting/` | Builds the boat named snapshot that each server starts from. |
-| Server bootstrap | `src/main/hosted-server-bootstrap.ts` | On the first start, redeems the claim, signs in, and publishes the host. |
-| Start retry | `src/main/hosted-server-start-retry.ts` | Publishes the host again after a failed start. |
-| Activity report | `src/main/hosted-server-activity.ts` | Tells the Worker that the server is in use, and when its next routine runs. |
-| Memory guard | `src/main/server-memory.ts`, `src/backend/agent/memory-hold.ts`, `turn-slots.ts` | Reads the memory of the server, holds new turns when it is low, and limits the turns that run at the same time. See [Memory](#memory). |
-| Billing link | `apps/auth-api/src/server/hosted-billing.ts`, `billing-service.ts` | Opens Stripe Checkout for a new server. Tells the hosting service when a subscription changes. |
+| Part                    | Where                                                                                                                            | Job                                                                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Account Worker          | `apps/auth-api/src/server/hosted-server-service.ts`, `boat-client.ts`                                                            | Creates, restarts and deletes sandboxes. Stores state in D1 (`0023_hosted_servers.sql`, `0028_hosted_server_lifecycle.sql`).            |
+| Server template         | `scripts/hosting/`                                                                                                               | Builds the boat named snapshot that each server starts from.                                                                            |
+| Server bootstrap        | `src/main/hosted-server-bootstrap.ts`                                                                                            | On the first start, redeems the claim, signs in, and publishes the host.                                                                |
+| Start retry             | `src/main/hosted-server-start-retry.ts`                                                                                          | Publishes the host again after a failed start.                                                                                          |
+| Activity report         | `src/main/hosted-server-activity.ts`                                                                                             | Tells the Worker that the server is in use, and when its next routine runs.                                                             |
+| Memory guard            | `src/main/server-memory.ts`, `src/backend/agent/memory-hold.ts`, `turn-slots.ts`                                                 | Reads the memory of the server, holds new turns when it is low, and limits the turns that run at the same time. See [Memory](#memory).  |
+| Billing link            | `apps/auth-api/src/server/hosted-billing.ts`, `billing-service.ts`                                                               | Opens Stripe Checkout for a new server. Tells the hosting service when a subscription changes.                                          |
 | Desktop and web clients | `AddServerOverlay`, `SettingsHostedServersTab`, `hosted-server-service.ts`, `web-hosted-servers.ts`, `web-hosted-server-wake.ts` | Pick a plan, pay, list, start, renew and delete. The web app shows the list in Billing. Start a stopped server when a connection fails. |
-| Mobile client | `mobile-workspace-context.tsx` | Starts the selected stopped server when a connection fails. |
-| Shared wake logic | `packages/team-client/src/hosted-server-wake.ts` | The web and mobile clients use it to ask for a wake and to limit the reconnects. |
+| Mobile client           | `mobile-workspace-context.tsx`                                                                                                   | Starts the selected stopped server when a connection fails.                                                                             |
+| Shared wake logic       | `packages/team-client/src/hosted-server-wake.ts`                                                                                 | The web and mobile clients use it to ask for a wake and to limit the reconnects.                                                        |
 
 ## Lifecycle
 
@@ -315,11 +315,11 @@ when a server is idle or boat stops a sandbox; and `error` and `deleted`. The Wo
    and resume because the production boat key has no command access. The clients connect again as
    after a wake: a wake reply of `stopping` now also starts the reconnects.
 10. **Delete.** `DELETE /v2/hosting/servers/:id` with `{confirmName}`. The Worker first closes the
-   open Checkout page. When the user paid on it just now, the Worker keeps the server and answers
-   `409 hosted_server_paid`, so the owner sees the server before a second delete cancels the plan.
-   Then it cancels the open plan now, with no refund. A Stripe failure stops the delete (502), so
-   the user does not pay for a deleted server. Then it deletes the sandbox and its Remote host. The D1 row stays with `desired_state = 'deleted'`, so a sandbox is never
-   left without a record.
+    open Checkout page. When the user paid on it just now, the Worker keeps the server and answers
+    `409 hosted_server_paid`, so the owner sees the server before a second delete cancels the plan.
+    Then it cancels the open plan now, with no refund. A Stripe failure stops the delete (502), so
+    the user does not pay for a deleted server. Then it deletes the sandbox and its Remote host. The D1 row stays with `desired_state = 'deleted'`, so a sandbox is never
+    left without a record.
 
 ## Providers
 
@@ -396,9 +396,9 @@ and stops with "Cannot decrypt production inputs" without its key.
 `HOSTED_SERVERS_TEST_ALLOW_LIST` in that file. Set the template with
 `wrangler secret put HOSTED_SERVER_TEMPLATE --env test` from `apps/auth-api`:
 
-| Name | Value |
-| --- | --- |
-| `HOSTED_SERVER_TEMPLATE` | The named snapshot from the template build, such as `zopb-server-0-9-0`. It must exist at boat: boat keeps a small number of named snapshots. |
+| Name                              | Value                                                                                                                                                                                                                      |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `HOSTED_SERVER_TEMPLATE`          | The named snapshot from the template build, such as `zopb-server-0-9-0`. It must exist at boat: boat keeps a small number of named snapshots.                                                                              |
 | `HOSTED_SERVERS_ALLOWED_USER_IDS` | Comma-separated account IDs or emails that can create servers. `api:deploy:test` sets it from `HOSTED_SERVERS_TEST_ALLOW_LIST` and refuses `*`: the test Worker is public, and it shares its boat account with production. |
 
 The `BOAT_API_KEY` in `.env.dev` is the development key of the boat test account. It also has
@@ -481,10 +481,10 @@ servers, their webhooks and the cron continue.
    An optional value that is not set keeps the value that the Worker has; to turn
    a feature off, run `wrangler secret delete <name>`.
 
-   | Name | Kind | Value |
-   | --- | --- | --- |
-   | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | secrets, a pair | Step 3 writes them |
-   | `BOAT_API_KEY`, `BOAT_WEBHOOK_SECRET` | secrets, a pair | Step 3 writes them |
+   | Name                                             | Kind                     | Value                  |
+   | ------------------------------------------------ | ------------------------ | ---------------------- |
+   | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`     | secrets, a pair          | Step 3 writes them     |
+   | `BOAT_API_KEY`, `BOAT_WEBHOOK_SECRET`            | secrets, a pair          | Step 3 writes them     |
    | `OPENPANEL_CLIENT_ID`, `OPENPANEL_CLIENT_SECRET` | required secrets, a pair | The client from step 5 |
 
    The release job sets `HOSTED_SERVER_TEMPLATE` directly on the production Worker. Normal
@@ -889,9 +889,9 @@ The unit (`zopb.service`):
   process of the unit into the child cgroup `main` and makes an empty child cgroup `agents`. Then it
   enables the `cpu`, `io` and `memory` controllers for the two children:
 
-  | Child | Setting |
-  | --- | --- |
-  | `main` | `cpu.weight` 100, `io.weight` 100, `memory.low` 15% of `MemoryMax` (at least 1 GiB) |
+  | Child    | Setting                                                                                                                                                                                                            |
+  | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+  | `main`   | `cpu.weight` 100, `io.weight` 100, `memory.low` 15% of `MemoryMax` (at least 1 GiB)                                                                                                                                |
   | `agents` | `cpu.weight` 20, `io.weight` 20, `memory.max` `MemoryMax` minus the `memory.low` of `main` (at least half of `MemoryMax`), `memory.swap.max` the swap minus the `memory.low` of `main` (at least half of the swap) |
 
   The weights act only when the two children want more than the machine has. An idle server gives
@@ -963,11 +963,11 @@ back before the OOM killer acts. The other half of the active cache counts as us
 be program code that runs). Each turn that started in the last 60 s counts 300 MB more, so routines that start together
 do not all pass the check before their processes grow. A start that fails counts nothing.
 
-| Level | When | What happens |
-| --- | --- | --- |
-| `ok` | Other times. After `low`, only at 256 MB above the `low` limit (10% of the total when that is less). | Turns start. |
-| `low` | Free memory is less than 512 MB or 12% of the total. Below 2.5 GB of total memory, 20% of the total replaces 512 MB, so a small server does not stay `low`. It is always at least 64 MB above the `critical` limit. | No new turn starts; the message stays queued. The agent shows one notice in each low period. The browser opens a new tab only for a chat that has no tab with a loaded page (a tab that unloaded does not count), so the first tab still opens. At each sample, a Claude thread whose background tasks sent nothing for 30 minutes closes; with normal memory, background tasks keep their thread open. |
-| `critical` | Free memory is less than 256 MB or 6% of the total. | As `low`, but the browser opens no new tab. Also, the provider threads with no turn close one time. They open again from their session at the next turn. Leftover agent processes stop (see below). |
+| Level      | When                                                                                                                                                                                                                | What happens                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ok`       | Other times. After `low`, only at 256 MB above the `low` limit (10% of the total when that is less).                                                                                                                | Turns start.                                                                                                                                                                                                                                                                                                                                                                                            |
+| `low`      | Free memory is less than 512 MB or 12% of the total. Below 2.5 GB of total memory, 20% of the total replaces 512 MB, so a small server does not stay `low`. It is always at least 64 MB above the `critical` limit. | No new turn starts; the message stays queued. The agent shows one notice in each low period. The browser opens a new tab only for a chat that has no tab with a loaded page (a tab that unloaded does not count), so the first tab still opens. At each sample, a Claude thread whose background tasks sent nothing for 30 minutes closes; with normal memory, background tasks keep their thread open. |
+| `critical` | Free memory is less than 256 MB or 6% of the total.                                                                                                                                                                 | As `low`, but the browser opens no new tab. Also, the provider threads with no turn close one time. They open again from their session at the next turn. Leftover agent processes stop (see below).                                                                                                                                                                                                     |
 
 Agent processes (`AgentProcesses` in `src/main/server-memory.ts`):
 
@@ -1125,12 +1125,12 @@ confirmed:
 A swap test on 2026-09-30 (one `small` sandbox, systemd 255, the zram setup of `provision.sh`, and a
 child at 500 in a unit at -500 that takes 32 MB each 250 ms) compared unit limits:
 
-| `MemoryMax` | `MemorySwapMax` | Unit swap at the kill | OOM killer |
-| --- | --- | --- | --- |
-| 90% | none (the unit now) | 3.7 GiB | the kernel's |
-| 90% | 10% | 392 MiB | the kernel's |
-| 80% | 10% | 392 MiB | the kernel's |
-| 75% | 10% | 392 MiB | the unit's |
+| `MemoryMax` | `MemorySwapMax`     | Unit swap at the kill | OOM killer   |
+| ----------- | ------------------- | --------------------- | ------------ |
+| 90%         | none (the unit now) | 3.7 GiB               | the kernel's |
+| 90%         | 10%                 | 392 MiB               | the kernel's |
+| 80%         | 10%                 | 392 MiB               | the kernel's |
+| 75%         | 10%                 | 392 MiB               | the unit's   |
 
 In each case the killer took the child at 500, and the unit, its other process and sshd stayed.
 `MemorySwapMax` takes a percentage of all swap. The processes outside the unit use about 665 MB
@@ -1248,12 +1248,12 @@ that the last run finished. When another apt process holds a lock, such as the f
 after an install, the `apt-get` steps wait and try again for up to 10 minutes. The bootstrap e2e holds
 the apt lists lock during one run to check this, and installs `age` again when that run did not.
 
-| Part | Result | Files |
-| --- | --- | --- |
-| SSH | Keys only, no forwarding. The operator keys sign in as root, and as no other user. | `/etc/ssh/sshd_config.d/00-zopb-hardening.conf`, `/etc/ssh/zopb-operator-keys/root` |
+| Part         | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Files                                                                                                                                       |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| SSH          | Keys only, no forwarding. The operator keys sign in as root, and as no other user.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | `/etc/ssh/sshd_config.d/00-zopb-hardening.conf`, `/etc/ssh/zopb-operator-keys/root`                                                         |
 | Egress rules | The service user cannot connect to the CloudStack router (the DHCP server, which gives metadata and a reset root password to each process that asks), nor to private, link-local and multicast addresses. It cannot connect to an IPv6 address, so each connection of Zopb and its agents uses IPv4: a refused IPv6 attempt makes the client use IPv4 at once. Google put the IPv6 range of the Leaseweb pool in Amsterdam in Russia, and Gemini refused each request (#15812). A provider that uses another location database can do the same, and a list of provider ranges gets old. Root keeps IPv6. No user can connect to TCP port 25. | `/usr/local/sbin/zopb-egress-firewall`, `/etc/zopb/egress-router`, `zopb-egress-firewall.service`, `zopb.service.d/10-egress-firewall.conf` |
-| Updates | Security updates each day. They restart neither the server nor Zopb. Ubuntu (`needrestart`) restarts each other service that uses an updated library. | `/etc/apt/apt.conf.d/20auto-upgrades`, `52zopb-unattended`, `/etc/needrestart/conf.d/50-zopb.conf` |
-| Kernel | A new kernel gets a boot entry: the bootstrap installs `grub-pc` when the image has no `update-grub`. The boot arguments of the image stay. | `/etc/default/grub.d/50-zopb.cfg` |
+| Updates      | Security updates each day. They restart neither the server nor Zopb. Ubuntu (`needrestart`) restarts each other service that uses an updated library.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | `/etc/apt/apt.conf.d/20auto-upgrades`, `52zopb-unattended`, `/etc/needrestart/conf.d/50-zopb.conf`                                          |
+| Kernel       | A new kernel gets a boot entry: the bootstrap installs `grub-pc` when the image has no `update-grub`. The boot arguments of the image stay.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | `/etc/default/grub.d/50-zopb.cfg`                                                                                                           |
 
 The rules load before the network starts, with the router of the last run, and again before each
 start of Zopb, with the router of the current DHCP lease. `zopb.service` requires the rules
@@ -1267,11 +1267,11 @@ its old kernel until the operator restarts the server. Plan those restarts.
 
 A server has three names, and each one can change later:
 
-| Name | Command | Notes |
-| --- | --- | --- |
+| Name               | Command                                                       | Notes                                                                                                                                                                                                                                |
+| ------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Leaseweb reference | `PUT /publicCloud/v1/vps/{id}` with `{"reference": "<name>"}` | At most 255 characters; `@`, `+`, a space and letters outside ASCII are kept. `GET /publicCloud/v1/vps?reference=<text>` finds each server that has the text in its reference, with no difference between capital and small letters. |
-| Zopb server name | `zopb name <name>` as the service user | 6 to 32 characters. No restart. The customer sees this name. |
-| Linux hostname | `hostnamectl set-hostname <name>` | Set it before Zopb starts, or restart Zopb after it. |
+| Zopb server name   | `zopb name <name>` as the service user                        | 6 to 32 characters. No restart. The customer sees this name.                                                                                                                                                                         |
+| Linux hostname     | `hostnamectl set-hostname <name>`                             | Set it before Zopb starts, or restart Zopb after it.                                                                                                                                                                                 |
 
 The X authorization of the virtual display has the hostname in it. After a hostname change, a new
 program of a running Zopb cannot open the display ("Authorization required") until Zopb
@@ -1282,15 +1282,15 @@ restarts.
 The reference tells each operator and each agent which VPS has an owner. All VPS on all six
 Leaseweb accounts use one scheme:
 
-| Reference | Use | Example |
-| --- | --- | --- |
-| None (no reference, or an empty one) | Not used. **Only a VPS with no reference can be taken for a new use.** | |
-| `pool` | In the hosted pool. It does not tell whether a server has the VPS: a purchase gives a VPS to a server in D1 and does not change the reference. `leaseweb-pool.ts status` shows the free ones. Only `leaseweb-pool.ts` and [Move a server from boat](#move-a-server-from-boat) use a pool VPS. Before 2026-11-13 a free pool VPS had `pool-free`; the script reads it as `pool`. Contabo refuses two instances with the same display name, so a Contabo pool machine gets `pool-<12 hex>`, a new random name each time; the script and the Worker read it as `pool`. | `pool`, `pool-0123456789ab` |
-| `<owner email> <first 8 characters of the Zopb server ID>` | In the hosted pool, with a hosted server. `move` sets it for a moved server, and `sync` for a server that started on the machine. A label for the Leaseweb panel only: `sync` sets `pool` again on a free pool VPS that still has one. Do not decide from it whether a VPS is free. | `jane@example.com 1a2b3c4d` |
-| `custom-<NN> <customer> <owner email>` | A server for one customer, not in the pool. `<NN>` is the next number after the highest on all accounts; `leaseweb-pool.ts custom` sets it. `<customer>` is one word in small letters. | `custom-01 acme jane@example.com` |
-| `zopb-signal-<home>` | A Signal machine (see `docs/remote-session-deployment.md`). | `zopb-signal-us` |
-| `pool-test-<NN>` | A test machine of the operator. | `pool-test-01` |
-| `internal-<purpose>` | A machine of the operators, not in the pool and not for tests. `internal-store-review` is the server of the app store reviewers; see `AGENTS.md`. | `internal-store-review` |
+| Reference                                                  | Use                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Example                           |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| None (no reference, or an empty one)                       | Not used. **Only a VPS with no reference can be taken for a new use.**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |                                   |
+| `pool`                                                     | In the hosted pool. It does not tell whether a server has the VPS: a purchase gives a VPS to a server in D1 and does not change the reference. `leaseweb-pool.ts status` shows the free ones. Only `leaseweb-pool.ts` and [Move a server from boat](#move-a-server-from-boat) use a pool VPS. Before 2026-11-13 a free pool VPS had `pool-free`; the script reads it as `pool`. Contabo refuses two instances with the same display name, so a Contabo pool machine gets `pool-<12 hex>`, a new random name each time; the script and the Worker read it as `pool`. | `pool`, `pool-0123456789ab`       |
+| `<owner email> <first 8 characters of the Zopb server ID>` | In the hosted pool, with a hosted server. `move` sets it for a moved server, and `sync` for a server that started on the machine. A label for the Leaseweb panel only: `sync` sets `pool` again on a free pool VPS that still has one. Do not decide from it whether a VPS is free.                                                                                                                                                                                                                                                                                 | `jane@example.com 1a2b3c4d`       |
+| `custom-<NN> <customer> <owner email>`                     | A server for one customer, not in the pool. `<NN>` is the next number after the highest on all accounts; `leaseweb-pool.ts custom` sets it. `<customer>` is one word in small letters.                                                                                                                                                                                                                                                                                                                                                                              | `custom-01 acme jane@example.com` |
+| `zopb-signal-<home>`                                       | A Signal machine (see `docs/remote-session-deployment.md`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | `zopb-signal-us`                  |
+| `pool-test-<NN>`                                           | A test machine of the operator.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | `pool-test-01`                    |
+| `internal-<purpose>`                                       | A machine of the operators, not in the pool and not for tests. `internal-store-review` is the server of the app store reviewers; see `AGENTS.md`.                                                                                                                                                                                                                                                                                                                                                                                                                   | `internal-store-review`           |
 
 `leaseweb-pool.ts traffic [--from=YYYY-MM-DD] [--to=YYYY-MM-DD]` is read only. It shows the public
 traffic in and out of each VPS on the six accounts, from the first day of this month (UTC) to today,
@@ -1319,10 +1319,10 @@ customer server gets one.
 
 A pool VPS and a custom VPS also use these names:
 
-| Name | Value | Example |
-| --- | --- | --- |
-| Linux hostname | `lsw-<Leaseweb VPS ID>`; it never changes | `lsw-12728110` |
-| Zopb server name | The customer's choice | |
+| Name             | Value                                     | Example        |
+| ---------------- | ----------------------------------------- | -------------- |
+| Linux hostname   | `lsw-<Leaseweb VPS ID>`; it never changes | `lsw-12728110` |
+| Zopb server name | The customer's choice                     |                |
 
 The operator keys are a file with one public key for each operator, in the format of
 `authorized_keys`, with no options. The fixed place of the list is `/root/.ssh/authorized_keys` of
@@ -1388,17 +1388,17 @@ $env bun scripts/hosting/leaseweb-pool.ts custom-plan <server ID> --plan="<plan 
 $env bun scripts/hosting/leaseweb-pool.ts custom-plan <server ID> --remove --apply
 ```
 
-| Flag | Value |
-| --- | --- |
-| `--plan` | The plan name that the owner sees, 1 to 60 characters. Stripe shows it as `Zopb <plan name>`. |
-| `--price` | The price of one period, before tax, for example `499` or `499.50`. |
-| `--currency` | `eur` (default), `usd`, `pln` or `brl`. |
-| `--interval` | `month` (default) or `year`. |
-| `--vcpu`, `--memory`, `--storage` | The spec that the paywall shows: vCPU, memory in GB, storage in GB. |
-| `--support` | The paywall shows personalized support. |
-| `--remove` | `custom-plan` only: remove the plan and the paywall. |
-| `--env=test` | Use the test D1 (`zopb-auth-test`). |
-| `--env=local` | `custom-plan` only: use the local D1 of `bun run dev:api` in this worktree. No Cloudflare token is necessary. |
+| Flag                              | Value                                                                                                         |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `--plan`                          | The plan name that the owner sees, 1 to 60 characters. Stripe shows it as `Zopb <plan name>`.                 |
+| `--price`                         | The price of one period, before tax, for example `499` or `499.50`.                                           |
+| `--currency`                      | `eur` (default), `usd`, `pln` or `brl`.                                                                       |
+| `--interval`                      | `month` (default) or `year`.                                                                                  |
+| `--vcpu`, `--memory`, `--storage` | The spec that the paywall shows: vCPU, memory in GB, storage in GB.                                           |
+| `--support`                       | The paywall shows personalized support.                                                                       |
+| `--remove`                        | `custom-plan` only: remove the plan and the paywall.                                                          |
+| `--env=test`                      | Use the test D1 (`zopb-auth-test`).                                                                           |
+| `--env=local`                     | `custom-plan` only: use the local D1 of `bun run dev:api` in this worktree. No Cloudflare token is necessary. |
 
 - The plan is a row of the D1 table `custom_server_offers`. `custom` writes it after the D1 owner
   check.
@@ -1420,11 +1420,11 @@ Contabo machines are pool machines next to the Leaseweb ones. `leaseweb-pool.ts`
 command takes a Leaseweb VPS ID, or `contabo:<instance ID>`. `custom` and `traffic` stay Leaseweb only.
 Unlike Leaseweb, the script buys a Contabo machine through the API (`buy`).
 
-| Plan | Pool product | Contabo product | Disk |
-| --- | --- | --- | --- |
-| Starter | `VPS01` | `V153` (Cloud VPS 4) | 100 GB SSD |
-| Standard | `VPS02` | `V154` (Cloud VPS 6) | 200 GB SSD |
-| Pro | `VPS03` | `V155` (Cloud VPS 8) | 300 GB SSD |
+| Plan     | Pool product | Contabo product      | Disk       |
+| -------- | ------------ | -------------------- | ---------- |
+| Starter  | `VPS01`      | `V153` (Cloud VPS 4) | 100 GB SSD |
+| Standard | `VPS02`      | `V154` (Cloud VPS 6) | 200 GB SSD |
+| Pro      | `VPS03`      | `V155` (Cloud VPS 8) | 300 GB SSD |
 
 - The DPA (`apps/auth-api/src/content/dpa.tsx`) names Contabo GmbH as a sub-processor, and a new
   sub-processor needs a notice to each customer before it takes effect. A prepared Contabo machine can
@@ -1581,12 +1581,12 @@ The row of such a server has `operator_host`, no `provider_sandbox_id`, no `prov
 
 When a step fails, the customer still gets a server:
 
-| Fault | Result |
-| --- | --- |
-| No ready machine of the product, or the pool query fails | The Worker makes the boat sandbox in the same request, as before, and sends a [pool alert](#pool-alerts). |
+| Fault                                                                                                | Result                                                                                                                                                                                                                                                             |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| No ready machine of the product, or the pool query fails                                             | The Worker makes the boat sandbox in the same request, as before, and sends a [pool alert](#pool-alerts).                                                                                                                                                          |
 | The machine does not start Zopb, or Zopb does not sign in, in 4 minutes (`POOL_START_LOST_AFTER_MS`) | The cron takes the server off the machine and makes a boat sandbox for it. The claim of the machine stops working. The machine loses its token, because its disk can have the start of a server; `status` shows it as not ready. Run `prepare --reinstall` for it. |
-| The plan ends before the sign-in | The row gets `error` and no machine. A renewal sets the server up again. |
-| The owner deletes the server before the sign-in | The delete is the usual one. `sync` reinstalls the machine. |
+| The plan ends before the sign-in                                                                     | The row gets `error` and no machine. A renewal sets the server up again.                                                                                                                                                                                           |
+| The owner deletes the server before the sign-in                                                      | The delete is the usual one. `sync` reinstalls the machine.                                                                                                                                                                                                        |
 
 `sync` does not stop or start a server that waits for its first sign-in. For a server that started on
 a machine and signed in, `sync` sets the Leaseweb reference to the owner email and the first 8
@@ -1628,10 +1628,10 @@ never waits for one. A Starter server moves to a VPS 1, a Standard server to a V
 to a VPS 3 (developer decisions, 2026-11-11 and 2026-11-13). Two columns of `hosted_servers`
 (migration 0052) hold the record:
 
-| Column | Value |
-| --- | --- |
-| `operator_host` | The machine that an operator runs for the server, such as `leaseweb:12728110`. `NULL` on each server that boat runs. A row has a machine or a sandbox, never the two, and one machine has one server. |
-| `retired_sandbox_id` | The boat sandbox from before the move. The rollback and the delete use it. |
+| Column               | Value                                                                                                                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `operator_host`      | The machine that an operator runs for the server, such as `leaseweb:12728110`. `NULL` on each server that boat runs. A row has a machine or a sandbox, never the two, and one machine has one server. |
+| `retired_sandbox_id` | The boat sandbox from before the move. The rollback and the delete use it.                                                                                                                            |
 
 The machines of the pool are in `operator_hosts` (migration 0053). A machine of the pool that no row
 of `hosted_servers` names is free. See [Reuse a pool machine](#reuse-a-pool-machine).
@@ -1640,18 +1640,18 @@ For a row with `operator_host`, the Worker sends no call to boat, with one excep
 It writes what it wants in `desired_state`; the operator starts and stops Zopb on the machine and
 writes `observed_state`:
 
-| Event | The Worker | The operator |
-| --- | --- | --- |
-| No use for 15 minutes | Nothing. The server runs all the time. | Nothing. |
-| A client or a connector event asks for a start | Nothing. | Nothing. |
-| The server reports its use | Stores `last_active_at` and `next_run_at`. | Nothing. |
-| The plan changes | Sets `size` at once. | When the plan needs a larger VPS, `sync` moves the server ([Move to the VPS of a new plan](#move-to-the-vps-of-a-new-plan)). |
-| The plan ends | Sets `desired_state = 'stopped'`, `observed_error = 'plan_ended'` and `plan_ended_at`. A start request gets `402 plan_required`. | Stop `zopb.service`, then write `observed_state = 'stopped'`. Until then the server still runs. |
-| The owner renews | Sets `desired_state = 'running'` and clears the error. `plan_ended_at` stays. | Start `zopb.service`, then write `observed_state = 'running'`. |
-| 14 days after the plan ended, with no open subscription | Reads the subscription at Stripe, then deletes the server as the owner does. | As for a delete. |
-| The owner or an admin restarts the server | Refuses with `409 hosted_server_restart_unavailable`. The clients send the restart to the server (`host-restart-v1`), so the Worker gets no request. | Restart `zopb.service` on a request to support when Zopb does not answer. |
-| The owner deletes the server | Cancels the plan, deletes the sandbox in `retired_sandbox_id`, removes the Remote host, ends the session, and sets `observed_state = 'deleted'`. `operator_host` stays. | Reinstall the VPS, set its reference to `pool`, then set `operator_host = NULL`. |
-| boat sends an event for the old sandbox | Finds no row for it. | Nothing. |
+| Event                                                   | The Worker                                                                                                                                                              | The operator                                                                                                                 |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| No use for 15 minutes                                   | Nothing. The server runs all the time.                                                                                                                                  | Nothing.                                                                                                                     |
+| A client or a connector event asks for a start          | Nothing.                                                                                                                                                                | Nothing.                                                                                                                     |
+| The server reports its use                              | Stores `last_active_at` and `next_run_at`.                                                                                                                              | Nothing.                                                                                                                     |
+| The plan changes                                        | Sets `size` at once.                                                                                                                                                    | When the plan needs a larger VPS, `sync` moves the server ([Move to the VPS of a new plan](#move-to-the-vps-of-a-new-plan)). |
+| The plan ends                                           | Sets `desired_state = 'stopped'`, `observed_error = 'plan_ended'` and `plan_ended_at`. A start request gets `402 plan_required`.                                        | Stop `zopb.service`, then write `observed_state = 'stopped'`. Until then the server still runs.                              |
+| The owner renews                                        | Sets `desired_state = 'running'` and clears the error. `plan_ended_at` stays.                                                                                           | Start `zopb.service`, then write `observed_state = 'running'`.                                                               |
+| 14 days after the plan ended, with no open subscription | Reads the subscription at Stripe, then deletes the server as the owner does.                                                                                            | As for a delete.                                                                                                             |
+| The owner or an admin restarts the server               | Refuses with `409 hosted_server_restart_unavailable`. The clients send the restart to the server (`host-restart-v1`), so the Worker gets no request.                    | Restart `zopb.service` on a request to support when Zopb does not answer.                                                    |
+| The owner deletes the server                            | Cancels the plan, deletes the sandbox in `retired_sandbox_id`, removes the Remote host, ends the session, and sets `observed_state = 'deleted'`. `operator_host` stays. | Reinstall the VPS, set its reference to `pool`, then set `operator_host = NULL`.                                             |
+| boat sends an event for the old sandbox                 | Finds no row for it.                                                                                                                                                    | Nothing.                                                                                                                     |
 
 The Worker sends no message to the operator, and it connects to no machine. Run
 `leaseweb-pool.ts sync` each day: it does the operator column of the table. See [Reuse a pool machine](#reuse-a-pool-machine).
@@ -1904,12 +1904,12 @@ The VPS is not the same machine as the sandbox:
   shows about 5 to 10 GB less free space than is correct, because the system part and the reserved
   blocks of a VPS are not 22 GB. The disk has much more than the user sees:
 
-  | Plan | Machine | Disk | User sees | Disk above that |
-  | --- | --- | --- | --- | --- |
-  | Starter | Leaseweb VPS 1 | 100 GB | 25 GB | about 53 GB |
-  | Starter (only after a change down from Standard or Pro) | Leaseweb VPS 2 | 200 GB | 25 GB | about 153 GB |
-  | Standard | Leaseweb VPS 2 | 200 GB | 75 GB | about 103 GB |
-  | Pro | Leaseweb VPS 3 | 300 GB | 150 GB | about 128 GB |
+  | Plan                                                    | Machine        | Disk   | User sees | Disk above that |
+  | ------------------------------------------------------- | -------------- | ------ | --------- | --------------- |
+  | Starter                                                 | Leaseweb VPS 1 | 100 GB | 25 GB     | about 53 GB     |
+  | Starter (only after a change down from Standard or Pro) | Leaseweb VPS 2 | 200 GB | 25 GB     | about 153 GB    |
+  | Standard                                                | Leaseweb VPS 2 | 200 GB | 75 GB     | about 103 GB    |
+  | Pro                                                     | Leaseweb VPS 3 | 300 GB | 150 GB    | about 128 GB    |
 
   The 200 GB is from the Leaseweb API (`rootDiskSize`, 2026-11-11). The VPS 3 (8 vCPU, 24 GB,
   300 GB) is from the Leaseweb product page; no VPS 3 was bought on 2026-11-11, so its disk is not
@@ -2232,11 +2232,11 @@ The owner of a server on a VPS of the operator (`hosted_servers.operator_host` i
 two larger storage tiers. A boat sandbox has no tiers. A tier never goes down, and the owner can buy
 tier 2 from tier 0 or tier 1. Tier 2 is the whole disk of the plan's VPS.
 
-| Plan | Tier 0 (plan) | Tier 1 | Tier 2 | Add-on a month, tier 1 / tier 2 (EUR) |
-| --- | --- | --- | --- | --- |
-| Starter | 25 GB | 50 GB | 100 GB | 10 / 20 |
-| Standard | 75 GB | 125 GB | 200 GB | 20 / 40 |
-| Pro | 150 GB | 200 GB | 300 GB | 20 / 45 |
+| Plan     | Tier 0 (plan) | Tier 1 | Tier 2 | Add-on a month, tier 1 / tier 2 (EUR) |
+| -------- | ------------- | ------ | ------ | ------------------------------------- |
+| Starter  | 25 GB         | 50 GB  | 100 GB | 10 / 20                               |
+| Standard | 75 GB         | 125 GB | 200 GB | 20 / 40                               |
+| Pro      | 150 GB        | 200 GB | 300 GB | 20 / 45                               |
 
 The sizes and prices are in `packages/contracts/src/billing.ts` (`STORAGE_TIER_GB`,
 `storageTierListPrices`). A year is 12 months less 20%. USD is EUR times 1.2, PLN times 4 and BRL
@@ -2347,15 +2347,15 @@ Then `remove` and `add`.
 
 `operator_hosts` has one row for each machine that was in the pool:
 
-| Column | Value |
-| --- | --- |
-| `host_id` | `leaseweb:<VPS ID>` or `contabo:<instance ID>` (migration 0097), as in `hosted_servers.operator_host`. |
-| `location` | The Leaseweb data center, such as `AMS-01`, or `CEU-01` for the Contabo region `EU`. |
-| `product` | `VPS01`, `VPS02` or `VPS03`, from the Leaseweb pack or the Contabo product. |
-| `added_at` | When the operator added the machine. |
-| `removed_at` | When the machine left the pool. `NULL` while it is in the pool. |
+| Column              | Value                                                                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `host_id`           | `leaseweb:<VPS ID>` or `contabo:<instance ID>` (migration 0097), as in `hosted_servers.operator_host`.                         |
+| `location`          | The Leaseweb data center, such as `AMS-01`, or `CEU-01` for the Contabo region `EU`.                                           |
+| `product`           | `VPS01`, `VPS02` or `VPS03`, from the Leaseweb pack or the Contabo product.                                                    |
+| `added_at`          | When the operator added the machine.                                                                                           |
+| `removed_at`        | When the machine left the pool. `NULL` while it is in the pool.                                                                |
 | `assign_token_hash` | The SHA-256 of the token with which the machine asks for a new server. `NULL` when the machine is not offered. Migration 0055. |
-| `seen_at` | When the machine asked last. |
+| `seen_at`           | When the machine asked last.                                                                                                   |
 
 `scripts/hosting/leaseweb-pool.ts` does the operator work. It shows what it would do and changes
 nothing without `--apply`. It reads the Leaseweb keys and the Cloudflare token from the environment,
@@ -2366,16 +2366,16 @@ bunx dotenvx run -f apps/auth-api/.env.production -fk <root>/.env.keys -- \
   bun scripts/hosting/leaseweb-pool.ts <command> [--apply] [--env=test]
 ```
 
-| Command | Work |
-| --- | --- |
-| `status` | Read only. Free and ready machines of each location and product, each free machine that is not ready, each new server that waits for its sign-in, and the work of `sync`. |
-| `boat` | Read only. Each server on boat with a paid plan that does not end: `move` it. Also the number of servers on boat whose plan ends, is past due, or ended. A customer who takes back a cancel, or pays a past-due plan, comes back on this list. |
-| `buy <starter\|standard\|pro> [--count=<n>] [--keys=<file>]` | Contabo only. Buys 1 to 10 machines for the plan through the Contabo API (see [Contabo VPS](#contabo-vps)), each with a new reference `pool-<12 hex>`, and adds each to the pool. Run `prepare` for each when Contabo shows it `running`. |
-| `add <machine>...` | Adds bought machines. A machine is a Leaseweb VPS ID, or `contabo:<instance ID>`. It reads the location and the product from Leaseweb or Contabo, and sets the reference `pool` (`pool-<12 hex>` on Contabo) when the machine has none. It refuses a machine with another reference, and a Contabo machine of a region or product that the pool does not use. |
-| `remove <machine>...` | Takes a free machine out of the pool, for example before its contract ends. It refuses a machine that a server has. |
-| `sync` | Stops Zopb where a plan ended, starts it where the owner renewed, and reinstalls each machine of a deleted server. It reinstalls only a machine of the pool. It also sets the reference of each machine on which a new server started, and `pool` on each free machine with the old `pool-free` or an owner reference. It changes no other reference. |
-| `prepare <machine>... [--keys=<file>] [--reinstall]` | Installs the newest release, disabled, on free machines, runs the bootstrap with the operator keys of the core server and of `<file>`, restarts each machine, and offers it for a new server. A prepared machine with no server data and an older Zopb gets the newest release (`move-from-boat.sh upgrade`); `move` does the same. A disabled Zopb does not update itself. A machine that got its hosting scripts from 2026-12-03 or later installs each release that its updater stages while it waits. `prepare` skips a ready machine (an offer, and a report in the last 150 s), so it gets no new hosting scripts. To give them to an older machine, first clear its offer in D1 as `#withdrawOffer` does (`assign_token_hash`, `seen_at` and `prepare_requested_at` to `NULL`, only when no server has the machine), then run `prepare`. A free machine that has the data of a server (a start that failed) is skipped; `--reinstall` erases it first. |
-| `move <server ID> <machine \| auto> [--keys=<file>]` | Moves one server from boat to a free machine. See [Move a server from boat](#move-a-server-from-boat). It prepares the machine when necessary. The machine takes no new server from then on. `auto` selects the machine when the move starts, and takes the next one when a new customer gets it first. |
+| Command                                                      | Work                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `status`                                                     | Read only. Free and ready machines of each location and product, each free machine that is not ready, each new server that waits for its sign-in, and the work of `sync`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `boat`                                                       | Read only. Each server on boat with a paid plan that does not end: `move` it. Also the number of servers on boat whose plan ends, is past due, or ended. A customer who takes back a cancel, or pays a past-due plan, comes back on this list.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `buy <starter\|standard\|pro> [--count=<n>] [--keys=<file>]` | Contabo only. Buys 1 to 10 machines for the plan through the Contabo API (see [Contabo VPS](#contabo-vps)), each with a new reference `pool-<12 hex>`, and adds each to the pool. Run `prepare` for each when Contabo shows it `running`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `add <machine>...`                                           | Adds bought machines. A machine is a Leaseweb VPS ID, or `contabo:<instance ID>`. It reads the location and the product from Leaseweb or Contabo, and sets the reference `pool` (`pool-<12 hex>` on Contabo) when the machine has none. It refuses a machine with another reference, and a Contabo machine of a region or product that the pool does not use.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `remove <machine>...`                                        | Takes a free machine out of the pool, for example before its contract ends. It refuses a machine that a server has.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| `sync`                                                       | Stops Zopb where a plan ended, starts it where the owner renewed, and reinstalls each machine of a deleted server. It reinstalls only a machine of the pool. It also sets the reference of each machine on which a new server started, and `pool` on each free machine with the old `pool-free` or an owner reference. It changes no other reference.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `prepare <machine>... [--keys=<file>] [--reinstall]`         | Installs the newest release, disabled, on free machines, runs the bootstrap with the operator keys of the core server and of `<file>`, restarts each machine, and offers it for a new server. A prepared machine with no server data and an older Zopb gets the newest release (`move-from-boat.sh upgrade`); `move` does the same. A disabled Zopb does not update itself. A machine that got its hosting scripts from 2026-12-03 or later installs each release that its updater stages while it waits. `prepare` skips a ready machine (an offer, and a report in the last 150 s), so it gets no new hosting scripts. To give them to an older machine, first clear its offer in D1 as `#withdrawOffer` does (`assign_token_hash`, `seen_at` and `prepare_requested_at` to `NULL`, only when no server has the machine), then run `prepare`. A free machine that has the data of a server (a start that failed) is skipped; `--reinstall` erases it first. |
+| `move <server ID> <machine \| auto> [--keys=<file>]`         | Moves one server from boat to a free machine. See [Move a server from boat](#move-a-server-from-boat). It prepares the machine when necessary. The machine takes no new server from then on. `auto` selects the machine when the move starts, and takes the next one when a new customer gets it first.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
 `sync` connects as root over SSH with the key of the operator. Not confirmed: SSH from a server of the
 operator. One key of the computer that runs `prepare` or `move` must be in the operator keys: the
@@ -2389,13 +2389,13 @@ the OpenPanel dashboard make this work: a bar with the `max` metric reads the va
 and a tile with its own 30-minute range keeps it when the dashboard date picker has a longer range.
 A longer interval adds up more than one snapshot. The snapshot counts each machine in one state:
 
-| State | Machine |
-| --- | --- |
-| `free` | No server. Ready for a move. `ready` counts the free machines that a new server can get now. |
-| `to_reinstall` | Its server is deleted. Free after the next `sync`. |
-| `plan_ended` | Its plan ended. Free 14 days after `plan_ended_at`, unless the owner renews. |
-| `cancel_scheduled` | The owner cancelled the plan at the period end, or scheduled a delete. |
-| `in_use` | Each other server. |
+| State              | Machine                                                                                      |
+| ------------------ | -------------------------------------------------------------------------------------------- |
+| `free`             | No server. Ready for a move. `ready` counts the free machines that a new server can get now. |
+| `to_reinstall`     | Its server is deleted. Free after the next `sync`.                                           |
+| `plan_ended`       | Its plan ended. Free 14 days after `plan_ended_at`, unless the owner renews.                 |
+| `cancel_scheduled` | The owner cancelled the plan at the period end, or scheduled a delete.                       |
+| `in_use`           | Each other server.                                                                           |
 
 `free_in_7d` and `free_in_30d` count the machines that are free in that time when no owner renews.
 A machine whose plan ends at the period end is free 14 days after that end. A plan that ended with a
@@ -2411,27 +2411,27 @@ With the Worker secret `HOSTED_POOL_ALERT_WEBHOOK_URL` (a Discord webhook, HTTPS
 sends the operator one message for each event below.
 
 Each message is one line: an emoji and a bold word for the event, then the parts after a middle dot
-(` · `). An amount has the currency symbol and no cents when it is whole. The amount of one period adds
+(`·`). An amount has the currency symbol and no cents when it is whole. The amount of one period adds
 `/mo` or `/yr`, such as `€30/mo` or `PLN 480/yr`. An amount that Stripe does not give shows as
 `amount not known (<currency>)`.
 
-| Event | Message | Action |
-| --- | --- | --- |
-| A purchase takes a machine and leaves 0 or 1 free machines of that product in that location | `🔴 **Pool** <location> <product> · 0 free left` (`🟠` for 1) | Buy and `prepare` machines. |
-| A server starts on boat: no ready machine, the pool query failed, or its pool machine did not start it | `⛵ **Boat start** · <plan> server · <currency> · <server ID prefix> · <reason>` | `move` it when a machine is ready. `leaseweb-pool.ts boat` lists it. |
-| A pool start is lost (no sign-in in 4 minutes) | `🛠️ **Pool start lost** · <plan> server · <server ID prefix> · machine <host ID> · prepare it again` | `prepare --reinstall` the machine. |
-| `sync` puts the data of an ended plan in B2 and frees its machine | ``📦 **Archived** · <plan> server · `<email>` · <server ID prefix> · <size> in B2 · VPS <VPS ID> free · <cancelled or payment failed> · <time>`` | `prepare` the machine. |
-| A restore fails: the machine reports it, the machine has no `restoreVersion`, or no report comes in 3 hours | `🛠️ **Pool restore lost** · <plan> server · <server ID prefix> · machine <host ID> · <reason>` | Examine the machine; it can have customer data. `prepare --reinstall` it. |
-| An archived server waits for a restore machine: no ready machine, or `restore_failures` reached 2 | `🛠️ **Restore waits** · <plan> server · <currency> · <server ID prefix> · <reason>` | Add or `prepare` a machine, or examine the archive and set `restore_failures = 0`. |
-| A machine reports a finished restore | `♻️ **Restored** · <plan> server · <server ID prefix> · machine <host ID> · <time>` | None. |
-| A server plan starts (a new subscription) | ``🆕 **New** server · `<email>` · <plan> · <amount>`` | None. |
-| A license starts (a new subscription) | ``🆕 **New** license · `<email>` · <tier> · <n> users · <amount>`` | None. |
-| A subscription starts with a free trial | ``🧪 **Trial** <server or license> · `<email>` · ...`` | None. |
-| The owner cancels the renewal of a server plan or a license | ``🚪 **Cancelled** <server or license> · `<email>` · ... · ends <date>`` | None. |
-| The owner resumes that renewal | ``🔄 **Resumed** <server or license> · `<email>` · ...`` | None. |
-| A server plan or a license ends | ``⛔ **Ended** <server or license> · `<email>` · ... · <cancelled or not paid>`` | None. |
-| A paid Checkout page has a billing address in another country than the saved billing country | `🧾 **VAT check** · Checkout page <session ID> took the VAT of <country> (<treatment>), but its billing address is in <country>. ...` | Check the VAT of its invoice. |
-| Paid sales to consumers in other EU countries reach EUR 9,000 (net) in a calendar year, once a year | `🧾 **VAT limit** · in <year>, sales to consumers in other EU countries reached <amount> (net). ...` | Register for the EU One Stop Shop and charge the VAT of the buyer's country before EUR 10,000. |
+| Event                                                                                                       | Message                                                                                                                                          | Action                                                                                         |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| A purchase takes a machine and leaves 0 or 1 free machines of that product in that location                 | `🔴 **Pool** <location> <product> · 0 free left` (`🟠` for 1)                                                                                    | Buy and `prepare` machines.                                                                    |
+| A server starts on boat: no ready machine, the pool query failed, or its pool machine did not start it      | `⛵ **Boat start** · <plan> server · <currency> · <server ID prefix> · <reason>`                                                                 | `move` it when a machine is ready. `leaseweb-pool.ts boat` lists it.                           |
+| A pool start is lost (no sign-in in 4 minutes)                                                              | `🛠️ **Pool start lost** · <plan> server · <server ID prefix> · machine <host ID> · prepare it again`                                             | `prepare --reinstall` the machine.                                                             |
+| `sync` puts the data of an ended plan in B2 and frees its machine                                           | ``📦 **Archived** · <plan> server · `<email>` · <server ID prefix> · <size> in B2 · VPS <VPS ID> free · <cancelled or payment failed> · <time>`` | `prepare` the machine.                                                                         |
+| A restore fails: the machine reports it, the machine has no `restoreVersion`, or no report comes in 3 hours | `🛠️ **Pool restore lost** · <plan> server · <server ID prefix> · machine <host ID> · <reason>`                                                   | Examine the machine; it can have customer data. `prepare --reinstall` it.                      |
+| An archived server waits for a restore machine: no ready machine, or `restore_failures` reached 2           | `🛠️ **Restore waits** · <plan> server · <currency> · <server ID prefix> · <reason>`                                                              | Add or `prepare` a machine, or examine the archive and set `restore_failures = 0`.             |
+| A machine reports a finished restore                                                                        | `♻️ **Restored** · <plan> server · <server ID prefix> · machine <host ID> · <time>`                                                              | None.                                                                                          |
+| A server plan starts (a new subscription)                                                                   | ``🆕 **New** server · `<email>` · <plan> · <amount>``                                                                                            | None.                                                                                          |
+| A license starts (a new subscription)                                                                       | ``🆕 **New** license · `<email>` · <tier> · <n> users · <amount>``                                                                               | None.                                                                                          |
+| A subscription starts with a free trial                                                                     | ``🧪 **Trial** <server or license> · `<email>` · ...``                                                                                           | None.                                                                                          |
+| The owner cancels the renewal of a server plan or a license                                                 | ``🚪 **Cancelled** <server or license> · `<email>` · ... · ends <date>``                                                                         | None.                                                                                          |
+| The owner resumes that renewal                                                                              | ``🔄 **Resumed** <server or license> · `<email>` · ...``                                                                                         | None.                                                                                          |
+| A server plan or a license ends                                                                             | ``⛔ **Ended** <server or license> · `<email>` · ... · <cancelled or not paid>``                                                                 | None.                                                                                          |
+| A paid Checkout page has a billing address in another country than the saved billing country                | `🧾 **VAT check** · Checkout page <session ID> took the VAT of <country> (<treatment>), but its billing address is in <country>. ...`            | Check the VAT of its invoice.                                                                  |
+| Paid sales to consumers in other EU countries reach EUR 9,000 (net) in a calendar year, once a year         | `🧾 **VAT limit** · in <year>, sales to consumers in other EU countries reached <amount> (net). ...`                                             | Register for the EU One Stop Shop and charge the VAT of the buyer's country before EUR 10,000. |
 
 A purchase message (the 6 rows with an email), the `Archived` message and a payment message (below)
 have the email of the account, on a developer decision, so keep the webhook in a private channel.
@@ -2442,14 +2442,14 @@ plain.
 The same webhook also gets one payment message for each invoice line of a server plan or a license
 that is paid or that fails, and for each refund and dispute:
 
-| Event | Message |
-| --- | --- |
-| A paid renewal | ``💵 **Renewed** <server or license> · `<email>` · <product> · <amount>`` |
-| A paid adjustment | ``💵 **Paid** <server or license> · `<email>` · <product> · <amount> · adjustment`` |
-| A failed payment | ``⚠️ **Payment failed** <server or license> · `<email>` · <product> · <amount> · <Stripe reason>`` |
-| A refund | ``↩️ **Refunded** <server or license> · `<email>` · <product> · <amount>`` |
-| A refund that failed after it was counted | ``❗ **Refund failed** <server or license> · `<email>` · ...`` |
-| A dispute, and a lost dispute | ``🚨 **Disputed** ...``, ``🚨 **Dispute lost** ...`` |
+| Event                                     | Message                                                                                            |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| A paid renewal                            | ``💵 **Renewed** <server or license> · `<email>` · <product> · <amount>``                          |
+| A paid adjustment                         | ``💵 **Paid** <server or license> · `<email>` · <product> · <amount> · adjustment``                |
+| A failed payment                          | ``⚠️ **Payment failed** <server or license> · `<email>` · <product> · <amount> · <Stripe reason>`` |
+| A refund                                  | ``↩️ **Refunded** <server or license> · `<email>` · <product> · <amount>``                         |
+| A refund that failed after it was counted | ``❗ **Refund failed** <server or license> · `<email>` · ...``                                     |
+| A dispute, and a lost dispute             | `🚨 **Disputed** ...`, `🚨 **Dispute lost** ...`                                                   |
 
 The product of a server plan is its plan, and of a license its number of users, such as `5 users`. The
 amount is the amount of the payment, the refund or the dispute. Only a renewal and a failed renewal have
@@ -2529,7 +2529,6 @@ These were not tested on boat. Test them before a user gets access:
   Use saw a 1920x1080 screen with only the panel and the dock. A local remote desktop session
   captured `:0`. The session reported the size of the Zopb display, 1280x800. The first start
   after a resume, with this script in `/opt`, was not tested.
-
 
 ### Billing and server deletion
 

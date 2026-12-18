@@ -1,4 +1,4 @@
-# Zopb Telegram bot
+﻿# Zopb Telegram bot
 
 The one Zopb Telegram bot, `@meetZopb` (bot ID `8630107594`). The Zopb app links a chat
 with a one-use `t.me` link, and the chat is linked to the Zopb server that made the link. People
@@ -22,7 +22,7 @@ Make the bot with `/newbot` in [@BotFather](https://t.me/BotFather), and copy th
 - **Allow groups**: keep it on (the default).
 - **Commands**: set none. `/start` is only the link from the Zopb app, and `stop` is a word or a
   button, not a command.
-- **Profile photo** (`/setuserpic`): a square image of 512×512 or more, with a solid background.
+- **Profile photo** (`/setuserpic`): a square image of 512ร—512 or more, with a solid background.
   Telegram stores it as JPEG, so a transparent background becomes black. Telegram shows it in a
   circle: keep the logo in the center.
 - **Name** (`/setname`):
@@ -46,21 +46,21 @@ Make the bot with `/newbot` in [@BotFather](https://t.me/BotFather), and copy th
 
   Your AI teammates run in your own Zopb workspace, with distinct roles, instructions, and context. Use them for research, writing, planning, summaries, and daily work. When an action needs approval, Zopb asks first.
 
-  To start, connect Telegram in the Zopb app: Marketplace → Apps → Telegram.
+  To start, connect Telegram in the Zopb app: Marketplace โ’ Apps โ’ Telegram.
   ```
 
 Do not set a webhook by hand. Signal sets it when it starts.
 
 ## Secrets
 
-| Where | Name | Value |
-| --- | --- | --- |
-| Worker | `TELEGRAM_BOT_ID` | The part of the token before `:`. Never the token. |
-| Worker | `TELEGRAM_BOT_USERNAME` | The username, without `@`. |
-| Worker | `SLACK_ROUTE_PRIVATE_JWK`, `SLACK_ROUTE_KEY_ID` | The Slack route key. It signs the Telegram route tickets too. |
-| Signal | `TELEGRAM_BOT_TOKENS` | The bot token, `<bot ID>:<secret>`. Comma-separated for more than one bot. |
-| Signal | `TELEGRAM_WEBHOOK_SECRET` | A random value of at least 32 bytes. Signal derives the webhook secret of each bot from it. |
-| Signal | `TELEGRAM_WEBHOOK_ORIGIN` | `https://signal.zopb.zeaz.dev`. Signal sets each bot's webhook to `<origin>/v1/telegram/updates/<bot ID>`. |
+| Where  | Name                                            | Value                                                                                                      |
+| ------ | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Worker | `TELEGRAM_BOT_ID`                               | The part of the token before `:`. Never the token.                                                         |
+| Worker | `TELEGRAM_BOT_USERNAME`                         | The username, without `@`.                                                                                 |
+| Worker | `SLACK_ROUTE_PRIVATE_JWK`, `SLACK_ROUTE_KEY_ID` | The Slack route key. It signs the Telegram route tickets too.                                              |
+| Signal | `TELEGRAM_BOT_TOKENS`                           | The bot token, `<bot ID>:<secret>`. Comma-separated for more than one bot.                                 |
+| Signal | `TELEGRAM_WEBHOOK_SECRET`                       | A random value of at least 32 bytes. Signal derives the webhook secret of each bot from it.                |
+| Signal | `TELEGRAM_WEBHOOK_ORIGIN`                       | `https://signal.zopb.zeaz.dev`. Signal sets each bot's webhook to `<origin>/v1/telegram/updates/<bot ID>`. |
 
 The Worker values are in the encrypted `apps/auth-api/.env.production` and `.env.dev`, and the Signal
 values in the encrypted `remote/.env.production`. `scripts/deploy-auth-api.ts` (`bun run api:deploy`)

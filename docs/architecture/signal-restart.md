@@ -7,11 +7,11 @@ with 1013. This page describes how a home now restarts with no gap, and what it 
 
 ## Layouts
 
-| Layout | Services | Restart |
-| --- | --- | --- |
-| single (default) | `remote-api` with a Docker port map | Cold. All sockets close. The snapshot keeps the refusals and the trust. |
-| slots | `remote-api-blue` and `remote-api-green`, profile `slots`, `network_mode: host` | Handoff with `remote/scripts/signal-handoff.sh`. No socket closes before the new process listens. |
-| worker | `remote-api-worker-blue` and `remote-api-worker-green`, profile `worker`, in the compose project `zopb-remote-worker-<id>` | Handoff with `SIGNAL_HANDOFF_WORKER=<id>`. A separate home on the same machine, never the entry. See [Signal capacity](signal-capacity.md#workers). |
+| Layout           | Services                                                                                                                   | Restart                                                                                                                                             |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| single (default) | `remote-api` with a Docker port map                                                                                        | Cold. All sockets close. The snapshot keeps the refusals and the trust.                                                                             |
+| slots            | `remote-api-blue` and `remote-api-green`, profile `slots`, `network_mode: host`                                            | Handoff with `remote/scripts/signal-handoff.sh`. No socket closes before the new process listens.                                                   |
+| worker           | `remote-api-worker-blue` and `remote-api-worker-green`, profile `worker`, in the compose project `zopb-remote-worker-<id>` | Handoff with `SIGNAL_HANDOFF_WORKER=<id>`. A separate home on the same machine, never the entry. See [Signal capacity](signal-capacity.md#workers). |
 
 The slots layout needs the Nginx proxy (`REMOTE_SIGNAL_BIND_ADDRESS=127.0.0.1`, port 8081). The slots
 run as the image user `bun` and cannot bind port 443. Each slot listens on the same Signal port with
@@ -91,12 +91,12 @@ client. No client treats 1012 in a special way, so each one reconnects as after 
 with its resume token, to the same URL. The new process accepts the resume token locally because
 the trust came over in the snapshot and the live sync.
 
-| Client | Code | Close handling | Reconnect |
-| --- | --- | --- | --- |
-| Desktop host Signal socket | `src/renderer/src/features/team/team-webrtc.ts` | 4000 ends the peer. 1008 with `rate_limited` or no refusal holds 60 s. Others reconnect. | 0.5–4 s, then backoff to 30 s |
-| Desktop host gateway | `src/main/team-webrtc-host-gateway.ts` | Moves to another home only after 20 s not ready (`SIGNAL_MOVE_AFTER_MS`). | Same URL first |
-| Desktop ingress | `src/main/signal-ingress.ts` | Any code: state `unavailable`. | 2 s backoff, plus up to 14 s spread when it was online |
-| Client peer (desktop, web, mobile) | `packages/team-client/src/remote-peer.ts` | 1008 holds. Others reconnect. `followHost` only after 2 failed opens, after 10 s waiting for the host, or on `go-away`. With `home-watch` in `host-waiting`, the wait ticket comes after about 60 min. | `signalRetryDelay` backoff, resume token kept |
+| Client                             | Code                                            | Close handling                                                                                                                                                                                         | Reconnect                                              |
+| ---------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| Desktop host Signal socket         | `src/renderer/src/features/team/team-webrtc.ts` | 4000 ends the peer. 1008 with `rate_limited` or no refusal holds 60 s. Others reconnect.                                                                                                               | 0.5–4 s, then backoff to 30 s                          |
+| Desktop host gateway               | `src/main/team-webrtc-host-gateway.ts`          | Moves to another home only after 20 s not ready (`SIGNAL_MOVE_AFTER_MS`).                                                                                                                              | Same URL first                                         |
+| Desktop ingress                    | `src/main/signal-ingress.ts`                    | Any code: state `unavailable`.                                                                                                                                                                         | 2 s backoff, plus up to 14 s spread when it was online |
+| Client peer (desktop, web, mobile) | `packages/team-client/src/remote-peer.ts`       | 1008 holds. Others reconnect. `followHost` only after 2 failed opens, after 10 s waiting for the host, or on `go-away`. With `home-watch` in `host-waiting`, the wait ticket comes after about 60 min. | `signalRetryDelay` backoff, resume token kept          |
 
 The waves spread the host and client reconnects over 90 s, and the new process checks no trusted token with D1.
 
@@ -273,11 +273,11 @@ The Worker variable `SIGNAL_INGRESS_HOME_MODE` sets where the desktop ingress so
 `on` in the production `vars` of `apps/auth-api/wrangler.jsonc`. The preview and test Workers do not
 set it, so their default is `off`.
 
-| Value | Ingress tickets | `home` in route-wake |
-| --- | --- | --- |
-| absent, `off` or any other value | The entry, no `signal` claim, as before. The Worker does not read or write `ingress_signal_home`. | The entry |
-| `on` | The host's home (`remote_hosts.signal_home`) with its `signal` claim and URL, when the desktop asks for it | The stored `ingress_signal_home`, or the entry |
-| `drain` | The entry, no claim. A new request clears `ingress_signal_home`. | The stored `ingress_signal_home`, or the entry |
+| Value                            | Ingress tickets                                                                                            | `home` in route-wake                           |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| absent, `off` or any other value | The entry, no `signal` claim, as before. The Worker does not read or write `ingress_signal_home`.          | The entry                                      |
+| `on`                             | The host's home (`remote_hosts.signal_home`) with its `signal` claim and URL, when the desktop asks for it | The stored `ingress_signal_home`, or the entry |
+| `drain`                          | The entry, no claim. A new request clears `ingress_signal_home`.                                           | The stored `ingress_signal_home`, or the entry |
 
 The desktop sends `ingressHome` in `POST /v2/remote/hosts/<id>/ingress-tickets`:
 

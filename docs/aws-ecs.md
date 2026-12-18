@@ -84,12 +84,12 @@ the profile of that version again.
 }
 ```
 
-| Setting | Docker option | Why |
-| --- | --- | --- |
-| `sharedMemorySize: 1024` | `--shm-size 1g` | Chromium uses shared memory. |
-| `stopTimeout: 60` | `--stop-timeout 60` | Zopb stops its agents and closes its database before it exits. |
-| `host.sourcePath` | `-v zopb-data:/data` | All data is in `/data`. |
-| `daemon.json` | `--security-opt` | See [Instance](#instance). |
+| Setting                  | Docker option        | Why                                                            |
+| ------------------------ | -------------------- | -------------------------------------------------------------- |
+| `sharedMemorySize: 1024` | `--shm-size 1g`      | Chromium uses shared memory.                                   |
+| `stopTimeout: 60`        | `--stop-timeout 60`  | Zopb stops its agents and closes its database before it exits. |
+| `host.sourcePath`        | `-v zopb-data:/data` | All data is in `/data`.                                        |
+| `daemon.json`            | `--security-opt`     | See [Instance](#instance).                                     |
 
 The image starts `tini` as process 1. Do not set `initProcessEnabled`.
 

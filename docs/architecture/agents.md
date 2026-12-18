@@ -1290,17 +1290,17 @@ Grok. Record provider/model versions, prompts, and observed responses. Repeat co
 an app restart using the same conversation, including one with earlier verbose coordination.
 These are manual model evaluations, separate from the fake-provider lifecycle regression tests.
 
-| Scenario | Expected behavior |
-| --- | --- |
-| On a new conversation, ask an agent to research a topic with one teammate. | Work begins without a setup, discovery, or readiness monologue. |
-| Exchange routine scope clarifications and acknowledgements during that task. | No user-facing message-by-message recap or acknowledgement loop. |
-| Have the teammate finish its research and send findings back. | The requesting agent receives the result; the user receives a concise useful synthesis. |
-| Have the teammate report a failed step, a blocker, or a finding that changes the recommendation. | The user sees the consequence and any required decision. |
-| Include a step that requires approval or clarification. | The existing approval/question flow remains visible and the agent waits for the answer. |
-| Restart the app, then ask the agent to continue the same task. | Work continues with the same policy and no context-loading recap. |
-| Ask explicitly for a detailed account of teammate coordination. | The agent provides the requested detail. |
-| Make a teammate whose description owns Notion, then ask a general agent about a Notion page. | The general agent delegates to the Notion teammate. Its answer starts with the teammate's name. |
-| Ask the same question with no Notion plugin installed. | The Notion teammate opens Notion in the browser and requests a takeover for sign-in. When sign-in fails, the answer says what was tried and to install the Notion plugin. |
+| Scenario                                                                                         | Expected behavior                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| On a new conversation, ask an agent to research a topic with one teammate.                       | Work begins without a setup, discovery, or readiness monologue.                                                                                                           |
+| Exchange routine scope clarifications and acknowledgements during that task.                     | No user-facing message-by-message recap or acknowledgement loop.                                                                                                          |
+| Have the teammate finish its research and send findings back.                                    | The requesting agent receives the result; the user receives a concise useful synthesis.                                                                                   |
+| Have the teammate report a failed step, a blocker, or a finding that changes the recommendation. | The user sees the consequence and any required decision.                                                                                                                  |
+| Include a step that requires approval or clarification.                                          | The existing approval/question flow remains visible and the agent waits for the answer.                                                                                   |
+| Restart the app, then ask the agent to continue the same task.                                   | Work continues with the same policy and no context-loading recap.                                                                                                         |
+| Ask explicitly for a detailed account of teammate coordination.                                  | The agent provides the requested detail.                                                                                                                                  |
+| Make a teammate whose description owns Notion, then ask a general agent about a Notion page.     | The general agent delegates to the Notion teammate. Its answer starts with the teammate's name.                                                                           |
+| Ask the same question with no Notion plugin installed.                                           | The Notion teammate opens Notion in the browser and requests a takeover for sign-in. When sign-in fails, the answer says what was tried and to install the Notion plugin. |
 
 ## Prompt-driven agent profiles
 

@@ -49,9 +49,9 @@
 4. **One B2 bucket.** All archives go to `zopb-pool-archive-eu` (B2 EU Central), also from
    `WDC-02` machines (developer, 2026-11-19; replaces "archive in the region of the machine"). The
    `region` column stays, so a second bucket can come later.
-6. **Encryption.** `age` on the machine, with a new X25519 key for each archive (developer,
+5. **Encryption.** `age` on the machine, with a new X25519 key for each archive (developer,
    2026-11-19).
-5. **Restore target.** A ready pool machine with the product of the plan, in the locations of the
+6. **Restore target.** A ready pool machine with the product of the plan, in the locations of the
    currency (`poolLocations`), as for a new payment. When no machine is ready, the server restores into
    a new boat sandbox, and an operator moves it to a VPS later with the existing move
    ([Move a server from boat](../docs/hosted-servers.md#move-a-server-from-boat)). This is the same
@@ -59,17 +59,17 @@
 
 ## Failed payments
 
-| Case | Stripe state | Server | Archive |
-| --- | --- | --- | --- |
-| A renewal payment fails, Stripe retries | `past_due` | Runs (period end moves forward) | No |
-| Stripe stops the retries | `canceled` | Stops (`plan_ended`) | 3 days later |
-| The owner cancels the renewal | open until the period end, then `canceled` | Runs until the end, then stops | At once, at the end |
-| A dispute in the first 30 days of the subscription | `canceled`; the server is deleted (`deleteForRefund`) | Deleted | Never; an earlier archive is deleted |
-| A dispute of a plan 30 days or older | `canceled` (the webhook cancels it) | Stops, keeps its disk | At once, kept 14 days |
-| Cancelled and refunded, in either order | `canceled`; the server is deleted (`deleteForRefund`) | Deleted | Never; an earlier archive is deleted |
-| The owner renews while the archive runs | new subscription | The archive job sees `desired_state = 'running'`, stops, deletes the partial upload, keeps the machine and starts Zopb | No |
-| The owner renews after the archive | new subscription | Restore on a free machine | Read, then deleted after a restore that signed in |
-| An `unpaid`, `past_due` or `paused` plan that Stripe keeps open | open | As today: stays on the machine with no limit, the operator decides | No |
+| Case                                                            | Stripe state                                          | Server                                                                                                                 | Archive                                           |
+| --------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| A renewal payment fails, Stripe retries                         | `past_due`                                            | Runs (period end moves forward)                                                                                        | No                                                |
+| Stripe stops the retries                                        | `canceled`                                            | Stops (`plan_ended`)                                                                                                   | 3 days later                                      |
+| The owner cancels the renewal                                   | open until the period end, then `canceled`            | Runs until the end, then stops                                                                                         | At once, at the end                               |
+| A dispute in the first 30 days of the subscription              | `canceled`; the server is deleted (`deleteForRefund`) | Deleted                                                                                                                | Never; an earlier archive is deleted              |
+| A dispute of a plan 30 days or older                            | `canceled` (the webhook cancels it)                   | Stops, keeps its disk                                                                                                  | At once, kept 14 days                             |
+| Cancelled and refunded, in either order                         | `canceled`; the server is deleted (`deleteForRefund`) | Deleted                                                                                                                | Never; an earlier archive is deleted              |
+| The owner renews while the archive runs                         | new subscription                                      | The archive job sees `desired_state = 'running'`, stops, deletes the partial upload, keeps the machine and starts Zopb | No                                                |
+| The owner renews after the archive                              | new subscription                                      | Restore on a free machine                                                                                              | Read, then deleted after a restore that signed in |
+| An `unpaid`, `past_due` or `paused` plan that Stripe keeps open | open                                                  | As today: stays on the machine with no limit, the operator decides                                                     | No                                                |
 
 A subscription that Stripe has `canceled` cannot become open again: a renewal is always a new
 subscription. So an archive never races a late payment of the same subscription.
@@ -98,10 +98,10 @@ subscription. So an archive never races a late payment of the same subscription.
 
 ## B2 setup (done 2026-11-19)
 
-| Region | Bucket | Endpoint | Keys in `apps/auth-api/.env.production` |
-| --- | --- | --- | --- |
+| Region                | Bucket                                                                                                                                    | Endpoint                            | Keys in `apps/auth-api/.env.production`                                                                                                              |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | EU Central (`AMS-01`) | `zopb-pool-archive-eu`, private, SSE-B2, lifecycle: hide after 15 days, delete 1 day later (was 31; changed 2026-11-19 for the new Terms) | `s3.eu-central-003.backblazeb2.com` | `B2_KEY_ID_EU`, `B2_APPLICATION_KEY_EU` (operator: read, write, delete); `B2_WORKER_KEY_ID_EU`, `B2_WORKER_APPLICATION_KEY_EU` (Worker: read, share) |
-| US East | Not made: the developer decided on 2026-11-19 to use the EU bucket for `WDC-02` too. | — | — |
+| US East               | Not made: the developer decided on 2026-11-19 to use the EU bucket for `WDC-02` too.                                                      | —                                   | —                                                                                                                                                    |
 
 Both keys reach only this bucket (checked with `b2_authorize_account`). Item 2 puts the Worker keys
 in the GitHub `cloudflare-production` Environment, and the deploy makes them Worker secrets.
@@ -190,7 +190,7 @@ in the GitHub `cloudflare-production` Environment, and the deploy makes them Wor
   packages can differ. Test it in item 1b.
 - **Design (2026-11-19, developer approved the UI)**:
   - No new column on `hosted_servers`: `last_wake_reason` has a CHECK with no `restore`. A server
-    *restores* while it has a live archive (`deleted_at` and `restored_at` NULL) and
+    _restores_ while it has a live archive (`deleted_at` and `restored_at` NULL) and
     `desired_state = 'running'`. `ROW_COLUMNS` gets `plan_ended_at` and an `archived` flag; the two
     queries that alias `hosted_servers` lose the alias.
   - `#provision` of an archived server calls `#assignRestore` and never makes a boat sandbox. With no

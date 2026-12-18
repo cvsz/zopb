@@ -37,13 +37,13 @@ returns `Pick<IpcGroupHandlers, "servers" | "host" | "remoteDesktop">`.
 From `./define-ipc-group.ts`. Pick by what the implementation needs; there is no other way in, and
 none of them lets a payload through undecoded.
 
-| Constructor | For |
-| --- | --- |
-| `handler(fn)` | takes nothing the renderer sent |
-| `payloadHandler(decode, fn)` | takes a payload — `decode` is what makes it a known shape |
-| `eventHandler(fn)` | needs the `IpcMainInvokeEvent`, for `event.sender` or the window behind it |
-| `eventPayloadHandler(decode, fn)` | takes a payload and needs the event, but any app window may call it |
-| `authorizedHandler(authorize, decode, fn)` | needs a sender-identity check *before* anything is decoded |
+| Constructor                                | For                                                                        |
+| ------------------------------------------ | -------------------------------------------------------------------------- |
+| `handler(fn)`                              | takes nothing the renderer sent                                            |
+| `payloadHandler(decode, fn)`               | takes a payload — `decode` is what makes it a known shape                  |
+| `eventHandler(fn)`                         | needs the `IpcMainInvokeEvent`, for `event.sender` or the window behind it |
+| `eventPayloadHandler(decode, fn)`          | takes a payload and needs the event, but any app window may call it        |
+| `authorizedHandler(authorize, decode, fn)` | needs a sender-identity check _before_ anything is decoded                 |
 
 `eventPayloadHandler` has no sender-identity check. Use it only when every app window may call the
 endpoint, and the event only tells which one did, as `browser.startLiveView` does to send the frames
@@ -57,16 +57,16 @@ decoder spends its allocations on.
 
 ## What is enforced, and by what
 
-| Rule | Enforced by |
-| --- | --- |
-| every declared channel belongs to a group | the `IpcEndpoints` declaration in `ipc-endpoints.ts` (`TS2344`) |
-| every request endpoint has exactly one handler | `GroupHandlers` (`TS2741` / `TS2353`) |
-| every group has a registrar | `registerIpcGroups` at `src/main/index.ts` (`TS2741`) |
-| no handler binds a channel outside the manifest | both entry points here read `IPC_ENDPOINTS` and take a group *name*; `ipc-channel-coverage.test.ts` keeps the wrappers unreachable elsewhere |
-| a payload is decoded before the handler sees it | no constructor pairs one with a raw `unknown`; `bun run test:ipc-input -- --allow-mutations` sends malformed payloads from a running dev app |
-| no channel is in two groups | `ipc-channel-coverage.test.ts` |
-| the preload invokes exactly the request endpoints | `ipc-channel-coverage.test.ts` |
-| the sender check runs first | `trusted-ipc.test.ts`, `define-ipc-group.test.ts` |
+| Rule                                              | Enforced by                                                                                                                                  |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| every declared channel belongs to a group         | the `IpcEndpoints` declaration in `ipc-endpoints.ts` (`TS2344`)                                                                              |
+| every request endpoint has exactly one handler    | `GroupHandlers` (`TS2741` / `TS2353`)                                                                                                        |
+| every group has a registrar                       | `registerIpcGroups` at `src/main/index.ts` (`TS2741`)                                                                                        |
+| no handler binds a channel outside the manifest   | both entry points here read `IPC_ENDPOINTS` and take a group _name_; `ipc-channel-coverage.test.ts` keeps the wrappers unreachable elsewhere |
+| a payload is decoded before the handler sees it   | no constructor pairs one with a raw `unknown`; `bun run test:ipc-input -- --allow-mutations` sends malformed payloads from a running dev app |
+| no channel is in two groups                       | `ipc-channel-coverage.test.ts`                                                                                                               |
+| the preload invokes exactly the request endpoints | `ipc-channel-coverage.test.ts`                                                                                                               |
+| the sender check runs first                       | `trusted-ipc.test.ts`, `define-ipc-group.test.ts`                                                                                            |
 
 Prefer breaking the type over adding a test. Most of these cost nothing to run and name the thing
 that is wrong; the ones that read source text exist only where no type reaches.

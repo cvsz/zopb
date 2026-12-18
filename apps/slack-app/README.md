@@ -1,14 +1,14 @@
-# Zopb Slack app
+﻿# Zopb Slack app
 
 Slack CLI projects for the one Zopb Slack app. A workspace installs it through
 `POST /v2/slack/authorize`, and the workspace is linked to the Zopb server that connected it.
 People mention @Zopb or send it a direct message, and the Slack Orchestrator agent on that server
 asks the right agent and answers. No code runs here: each directory holds only the manifest.
 
-| Directory | App | App ID | Home team | Redirect URL |
-| --- | --- | --- | --- | --- |
-| `production` | `Zopb` | `A0C5H5C95NH` | `zopbdev` (`T0C5B1XG542`) | `https://api.zopb.zeaz.dev/v2/slack/callback` |
-| `development` | `Zopb (dev)` | `A0C5G5XGS83` | `zopbdev` (`T0C5B1XG542`) | Test Worker (`bun run deploy:test`) |
+| Directory     | App          | App ID        | Home team                 | Redirect URL                                  |
+| ------------- | ------------ | ------------- | ------------------------- | --------------------------------------------- |
+| `production`  | `Zopb`       | `A0C5H5C95NH` | `zopbdev` (`T0C5B1XG542`) | `https://api.zopb.zeaz.dev/v2/slack/callback` |
+| `development` | `Zopb (dev)` | `A0C5G5XGS83` | `zopbdev` (`T0C5B1XG542`) | Test Worker (`bun run deploy:test`)           |
 
 `.slack/apps.json` links each directory to its app. Run the Slack CLI from inside a directory.
 

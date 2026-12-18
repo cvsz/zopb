@@ -1,4 +1,4 @@
-#!/usr/bin/env pwsh
+﻿#!/usr/bin/env pwsh
 # deploy.ps1 - Deploy Zopb to Cloudflare (zopb.zeaz.dev)
 # Run from Windows PowerShell (not WSL2)
 #

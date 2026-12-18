@@ -375,12 +375,12 @@ Four changes remove agent turns at the start of a browser task:
 `bun run bench:browser-tools --tasks=open-order,open-quotes,click-wait,herokuapp-dynamic` measures
 them (Haiku, 5 runs each, 2026-11-07; `open-order` and `open-quotes` start with no tab). Medians:
 
-| Task | Before | `open` snapshot + helpers | + first-result schemas |
-| --- | --- | --- | --- |
-| open-order | 3 calls, 101k tokens | 2 calls, 74k | 1 call, 51k |
-| open-quotes | 4 calls, 129k | 2 calls, 76k | 1–2 calls, 52–76k |
-| click-wait | 4 calls, 129k | 4 calls, 129k | 5 calls, 138k |
-| herokuapp-dynamic | 4 calls, 131k | 4 calls, 131k | 3 calls, 104k |
+| Task              | Before               | `open` snapshot + helpers | + first-result schemas |
+| ----------------- | -------------------- | ------------------------- | ---------------------- |
+| open-order        | 3 calls, 101k tokens | 2 calls, 74k              | 1 call, 51k            |
+| open-quotes       | 4 calls, 129k        | 2 calls, 76k              | 1–2 calls, 52–76k      |
+| click-wait        | 4 calls, 129k        | 4 calls, 129k             | 5 calls, 138k          |
+| herokuapp-dynamic | 4 calls, 131k        | 4 calls, 131k             | 3 calls, 104k          |
 
 All 20 runs were correct in each column. With the schemas in the first result, 19 of 30 runs (with
 `consent-overlay` and `spa-skeleton`) made no `tool_search`; before, every run made one. On
@@ -440,10 +440,10 @@ snapshot. These checks and the stale ref check add 5 steps that the summary leav
 (`measured: false`). It writes
 `.zopb-build/browser-snapshot-diff/<name>.json`. Tokens are UTF-8 bytes / 4, rounded up.
 
-| 2026-12-05 | First snapshot | Repeat median (27 reads) | Repeat total | Flow total |
-| --- | --- | --- | --- | --- |
-| Before | 3,372 B (843 tokens) | 5,108 B (1,277 tokens) | 296,890 B | 345,963 B (86,503 tokens) |
-| After | 3,372 B (843 tokens) | 587 B (147 tokens) | 40,611 B | 89,884 B (22,483 tokens) |
+| 2026-12-05 | First snapshot       | Repeat median (27 reads) | Repeat total | Flow total                |
+| ---------- | -------------------- | ------------------------ | ------------ | ------------------------- |
+| Before     | 3,372 B (843 tokens) | 5,108 B (1,277 tokens)   | 296,890 B    | 345,963 B (86,503 tokens) |
+| After      | 3,372 B (843 tokens) | 587 B (147 tokens)       | 40,611 B     | 89,884 B (22,483 tokens)  |
 
 The 5 snapshots after a navigation stay full. The largest repeat read went from 22,359 B to 3,968 B
 (a scroll in the catalog, where only the text window changed).
@@ -617,11 +617,11 @@ The report is `.zopb-build/browser-steps-e2e/report.json`.
 Each agent has one **browser profile**: the persistent partition that its new tabs open in. The agent
 fields `ownBrowserSession` and `browserProfileId` (`agent_json`) select it:
 
-| Choice | Partition |
-| --- | --- |
-| Shared (default) | `persist:zopb-browser` |
-| Only this agent | `persist:zopb-browser-agent-<key>`. The key is the first 32 hex characters of the SHA-256 of the agent id. |
-| Named profile | `persist:zopb-browser-profile-<id>`. The id is 32 random hex characters. |
+| Choice           | Partition                                                                                                  |
+| ---------------- | ---------------------------------------------------------------------------------------------------------- |
+| Shared (default) | `persist:zopb-browser`                                                                                     |
+| Only this agent  | `persist:zopb-browser-agent-<key>`. The key is the first 32 hex characters of the SHA-256 of the agent id. |
+| Named profile    | `persist:zopb-browser-profile-<id>`. The id is 32 random hex characters.                                   |
 
 Named profiles are rows of the `browser_profiles` table (migration 45). Many agents can use one
 profile, so they share its sign-ins; a profile has no owner agent, and the tab rules below do not
@@ -741,20 +741,20 @@ holds for callers that never reach `AgentService` -- the view gateway and remote
 refusal in `AgentService` stays beside it rather than being folded in: it also covers `open` and
 `list_tabs`, which name no tab, and it answers with a refusal instead of an error.
 
-| Event | Tabs |
-| --- | --- |
-| Turn succeeds | Stay open unless the agent called `close_tab`. |
-| Cancelled, interrupted, or failed | Stay open. Completion clears the control session only. |
-| Retry | Same thread and agent, so the same tabs are still reachable. |
-| Restart | Restored from the browser's own state file. A tab loads its page only when a person shows it or an agent uses it, the selected tab too. |
-| Not shown and idle 2 min | Stays open and loaded, but its page is frozen with `Page.setWebLifecycleState`: timers, animation and scripts stop. The next use (agent call, preview, live view, takeover or recording) makes it active again first. A tab with an open dialog or a pending restore is not frozen. |
-| Idle 15 min (5 min when memory is low) | Stays open, but its page unloads and its renderer process ends. The next use loads the page again. |
-| More than 3 idle tabs loaded | The least recently used ones beyond 3 sleep as above once they are idle for 2 min. A tab in use (shown to a person, busy, held, recording, playing audio, or with a secret) does not count. |
-| Agent deleted | That agent's tabs are closed, including a legacy tab holding only its thread id. Its own browser session is cleared. |
-| Browser profile changed | That agent's tabs are closed. Its next tab opens in the profile it chose. Both profiles keep their data. |
-| Profile cleared or deleted | Every tab in that profile is closed, then its data is cleared. |
-| Takeover held | No agent tool touches that tab, `close_tab` included. |
-| Renderer crashed | Stays open. The next browser call loads the page again (see below). |
+| Event                                  | Tabs                                                                                                                                                                                                                                                                                |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Turn succeeds                          | Stay open unless the agent called `close_tab`.                                                                                                                                                                                                                                      |
+| Cancelled, interrupted, or failed      | Stay open. Completion clears the control session only.                                                                                                                                                                                                                              |
+| Retry                                  | Same thread and agent, so the same tabs are still reachable.                                                                                                                                                                                                                        |
+| Restart                                | Restored from the browser's own state file. A tab loads its page only when a person shows it or an agent uses it, the selected tab too.                                                                                                                                             |
+| Not shown and idle 2 min               | Stays open and loaded, but its page is frozen with `Page.setWebLifecycleState`: timers, animation and scripts stop. The next use (agent call, preview, live view, takeover or recording) makes it active again first. A tab with an open dialog or a pending restore is not frozen. |
+| Idle 15 min (5 min when memory is low) | Stays open, but its page unloads and its renderer process ends. The next use loads the page again.                                                                                                                                                                                  |
+| More than 3 idle tabs loaded           | The least recently used ones beyond 3 sleep as above once they are idle for 2 min. A tab in use (shown to a person, busy, held, recording, playing audio, or with a secret) does not count.                                                                                         |
+| Agent deleted                          | That agent's tabs are closed, including a legacy tab holding only its thread id. Its own browser session is cleared.                                                                                                                                                                |
+| Browser profile changed                | That agent's tabs are closed. Its next tab opens in the profile it chose. Both profiles keep their data.                                                                                                                                                                            |
+| Profile cleared or deleted             | Every tab in that profile is closed, then its data is cleared.                                                                                                                                                                                                                      |
+| Takeover held                          | No agent tool touches that tab, `close_tab` included.                                                                                                                                                                                                                               |
+| Renderer crashed                       | Stays open. The next browser call loads the page again (see below).                                                                                                                                                                                                                 |
 
 Deleting an agent is the one sweep, and it exists because those tabs are otherwise unreachable: no
 agent passes the owner check for them, and the renderer lists tabs per agent, so they would hold a
@@ -861,14 +861,14 @@ For a page's own `alert` with no watch, the engine calls the reply callback of E
 `-run-dialog` event with OK, then emits `-cancel-dialogs`, so it needs no debugger.
 `scripts/browser-dialogs-e2e.ts` fails if an Electron upgrade changes these internal events.
 
-| Event | Dialog |
-| --- | --- |
-| Page's own `alert` in an agent tab, with no agent action and no person input in the last 5 s | OK at once. The agent gets the text in its next snapshot. |
-| Person's click, or a `confirm` from a tool that is not an input action, or any dialog in a person's tab | Native box. The agent is not told. A live view with `browser-view-dialog-v1` shows it (below). |
-| Turn ends | Handed off: the box stays for a person, and the agent can no longer answer it. |
-| Person answers first | `handle_dialog` fails with "This dialog is closed". |
-| Tab closed or browser destroyed | The engine detaches its debugger, so the tab queue drains. Then it cancels every box of the tab, a person's box too, also a box that shows after the close: Electron keeps a box open after its page closes. |
-| `prompt()` or `beforeunload` | Electron answers `prompt` with no box, and `will-prevent-unload` handles `beforeunload`. Not intercepted. |
+| Event                                                                                                   | Dialog                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Page's own `alert` in an agent tab, with no agent action and no person input in the last 5 s            | OK at once. The agent gets the text in its next snapshot.                                                                                                                                                    |
+| Person's click, or a `confirm` from a tool that is not an input action, or any dialog in a person's tab | Native box. The agent is not told. A live view with `browser-view-dialog-v1` shows it (below).                                                                                                               |
+| Turn ends                                                                                               | Handed off: the box stays for a person, and the agent can no longer answer it.                                                                                                                               |
+| Person answers first                                                                                    | `handle_dialog` fails with "This dialog is closed".                                                                                                                                                          |
+| Tab closed or browser destroyed                                                                         | The engine detaches its debugger, so the tab queue drains. Then it cancels every box of the tab, a person's box too, also a box that shows after the close: Electron keeps a box open after its page closes. |
+| `prompt()` or `beforeunload`                                                                            | Electron answers `prompt` with no box, and `will-prevent-unload` handles `beforeunload`. Not intercepted.                                                                                                    |
 
 The agent never gets a dialog id for a dialog that an `evaluate`, `wait_for`, or `fill_fields` call opens,
 or one in a cross-origin frame. A `confirm` there stays native. An `alert` there in an agent tab gets

@@ -33,24 +33,24 @@
 
 On 2026-11-22 the developer accepted the defaults below ("do all as you see fit").
 
-| # | Question | Decision |
-|---|---|---|
-| D1 | Add a paused state for a workflow (migration and capability), and import or duplicate paused? | Yes. Items 8, 16 and 17 need it. |
-| D2 | One workflow format version that the host advertises, in place of one capability for each new field? | Yes (item 9). New rule changes then raise the version. |
-| D3 | Export with a secret in a text field: refuse and list the fields, or redact? | Refuse, as `assertNoSecrets` does for agent templates. |
-| D4 | Put asset files in the workflow file? | Yes, base64, cap at `ATTACHMENT_LIMITS.fileBytes` per file. |
-| D5 | A public workflow gallery on zopb.zeaz.dev? | Out of scope. It would put workflow text on Cloudflare; product constraints say Cloudflare holds no chats or files. |
+| #   | Question                                                                                             | Decision                                                                                                            |
+| --- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| D1  | Add a paused state for a workflow (migration and capability), and import or duplicate paused?        | Yes. Items 8, 16 and 17 need it.                                                                                    |
+| D2  | One workflow format version that the host advertises, in place of one capability for each new field? | Yes (item 9). New rule changes then raise the version.                                                              |
+| D3  | Export with a secret in a text field: refuse and list the fields, or redact?                         | Refuse, as `assertNoSecrets` does for agent templates.                                                              |
+| D4  | Put asset files in the workflow file?                                                                | Yes, base64, cap at `ATTACHMENT_LIMITS.fileBytes` per file.                                                         |
+| D5  | A public workflow gallery on zopb.zeaz.dev?                                                          | Out of scope. It would put workflow text on Cloudflare; product constraints say Cloudflare holds no chats or files. |
 
 ## Phase 1: fix what is wrong now
 
-| # | Item | State |
-|---|---|---|
-| 1 | Instance transfer: a cleared chat link does not match every chat | DONE (#15044) |
-| 2 | A conflict merge never saves placeholder nodes | DONE (#15044) |
-| 3 | One bad workflow row does not break every list | DONE (#15044) |
-| 4 | Typed values fail closed at run time | DONE (#14667) |
-| 5 | Run input and retries use the right answer spec | DONE (#14673) |
-| 6 | Strict values: numbers, lists, keys, quotes | DONE (#14661) |
+| #   | Item                                                             | State         |
+| --- | ---------------------------------------------------------------- | ------------- |
+| 1   | Instance transfer: a cleared chat link does not match every chat | DONE (#15044) |
+| 2   | A conflict merge never saves placeholder nodes                   | DONE (#15044) |
+| 3   | One bad workflow row does not break every list                   | DONE (#15044) |
+| 4   | Typed values fail closed at run time                             | DONE (#14667) |
+| 5   | Run input and retries use the right answer spec                  | DONE (#14673) |
+| 6   | Strict values: numbers, lists, keys, quotes                      | DONE (#14661) |
 
 ### 1. A cleared chat link does not match every chat
 
@@ -94,6 +94,7 @@ STOP: if the change needs a migration.
 ### 4. Typed values fail closed at run time
 
 Evidence:
+
 - A missing value passes `!=`: `packages/contracts/src/ipc-workflow-answers.ts:364`.
 - `templateValues` sets `""` for every source field first: `src/backend/workflows/workflow-answers.ts:66`.
 - An unknown `{{name}}` stays literal in the prompt (`fillWorkflowTemplate`, `:268-271`).
@@ -111,6 +112,7 @@ STOP: if a released workflow depends on `""` for a missing required value (check
 ### 5. Run input and retries use the right answer spec
 
 Evidence:
+
 - `run_workflow` input is not checked: `src/backend/workflows/workflow-tools.ts:797-803`. Only
   `receiveWebhook` calls `webhookAnswerEvent` (`workflows.ts:1564`).
 - Run with no payload gives `""` (`triggerOutput`, `workflows.ts:1082-1088`); the Run button and
@@ -142,11 +144,11 @@ STOP: none.
 
 ## Phase 2: the format foundation
 
-| # | Item | State |
-|---|---|---|
-| 7 | A node registry in contracts drives every decoder | DONE (#14868) |
-| 8 | Workflow paused state | DONE (#14875) |
-| 9 | Format version, host enforcement and the format change rule | DONE (#14868) |
+| #   | Item                                                        | State         |
+| --- | ----------------------------------------------------------- | ------------- |
+| 7   | A node registry in contracts drives every decoder           | DONE (#14868) |
+| 8   | Workflow paused state                                       | DONE (#14875) |
+| 9   | Format version, host enforcement and the format change rule | DONE (#14868) |
 
 ### 7. A node registry in contracts drives every decoder
 
@@ -197,14 +199,14 @@ STOP: if the capability list has no free slot under the protocol limit
 
 ## Phase 3: typed data end to end
 
-| # | Item | State |
-|---|---|---|
-| 10 | Path-aware type check when the graph is saved | DONE (#14720) |
-| 11 | Agents give answers through a tool | DONE (#14722) |
-| 12 | Model steps use native structured output where it exists | DONE (#14724) |
-| 13 | `{{name}}` in output fields | DONE (#14868) |
-| 14 | Built-in typed fields for every trigger | DONE (#14868) |
-| 15 | The editor shows the fields of earlier steps | DONE (#14868) |
+| #   | Item                                                     | State         |
+| --- | -------------------------------------------------------- | ------------- |
+| 10  | Path-aware type check when the graph is saved            | DONE (#14720) |
+| 11  | Agents give answers through a tool                       | DONE (#14722) |
+| 12  | Model steps use native structured output where it exists | DONE (#14724) |
+| 13  | `{{name}}` in output fields                              | DONE (#14868) |
+| 14  | Built-in typed fields for every trigger                  | DONE (#14868) |
+| 15  | The editor shows the fields of earlier steps             | DONE (#14868) |
 
 ### 10. Path-aware type check when the graph is saved
 
@@ -267,11 +269,11 @@ STOP: none.
 
 ## Phase 4: portable workflows
 
-| # | Item | State |
-|---|---|---|
-| 16 | The `zopb.workflow` file: codec, sanitizer, assets | DONE (#14875) |
-| 17 | Export and import on desktop, web client and joined servers | DONE (#14875) |
-| 18 | Paste between servers and instance transfer use the codec | DONE (#14875) |
+| #   | Item                                                        | State         |
+| --- | ----------------------------------------------------------- | ------------- |
+| 16  | The `zopb.workflow` file: codec, sanitizer, assets          | DONE (#14875) |
+| 17  | Export and import on desktop, web client and joined servers | DONE (#14875) |
+| 18  | Paste between servers and instance transfer use the codec   | DONE (#14875) |
 
 ### 16. The `zopb.workflow` file
 
@@ -315,9 +317,9 @@ STOP: none.
 
 ## Phase 5: proof
 
-| # | Item | State |
-|---|---|---|
-| 19 | Compatibility and round-trip E2E | DONE (#14875) |
+| #   | Item                             | State         |
+| --- | -------------------------------- | ------------- |
+| 19  | Compatibility and round-trip E2E | DONE (#14875) |
 
 ### 19. Compatibility and round-trip E2E
 
@@ -330,27 +332,27 @@ under `.zopb-build/`.
 
 ## Format history (input for item 19)
 
-| Date | PR | Change | Gate |
-|---|---|---|---|
-| 10-25 | #3062 | 12 kinds, 3 ports, yes/no branches, first triggers and outputs | workflows-v1, migration 0046 |
-| 10-27 | #3283 | `WORKFLOW_PORTS` | none |
-| 11-01 | #4288 | GitHub trigger and output | workflows-github-v1, migration 0049 |
-| 11-02/03 | #4531, #4743, #4747 | Discord, Telegram, Slack | migrations 0050, 0052, 0053 |
-| 11-03 | #4769 | `repositories` field | none |
-| 11-04 | #4915 | condition provider, model, effort | none |
-| 11-08 | #5572 | chat-channel output | workflows-chats-v1, workflows-channels-v1 |
-| 11-12 | #8389 | image and video steps | workflows-media-v1 |
-| 11-13 | #8589, #8634 | Sunra, transparent | sunra-v1, media-account-v1, transparent-v1 |
-| 11-16 | #10425 | second media provider | its own capability |
-| 11-17 | #10730, #11373 | size, aspects, catalog | media-size-v1, media-catalog-v1 |
-| 11-18 | #12335 | duration snaps (meaning change) | none |
-| 11-18 | #12355 | group fields | none |
-| 11-19 | #12944 | loop start rule (meaning change) | none |
-| 11-19 | #12954 | port rules widened (meaning change) | media-catalog-v2 (indirect) |
-| 11-19 | #13029 | runtime fields, step settings | step-settings-v1, migration 0066 |
-| 11-20 | #13525 | `stepName` | none |
-| 11-21 | #14199 | resolution case-insensitive (meaning change) | none |
-| 11-21 | #14192 | answer and check fields | workflows-answers-v1 |
+| Date     | PR                  | Change                                                         | Gate                                       |
+| -------- | ------------------- | -------------------------------------------------------------- | ------------------------------------------ |
+| 10-25    | #3062               | 12 kinds, 3 ports, yes/no branches, first triggers and outputs | workflows-v1, migration 0046               |
+| 10-27    | #3283               | `WORKFLOW_PORTS`                                               | none                                       |
+| 11-01    | #4288               | GitHub trigger and output                                      | workflows-github-v1, migration 0049        |
+| 11-02/03 | #4531, #4743, #4747 | Discord, Telegram, Slack                                       | migrations 0050, 0052, 0053                |
+| 11-03    | #4769               | `repositories` field                                           | none                                       |
+| 11-04    | #4915               | condition provider, model, effort                              | none                                       |
+| 11-08    | #5572               | chat-channel output                                            | workflows-chats-v1, workflows-channels-v1  |
+| 11-12    | #8389               | image and video steps                                          | workflows-media-v1                         |
+| 11-13    | #8589, #8634        | Sunra, transparent                                             | sunra-v1, media-account-v1, transparent-v1 |
+| 11-16    | #10425              | second media provider                                          | its own capability                         |
+| 11-17    | #10730, #11373      | size, aspects, catalog                                         | media-size-v1, media-catalog-v1            |
+| 11-18    | #12335              | duration snaps (meaning change)                                | none                                       |
+| 11-18    | #12355              | group fields                                                   | none                                       |
+| 11-19    | #12944              | loop start rule (meaning change)                               | none                                       |
+| 11-19    | #12954              | port rules widened (meaning change)                            | media-catalog-v2 (indirect)                |
+| 11-19    | #13029              | runtime fields, step settings                                  | step-settings-v1, migration 0066           |
+| 11-20    | #13525              | `stepName`                                                     | none                                       |
+| 11-21    | #14199              | resolution case-insensitive (meaning change)                   | none                                       |
+| 11-21    | #14192              | answer and check fields                                        | workflows-answers-v1                       |
 
 Not confirmed: `INPUT_LIMITS` values, mobile workflow decoding beyond `needsNewerApp`, paste between
 servers in a running app, attachment ownership on `fileId` lookup, and role checks outside

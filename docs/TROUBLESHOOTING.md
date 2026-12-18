@@ -345,13 +345,13 @@ certificate checks to work around a block.
 
 Ask the network administrator to allow these hosts over HTTPS (TCP 443) and WebSocket:
 
-| Host | Use |
-| --- | --- |
-| `api.zopb.zeaz.dev` | Accounts, sign-in, teams, and hosted servers |
-| `signal.zopb.zeaz.dev` | Connection setup for teams and remote servers |
-| `zopb.zeaz.dev` | Public site and images in invitation emails |
-| `*.zopb.zeaz.dev` | Hosted servers and sites, and `analytics.zopb.zeaz.dev` |
-| `github.com`, `*.githubusercontent.com` | App updates |
+| Host                                    | Use                                                     |
+| --------------------------------------- | ------------------------------------------------------- |
+| `api.zopb.zeaz.dev`                     | Accounts, sign-in, teams, and hosted servers            |
+| `signal.zopb.zeaz.dev`                  | Connection setup for teams and remote servers           |
+| `zopb.zeaz.dev`                         | Public site and images in invitation emails             |
+| `*.zopb.zeaz.dev`                       | Hosted servers and sites, and `analytics.zopb.zeaz.dev` |
+| `github.com`, `*.githubusercontent.com` | App updates                                             |
 
 Teams and remote servers also send WebRTC traffic to the other device or to the TURN relay that
 Signal names, on the UDP and TCP ports that it names. A filter that blocks WebRTC makes these

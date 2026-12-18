@@ -26,10 +26,10 @@ The plugin catalog source generates renderer, Worker, mobile, and offline snapsh
 
 ## Commands you will need
 
-| Purpose | Command | Expected result |
-|---|---|---|
-| Catalog check | `bun run marketplace:build:plugins -- --check` | exit 0 with no generated diff |
-| Changed-file lint | `bunx biome check --max-diagnostics=none .github/workflows/ci.yml` | exit 0 |
+| Purpose           | Command                                                            | Expected result               |
+| ----------------- | ------------------------------------------------------------------ | ----------------------------- |
+| Catalog check     | `bun run marketplace:build:plugins -- --check`                     | exit 0 with no generated diff |
+| Changed-file lint | `bunx biome check --max-diagnostics=none .github/workflows/ci.yml` | exit 0                        |
 
 ## Scope
 

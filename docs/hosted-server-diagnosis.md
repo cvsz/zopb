@@ -24,13 +24,13 @@ resume. The repository is public: do not write customer data, server IDs or addr
 
 ## Health
 
-| Check | Healthy |
-| --- | --- |
-| `systemctl is-active zopb.service` | `active` |
-| `ss -tnp state established '( dport = :443 )'` | A connection to Signal. A Chromium network process can own it, not main. Ports 3478 and 5349 are TURN, not Signal. |
-| `X-AppImage-Version` in `/opt/Zopb/app/*.desktop` | The installed release. `/opt/Zopb/staged.ready` names a staged release. |
-| `remote_hosts.updated_at` in D1 | The last register of the host. A value older than the last wake does not prove a failed register. |
-| `hosted_servers.last_active_at` in D1 | It moves only while a client uses the server, so it is not a check that the server runs. |
+| Check                                             | Healthy                                                                                                            |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `systemctl is-active zopb.service`                | `active`                                                                                                           |
+| `ss -tnp state established '( dport = :443 )'`    | A connection to Signal. A Chromium network process can own it, not main. Ports 3478 and 5349 are TURN, not Signal. |
+| `X-AppImage-Version` in `/opt/Zopb/app/*.desktop` | The installed release. `/opt/Zopb/staged.ready` names a staged release.                                            |
+| `remote_hosts.updated_at` in D1                   | The last register of the host. A value older than the last wake does not prove a failed register.                  |
+| `hosted_servers.last_active_at` in D1             | It moves only while a client uses the server, so it is not a check that the server runs.                           |
 
 A VPS of a deleted server row has no Signal connection. That is not a fault.
 

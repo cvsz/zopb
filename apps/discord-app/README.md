@@ -1,4 +1,4 @@
-# Zopb Discord app
+﻿# Zopb Discord app
 
 The one Zopb Discord app. A Discord server installs it through `POST /v2/discord/authorize`, and
 the server (a guild) is linked to the Zopb server that connected it. People mention @Zopb in a
@@ -19,7 +19,7 @@ Make one application for production and one for development at
   the Gateway.
 - **Installation**: select **Guild Install** only. Set **Install Link** to **None**: servers install
   the app through Zopb.
-- **OAuth2 → Redirects**: add `https://api.zopb.zeaz.dev/v2/discord/callback`, or the test Worker's
+- **OAuth2 โ’ Redirects**: add `https://api.zopb.zeaz.dev/v2/discord/callback`, or the test Worker's
   `/v2/discord/callback` for the development app.
 - **Bot**:
   - Turn off **Public Bot** until the launch. When it is off, only the owner of the application can
@@ -39,15 +39,15 @@ embed links, attach files, read message history and add reactions. Signal asks f
 
 ## Secrets
 
-| Where | Name | Value |
-| --- | --- | --- |
-| Worker | `DISCORD_CLIENT_ID` | The application ID. |
-| Worker | `DISCORD_CLIENT_SECRET` | **OAuth2 → Client Secret**. |
-| Worker | `DISCORD_STATE_SECRET` | A random value of at least 32 bytes. It signs the install `state`. |
+| Where  | Name                                                | Value                                                                                     |
+| ------ | --------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Worker | `DISCORD_CLIENT_ID`                                 | The application ID.                                                                       |
+| Worker | `DISCORD_CLIENT_SECRET`                             | **OAuth2 โ’ Client Secret**.                                                             |
+| Worker | `DISCORD_STATE_SECRET`                              | A random value of at least 32 bytes. It signs the install `state`.                        |
 | Worker | `DISCORD_ROUTE_PRIVATE_JWK`, `DISCORD_ROUTE_KEY_ID` | An ES256 key that signs route tickets. Put its public key in `REMOTE_TICKET_PUBLIC_JWKS`. |
-| Signal | `DISCORD_BOT_TOKEN` | The bot token. |
-| Signal | `DISCORD_APPLICATION_ID` | The application ID. |
-| Signal | `DISCORD_MESSAGE_CONTENT` | Optional. `false` stops Signal asking for the Message Content intent. Not a secret. |
+| Signal | `DISCORD_BOT_TOKEN`                                 | The bot token.                                                                            |
+| Signal | `DISCORD_APPLICATION_ID`                            | The application ID.                                                                       |
+| Signal | `DISCORD_MESSAGE_CONTENT`                           | Optional. `false` stops Signal asking for the Message Content intent. Not a secret.       |
 
 `scripts/deploy-auth-api.ts` (`bun run --cwd apps/auth-api deploy`) sets the Worker secrets when they are in the environment. Without them, the
 Discord routes answer 503 `discord_not_configured`. Without the Signal values, Signal keeps no Gateway

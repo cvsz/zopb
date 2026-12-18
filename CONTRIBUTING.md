@@ -1,4 +1,4 @@
-# Contributing to Zopb
+﻿# Contributing to Zopb
 
 Thanks for helping improve Zopb. Pull requests with clear verification are the easiest to
 review.
@@ -31,12 +31,12 @@ pull request with `Closes #<number>`.
 
 The `Contribution policy` workflow applies these labels:
 
-| Label | Meaning |
-| --- | --- |
-| `external` | The author is outside the organization. The workflow adds it. |
+| Label                  | Meaning                                                                                                                                                                                                                                             |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `external`             | The author is outside the organization. The workflow adds it.                                                                                                                                                                                       |
 | `needs-approved-issue` | A maintainer decided that the pull request needs an approved issue. The `Contribution policy` check fails until the pull request closes an issue with the `approved` label. If it does not do this in 7 days, the workflow closes the pull request. |
-| `approved` | A maintainer accepts the issue. Pull requests that close it pass the check. |
-| `policy-exempt` | A maintainer turned off the check for this pull request. |
+| `approved`             | A maintainer accepts the issue. Pull requests that close it pass the check.                                                                                                                                                                         |
+| `policy-exempt`        | A maintainer turned off the check for this pull request.                                                                                                                                                                                            |
 
 A maintainer who reopens a closed pull request starts a new 7-day period.
 
@@ -75,7 +75,7 @@ replace a concrete contract with a broad dictionary type.
 
 Biome's `suspicious/noImportCycles` rejects circular imports across the whole repository, so runtime
 imports point in one direction. When two modules need each other, move the shared piece into a third
-module both can import — as `features/conversation/conversation-controller-context.tsx` does for the
+module both can import โ€” as `features/conversation/conversation-controller-context.tsx` does for the
 conversation controller, and `features/team/team-typing.ts` for the one IPC call two differently
 scoped owners both need.
 Type-only imports (`import type`) are erased by the compiler and stay allowed in both directions.
@@ -119,16 +119,16 @@ workflow, where the token can publish, and it can be repeated after a push. A dr
 on push either; the same comment asks for one. Two ways past a finding:
 
 1. Fix it and push. The next review classifies the finding `[RESOLVED]`.
-2. Show it is wrong. Comment the concrete reason — the guard it misses, the line that already
-   handles it — and include `/norbiai review` anywhere in the same comment. The reviewer rechecks
+2. Show it is wrong. Comment the concrete reason โ€” the guard it misses, the line that already
+   handles it โ€” and include `/norbiai review` anywhere in the same comment. The reviewer rechecks
    that finding against your argument and marks it `[WITHDRAWN]`, which stops blocking and stays
    recorded under `## Withdrawn Findings` so a later push does not raise it again.
 
 A rebuttal needs something checkable in it. "Intended", "out of scope", or a promise to fix it
 later leaves the finding `[REMAINS]`, and the reviewer says which part it could not verify. Only
-comments from someone who can merge the pull request are read — organization membership on its own
+comments from someone who can merge the pull request are read โ€” organization membership on its own
 is not enough, and on a fork that means the recheck has to be asked for by a maintainer rather than
-by you — and only those written after the review being answered, plus the comment that asked for
+by you โ€” and only those written after the review being answered, plus the comment that asked for
 the recheck whatever its timestamp says. That one is passed to the reviewer whole; the older
 responses share a size budget and are dropped from the oldest end.
 

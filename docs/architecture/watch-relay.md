@@ -18,21 +18,21 @@ Decided by the developer on 2026-11-25:
 
 ## Contracts
 
-| File | Content |
-| --- | --- |
-| `packages/contracts/src/watch-protocol.ts` | `WatchCommand`, `WatchResult`, `WatchSnapshot`, `WatchDirectCredentials`. The same shapes travel on the iPhone link and on the direct link. |
-| `packages/contracts/src/signal-protocol/watch-relay.ts` | Ticket claims, limits, the proof messages, `sealWatchRequest`, `openWatchRequest`, `sealWatchReply`, `openWatchReply`, decoders. |
-| `packages/contracts/src/signal-protocol/messages.ts` | Ingress frames `watch-delivery` (Signal to host) and `watch-delivery-result` (host to Signal), and `hello.watchRelay`. |
-| `packages/contracts/src/team-protocol/watch-relay-v1.ts` | Team API route `GET /v1/watch/setup` and capability `watch-relay-v1`. |
+| File                                                     | Content                                                                                                                                     |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/contracts/src/watch-protocol.ts`               | `WatchCommand`, `WatchResult`, `WatchSnapshot`, `WatchDirectCredentials`. The same shapes travel on the iPhone link and on the direct link. |
+| `packages/contracts/src/signal-protocol/watch-relay.ts`  | Ticket claims, limits, the proof messages, `sealWatchRequest`, `openWatchRequest`, `sealWatchReply`, `openWatchReply`, decoders.            |
+| `packages/contracts/src/signal-protocol/messages.ts`     | Ingress frames `watch-delivery` (Signal to host) and `watch-delivery-result` (host to Signal), and `hello.watchRelay`.                      |
+| `packages/contracts/src/team-protocol/watch-relay-v1.ts` | Team API route `GET /v1/watch/setup` and capability `watch-relay-v1`.                                                                       |
 
 ## Keys
 
-| Key | Owner | Algorithm | Use |
-| --- | --- | --- | --- |
-| Watch signing key | Watch Keychain (Secure Enclave when available) | ECDSA P-256 | Proof on each ticket request and each relay request. The public key is bound into the watch session and into each watch ticket (`clientPublicKey`). |
-| Host watch key | Host, stored encrypted like the ingress queue key (`src/main/ingress-queue-key.ts`) | ECDH P-256 | Opens sealed watch requests. The phone reads the public key from `GET /v1/watch/setup` over its authenticated WebRTC link and gives it to the watch. Signal never receives it. |
-| Response key | New for each request, inside the sealed request | AES-256-GCM, 32 random bytes | Encrypts the reply to the watch. |
-| Ticket signing key | Account service (the same signer as remote tickets) | ES256 | Signs watch tickets. Signal and hosts check them with the existing key set. |
+| Key                | Owner                                                                               | Algorithm                    | Use                                                                                                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Watch signing key  | Watch Keychain (Secure Enclave when available)                                      | ECDSA P-256                  | Proof on each ticket request and each relay request. The public key is bound into the watch session and into each watch ticket (`clientPublicKey`).                            |
+| Host watch key     | Host, stored encrypted like the ingress queue key (`src/main/ingress-queue-key.ts`) | ECDH P-256                   | Opens sealed watch requests. The phone reads the public key from `GET /v1/watch/setup` over its authenticated WebRTC link and gives it to the watch. Signal never receives it. |
+| Response key       | New for each request, inside the sealed request                                     | AES-256-GCM, 32 random bytes | Encrypts the reply to the watch.                                                                                                                                               |
+| Ticket signing key | Account service (the same signer as remote tickets)                                 | ES256                        | Signs watch tickets. Signal and hosts check them with the existing key set.                                                                                                    |
 
 ## Watch session (account service)
 

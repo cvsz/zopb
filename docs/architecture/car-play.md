@@ -8,14 +8,14 @@ Android Auto; see [Android Auto](#android-auto).
 
 ## Parts
 
-| Part | File | Job |
-| --- | --- | --- |
-| Config plugin | `apps/mobile/plugins/with-car-play.js` | Adds the CarPlay scene to `UIApplicationSceneManifest`, the entitlement, and the headless React start to the generated `SceneDelegate.swift`. |
-| Native module | `apps/mobile/modules/car-play/ios/` | `CarPlaySceneDelegate` (the scene), `CarPlayHost` (the templates), `CarPlaySpeech` (read-outs with `AVSpeechSynthesizer`), `CarPlayModule` (the Expo bridge). |
-| Link | `apps/mobile/src/features/car-play/car-play-native.ts` | Sends the tabs and the voice screen as JSON, receives the commands of the car. |
-| Data | `apps/mobile/src/features/car-play/model/car-snapshot.ts` | Builds the tabs from the watch snapshot builder (`buildWatchSnapshot`) and the workflow list. |
-| Screens | `apps/mobile/src/features/car-play/model/car-screens.ts` | The states and buttons of the voice screen for a call, a request, a channel and a workflow. |
-| Flows | `apps/mobile/src/features/car-play/car-play-sync.tsx` | Runs the commands. Mounted next to `WatchSync`, only while CarPlay is connected. |
+| Part          | File                                                      | Job                                                                                                                                                           |
+| ------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Config plugin | `apps/mobile/plugins/with-car-play.js`                    | Adds the CarPlay scene to `UIApplicationSceneManifest`, the entitlement, and the headless React start to the generated `SceneDelegate.swift`.                 |
+| Native module | `apps/mobile/modules/car-play/ios/`                       | `CarPlaySceneDelegate` (the scene), `CarPlayHost` (the templates), `CarPlaySpeech` (read-outs with `AVSpeechSynthesizer`), `CarPlayModule` (the Expo bridge). |
+| Link          | `apps/mobile/src/features/car-play/car-play-native.ts`    | Sends the tabs and the voice screen as JSON, receives the commands of the car.                                                                                |
+| Data          | `apps/mobile/src/features/car-play/model/car-snapshot.ts` | Builds the tabs from the watch snapshot builder (`buildWatchSnapshot`) and the workflow list.                                                                 |
+| Screens       | `apps/mobile/src/features/car-play/model/car-screens.ts`  | The states and buttons of the voice screen for a call, a request, a channel and a workflow.                                                                   |
+| Flows         | `apps/mobile/src/features/car-play/car-play-sync.tsx`     | Runs the commands. Mounted next to `WatchSync`, only while CarPlay is connected.                                                                              |
 
 ## Start without the phone screen
 
@@ -87,13 +87,13 @@ Auto shows the app on other phones only when its developer settings allow unknow
 code is in `apps/mobile/modules/car-play/android` (Expo module `ZopbAndroidAuto`), and the same
 JavaScript as CarPlay gives the data: `car-play-native.ts` picks the native module by platform.
 
-| Part | Template |
-| --- | --- |
-| Home | `TabTemplate` with Agents, Channels and Workflows (`ListTemplate` in each tab) |
-| Server list | `ListTemplate` |
+| Part                                            | Template                                                                                                                                                                            |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home                                            | `TabTemplate` with Agents, Channels and Workflows (`ListTemplate` in each tab)                                                                                                      |
+| Server list                                     | `ListTemplate`                                                                                                                                                                      |
 | Voice screen (call, request, channel, workflow) | `MessageTemplate`: the title is the agent, the channel or the workflow, the icon is the plush picture of the state, and the buttons are the buttons of the active state (at most 2) |
-| Answers of a question | `ListTemplate` |
-| Alert | `CarToast` |
+| Answers of a question                           | `ListTemplate`                                                                                                                                                                      |
+| Alert                                           | `CarToast`                                                                                                                                                                          |
 
 Android Auto counts a new task step when the title or the message of a `MessageTemplate` changes
 (at most 5 steps). So `CarScreen` has a `title` and a `message` that stay the same during a voice
@@ -118,4 +118,3 @@ call ("Voice conversation"); the plush picture and the buttons show the phase.
 
 Test with the Desktop Head Unit (DHU) and a development build, or in a car with the Android Auto
 developer settings.
-

@@ -92,13 +92,13 @@ The community app store makes its app, `zopb-server`, with this script. Its work
 never goes to an older release. Umbrel offers the update when the store has it. To make the app now,
 run the workflow from the Actions tab of the store.
 
-| File | Use |
-| --- | --- |
-| `umbrel-app.yml` | The manifest. Umbrel opens the app on port 4180. The icon is `zopb.zeaz.dev/icon-512x512.png`, except with `--official`. |
+| File                 | Use                                                                                                                                 |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `umbrel-app.yml`     | The manifest. Umbrel opens the app on port 4180. The icon is `zopb.zeaz.dev/icon-512x512.png`, except with `--official`.            |
 | `docker-compose.yml` | The container, with the same options as `docker/compose.yaml`. Umbrel sends the requests of the app to the setup page on port 8080. |
-| `data/.gitkeep` | Keeps the source folder of the `/data` bind mount in the app store. Umbrel's linter needs it. |
-| `hooks/pre-start` | Makes the data folder and gives it to UID 1000, the user of the image. |
-| `seccomp.json` | A copy of `docker/seccomp.json`. The container stops without it, see [Security](docker.md#security). |
+| `data/.gitkeep`      | Keeps the source folder of the `/data` bind mount in the app store. Umbrel's linter needs it.                                       |
+| `hooks/pre-start`    | Makes the data folder and gives it to UID 1000, the user of the image.                                                              |
+| `seccomp.json`       | A copy of `docker/seccomp.json`. The container stops without it, see [Security](docker.md#security).                                |
 
 ### The official Umbrel App Store
 

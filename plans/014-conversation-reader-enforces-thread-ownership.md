@@ -27,11 +27,11 @@ Conversation query methods accept both `agentId` and `threadId`, but the message
 
 ## Commands you will need
 
-| Purpose | Command | Expected result |
-|---|---|---|
-| Node types | `bun run typecheck:node` | exit 0 |
-| Focused tests | `bun run test:related -- src/backend/database/conversation-queries.ts` | all related tests pass |
-| Changed-file lint | `bunx biome check --max-diagnostics=none src/backend/database/conversation-queries.ts <new-test-file>` | exit 0 |
+| Purpose           | Command                                                                                                | Expected result        |
+| ----------------- | ------------------------------------------------------------------------------------------------------ | ---------------------- |
+| Node types        | `bun run typecheck:node`                                                                               | exit 0                 |
+| Focused tests     | `bun run test:related -- src/backend/database/conversation-queries.ts`                                 | all related tests pass |
+| Changed-file lint | `bunx biome check --max-diagnostics=none src/backend/database/conversation-queries.ts <new-test-file>` | exit 0                 |
 
 ## Scope
 

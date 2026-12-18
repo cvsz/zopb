@@ -1980,7 +1980,6 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-
       - name: Run the Live Activity send window E2E test
         if: ${{ (!cancelled() && needs.detect.outputs.desktop != 'true') && (matrix.shard == 1 || matrix.shard == 0) }}
         run: bun run test:live-activity-send-window
@@ -2089,7 +2088,20 @@ jobs:
     # fails this one.
     name: All required checks pass
     if: always()
-    needs: [detect, check, browser, tests-desktop, signal-e2e, team-api-routes-e2e, reverse-actions-e2e, provider-fakes-e2e, surfaces, api, storybook]
+    needs:
+      [
+        detect,
+        check,
+        browser,
+        tests-desktop,
+        signal-e2e,
+        team-api-routes-e2e,
+        reverse-actions-e2e,
+        provider-fakes-e2e,
+        surfaces,
+        api,
+        storybook,
+      ]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -2115,7 +2127,19 @@ jobs:
     # `apps/auth-api`, which `api` already covers: mobile, the site router, the
     # team client and the remote stack all consume the account API, so a red
     # Surfaces is the signal that this deploy is the thing about to break them.
-    needs: [check, browser, tests-desktop, signal-e2e, team-api-routes-e2e, reverse-actions-e2e, provider-fakes-e2e, api, storybook, surfaces]
+    needs:
+      [
+        check,
+        browser,
+        tests-desktop,
+        signal-e2e,
+        team-api-routes-e2e,
+        reverse-actions-e2e,
+        provider-fakes-e2e,
+        api,
+        storybook,
+        surfaces,
+      ]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: cloudflare-production

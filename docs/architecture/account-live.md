@@ -17,20 +17,20 @@ socket, a change shows in about 1 s, and the timers run once an hour as a fallba
 
 ## Parts
 
-| Part | File |
-| --- | --- |
-| Wire contract (paths, messages, close codes, limits) | `packages/contracts/src/account-live.ts` |
-| Durable Object `AccountLive` (`idFromName(userId)`, hibernating WebSockets) | `apps/auth-api/src/server/account-live-object.ts` |
-| Upgrade route `/v1/live` (bearer) and `/api/browser/live` (cookie) | `apps/auth-api/src/server/account-live-route.ts` |
-| Change fan-out from the Worker | `apps/auth-api/src/server/account-live.ts` |
-| Shared client (retry, heartbeat, version check, suspend) | `packages/team-client/src/account-live.ts` |
-| Desktop main process | `src/main/account-live-connection.ts`, `src/main/application-services.ts` |
-| Web client | `src/renderer/src/features/web-client/web-account-live.ts`, `web-client-context.tsx` |
-| Mobile | `apps/mobile/src/features/auth/model/mobile-account-live.ts`, `mobile-session-context.tsx` |
-| Presence router (known host, `online` spread) | `packages/team-client/src/account-live-presence.ts` |
-| Presence in the clients | `src/main/remote-server-manager.ts`, `src/main/remote-server-event-stream.ts`, `web-host-connections.ts`, `packages/team-client/src/remote-recovery.ts`, `apps/mobile/src/features/workspace/context/mobile-workspace-context.tsx` |
-| Session truth copy (shadow, off in production) | [session-truth.md](session-truth.md) |
-| E2E | `apps/auth-api/scripts/account-live-e2e.ts` (`bun run test:account-live`), `scripts/account-live-presence-client-e2e.ts` (`bun run test:account-live-presence-client`) |
+| Part                                                                        | File                                                                                                                                                                                                                               |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Wire contract (paths, messages, close codes, limits)                        | `packages/contracts/src/account-live.ts`                                                                                                                                                                                           |
+| Durable Object `AccountLive` (`idFromName(userId)`, hibernating WebSockets) | `apps/auth-api/src/server/account-live-object.ts`                                                                                                                                                                                  |
+| Upgrade route `/v1/live` (bearer) and `/api/browser/live` (cookie)          | `apps/auth-api/src/server/account-live-route.ts`                                                                                                                                                                                   |
+| Change fan-out from the Worker                                              | `apps/auth-api/src/server/account-live.ts`                                                                                                                                                                                         |
+| Shared client (retry, heartbeat, version check, suspend)                    | `packages/team-client/src/account-live.ts`                                                                                                                                                                                         |
+| Desktop main process                                                        | `src/main/account-live-connection.ts`, `src/main/application-services.ts`                                                                                                                                                          |
+| Web client                                                                  | `src/renderer/src/features/web-client/web-account-live.ts`, `web-client-context.tsx`                                                                                                                                               |
+| Mobile                                                                      | `apps/mobile/src/features/auth/model/mobile-account-live.ts`, `mobile-session-context.tsx`                                                                                                                                         |
+| Presence router (known host, `online` spread)                               | `packages/team-client/src/account-live-presence.ts`                                                                                                                                                                                |
+| Presence in the clients                                                     | `src/main/remote-server-manager.ts`, `src/main/remote-server-event-stream.ts`, `web-host-connections.ts`, `packages/team-client/src/remote-recovery.ts`, `apps/mobile/src/features/workspace/context/mobile-workspace-context.tsx` |
+| Session truth copy (shadow, off in production)                              | [session-truth.md](session-truth.md)                                                                                                                                                                                               |
+| E2E                                                                         | `apps/auth-api/scripts/account-live-e2e.ts` (`bun run test:account-live`), `scripts/account-live-presence-client-e2e.ts` (`bun run test:account-live-presence-client`)                                                             |
 
 ## Flow
 
@@ -49,11 +49,11 @@ socket, a change shows in about 1 s, and the timers run once an hour as a fallba
 6. The client adopts the bookmark for its next account read, so that read sees the write, and
    reloads only the topics in the message:
 
-| Topic | Desktop | Web | Mobile |
-| --- | --- | --- | --- |
-| `servers` | host directory refresh | `retryHosts()` | server list refresh |
-| `profile` | `/v1/me` refresh | session check | profile refresh |
-| `credits` | credits event to the renderer | credits summary, and the open credits page | credit queries |
+| Topic     | Desktop                       | Web                                        | Mobile              |
+| --------- | ----------------------------- | ------------------------------------------ | ------------------- |
+| `servers` | host directory refresh        | `retryHosts()`                             | server list refresh |
+| `profile` | `/v1/me` refresh              | session check                              | profile refresh     |
+| `credits` | credits event to the renderer | credits summary, and the open credits page | credit queries      |
 
 When the version in a message is more than the last version plus 1, or the `state` version after a
 reconnect is different, the client reloads all topics.
@@ -347,13 +347,13 @@ Wire, in `packages/contracts/src/account-live.ts`:
 
 Cost (E2E write-budget check):
 
-| Event | `HostState` rows written | `AccountLive` rows written |
-| --- | --- | --- |
-| Host connect, reconnect, second socket | 0 | 0 |
-| Close with a reconnect in less than 3 s | 0 | 0 |
-| First `offline` of an object | 3 (the table once, then the row) | 0 |
-| Next `offline` | 1 | 0 |
-| `online` | 1 | 0 |
+| Event                                   | `HostState` rows written         | `AccountLive` rows written |
+| --------------------------------------- | -------------------------------- | -------------------------- |
+| Host connect, reconnect, second socket  | 0                                | 0                          |
+| Close with a reconnect in less than 3 s | 0                                | 0                          |
+| First `offline` of an object            | 3 (the table once, then the row) | 0                          |
+| Next `offline`                          | 1                                | 0                          |
+| `online`                                | 1                                | 0                          |
 
 A presence change writes 1 row, not 0, so that an object that was evicted after an `offline` still
 sends `online` when the host comes back. The `apps/auth-api` rules permit 0 or 1 row for a presence
@@ -481,15 +481,15 @@ Wire, in `packages/contracts/src/account-live.ts`:
   body. `id` has 1 to 64 characters.
 - The object replies `{"type":"live-activity-result","id","status","code"}` with the HTTP outcomes:
 
-| Status | Code | Cause | Host |
-| --- | --- | --- | --- |
-| 204 | `null` | APNs took the push | sent |
-| 410 | `live_activity_gone` | APNs says the token is gone | gone |
-| 400 | `invalid_live_activity` | the push fields are not valid | error, no HTTP |
-| 400 | `live_activity_rejected` | APNs rejected the push | error, no HTTP |
-| 429 | `rate_limited` | the per-host limit of `LIVE_ACTIVITY_RATE_LIMITER` | error, no HTTP |
-| 401 | `host_unauthorized` | the credential changed | HTTP |
-| 503 | `live_activity_unavailable` | APNs, D1, the rate limiter or the queue failed | HTTP |
+| Status | Code                        | Cause                                              | Host           |
+| ------ | --------------------------- | -------------------------------------------------- | -------------- |
+| 204    | `null`                      | APNs took the push                                 | sent           |
+| 410    | `live_activity_gone`        | APNs says the token is gone                        | gone           |
+| 400    | `invalid_live_activity`     | the push fields are not valid                      | error, no HTTP |
+| 400    | `live_activity_rejected`    | APNs rejected the push                             | error, no HTTP |
+| 429    | `rate_limited`              | the per-host limit of `LIVE_ACTIVITY_RATE_LIMITER` | error, no HTTP |
+| 401    | `host_unauthorized`         | the credential changed                             | HTTP           |
+| 503    | `live_activity_unavailable` | APNs, D1, the rate limiter or the queue failed     | HTTP           |
 
 - A released host never sends the message, and a released Worker never sends the hello, so both
   directions in the support window keep HTTP. The host socket is not the Team API, so there is no

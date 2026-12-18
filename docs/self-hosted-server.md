@@ -134,12 +134,12 @@ sessions, and can revoke it there.
 
 Install options go after `sudo bash -s --`:
 
-| Option | Default | Use |
-| --- | --- | --- |
-| `--user <name>` | the installed user, else `zopb` | The user that runs Zopb and its agents. The install makes it when it does not exist, with its home folder in `/var/lib/<name>`. |
-| `--auth-api-url <origin>` | the installed one, else the URL in the build | Another account server, for example the `test` Worker or a [self-hosted account service](self-hosting.md). |
-| `--display-size <W>x<H>` | the installed one, else `1280x800` | The size of the virtual display that computer use reads (see [Display size](#display-size)). |
-| `--name <name>` | `Zopb` | The server name, with a claim from the app (see [Install from the app](#install-from-the-app)). |
+| Option                    | Default                                      | Use                                                                                                                             |
+| ------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `--user <name>`           | the installed user, else `zopb`              | The user that runs Zopb and its agents. The install makes it when it does not exist, with its home folder in `/var/lib/<name>`. |
+| `--auth-api-url <origin>` | the installed one, else the URL in the build | Another account server, for example the `test` Worker or a [self-hosted account service](self-hosting.md).                      |
+| `--display-size <W>x<H>`  | the installed one, else `1280x800`           | The size of the virtual display that computer use reads (see [Display size](#display-size)).                                    |
+| `--name <name>`           | `Zopb`                                       | The server name, with a claim from the app (see [Install from the app](#install-from-the-app)).                                 |
 
 Run the install again to reinstall or upgrade. The data stays in the home folder of the service
 user. A reinstall keeps the user and the account server, because the sign-in belongs to them, and
@@ -148,19 +148,19 @@ open a database that a newer one migrated. It also refuses a computer that is a 
 
 ## Commands
 
-| Command | Use |
-| --- | --- |
-| `zopb status` | Show the version, the account, the server state, the memory and a staged update. |
-| `zopb login [<email>] [--name <name>]` | Sign in with an email code. |
-| `zopb login --claim [--name <name>]` | Sign in with an operator's one-time claim (see [Sign in with a server claim](#sign-in-with-a-server-claim)). |
-| `zopb mobile-connect` | Show a Mobile Connect QR code for the phone app (see [Phone app](#phone-app)). |
-| `zopb logout` | Sign out. The server is not available until the next sign-in. |
-| `zopb name <name>` | Change the server name. |
-| `zopb logs [-f]` | Show the journal of `zopb.service`. |
-| `sudo zopb start\|stop\|restart` | Control `zopb.service`. |
-| `sudo zopb update` | Download, check and install the newest release now. |
-| `sudo zopb uninstall` | Sign out and remove Zopb. The data stays (see [Remove](#remove)). |
-| `zopb version` | Show the installed version. |
+| Command                                | Use                                                                                                          |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `zopb status`                          | Show the version, the account, the server state, the memory and a staged update.                             |
+| `zopb login [<email>] [--name <name>]` | Sign in with an email code.                                                                                  |
+| `zopb login --claim [--name <name>]`   | Sign in with an operator's one-time claim (see [Sign in with a server claim](#sign-in-with-a-server-claim)). |
+| `zopb mobile-connect`                  | Show a Mobile Connect QR code for the phone app (see [Phone app](#phone-app)).                               |
+| `zopb logout`                          | Sign out. The server is not available until the next sign-in.                                                |
+| `zopb name <name>`                     | Change the server name.                                                                                      |
+| `zopb logs [-f]`                       | Show the journal of `zopb.service`.                                                                          |
+| `sudo zopb start\|stop\|restart`       | Control `zopb.service`.                                                                                      |
+| `sudo zopb update`                     | Download, check and install the newest release now.                                                          |
+| `sudo zopb uninstall`                  | Sign out and remove Zopb. The data stays (see [Remove](#remove)).                                            |
+| `zopb version`                         | Show the installed version.                                                                                  |
 
 An owner or admin can also restart the server from the app: select Restart server in the server
 menu, or in Server settings on the phone. Zopb closes, and `zopb.service` starts it again after
@@ -249,16 +249,16 @@ almost filled the display, once from a full-display screenshot and once from a w
 The models were the free OpenCode models with image input (OpenCode 1.18.30, Docker image 0.42.0,
 arm64):
 
-| Model | 1920x1080, full display | 1920x1080, window | 1280x800, full display | 1280x800, window |
-| --- | --- | --- | --- | --- |
-| MiMo v2.6 Flash | Hit | Miss | Hit | Hit |
-| DeepSeek v4.1 Flash | Miss | Miss | Hit | Hit |
-| GLM 5.3 Flash | Hit | Miss | Hit | Not tested (429) |
-| LongCat 2.5 Preview | Miss | Miss | Hit | Hit |
-| Muse Spark 1.3 | Miss | Miss | Miss | Hit |
-| Nemotron 3.5 Super VL | Miss | Miss | Hit | Hit |
-| Space Bunny | Hit | Hit | Hit | Hit |
-| **Hits** | **3 of 7** | **1 of 7** | **6 of 7** | **6 of 6** |
+| Model                 | 1920x1080, full display | 1920x1080, window | 1280x800, full display | 1280x800, window |
+| --------------------- | ----------------------- | ----------------- | ---------------------- | ---------------- |
+| MiMo v2.6 Flash       | Hit                     | Miss              | Hit                    | Hit              |
+| DeepSeek v4.1 Flash   | Miss                    | Miss              | Hit                    | Hit              |
+| GLM 5.3 Flash         | Hit                     | Miss              | Hit                    | Not tested (429) |
+| LongCat 2.5 Preview   | Miss                    | Miss              | Hit                    | Hit              |
+| Muse Spark 1.3        | Miss                    | Miss              | Miss                   | Hit              |
+| Nemotron 3.5 Super VL | Miss                    | Miss              | Hit                    | Hit              |
+| Space Bunny           | Hit                     | Hit               | Hit                    | Hit              |
+| **Hits**              | **3 of 7**              | **1 of 7**        | **6 of 7**             | **6 of 6**       |
 
 Claude and Codex models were not in the test.
 
@@ -266,12 +266,12 @@ An image costs `⌈width / 28⌉ × ⌈height / 28⌉` visual tokens on Claude. 
 1920x1080 costs about 2 times the tokens of one at 1280x800:
 
 | Display size | Visual tokens of one full-display screenshot |
-| --- | --- |
-| 1280x720 | 1196 |
-| 1280x800 | 1334 |
-| 1366x768 | 1372 |
-| 1920x1080 | 2691 |
-| 2560x1440 | 4784 |
+| ------------ | -------------------------------------------- |
+| 1280x720     | 1196                                         |
+| 1280x800     | 1334                                         |
+| 1366x768     | 1372                                         |
+| 1920x1080    | 2691                                         |
+| 2560x1440    | 4784                                         |
 
 ### Screenshots and clicks
 
@@ -288,11 +288,11 @@ The computer use driver (cua-driver, `cua-driver-rs-v0.69.1`) has two screenshot
 
 What a model reads of a full-display screenshot at 1920x1080:
 
-| Provider | Image |
-| --- | --- |
+| Provider                                  | Image                                                                                                                                                               |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Claude 4.7 and later, all Claude 5 models | Full size, up to 2576 px on the long edge and 4784 visual tokens ([Vision](https://platform.claude.com/docs/en/build-with-claude/vision#resolution-and-token-cost)) |
-| Codex | Full size: the limit is 2048 px and 2,500 tiles of 32x32 px, and 1920x1080 is 2,040 tiles |
-| Grok, Gemini, OpenCode, Cursor, Cline, Pi | Not known |
+| Codex                                     | Full size: the limit is 2048 px and 2,500 tiles of 32x32 px, and 1920x1080 is 2,040 tiles                                                                           |
+| Grok, Gemini, OpenCode, Cursor, Cline, Pi | Not known                                                                                                                                                           |
 
 A 1280x800 screenshot is not made smaller by any Claude or Codex model.
 

@@ -1,4 +1,4 @@
-# Privacy
+﻿# Privacy
 
 Zopb is local-first, but it is not offline-only. Agent workspaces, conversations, attachments,
 browser data, and team data stay on the computer that runs Zopb. The one exception is the
@@ -353,10 +353,10 @@ web and in the extension, of the phone on mobile) is one of these countries, or 
 `Europe/` time zone or a time zone of these countries and territories. When the region and the time zone are both unknown or not tied to a place (such as `UTC`), the
 device is not in that group. Everywhere else, the box does not show at setup or at web sign-in, and linking analytics to the account is
 on by default. The check runs on the device and sends nothing. Desktop users can turn it off
-under **Settings → General → Permissions → Link analytics to my account**. The preference is stored
+under **Settings โ’ General โ’ Permissions โ’ Link analytics to my account**. The preference is stored
 locally and applies to UI analytics and to lifecycle analytics emitted by the local host: when it is
 off, both send only the anonymous events that "Install ID" describes. Website analytics does not use the desktop preference.
-Mobile has its own phone-wide **Settings → Privacy → Link analytics to my account** preference,
+Mobile has its own phone-wide **Settings โ’ Privacy โ’ Link analytics to my account** preference,
 independent of desktop and host collection. With no saved choice, it uses the region default above. It is
 read before collection starts, and remains disabled if the stored preference cannot be read.
 When the user signs in, the account service keeps their latest analytics answer: on, off, or no
@@ -422,7 +422,7 @@ The local host also records how the agents are used:
   key, target or position); and the computer's memory and processor class, architecture, and whether
   it is a server. Memory is rounded to 50 MB. Process IDs, program names, command lines and paths
   are not sent. A day that ends while analytics is off is sent with the install ID, and is not sent
-when there is no install ID.
+  when there is no install ID.
 - **Startup time.** Once per start, the host sends how long the start took, rounded: until the
   window could show, until the services were ready, and until the workspace loaded; the name of the
   slowest startup step from a fixed list, and how long each step of that list took; and whether it was the first start since the computer
@@ -628,7 +628,7 @@ access without that account's session token. The app removes the file at sign-ou
 account signs in, when it starts with no account signed in, and forgets a server's session when it
 disconnects from the server or removes it. When the app quits, the session stays open in the account
 service for the next start; signing out or disconnecting the device's sign-in ends it, as before.
-Settings → General → Fast connection to servers turns this off. Off, the app removes the file at
+Settings โ’ General โ’ Fast connection to servers turns this off. Off, the app removes the file at
 once, keeps nothing on disk, and ends each session when it quits. Turned on during a run, it keeps the
 sessions that are open at that time. The setting is on by default and is stored
 in `zopb-remote-session-reuse-preference-v1.json`.
@@ -684,7 +684,7 @@ the name with the sandbox.
 
 A new hosted server of each plan starts on a virtual server that Zopb rents from
 [Leaseweb](https://www.leaseweb.com) or [Contabo](https://contabo.com) when one is free at the purchase.
-For a purchase in euros or złotys, it is a Leaseweb server in Amsterdam, the Netherlands, or, when none
+For a purchase in euros or zลotys, it is a Leaseweb server in Amsterdam, the Netherlands, or, when none
 is free in Amsterdam, a Leaseweb server in Frankfurt, Germany, or a Contabo server in its EU region
 (Germany). For a purchase in US dollars or Brazilian reais, it is a Leaseweb server near Washington,
 D.C., in the United States, or, when none is free there, a Leaseweb server in Amsterdam or Frankfurt,
@@ -750,12 +750,12 @@ Logout or device revocation ends access; removing a team membership ends access 
 Revoking an account/device credential disconnects its active remote sessions, without disconnecting
 other authorized devices. Older remote sessions without a device binding are disconnected account-wide
 on revocation. Short-lived QR codes and connection tickets still expire.
-Settings → Profile → Account sessions lets you list and disconnect other desktop or mobile sign-ins.
+Settings โ’ Profile โ’ Account sessions lets you list and disconnect other desktop or mobile sign-ins.
 Only device/session labels, IDs, sign-in times and last-activity times are returned, never credentials.
 Mobile Settings can update your account name and photo through the same account API and list or
 disconnect account sessions. The appearance preference is stored only on the phone.
 After a profile change, the account API sends Signal a signed notification identifying the account.
-Signal notifies only that account’s connected devices, without including the profile or credentials.
+Signal notifies only that accountโ€s connected devices, without including the profile or credentials.
 Devices check the profile and joined-server directory on a cold launch and every 15 minutes while active.
 Returning from the background does not trigger an automatic check. On mobile, Notification Center and
 other iOS `inactive` transitions do not count as leaving the app and do not reset the timer. Profile change notifications
@@ -802,7 +802,7 @@ codes, the types and counts of network candidates (such as "relay/udp", never an
 desktop app version and protocol support of each server, the method, address without query, status
 and time of its requests, including Team API requests to the desktop, and app warnings and errors. It
 does not record message text, files, request bodies or headers, and it masks tokens, keys and email
-addresses. **Settings → Support** shows it and lets you save the file or clear it. The app sends
+addresses. **Settings โ’ Support** shows it and lets you save the file or clear it. The app sends
 lines of the log in one case only: when you select **Send** on a bug report about the phone app
 (see [bug reports](#bug-reports-about-the-phone-app)). It sends no other part of the log, and never
 without that Send.
@@ -816,7 +816,7 @@ the support log: the last warnings and errors, and the connection and app state 
 A request that got an answer is not in these lines, and a console line is not: a library can write
 any value there.
 
-The network line is such as `Wi-Fi · VPN: Tailscale` or `Mobile data · no VPN found`. The app reads
+The network line is such as `Wi-Fi ยท VPN: Tailscale` or `Mobile data ยท no VPN found`. The app reads
 the kind of connection from the system. To find a VPN or a mesh network (Tailscale, ZeroTier and
 others), it reads the addresses of the phone's network interfaces on the phone: it makes a WebRTC
 connection object with no server and no other side, which sends nothing. No system gives the name of
@@ -891,7 +891,7 @@ link is an image, the phone downloads it and attaches it in place of the link. I
 after 10 MB, and a larger image stays a link.
 
 Mobile dictation and voice conversations listen only after you press the microphone. They use the
-recognizer chosen under **Speech recognition** in **Settings → Voice**:
+recognizer chosen under **Speech recognition** in **Settings โ’ Voice**:
 
 - Phone recognizer, the default. It is described below.
 - Parakeet v3. When you press Download, the phone downloads the pinned Parakeet TDT 0.6B v3 model
@@ -925,7 +925,7 @@ only when you send the message. Zopb does not store or send the audio.
 
 In a mobile voice conversation, the same recognizer hears what you say, and the recognized text is
 sent to the agent as a message. The phone then reads the agent's reply aloud with the voice chosen in
-**Settings → Voice**:
+**Settings โ’ Voice**:
 
 - Supertonic 3, the default. When you press Download, the phone downloads the pinned Supertonic 3
   model from `huggingface.co`, checks the SHA-256 of each file, and keeps it in the app's storage
@@ -936,11 +936,11 @@ sent to the agent as a message. The phone then reads the agent's reply aloud wit
   with the key, and receives the audio. Nothing else is sent: no conversation history, file or agent
   instruction. ElevenLabs handles the text and the audio under its own policy and your ElevenLabs
   plan. The key is kept in the phone's keychain (iOS) or encrypted storage (Android), never in a log
-  or an analytics event. Remove key in **Settings → Voice** deletes it.
+  or an analytics event. Remove key in **Settings โ’ Voice** deletes it.
 
 The chosen voice settings are kept on the phone. Zopb does not store the reply audio.
 
-**Only my voice** (in **Settings → Voice**) is off until you set it up. When you press Download, the
+**Only my voice** (in **Settings โ’ Voice**) is off until you set it up. When you press Download, the
 phone downloads the pinned CAM++ speaker model (3D-Speaker, through
 `huggingface.co/csukuangfj/speaker-embedding-models`), checks its SHA-256, and keeps it in the app's
 storage outside the device backup until you remove it. The request carries no user data. When you
@@ -954,7 +954,7 @@ deletes it.
 ## Company sign-in
 
 A server owner can connect the company's OpenID Connect provider, such as Microsoft Entra ID, Okta
-or Google Workspace, in Members → Company sign-in. Then people with an email at the company domains
+or Google Workspace, in Members โ’ Company sign-in. Then people with an email at the company domains
 sign in at the company provider in place of an email code.
 
 The account service stores in D1:
@@ -1128,7 +1128,7 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   choosing Sign out on it, deletes its record. These values are redacted from logs, exports and diagnostics.
   The port and secret of the local MCP sign-in server are kept in
   `~/Library/Application Support/Zopb/zopb-mcp-oauth-proxy-v1.json`, encrypted in the same way.
-- The GitHub connection (Marketplace › Apps › GitHub) is kept in
+- The GitHub connection (Marketplace โ€บ Apps โ€บ GitHub) is kept in
   `~/Library/Application Support/Zopb/zopb-github-connector-v1.json`, encrypted by the operating
   system's secret storage. It holds the GitHub access and refresh tokens, the account name, ID and
   avatar address, and the port and secret of the local GitHub MCP server.
@@ -1136,13 +1136,13 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   the Zopb GitHub App's installation tokens in plain text, with mode 0600, for `gh` and `git` in
   agent tools. Zopb deletes that folder when you disconnect and when the app closes; after a crash
   it stays until the next start. The tokens are redacted from logs, exports and diagnostics.
-- The Link payment account (Server settings › Vault › Cards) is kept in
+- The Link payment account (Server settings โ€บ Vault โ€บ Cards) is kept in
   `~/Library/Application Support/Zopb/zopb-link-account-v1.json`, encrypted by the operating
   system's secret storage. It holds the Link access and refresh tokens and the account email.
   Disconnect deletes the file and asks Link to revoke the sign-in. A one-time Link card is not
   stored: Zopb reads it from Link for each fill and types it into the page. The tokens and the
   card number are redacted from logs, exports and diagnostics.
-- The NEAR Intents wallet (Server settings › Vault › Crypto) is kept in
+- The NEAR Intents wallet (Server settings โ€บ Vault โ€บ Crypto) is kept in
   `~/Library/Application Support/Zopb/zopb-near-wallet-v1.json`, encrypted by the operating
   system's secret storage. It holds the payment grant token, the owner's passkey credential ID and
   public key, the agents that can pay, the payment rules, today's spend, and the payments that wait
@@ -1150,11 +1150,11 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   file. The token is redacted from logs, exports and diagnostics.
 - The ElevenLabs API key for dictation and spoken replies is kept in
   `~/Library/Application Support/Zopb/voice-api-key.json`, encrypted by the operating system's
-  secret storage. The app window never receives the key back. Remove key in **Settings → Voice**
+  secret storage. The app window never receives the key back. Remove key in **Settings โ’ Voice**
   deletes the file. The key is redacted from logs, exports and diagnostics.
 - The Groq API key for dictation is kept in
   `~/Library/Application Support/Zopb/groq-api-key.json`, encrypted by the operating system's
-  secret storage. The app window never receives the key back. Remove key in **Settings → Voice**
+  secret storage. The app window never receives the key back. Remove key in **Settings โ’ Voice**
   deletes the file. The key is redacted from logs, exports and diagnostics.
 - The restricted Stripe key of the CRM is kept in
   `~/Library/Application Support/Zopb/crm-stripe-key.json` on the computer that runs Zopb (on a
@@ -1181,12 +1181,12 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   redacted from logs, exports and diagnostics.
 - The xAI API key for spoken replies is kept in
   `~/Library/Application Support/Zopb/xai-api-key.json`, encrypted by the operating system's
-  secret storage. The app window never receives the key back. Remove key in **Settings → Voice**
+  secret storage. The app window never receives the key back. Remove key in **Settings โ’ Voice**
   deletes the file. The key is redacted from logs, exports and diagnostics.
 - The API key of the voice server is kept in
   `~/Library/Application Support/Zopb/voice-server-key.json`, encrypted by the operating system's
   secret storage. The app window never receives the key back. Remove in the Voice server section of
-  **Settings → Voice** deletes the file. The key is redacted from logs, exports and diagnostics.
+  **Settings โ’ Voice** deletes the file. The key is redacted from logs, exports and diagnostics.
 - The Bitwarden connection keeps a CLI session key in process memory only. Zopb does not
   save it to a file. Disconnect, eight hours without vault use, and app exit stop this connection.
   The log redactor can retain values in memory until exit to mask later messages.
@@ -1196,7 +1196,7 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   the CLI session key can decrypt the wider vault. Use a separate Bitwarden account if you need
   the password manager itself to enforce that separation.
   An owner or admin of a joined server can connect that server's Bitwarden or Vaultwarden in
-  Marketplace › Apps › Bitwarden with the server address, the personal API key and the master password. They
+  Marketplace โ€บ Apps โ€บ Bitwarden with the server address, the personal API key and the master password. They
   go once, over the encrypted connection, to the server, which keeps them in
   `zopb-bitwarden-connector-v1.json` in its application data folder, encrypted by its operating
   system's secret storage, so it can unlock again after a restart. Its CLI keeps its own encrypted
@@ -1211,10 +1211,10 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   or a one-time code is read from 1Password when the browser fills it, goes only to that page, and
   is never sent to an agent, a provider, a log or a team member. The token and each filled value
   are redacted from logs, exports and diagnostics. An owner or admin of a joined server can paste a
-  service account token for that server in Marketplace › Apps › 1Password. The token goes once, over the
+  service account token for that server in Marketplace โ€บ Apps โ€บ 1Password. The token goes once, over the
   encrypted connection, to the server, which keeps it in the same file on its own disk. The
   computer that sent it does not keep it, and no answer from the server carries it.
-- The Proton Pass connection (Marketplace › Apps › Proton Pass) runs Proton's `pass-cli`, which
+- The Proton Pass connection (Marketplace โ€บ Apps โ€บ Proton Pass) runs Proton's `pass-cli`, which
   Zopb downloads from proton.me and checks against a pinned SHA-256. The computer or server talks
   to Proton directly. A sign-in on Proton's web page makes an agent access key that reads only the
   vault `Shared with Zopb`; you can also paste an agent access key that you made. Zopb keeps
@@ -1231,7 +1231,7 @@ no review reads are deleted after 30 days. Turning the setting off deletes all r
   connection, to the server. No answer from the server carries it. Disconnect deletes the file and
   the session; the agent access key stays on your Proton account until it ends after one year or
   you remove it in Proton Pass.
-- The Vault (Server settings › Vault) is kept in
+- The Vault (Server settings โ€บ Vault) is kept in
   `~/Library/Application Support/Zopb/zopb-vault-v1.json`, encrypted by the operating system's
   secret storage. It holds the logins, payment cards (number, expiry, security code, name), contact
   info and API keys (variable name, key, notes) that the user saves. A login can also keep a two-step
@@ -1371,13 +1371,13 @@ Desktop media and input use a separate WebRTC connection. A paste in the Remote 
 sends the member's clipboard text to the host, which puts it on the host's clipboard. The live browser view sends compressed
 images of the host's browser tab, and the watching member's pointer and key input, through the
 desktop DataChannel of the Team API connection. ICE uses a direct peer-to-peer path when possible. If a direct path is not possible, encrypted WebRTC traffic uses an Zopb coturn relay.
-When the owner selects **Private network** in Settings › Mobile Connect, the host gets no STUN or
+When the owner selects **Private network** in Settings โ€บ Mobile Connect, the host gets no STUN or
 TURN server, so no WebRTC traffic goes through an Zopb relay. Team API connections then use only
 addresses on a private network, such as the Wi-Fi or a Tailscale tailnet. The desktop media
 connection gets the same empty server list for each new stream, so it also uses only a direct path,
 which can be a public IPv6 address of the computer. Sign-in and Signal messages do not change.
 
-When an owner or an admin opens Server settings › General, the host sends a few `GET /health/ready`
+When an owner or an admin opens Server settings โ€บ General, the host sends a few `GET /health/ready`
 requests to each Zopb Signal machine to measure its latency. The requests carry no account, server
 or chat data. When the owner or admin chooses a Signal machine, the host keeps the choice in a local
 file and sends only its name (such as `au`) with each Signal ticket request to the account service.
@@ -1430,7 +1430,7 @@ numbers it shows, the state of the request (waiting, approved, denied or blocked
 and its times. It keeps a hash of the extension's poll token, never the token. The request ends after
 five minutes, and the account service deletes it a day after that. When you snooze requests, it keeps
 the time until which it shows no requests to your account, and deletes it when that time ends or when
-you turn requests back on in Settings → Profile. An email with no account, a snoozed account and an
+you turn requests back on in Settings โ’ Profile. An email with no account, a snoozed account and an
 account that has had 10 requests in the last hour get a request that no app shows, so the extension
 cannot find out which emails have an account. Either way, the session shows in your account's device list as "Chrome
 extension", and you can end it there or with **Sign out** in the extension. The extension keeps the
@@ -1442,7 +1442,7 @@ opens, and they go when the panel closes.
 
 Dictation in the extension uses the microphone only while you record. The recording goes through the
 same encrypted connection to your server, and the server turns it into text with its own speech
-recognition (Settings → Voice on that server: a model on the server, or the voice service that its owner
+recognition (Settings โ’ Voice on that server: a model on the server, or the voice service that its owner
 set up there). The server keeps no recording. The text goes into your draft, and nothing is sent until
 you press Send. The extension never sends the recording to Zopb or to a speech service itself.
 
@@ -1543,25 +1543,25 @@ Network traffic can also occur when:
   pins from `cache.agilebits.com`, checks its SHA-256, and keeps it in
   `~/Library/Application Support/Zopb/provider-state/1password-cli`. The request carries no user
   data;
-- the user dictates or starts a voice conversation for the first time, or presses Download in **Settings →
+- the user dictates or starts a voice conversation for the first time, or presses Download in **Settings โ’
   Voice**. Zopb downloads the speech model that it pins, Parakeet TDT, Parakeet Unified EN,
   Underdog Bark 3.0 Plus, Whisper turbo or Cohere Transcribe, from `huggingface.co`, checks its size and SHA-256, and keeps it in `runtimes` in
   the application data folder. The request carries no user data. Dictation audio from these models
   stays on the computer, and the chosen model and language are saved in `voice-preference.json` in
   the same folder;
-- the user selects ElevenLabs Scribe v2 Realtime in **Settings → Voice** and dictates or talks in
+- the user selects ElevenLabs Scribe v2 Realtime in **Settings โ’ Voice** and dictates or talks in
   a voice conversation. While the microphone records, or when a voice conversation turn ends, Zopb streams the
   audio and the chosen language to `api.elevenlabs.io` with the user's own API key, and receives the
   text. Nothing else is sent: no conversation, file or agent instruction. ElevenLabs handles the
   audio and the text under its own policy and the user's ElevenLabs plan. The local models send
   nothing;
-- the user selects Groq Whisper large-v3 turbo or Groq Whisper large-v3 in **Settings → Voice** and
+- the user selects Groq Whisper large-v3 turbo or Groq Whisper large-v3 in **Settings โ’ Voice** and
   dictates or talks in a voice conversation. When the recording stops, or when a voice conversation turn ends,
   Zopb sends the recorded audio, the chosen model and, when the user set one, the language to
   `api.groq.com` with the user's own API key, and receives the text. Nothing else is sent: no
   conversation, file or agent instruction. Groq handles the audio and the text under its own policy
   and the user's Groq plan;
-- the user sets up a voice server in **Settings → Voice**. Zopb sends requests only to the address
+- the user sets up a voice server in **Settings โ’ Voice**. Zopb sends requests only to the address
   that the user enters, with the user's API key when there is one. To connect, it lists the server's
   models and voices. When the server does dictation, Zopb sends the recorded audio, the chosen
   model and, when the user set one, the language to `/v1/audio/transcriptions` and receives the text. When the server reads
@@ -1569,13 +1569,13 @@ Network traffic can also occur when:
   `/v1/audio/speech` and receives the audio. Nothing else is sent: no conversation, file or agent
   instruction. The server handles the audio and the text under the policy of the person who runs it.
   The address and the choices are saved in `voice-server.json` in the application data folder;
-- the user sets up a voice server in **Settings → Voice** of the phone app. The phone sends the same
+- the user sets up a voice server in **Settings โ’ Voice** of the phone app. The phone sends the same
   requests as above directly to that address, not through a server of Zopb. For dictation it keeps
   the recording in memory, writes it as a WAV file to the app's cache folder only while the request
   runs, and deletes it after. The address and the choices are saved in the phone's keychain, and the
   API key in a separate keychain entry. **Remove voice server** deletes both;
 - the user turns on Read replies aloud, starts a voice conversation for the first time, or presses Download
-  in the Spoken replies section of **Settings → Voice**. Zopb downloads the Supertonic 3 voice
+  in the Spoken replies section of **Settings โ’ Voice**. Zopb downloads the Supertonic 3 voice
   model that it pins from `huggingface.co`, checks its size and SHA-256, and keeps it in `runtimes`
   in the application data folder. The request carries no user data. When Supertonic reads a reply
   aloud, the text and its audio stay on the computer. The setting and the chosen voice are saved in
@@ -1587,14 +1587,14 @@ Network traffic can also occur when:
   provider handles the text and the audio under its own policy and the user's plan.
   In a voice conversation, the spoken reply runs on this
   computer, also for an agent on a remote server. Speech recognition uses the model chosen in
-  **Settings → Voice**: a local model runs on this computer, and ElevenLabs or Groq gets the audio as
+  **Settings โ’ Voice**: a local model runs on this computer, and ElevenLabs or Groq gets the audio as
   described above. A message that the user speaks to an agent on this computer keeps its recording,
   a WebM/Opus file in the message's own transfer folder, so that the user can play it again in the
   chat. The agent, its provider and team members get only the text. A remote server gets only the
   text, as for a typed message, and no recording is kept. Recordings show in the Storage tab of
   **Server Settings**, where the user can delete them, and are part of a data export. A recording is
   deleted with the agent's or channel's data;
-- the user turns on Codex live voice in **Settings → Voice** and starts a voice conversation with an agent on
+- the user turns on Codex live voice in **Settings โ’ Voice** and starts a voice conversation with an agent on
   this computer, with any provider. Zopb starts a separate Codex App Server process for the
   session. The app window sends a WebRTC offer to it, and it opens a realtime voice session with
   OpenAI through the user's own Codex sign-in: the agent's own Codex account for an agent on Codex,
@@ -1625,7 +1625,7 @@ Network traffic can also occur when:
   application data folder. yt-dlp then requests the video page and the video file from the site of the
   link, as a browser does, with no cookies or sign-in. The file goes to a temporary folder on this
   computer and is deleted after the read. A hidden Zopb window takes still frames and the sound on
-  this computer. Only a speech recognition model that the user set up in **Settings → Voice**
+  this computer. Only a speech recognition model that the user set up in **Settings โ’ Voice**
   transcribes the sound: a local model keeps it on this computer, and Groq or a voice server gets the
   sound in parts of 60 seconds as described for dictation. The agent gets the title, the author, the
   counts, the description, the transcript and the frames;
@@ -1688,7 +1688,7 @@ Network traffic can also occur when:
   form with the same text instead, and nothing goes to the account service. For a report about the
   phone app, the link is to the form for the phone app, with the phone's system, app version and
   device when the phone sent them, and never with log lines;
-- the user connects Link in Server settings › Vault. Zopb asks `login.link.com` for a sign-in
+- the user connects Link in Server settings โ€บ Vault. Zopb asks `login.link.com` for a sign-in
   code and a token, with the label "Zopb on" and this computer's name, which Link shows in its list
   of connected apps. Zopb renews and revokes the token there, and reads the account email from
   `api.link.com`. When an agent pays with Link, Zopb reads the payment methods of the account
@@ -1696,7 +1696,7 @@ Network traffic can also occur when:
   merchant name and address, and the agent's description of the purchase. Link asks the user to
   approve it, and Zopb then reads the one-time card from `api.link.com`. Nothing else about the
   user's agents, conversations or files is sent to Link;
-- the user sets up the NEAR Intents wallet in Server settings › Vault › Crypto. Zopb sends the
+- the user sets up the NEAR Intents wallet in Server settings โ€บ Vault โ€บ Crypto. Zopb sends the
   owner's passkey public key, the daily budget and the signed owner actions to the NEAR Intents
   Agent API (`api.agentsonintents.com`). When an agent pays, Zopb sends the recipient, the asset,
   the amount, an idempotency key and the payment grant token. These calls go through the Zopb
@@ -1917,7 +1917,7 @@ message. The answers go from the computer to the Slack Web API directly.
   which runs on its provider like any other agent and passes the work to a teammate with the facts
   it needs.
 - **Sent to Slack.** The agents' answers and the files they attach, short status posts ("Working on
-  it…", or with the Natural response style the agent's latest progress line, redacted, never its
+  itโ€ฆ", or with the Natural response style the agent's latest progress line, redacted, never its
   thinking), reactions, and approval requests with the command, folder and reason the provider gave,
   redacted. A failed request posts a fixed sentence, never the provider's
   error. Any agent, also in the user's own chat or a routine run, can post text, redacted, and
@@ -2029,7 +2029,7 @@ short-lived signed addresses, in transit only.
   agent, which runs on its provider like any other agent and passes the work to a teammate with the
   facts it needs.
 - **Sent to Telegram.** The agents' answers and the files they attach, short status posts ("Working on
-  it…", or the redacted progress line, as for Slack), reactions, and approval requests with the command, folder and reason the provider gave,
+  itโ€ฆ", or the redacted progress line, as for Slack), reactions, and approval requests with the command, folder and reason the provider gave,
   redacted. A failed request posts a fixed sentence, never the provider's error. As for Slack, any
   agent can post redacted text and files from its workspace or the Zopb shared directory to a
   linked chat. An answer or a post can ping a person that it mentions.
@@ -2225,7 +2225,7 @@ An owner or admin of a server can also publish, update or unpublish an agent of 
 browser client. The host sends the template content and the agent's avatar to that browser for the
 preview, and publishes with the account signed in on the host, so that account is the creator.
 
-Marketplace submissions from the desktop app show the publisher’s current account photo publicly on the listing. Account photo updates appear on the listing; removing the account photo removes it from the listing. Private memories and integration credentials are not included.
+Marketplace submissions from the desktop app show the publisherโ€s current account photo publicly on the listing. Account photo updates appear on the listing; removing the account photo removes it from the listing. Private memories and integration credentials are not included.
 
 ### OpenCode
 
@@ -2307,7 +2307,7 @@ token only to Cursor (`api2.cursor.sh`, or `CURSOR_API_ENDPOINT` when you set it
 the same usage request that the CLI sends. The request contains no conversation, file, or model
 data. Zopb does not store, log, or send the token or the usage to its maintainer.
 
-A Cursor account after the first is a Cursor API key that you type under Providers › Cursor › Add
+A Cursor account after the first is a Cursor API key that you type under Providers โ€บ Cursor โ€บ Add
 account. Zopb keeps the key encrypted on the Zopb computer, in the same file as the other
 provider API keys, and deletes it when you remove the account. For a joined server, the key goes to
 that server's host over the encrypted Team channel and is kept there. To check a key, Zopb sends
@@ -2339,7 +2339,7 @@ from `github.com`, when you select Download on the Kimi row. Zopb starts the CLI
 process. Prompts, attachments, and tool results go to that process, and the CLI sends them to
 Moonshot AI: `api.kimi.ai` for a global account, or `api.kimi.com` for a mainland China account.
 Sign in runs `kimi login`, which opens Kimi's sign-in page in your browser: `auth.kimi.ai` for
-Connect, or `auth.kimi.com` when you select the kimi.com (China) item in the row's ⋯ menu. The CLI
+Connect, or `auth.kimi.com` when you select the kimi.com (China) item in the row's โฏ menu. The CLI
 keeps its login, device ID, session files, and settings in `~/.kimi`, or in `$KIMI_SHARE_DIR`.
 Zopb reads the API address in `config.toml` on this computer, to start the CLI with the
 region of its login. Zopb does not copy or upload these files. Unless you
@@ -2475,7 +2475,7 @@ rows are in `zopb-provider-detection-v1.json` in the app profile.
 ### Provider variables
 
 An owner or admin can give Claude, Codex and Gemini environment variables on each provider page in
-Server settings → Providers. When the variables name another address, such as a proxy like
+Server settings โ’ Providers. When the variables name another address, such as a proxy like
 CLIProxyAPI, the model requests of that provider, with the conversation, attachments and tool results
 that they carry, go to that address and not to Anthropic, OpenAI or Google. What that address sends
 on is its own choice. Names and plain values are in `zopb-provider-environment-v1.json` in the app
@@ -2869,7 +2869,6 @@ still supports, 15 seconds after start and then every 6 hours. The request names
 service gets the IP address as part of the connection and stores nothing. The app compares its own
 version with the answer on the computer. The phone app sends no new request: the answer of the
 feature flag request that it already makes now also has the lowest supported store version.
-
 
 ## Pi, Muse, and ACP registry setup
 

@@ -1,4 +1,5 @@
 ---
+
 name: zopb-export
 description: Export the user's Hermes Agent profiles into one .zip file that Zopb imports, with each profile's persona, memories, skills, and cron jobs. Use when the user asks to export, move, or migrate their Hermes agents to Zopb.
 example-prompt: Export my agents for Zopb
@@ -120,16 +121,16 @@ with a hyphen. Each key is unique. All paths for an agent start with `agents/<ke
 
 Field rules:
 
-| Field | Rule |
-| --- | --- |
-| `name` | Required. 80 characters or fewer. |
-| `title` | Optional. 120 characters or fewer. |
-| `description` | Required. 2,000 characters or fewer. |
-| `avatar` | `null`. Hermes profiles have no avatar. |
-| `skills` | Up to 32 folder paths. Each folder has `SKILL.md` at its root, which starts with YAML frontmatter that has `name` (80 characters or fewer) and `description`. Each skill folder is 10 MB and 200 files or fewer. |
-| `routines` | Up to 64. `name` is 80 characters or fewer: the job's `name`, or the first words of its prompt. `instruction` is the job's `prompt`. `timezone` is the computer's IANA time zone, such as `Europe/Warsaw`. |
-| `memories` | Up to 64 strings, 500 characters or fewer each. |
-| `files` | `agents/<key>/files` or `null`. Zopb copies it to `imported/` in the agent's workspace. |
+| Field         | Rule                                                                                                                                                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`        | Required. 80 characters or fewer.                                                                                                                                                                                |
+| `title`       | Optional. 120 characters or fewer.                                                                                                                                                                               |
+| `description` | Required. 2,000 characters or fewer.                                                                                                                                                                             |
+| `avatar`      | `null`. Hermes profiles have no avatar.                                                                                                                                                                          |
+| `skills`      | Up to 32 folder paths. Each folder has `SKILL.md` at its root, which starts with YAML frontmatter that has `name` (80 characters or fewer) and `description`. Each skill folder is 10 MB and 200 files or fewer. |
+| `routines`    | Up to 64. `name` is 80 characters or fewer: the job's `name`, or the first words of its prompt. `instruction` is the job's `prompt`. `timezone` is the computer's IANA time zone, such as `Europe/Warsaw`.       |
+| `memories`    | Up to 64 strings, 500 characters or fewer each.                                                                                                                                                                  |
+| `files`       | `agents/<key>/files` or `null`. Zopb copies it to `imported/` in the agent's workspace.                                                                                                                          |
 
 The whole archive must have 200,000 files or fewer. It has no size limit, but the computer that
 imports it needs free disk space for the workspace files.
@@ -138,11 +139,11 @@ imports it needs free disk space for the workspace files.
 
 A Hermes job's `schedule` has a `kind`:
 
-| Hermes schedule | Zopb schedule |
-| --- | --- |
-| `{"kind": "cron", "expr": "0 9 * * 1-5"}` | `{ "kind": "custom", "expression": "0 9 * * 1-5" }` |
-| `{"kind": "interval", "minutes": 30}` | `{ "kind": "interval", "amount": 30, "unit": "minutes" }`. Use `hours` or `days` when the minutes divide evenly. |
-| `{"kind": "once", "run_at": "…"}` | Skip it, and tell the user. |
+| Hermes schedule                           | Zopb schedule                                                                                                    |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `{"kind": "cron", "expr": "0 9 * * 1-5"}` | `{ "kind": "custom", "expression": "0 9 * * 1-5" }`                                                              |
+| `{"kind": "interval", "minutes": 30}`     | `{ "kind": "interval", "amount": 30, "unit": "minutes" }`. Use `hours` or `days` when the minutes divide evenly. |
+| `{"kind": "once", "run_at": "…"}`         | Skip it, and tell the user.                                                                                      |
 
 A schedule cannot run more often than every 3 minutes. Zopb skips a routine with an invalid
 schedule and tells the user; the rest of the agent still imports.

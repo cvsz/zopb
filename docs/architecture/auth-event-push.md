@@ -14,14 +14,14 @@ same batch as the commit. For the HostState source, the HostState object sends t
 
 ## Events that the push sends
 
-| Writer | Event | Mode `on` |
-| --- | --- | --- |
-| `RemoteControlPlane.endSession` (D1 source) | `remote-session-ended` | The push, then one batch: the fallback rows and the `UPDATE`. |
-| `#endObjectSession` (HostState source) | `remote-session-ended` | The object queues the event in the end commit and sends it from its alarm. |
-| `endUserSessions` | `remote-session-ended` for each open session | A replica read of the open sessions, the push, then one batch. |
-| `endAccountSession` | `remote-session-ended` for each bound session | as above; the sessions end before the revoke, so the trigger finds none. |
-| `D1AuthRepository.revokeSession` (sign-out) | as above | as above |
-| `revokeMobileSession`, `revokeAccountSession`, `revokeMobileAuthDevice` | as above | as above |
+| Writer                                                                  | Event                                         | Mode `on`                                                                  |
+| ----------------------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------- |
+| `RemoteControlPlane.endSession` (D1 source)                             | `remote-session-ended`                        | The push, then one batch: the fallback rows and the `UPDATE`.              |
+| `#endObjectSession` (HostState source)                                  | `remote-session-ended`                        | The object queues the event in the end commit and sends it from its alarm. |
+| `endUserSessions`                                                       | `remote-session-ended` for each open session  | A replica read of the open sessions, the push, then one batch.             |
+| `endAccountSession`                                                     | `remote-session-ended` for each bound session | as above; the sessions end before the revoke, so the trigger finds none.   |
+| `D1AuthRepository.revokeSession` (sign-out)                             | as above                                      | as above                                                                   |
+| `revokeMobileSession`, `revokeAccountSession`, `revokeMobileAuthDevice` | as above                                      | as above                                                                   |
 
 ### Push before the commit
 
@@ -77,12 +77,12 @@ answers 204 with no answer header. A Signal with no state directory also answers
 
 The Worker decides for each event and each Signal home, from that answer:
 
-| Result of the push | D1 row |
-| --- | --- |
-| Each home answered with `Stored: 1` | none |
+| Result of the push                                             | D1 row                                                                                        |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Each home answered with `Stored: 1`                            | none                                                                                          |
 | Each home answered 2xx, and one or more had no `Stored` header | one row, marked delivered (`attempts 0`, `attempted_at` now), so that the catch-up returns it |
-| One or more homes failed | one row with `attempts 1`, `pending_targets` set to the failed URLs, and the next try in 60 s |
-| No Signal home is set | one delivered row, as with the mode `off` |
+| One or more homes failed                                       | one row with `attempts 1`, `pending_targets` set to the failed URLs, and the next try in 60 s |
+| No Signal home is set                                          | one delivered row, as with the mode `off`                                                     |
 
 The existing outbox delivers a pending row as before. The retry does not ask to store, because the
 row stays for the catch-up.

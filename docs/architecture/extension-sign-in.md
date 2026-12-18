@@ -32,14 +32,14 @@ account, and a person who knows an email cannot show more than 10 requests an ho
 
 ## Rate limits
 
-| Path | Limit | Key |
-| --- | --- | --- |
-| `start` | Cloudflare sign-in rate limit | source IP |
-| `start` | 10 per 15 min | source IP (D1) |
-| `start` | 5 per 15 min | email (D1) |
-| `start` | 10 shown requests per hour | account (hidden after that) |
-| `answer`, `deny`, unsnooze | 30 per 15 min | user (D1) |
-| `poll` | Cloudflare ticket rate limit | source IP |
+| Path                       | Limit                         | Key                         |
+| -------------------------- | ----------------------------- | --------------------------- |
+| `start`                    | Cloudflare sign-in rate limit | source IP                   |
+| `start`                    | 10 per 15 min                 | source IP (D1)              |
+| `start`                    | 5 per 15 min                  | email (D1)                  |
+| `start`                    | 10 shown requests per hour    | account (hidden after that) |
+| `answer`, `deny`, unsnooze | 30 per 15 min                 | user (D1)                   |
+| `poll`                     | Cloudflare ticket rate limit  | source IP                   |
 
 A limit returns 429 with `Retry-After`.
 

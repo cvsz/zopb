@@ -41,11 +41,11 @@ bun -e 'const { generateKeyPairSync } = require("node:crypto"); const kid = "sel
 
 Make each other secret with `openssl rand -base64 48`:
 
-| Secret | Where |
-| --- | --- |
-| `REMOTE_AUTH_WEBHOOK_SECRET` | Worker and Signal. Use the same value on both. |
-| `SKILLS_ADMIN_TOKEN`, `SITE_REPORT_HASH_SECRET` | Worker |
-| `REMOTE_SESSION_SECRET`, `TURN_SHARED_SECRET`, `REMOTE_METRICS_TOKEN` | Signal |
+| Secret                                                                | Where                                          |
+| --------------------------------------------------------------------- | ---------------------------------------------- |
+| `REMOTE_AUTH_WEBHOOK_SECRET`                                          | Worker and Signal. Use the same value on both. |
+| `SKILLS_ADMIN_TOKEN`, `SITE_REPORT_HASH_SECRET`                       | Worker                                         |
+| `REMOTE_SESSION_SECRET`, `TURN_SHARED_SECRET`, `REMOTE_METRICS_TOKEN` | Signal                                         |
 
 Keep the private JWK secret. With it, a person can open each host that uses your service.
 

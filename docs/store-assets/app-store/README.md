@@ -13,15 +13,15 @@ The screens use sample data.
 
 Upload the files in this order:
 
-| File | Headline |
-| --- | --- |
+| File                                      | Headline                   |
+| ----------------------------------------- | -------------------------- |
 | `iphone/01-good-things-in-the-making.png` | Good things in the making. |
-| `iphone/02-connect-in-seconds.png` | Connect in seconds |
-| `iphone/03-agents-in-your-pocket.png` | Agents in your pocket |
-| `iphone/04-approve-in-one-tap.png` | Approve in one tap |
-| `iphone/05-a-whole-team-in-one-chat.png` | A whole team in one chat |
-| `iphone/06-your-computer-anywhere.png` | Your computer, anywhere |
-| `iphone/07-light-or-dark.png` | Light or dark |
+| `iphone/02-connect-in-seconds.png`        | Connect in seconds         |
+| `iphone/03-agents-in-your-pocket.png`     | Agents in your pocket      |
+| `iphone/04-approve-in-one-tap.png`        | Approve in one tap         |
+| `iphone/05-a-whole-team-in-one-chat.png`  | A whole team in one chat   |
+| `iphone/06-your-computer-anywhere.png`    | Your computer, anywhere    |
+| `iphone/07-light-or-dark.png`             | Light or dark              |
 
 ## iPad
 
@@ -29,11 +29,11 @@ Upload the files in this order:
 
 Upload the files in this order:
 
-| File | Headline |
-| --- | --- |
-| `ipad/01-good-things-in-the-making.png` | Good things in the making. |
+| File                                       | Headline                      |
+| ------------------------------------------ | ----------------------------- |
+| `ipad/01-good-things-in-the-making.png`    | Good things in the making.    |
 | `ipad/02-all-your-agents-side-by-side.png` | All your agents, side by side |
-| `ipad/03-a-whole-team-in-one-chat.png` | A whole team in one chat |
-| `ipad/04-light-or-dark.png` | Light or dark |
+| `ipad/03-a-whole-team-in-one-chat.png`     | A whole team in one chat      |
+| `ipad/04-light-or-dark.png`                | Light or dark                 |
 
 The iPad screenshots make one continuous panorama. Keep this order.

@@ -25,14 +25,14 @@ A restore is per object. It does not restore other objects, the main D1, or the 
 
 ## Limits
 
-| Item | Durable Object (SQLite) | D1 Time Travel |
-| --- | --- | --- |
-| Window | 30 days | 30 days on Workers Paid, 7 days on Free |
-| API | `ctx.storage` in the object only | `wrangler d1 time-travel` |
-| Undo | The restore returns an undo bookmark | The restore returns `previous_bookmark` |
+| Item            | Durable Object (SQLite)                                           | D1 Time Travel                                                                                                     |
+| --------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Window          | 30 days                                                           | 30 days on Workers Paid, 7 days on Free                                                                            |
+| API             | `ctx.storage` in the object only                                  | `wrangler d1 time-travel`                                                                                          |
+| Undo            | The restore returns an undo bookmark                              | The restore returns `previous_bookmark`                                                                            |
 | Restore by time | Approximate. The time index trails writes by up to about 1 minute | Approximate. The time index trails writes by up to about 1 minute, and a restore is not in it until the next write |
-| Local dev | Not supported | Not supported |
-| Scope | One object | The full database |
+| Local dev       | Not supported                                                     | Not supported                                                                                                      |
+| Scope           | One object                                                        | The full database                                                                                                  |
 
 Use bookmarks, not times, when you can. Record a bookmark before each risky change. A restore by time
 can land up to about 1 minute before the time that you give.
@@ -61,12 +61,12 @@ The route `POST /v2/admin/truth-objects` on the main Worker calls the object. Th
 
 Request body:
 
-| Field | Value |
-| --- | --- |
-| `object` | `account-live` or `host-state` |
-| `name` | The user ID (`account-live`) or the host ID (`host-state`) |
-| `action` | `inspect` or `restore` |
-| `at` | Optional. An ISO time in the last 30 days |
+| Field      | Value                                                       |
+| ---------- | ----------------------------------------------------------- |
+| `object`   | `account-live` or `host-state`                              |
+| `name`     | The user ID (`account-live`) or the host ID (`host-state`)  |
+| `action`   | `inspect` or `restore`                                      |
+| `at`       | Optional. An ISO time in the last 30 days                   |
 | `bookmark` | Optional. A bookmark from an earlier `inspect` or `restore` |
 
 `inspect` returns `bookmark` and `state`. Without `at`, the bookmark is the current bookmark. With
@@ -78,14 +78,14 @@ digest of all rows (`digest`), and the alarm time. `inspect` does not write.
 else the bookmark for `at`. Then it sets the restore bookmark, restarts the object, and reads the
 state again.
 
-| Status | Code | Meaning |
-| --- | --- | --- |
-| 400 | `invalid_request` | The body does not match the table above |
-| 400 | `invalid_time` | `at` is not valid, is in the future, is older than 30 days, or is before the first entry in the time index of the object, or `restore` has no `at` and no `bookmark` |
-| 401 | `unauthorized` | The admin token or the Access JWT is not correct |
-| 404 | `not_found` | `TRUTH_OBJECT_RESTORE` is not `on` |
-| 502 | `object_call_failed` | The object call failed |
-| 503 | `object_unavailable` | The namespace is not bound |
+| Status | Code                 | Meaning                                                                                                                                                              |
+| ------ | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 400    | `invalid_request`    | The body does not match the table above                                                                                                                              |
+| 400    | `invalid_time`       | `at` is not valid, is in the future, is older than 30 days, or is before the first entry in the time index of the object, or `restore` has no `at` and no `bookmark` |
+| 401    | `unauthorized`       | The admin token or the Access JWT is not correct                                                                                                                     |
+| 404    | `not_found`          | `TRUTH_OBJECT_RESTORE` is not `on`                                                                                                                                   |
+| 502    | `object_call_failed` | The object call failed                                                                                                                                               |
+| 503    | `object_unavailable` | The namespace is not bound                                                                                                                                           |
 
 ## Restore one object
 
@@ -246,11 +246,11 @@ Worker has this setting. Each sync writes the `truth_profile` row again with a n
 bookmark and the digest change with no drill write. In the drill of 2026-12-05 16:33, each
 `PATCH /v1/me/profile` gave three object writes:
 
-| After the write | Table | Source |
-| --- | --- | --- |
-| Less than 5 s | `truth_profile` (and `truth_sessions` on the first write) | Session truth sync after the profile change |
-| About 5 s | `live_state` | AccountLive change notice |
-| 30 to 45 s | `truth_profile` | The `*/1 * * * *` cron syncs the users in `auth_session_changes` |
+| After the write | Table                                                     | Source                                                           |
+| --------------- | --------------------------------------------------------- | ---------------------------------------------------------------- |
+| Less than 5 s   | `truth_profile` (and `truth_sessions` on the first write) | Session truth sync after the profile change                      |
+| About 5 s       | `live_state`                                              | AccountLive change notice                                        |
+| 30 to 45 s      | `truth_profile`                                           | The `*/1 * * * *` cron syncs the users in `auth_session_changes` |
 
 The first and third sources are from the code, not confirmed one by one: the report shows only the
 table, the time and the bookmark. The objects had no `billing_copy` and no `truth_activity` table, so
@@ -279,14 +279,14 @@ Setup:
 
 The writes were `PATCH /v1/me/profile` with a drill session.
 
-| Time | Step | Bookmark | Digest |
-| --- | --- | --- | --- |
-| 11:58:14 | Inspect S0 | `00000024-00000000-…` | `e7fde894…` |
-| 11:58:24 | Inspect S1 after write 1 | `00000024-00000002-00005138-03c34bc7…` | `bea00551…` |
-| 11:58:50 | Inspect S2 after write 2 | `00000024-00000004-00005138-d4a9bfbc…` | `c919202c…` |
+| Time     | Step                       | Bookmark                                                                  | Digest           |
+| -------- | -------------------------- | ------------------------------------------------------------------------- | ---------------- |
+| 11:58:14 | Inspect S0                 | `00000024-00000000-…`                                                     | `e7fde894…`      |
+| 11:58:24 | Inspect S1 after write 1   | `00000024-00000002-00005138-03c34bc7…`                                    | `bea00551…`      |
+| 11:58:50 | Inspect S2 after write 2   | `00000024-00000004-00005138-d4a9bfbc…`                                    | `c919202c…`      |
 | 11:58:56 | Restore with `at` 11:58:35 | Target `00000023-00000008-…`, undo `00000024-ffffffff-00005138-3cbeb72b…` | `e7fde894…` (S0) |
-| 11:59:07 | Restore to S1 bookmark | Undo `00000025-ffffffff-…` | `bea00551…` (S1) |
-| 11:59:11 | Restore to the first undo | Undo `00000026-ffffffff-…` | `c919202c…` (S2) |
+| 11:59:07 | Restore to S1 bookmark     | Undo `00000025-ffffffff-…`                                                | `bea00551…` (S1) |
+| 11:59:11 | Restore to the first undo  | Undo `00000026-ffffffff-…`                                                | `c919202c…` (S2) |
 
 Each table count was `{"live_state":1}`. A profile write after the restores worked.
 
@@ -298,14 +298,14 @@ the S0 bookmark, and 11:58:58 to 11:59:40 returned the S2 bookmark. No time retu
 The writes were `DELETE /v2/remote/hosts/<host id>/logo` by the owner. The host has no logo, so each
 call only clears the HostState copy.
 
-| Time | Step | Bookmark | Tables | Digest |
-| --- | --- | --- | --- | --- |
-| 11:59:39 | Inspect H0 | `00000001-00000002-00005138-4ccf14c4…` | `host_presence:0` | `a0cf9f40…` |
-| 12:02:45 | Inspect H1 after write 1 | `00000001-00000004-00005138-21d1d7c6…` | `host_copy:0, host_presence:0, host_state:1` | `800973d3…` |
-| 12:03:24 | Inspect H2 after write 2 | `00000001-00000006-…` | same as H1 | `7a818d8e…` |
-| 12:03:31 | Restore with `at` 12:00:30 | Target H0, undo `00000001-ffffffff-00005138-febde067…` | `host_presence:0` | `a0cf9f40…` (H0) |
-| 12:03:32 | Restore to H1 bookmark | Undo `00000002-ffffffff-…` | same as H1 | `800973d3…` (H1) |
-| 12:03:49 | Restore to the first undo | Undo `00000003-ffffffff-…` | same as H2 | `7a818d8e…` (H2) |
+| Time     | Step                       | Bookmark                                               | Tables                                       | Digest           |
+| -------- | -------------------------- | ------------------------------------------------------ | -------------------------------------------- | ---------------- |
+| 11:59:39 | Inspect H0                 | `00000001-00000002-00005138-4ccf14c4…`                 | `host_presence:0`                            | `a0cf9f40…`      |
+| 12:02:45 | Inspect H1 after write 1   | `00000001-00000004-00005138-21d1d7c6…`                 | `host_copy:0, host_presence:0, host_state:1` | `800973d3…`      |
+| 12:03:24 | Inspect H2 after write 2   | `00000001-00000006-…`                                  | same as H1                                   | `7a818d8e…`      |
+| 12:03:31 | Restore with `at` 12:00:30 | Target H0, undo `00000001-ffffffff-00005138-febde067…` | `host_presence:0`                            | `a0cf9f40…` (H0) |
+| 12:03:32 | Restore to H1 bookmark     | Undo `00000002-ffffffff-…`                             | same as H1                                   | `800973d3…` (H1) |
+| 12:03:49 | Restore to the first undo  | Undo `00000003-ffffffff-…`                             | same as H2                                   | `7a818d8e…` (H2) |
 
 The times 12:02:50 to 12:03:30 returned the H0 bookmark, but write 1 was at 12:02:45. The time
 12:04:00 returned the H2 bookmark.
@@ -315,14 +315,14 @@ The times 12:02:50 to 12:03:30 returned the H0 bookmark, but write 1 was at 12:0
 Baseline: `credit_ledger` 3749 rows, `credit_grants` 3749 rows, `d1_migrations` 4
 rows.
 
-| Time | Step | Result |
-| --- | --- | --- |
-| 12:04:31 | Bookmark B0 | `00000008-00000002-00005138-5417e81d…` |
-| 12:04:42 | Make table `f4_restore_drill`, insert step 1 | B1 `00000008-00000004-00005138-046c9bef…` |
-| 12:05:01 | Insert step 2 | `00000008-00000008-…` |
-| 12:05:18 | Restore `--bookmark` B1 | Only step 1. `previous_bookmark` `00000008-ffffffff-00005138-adb95e57…` |
-| 12:05:28 | Restore the `previous_bookmark` | Steps 1 and 2. `previous_bookmark` `00000009-ffffffff-…` |
-| 12:05:33 | Restore `--timestamp` 12:04:35 | Exactly B0. The table is gone, and the counts are 3749, 3749 and 4 again. `previous_bookmark` `0000000a-ffffffff-…` |
+| Time     | Step                                         | Result                                                                                                              |
+| -------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| 12:04:31 | Bookmark B0                                  | `00000008-00000002-00005138-5417e81d…`                                                                              |
+| 12:04:42 | Make table `f4_restore_drill`, insert step 1 | B1 `00000008-00000004-00005138-046c9bef…`                                                                           |
+| 12:05:01 | Insert step 2                                | `00000008-00000008-…`                                                                                               |
+| 12:05:18 | Restore `--bookmark` B1                      | Only step 1. `previous_bookmark` `00000008-ffffffff-00005138-adb95e57…`                                             |
+| 12:05:28 | Restore the `previous_bookmark`              | Steps 1 and 2. `previous_bookmark` `00000009-ffffffff-…`                                                            |
+| 12:05:33 | Restore `--timestamp` 12:04:35               | Exactly B0. The table is gone, and the counts are 3749, 3749 and 4 again. `previous_bookmark` `0000000a-ffffffff-…` |
 
 ### Cleanup
 
@@ -347,11 +347,11 @@ rows.
 A manual run of the steps above, then `bun run api:truth-restore-drill`. Test stack only. The
 restore times are the times of the route call or the D1 API call.
 
-| Part | Data checked | Restores | Restore time | Result |
-| --- | --- | --- | --- | --- |
-| AccountLive, drill user | Table counts and SHA-256 digest of S1, S2, S3 after `PATCH /v1/me/profile` | By time to S2, by bookmark to S1, undo to S3 | 0.7 to 2.0 s | Pass |
-| HostState, drill host | Table counts and digest of S1, S2, S3 after `DELETE /v2/remote/hosts/<id>/logo` | By time to S2, by bookmark to S1, undo to S3 | 0.7 to 1.2 s | Pass |
-| Billing D1, `zopb-billing-test` | Drill table rows, and the counts of `credit_ledger` (3749), `credit_grants` (3749) and `d1_migrations` (4) | By time to B1, `previous_bookmark`, back to B0 | 2.5 to 2.8 s (API), 3.1 to 3.4 s (wrangler) | Pass |
+| Part                            | Data checked                                                                                               | Restores                                       | Restore time                                | Result |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------- | ------ |
+| AccountLive, drill user         | Table counts and SHA-256 digest of S1, S2, S3 after `PATCH /v1/me/profile`                                 | By time to S2, by bookmark to S1, undo to S3   | 0.7 to 2.0 s                                | Pass   |
+| HostState, drill host           | Table counts and digest of S1, S2, S3 after `DELETE /v2/remote/hosts/<id>/logo`                            | By time to S2, by bookmark to S1, undo to S3   | 0.7 to 1.2 s                                | Pass   |
+| Billing D1, `zopb-billing-test` | Drill table rows, and the counts of `credit_ledger` (3749), `credit_grants` (3749) and `d1_migrations` (4) | By time to B1, `previous_bookmark`, back to B0 | 2.5 to 2.8 s (API), 3.1 to 3.4 s (wrangler) | Pass   |
 
 Findings:
 
@@ -372,11 +372,11 @@ Findings:
 that tried only the middle of the S2 time. For the new HostState object, the time index did not give
 S2 for that time in 4 minutes. The step now also tries the end of the S2 time and 1 s ago.
 
-| Run | AccountLive | HostState | Billing D1 | Restore time |
-| --- | --- | --- | --- | --- |
-| 16:33 to 16:49 | Pass | Fail: time index step | Not run | 0.7 to 1.4 s |
-| 16:49 to 17:03 | Pass | Pass | Pass | 0.7 to 1.9 s (objects), 2.8 to 3.0 s (D1) |
-| 17:03 to 17:17 | Pass | Pass | Pass | 0.7 to 1.4 s (objects), 2.4 to 2.8 s (D1) |
+| Run            | AccountLive | HostState             | Billing D1 | Restore time                              |
+| -------------- | ----------- | --------------------- | ---------- | ----------------------------------------- |
+| 16:33 to 16:49 | Pass        | Fail: time index step | Not run    | 0.7 to 1.4 s                              |
+| 16:49 to 17:03 | Pass        | Pass                  | Pass       | 0.7 to 1.9 s (objects), 2.8 to 3.0 s (D1) |
+| 17:03 to 17:17 | Pass        | Pass                  | Pass       | 0.7 to 1.4 s (objects), 2.4 to 2.8 s (D1) |
 
 In each AccountLive write step, the object moved again after the first change: `live_state`, then
 `truth_profile` (see [Background writes](#background-writes)). In each run, the first undo gave the

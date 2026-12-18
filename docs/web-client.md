@@ -29,15 +29,15 @@ still require the release checks below.
 
 Review and ship in this order. PRs 1–4 form the first usable release.
 
-| PR | Scope | Main owners |
-| --- | --- | --- |
-| 1 | Browser entry, shared shell, typed runtime boundary, preview | `apps/auth-api/src/routes/app*`, renderer `web-client`, shared sidebar, approval and preview components |
-| 2 | Email code, cookie sessions, closed account endpoints, CSRF and revocation | `apps/auth-api/src/server/browser-api.ts`, browser API route, remote session binding |
-| 3 | Directory cookie mode, host trust, invitations, connection and setup states | `packages/team-client/src/remote-directory.ts`, renderer `web-runtime.ts`, Web Lock |
-| 4 | History, live updates, text, stop, questions, approvals, draft recovery | `web-client-context.tsx`, `WebWorkspace.tsx` |
-| 5 | Files, cancellation, shared previews, search, pin/hide and reverse actions | Shared file sender, web runtime, shared file panel, search component |
-| 6 | Creation, name/description/model settings and notification controls | `WebAgentSettings.tsx`, existing host API permissions |
-| 7 | Shared-shell small-screen navigation and browser-panel integration | Web stylesheet, shared `BrowserLiveView`, team-client browser-view adapter and stream codec |
+| PR  | Scope                                                                       | Main owners                                                                                             |
+| --- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| 1   | Browser entry, shared shell, typed runtime boundary, preview                | `apps/auth-api/src/routes/app*`, renderer `web-client`, shared sidebar, approval and preview components |
+| 2   | Email code, cookie sessions, closed account endpoints, CSRF and revocation  | `apps/auth-api/src/server/browser-api.ts`, browser API route, remote session binding                    |
+| 3   | Directory cookie mode, host trust, invitations, connection and setup states | `packages/team-client/src/remote-directory.ts`, renderer `web-runtime.ts`, Web Lock                     |
+| 4   | History, live updates, text, stop, questions, approvals, draft recovery     | `web-client-context.tsx`, `WebWorkspace.tsx`                                                            |
+| 5   | Files, cancellation, shared previews, search, pin/hide and reverse actions  | Shared file sender, web runtime, shared file panel, search component                                    |
+| 6   | Creation, name/description/model settings and notification controls         | `WebAgentSettings.tsx`, existing host API permissions                                                   |
+| 7   | Shared-shell small-screen navigation and browser-panel integration          | Web stylesheet, shared `BrowserLiveView`, team-client browser-view adapter and stream codec             |
 
 The browser composes existing SolidJS controls; it does not install a fake preload API in
 production. Shared conversation controls already receive typed data and action callbacks.
@@ -350,7 +350,6 @@ it therefore provides no live approval decision or failure/retry evidence. Chrom
 not started because Chrome was not running; launch permission was requested. The remaining
 release checks above still apply, except saved-byte integrity for the named fixture.
 
-
 ### Shared sidebar and usage parity
 
 The browser now passes the host's `sidebar-layout` snapshot and mutation action to the existing
@@ -385,7 +384,6 @@ the host also enforces the role. Channel pages reach the browser without host pr
 are chosen with the browser's file chooser, uploaded as drafts, and downloaded through the host.
 The browser cannot reveal a file or download several files at once. The selected channel is kept in
 local storage for each account and host, as on desktop.
-
 
 ### Agent action parity
 

@@ -19,14 +19,14 @@ the load of 2026-12-05. The [restart page](signal-restart.md) describes the slot
 Saturday 2026-12-05, 11:53Z (TURN at 12:20Z), read-only over SSH. CPU is the share of one core over
 60 s. The weekday peak (Monday 2026-12-07, about 12:00Z) is higher; add it here.
 
-| Home | Cores | Steal | Signal sockets | Signal CPU | CPU for 1k sockets | TURN allocations | coturn CPU | nginx CPU |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `b` (entry) | 32 | 0% | 23,899 | 36% | 1.5% | 14,556 | 23% | 55% |
-| `a` | 16 | 0% | 13,567 | 21% | 1.5% | 13,897 | 18% | 21% |
-| `au` | 4 | 0% | 3,904 | 13% | 3.4% | 3,741 | 10% | 7% |
-| `us` | 4 | 21% | 9,393 | 82% | 8.7% | 9,192 | 27% | 18% |
-| `sg` | 4 | 36% | 9,490 | 83% | 8.8% | 10,994 | 69% | 34% |
-| All | | | 60,253 | | | 52,380 | | |
+| Home        | Cores | Steal | Signal sockets | Signal CPU | CPU for 1k sockets | TURN allocations | coturn CPU | nginx CPU |
+| ----------- | ----- | ----- | -------------- | ---------- | ------------------ | ---------------- | ---------- | --------- |
+| `b` (entry) | 32    | 0%    | 23,899         | 36%        | 1.5%               | 14,556           | 23%        | 55%       |
+| `a`         | 16    | 0%    | 13,567         | 21%        | 1.5%               | 13,897           | 18%        | 21%       |
+| `au`        | 4     | 0%    | 3,904          | 13%        | 3.4%               | 3,741            | 10%        | 7%        |
+| `us`        | 4     | 21%   | 9,393          | 82%        | 8.7%               | 9,192            | 27%        | 18%       |
+| `sg`        | 4     | 36%   | 9,490          | 83%        | 8.8%               | 10,994           | 69%        | 34%       |
+| All         |       |       | 60,253         |            |                    | 52,380           |            |           |
 
 `us` and `sg` use about 5.7 times the CPU of `b` for each socket. They are virtual machines with CPU
 steal. `au` is the same machine type with no steal and uses 2.2 times `b`. The cause of the
@@ -39,12 +39,12 @@ allocations grow at the same rate (not confirmed), and they use the Saturday loa
 comes first.
 
 | Home | Signal at 70% of one core | Signal at 100% | TURN at 40,000 |
-| --- | --- | --- | --- |
-| `b` | 2026-12-21 | 2026-12-30 | 2026-12-30 |
-| `a` | 2027-01-04 | 2027-01-13 | 2027-01-01 |
-| `au` | 2027-01-16 | 2027-01-25 | 2027-02-03 |
-| `us` | now | 2026-12-10 | 2027-01-11 |
-| `sg` | now | 2026-12-09 | 2027-01-07 |
+| ---- | ------------------------- | -------------- | -------------- |
+| `b`  | 2026-12-21                | 2026-12-30     | 2026-12-30     |
+| `a`  | 2027-01-04                | 2027-01-13     | 2027-01-01     |
+| `au` | 2027-01-16                | 2027-01-25     | 2027-02-03     |
+| `us` | now                       | 2026-12-10     | 2027-01-11     |
+| `sg` | now                       | 2026-12-09     | 2027-01-07     |
 
 At 4% a day, the load is 2 times on 2026-12-23, 3 times on 2027-01-02, 10 times on 2027-02-01 and
 100 times on 2027-04-01.
@@ -117,16 +117,16 @@ The host env value `SIGNAL_WORKERS` lists the workers of the machine as `id=name
 to the end of the list: the position `n` (from 1) gives the ports, so a change of order moves a
 running worker to the ports of another one.
 
-| Part | Main process | Worker `n` |
-| --- | --- | --- |
-| Compose project | `zopb-remote` | `zopb-remote-worker-<id>` |
-| Services | `remote-api-blue`, `remote-api-green` (profile `slots`) | `remote-api-worker-blue`, `remote-api-worker-green` (profile `worker`) |
-| Signal port | `REMOTE_SIGNAL_PUBLIC_PORT` (8081, 8091 on `signal2`) | 8100 + n |
-| Health and peer ports | 9642, 9643 | 9650 + 2n, 9651 + 2n (`SIGNAL_WORKER_HEALTH_PORT_BASE`, default 9650) |
-| State volume | `zopb-remote_remote-api-state` | `zopb-remote-worker-<id>_remote-api-worker-state` |
-| TLS | the `acme` certificate | none: nginx ends TLS and sends plain HTTP to 127.0.0.1 |
-| Start | `docker compose --profile slots up -d` | `remote/scripts/signal-worker.sh <id> up -d --no-build --no-deps remote-api-worker-blue` |
-| Handoff | `signal-handoff.sh` | `SIGNAL_HANDOFF_WORKER=<id> signal-handoff.sh` |
+| Part                  | Main process                                            | Worker `n`                                                                               |
+| --------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Compose project       | `zopb-remote`                                           | `zopb-remote-worker-<id>`                                                                |
+| Services              | `remote-api-blue`, `remote-api-green` (profile `slots`) | `remote-api-worker-blue`, `remote-api-worker-green` (profile `worker`)                   |
+| Signal port           | `REMOTE_SIGNAL_PUBLIC_PORT` (8081, 8091 on `signal2`)   | 8100 + n                                                                                 |
+| Health and peer ports | 9642, 9643                                              | 9650 + 2n, 9651 + 2n (`SIGNAL_WORKER_HEALTH_PORT_BASE`, default 9650)                    |
+| State volume          | `zopb-remote_remote-api-state`                          | `zopb-remote-worker-<id>_remote-api-worker-state`                                        |
+| TLS                   | the `acme` certificate                                  | none: nginx ends TLS and sends plain HTTP to 127.0.0.1                                   |
+| Start                 | `docker compose --profile slots up -d`                  | `remote/scripts/signal-worker.sh <id> up -d --no-build --no-deps remote-api-worker-blue` |
+| Handoff               | `signal-handoff.sh`                                     | `SIGNAL_HANDOFF_WORKER=<id> signal-handoff.sh`                                           |
 
 `remote/scripts/signal-workers.lib.sh` reads `SIGNAL_WORKERS` and refuses a bad ID, a bad name, an
 ID two times, the ID of the main process, and more than 24 workers. The workers use the coturn and

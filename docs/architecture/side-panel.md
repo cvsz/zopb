@@ -10,16 +10,16 @@ This is an internal extension point for built-in features. It is not a plugin AP
 
 ### Where each part is
 
-| Part | Owner |
-| --- | --- |
-| Pane id, label key, and icon | `SIDE_PANEL_PANES` in `packages/ui/src/features/conversation/SidePanel.tsx` |
-| Pane type and id check | `SidePanelPane` and `isSidePanelPane`, from the same record |
-| Panel mode of a pane | The pane id. `RightPanelMode` in `conversation-types.ts` includes `SidePanelPane` |
-| Open tabs, selected tab, maximize | `SidePanelState` in `stores/panels-store.ts` |
-| Open, close, and the tab that shows after a close | `openSidePanelPane`, `closeSidePanelPane`, and `showSidePanelInPlaceOf` in `conversation-scope.ts` |
-| Work of a pane when it opens or closes | `sidePanelPaneActions` in `conversation-scope.ts` |
-| Availability | `sidePanelPanes` in `ConversationPanels.tsx`, and the entry point of the feature |
-| Content | The feature component, shown from `ConversationPanels.tsx` when `activeRightPanel()` is the pane id |
+| Part                                              | Owner                                                                                               |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Pane id, label key, and icon                      | `SIDE_PANEL_PANES` in `packages/ui/src/features/conversation/SidePanel.tsx`                         |
+| Pane type and id check                            | `SidePanelPane` and `isSidePanelPane`, from the same record                                         |
+| Panel mode of a pane                              | The pane id. `RightPanelMode` in `conversation-types.ts` includes `SidePanelPane`                   |
+| Open tabs, selected tab, maximize                 | `SidePanelState` in `stores/panels-store.ts`                                                        |
+| Open, close, and the tab that shows after a close | `openSidePanelPane`, `closeSidePanelPane`, and `showSidePanelInPlaceOf` in `conversation-scope.ts`  |
+| Work of a pane when it opens or closes            | `sidePanelPaneActions` in `conversation-scope.ts`                                                   |
+| Availability                                      | `sidePanelPanes` in `ConversationPanels.tsx`, and the entry point of the feature                    |
+| Content                                           | The feature component, shown from `ConversationPanels.tsx` when `activeRightPanel()` is the pane id |
 
 The tabs, the Add menu, and the launcher read the label and the icon from `SIDE_PANEL_PANES`. The
 panel store finds the pane of a panel mode with `isSidePanelPane`. Thus a pane needs no separate

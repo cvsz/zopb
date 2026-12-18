@@ -20,12 +20,12 @@ Code: `apps/auth-api/src/server/host-truth.ts` (Worker side) and
 `HOST_TRUTH_MODE` in `apps/auth-api/wrangler.jsonc`. The value is `"compare"` in production and `"off"`
 in preview and test.
 
-| Mode | Behavior |
-| --- | --- |
-| `off` | No object call, no host truth read, no host truth D1 write. |
-| `shadow` | After each committed D1 write of host truth rows, the Worker reads the new rows of that host and sends them to its object. The cron sweep backfills old hosts. |
+| Mode      | Behavior                                                                                                                                                             |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `off`     | No object call, no host truth read, no host truth D1 write.                                                                                                          |
+| `shadow`  | After each committed D1 write of host truth rows, the Worker reads the new rows of that host and sends them to its object. The cron sweep backfills old hosts.       |
 | `compare` | `shadow`, plus 1 in `HOST_TRUTH_SAMPLE` calls of `startSession`, `issueSessionTicket`, `issueHostTicket` and `routeHost` compare the D1 answer with the object copy. |
-| `read` | `compare`, plus the object copy answers host credential checks. A revoking write syncs the copy before the response. |
+| `read`    | `compare`, plus the object copy answers host credential checks. A revoking write syncs the copy before the response.                                                 |
 
 `HOST_TRUTH_SAMPLE` (production `"100"`) and `HOST_TRUTH_SWEEP` (production `"200"`, at most 200)
 are read only when the mode is not `off`. `HOST_TRUTH_READ_WAIT_MS` (default 150, at most 5000,
@@ -101,12 +101,12 @@ Before the time limit, a round had no limit: each chunk of 50 hosts did one D1 r
 most 6 objects at the same time, each with a 5 s limit. When the objects were slow, a round took
 more than 30 s, and the platform cancelled it with no count. Read-only production counters:
 
-| Day (UTC) | `repair.host.signal_home` | `compare.session.missing` | `sync.failed` | `check.failed` |
-| --- | --- | --- | --- | --- |
-| 2026-12-02 | 1921 | 8 | not counted | not counted |
-| 2026-12-03 | 2829 | 46 | 644 | 177 |
-| 2026-12-04 | 3807 | 3 | 946 | 134 |
-| 2026-12-05 to 15:17 | 35 | 0 | 12 | not counted |
+| Day (UTC)           | `repair.host.signal_home` | `compare.session.missing` | `sync.failed` | `check.failed` |
+| ------------------- | ------------------------- | ------------------------- | ------------- | -------------- |
+| 2026-12-02          | 1921                      | 8                         | not counted   | not counted    |
+| 2026-12-03          | 2829                      | 46                        | 644           | 177            |
+| 2026-12-04          | 3807                      | 3                         | 946           | 134            |
+| 2026-12-05 to 15:17 | 35                        | 0                         | 12            | not counted    |
 
 The repairs follow the object failures. `signal_home` is the host field that changes most often:
 D1 ran about 109,000 Signal home updates in the 24 h before 2026-12-05 15:30 UTC
@@ -146,14 +146,14 @@ Read counters stay in the isolate and are written as one upsert after 60 s, or b
 With `TRUTH_COUNTER_SINK` `object`, they go to the counter sink instead (see
 [Counter sink](#counter-sink)).
 
-| Kind | Meaning |
-| --- | --- |
-| `read.valid` | The copy answered. |
-| `read.fallback`, `read.fallback.<state>` | The copy answered `unsynced`, `stale` or `deleted`, and the check used D1. |
-| `read.slow`, `read.failed` | The object did not answer in time, or failed. The check used D1. |
-| `cache.hit`, `cache.miss` | With `TRUTH_LOCAL_CACHE` `on`: the local answer cache answered, or the read asked the object. See [Local answer cache](#local-answer-cache). |
-| `read.verified`, `read.verify.failed` | A sampled primary read of a `valid` answer. |
-| `mark.set`, `mark.failed` | A stale mark after a failed sync was set, or could not be set. |
+| Kind                                     | Meaning                                                                                                                                      |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read.valid`                             | The copy answered.                                                                                                                           |
+| `read.fallback`, `read.fallback.<state>` | The copy answered `unsynced`, `stale` or `deleted`, and the check used D1.                                                                   |
+| `read.slow`, `read.failed`               | The object did not answer in time, or failed. The check used D1.                                                                             |
+| `cache.hit`, `cache.miss`                | With `TRUTH_LOCAL_CACHE` `on`: the local answer cache answered, or the read asked the object. See [Local answer cache](#local-answer-cache). |
+| `read.verified`, `read.verify.failed`    | A sampled primary read of a `valid` answer.                                                                                                  |
+| `mark.set`, `mark.failed`                | A stale mark after a failed sync was set, or could not be set.                                                                               |
 
 Estimated D1 effect (not measured in production; from 7 h of D1 primary statements on 2026-12-03):
 the host lookups were 297k (`HOST_COPY_CREDENTIALS_SQL`) and 159k (`#host`), about 1,090 a minute on
@@ -166,12 +166,12 @@ ticket checks (484k and 254k) stay.
 Measured on the D1 primary, 10 min before (09:20 to 09:30 UTC) and 10 min after (09:44 to 09:54 UTC)
 the switch to `read`. Worker errors stayed 0 and `compare.host.*` stayed 0.
 
-| Measure | Before | After |
-| --- | --- | --- |
-| D1 primary queries a minute | 4,438 | 4,697 |
-| Host credential reads on the primary a minute | about 47 | about 57 |
-| `host_truth_differences` upserts a minute | 0 | about 186 |
-| Share of reads that went to D1 as `read.slow` | none | about 1 in 3 |
+| Measure                                       | Before   | After        |
+| --------------------------------------------- | -------- | ------------ |
+| D1 primary queries a minute                   | 4,438    | 4,697        |
+| Host credential reads on the primary a minute | about 47 | about 57     |
+| `host_truth_differences` upserts a minute     | 0        | about 186    |
+| Share of reads that went to D1 as `read.slow` | none     | about 1 in 3 |
 
 The estimate in [Read mode](#read-mode) was too high: the HostState credential copy already answered
 most host credential checks, so only about 47 a minute reached the primary. In `read`, each isolate
@@ -233,20 +233,20 @@ SELECT day, kind, count FROM host_truth_differences ORDER BY day DESC, kind;
 SELECT cursor, passes, updated_at FROM host_truth_sweep;
 ```
 
-| Kind | Meaning |
-| --- | --- |
-| `compare.<field>` | A sampled compare found a difference, and a sync from D1 changed the copy. This is the gate for the switch. |
-| `stale.<field>` | A compare found a difference, but the copy was already current at the time of the sync (a race with a write). |
-| `lag.session.ending` | A session that ends in D1 is still open in the copy. |
-| `place.<place>` | Where a confirmed difference was found. |
-| `repair.<change>` | The sweep changed a filled copy. A race with a write can count here; this is for information only. |
-| `sweep.backfill`, `sweep.failed` | The sweep filled an empty copy, or the object call failed. |
-| `refused.<field>` | A sync after a write was refused because the copy has a newer bookmark, and the copy has a different value. The Worker reads the host again and syncs once more. |
-| `misordered.<field>` | The second sync was also refused with a different value. The copy keeps a value that D1 no longer has, so the bookmark order is wrong. |
-| `sync.failed`, `check.failed`, `check.unconfirmed` | An object call failed during a sync or a compare. |
-| `sync.deferred`, `sync.timeout` | Hosts that the lane sent to the outbox after its round limit, or after a round ran past its time limit. |
-| `sync.stale-lane` | A caller found a lane runner older than 30 s, so the platform cancelled that runner. |
-| `outbox.failed`, `outbox.repaired`, `outbox.dropped` | Result of the outbox retry. |
+| Kind                                                 | Meaning                                                                                                                                                          |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `compare.<field>`                                    | A sampled compare found a difference, and a sync from D1 changed the copy. This is the gate for the switch.                                                      |
+| `stale.<field>`                                      | A compare found a difference, but the copy was already current at the time of the sync (a race with a write).                                                    |
+| `lag.session.ending`                                 | A session that ends in D1 is still open in the copy.                                                                                                             |
+| `place.<place>`                                      | Where a confirmed difference was found.                                                                                                                          |
+| `repair.<change>`                                    | The sweep changed a filled copy. A race with a write can count here; this is for information only.                                                               |
+| `sweep.backfill`, `sweep.failed`                     | The sweep filled an empty copy, or the object call failed.                                                                                                       |
+| `refused.<field>`                                    | A sync after a write was refused because the copy has a newer bookmark, and the copy has a different value. The Worker reads the host again and syncs once more. |
+| `misordered.<field>`                                 | The second sync was also refused with a different value. The copy keeps a value that D1 no longer has, so the bookmark order is wrong.                           |
+| `sync.failed`, `check.failed`, `check.unconfirmed`   | An object call failed during a sync or a compare.                                                                                                                |
+| `sync.deferred`, `sync.timeout`                      | Hosts that the lane sent to the outbox after its round limit, or after a round ran past its time limit.                                                          |
+| `sync.stale-lane`                                    | A caller found a lane runner older than 30 s, so the platform cancelled that runner.                                                                             |
+| `outbox.failed`, `outbox.repaired`, `outbox.dropped` | Result of the outbox retry.                                                                                                                                      |
 
 The object also keeps its own counts in `truth_difference`. `truthCopy()` returns them.
 
@@ -256,10 +256,10 @@ The read counters (`read.*`, `mark.*`) are many, and in `read` mode each isolate
 minute (about 186 a minute in production on 2026-12-05). `TRUTH_COUNTER_SINK` selects how they go
 to D1:
 
-| Value | Effect |
-| --- | --- |
-| `d1` (production and `preview`) | Each isolate writes its read counters to D1 with one upsert. This is the earlier behaviour. |
-| `object` (`test`) | Each isolate sends its read counters to one `TruthCounterSink` object (binding `TRUTH_COUNTERS`, objects Worker). The sink writes the sum of all isolates to D1 with one batch about once a minute. |
+| Value                           | Effect                                                                                                                                                                                              |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `d1` (production and `preview`) | Each isolate writes its read counters to D1 with one upsert. This is the earlier behaviour.                                                                                                         |
+| `object` (`test`)               | Each isolate sends its read counters to one `TruthCounterSink` object (binding `TRUTH_COUNTERS`, objects Worker). The sink writes the sum of all isolates to D1 with one batch about once a minute. |
 
 The sink uses the same upsert into `host_truth_differences`, so the gate queries do not change. The
 difference kinds (`compare.*`, `stale.*`, `check.*` and the others in the table above) do not go
@@ -273,25 +273,25 @@ flush writes the exact counts, and that a failed sink call writes to D1 directly
 
 The truth tables use `WITHOUT ROWID`, so a row with a text primary key writes 1 row and not 2.
 
-| Action | Rows |
-| --- | --- |
-| First write, fills the copy (3 tables, host, 3 memberships) | 10 |
-| Credential rotation | 1 |
-| Invitation created | 0 |
-| Membership added | 1 |
-| Session start | 1 |
-| Session start with an open session | 0 |
-| Session ticket, host ticket, reconnect, route (reads) | 0 |
-| Host socket close and reconnect within 3 s (KV writes counted) | 0 |
-| Session end | 1 |
-| Membership removed with an open session | 2 |
-| Session ended by the sign-out trigger, copied by the event delivery | 1 |
-| Host deleted (host, 2 memberships, 1 session) | 4 |
-| Compare on an empty copy (3 tables, host, 2 memberships) | 9 |
-| Compare, first difference (difference table, count, repair) | 4 |
-| Compare, next difference (count, repair) | 2 |
-| Read mode: valid read, slow read, sampled verify with no difference | 0 |
-| Read mode: first stale mark (mark table 2, mark 1) | 3 |
+| Action                                                              | Rows |
+| ------------------------------------------------------------------- | ---- |
+| First write, fills the copy (3 tables, host, 3 memberships)         | 10   |
+| Credential rotation                                                 | 1    |
+| Invitation created                                                  | 0    |
+| Membership added                                                    | 1    |
+| Session start                                                       | 1    |
+| Session start with an open session                                  | 0    |
+| Session ticket, host ticket, reconnect, route (reads)               | 0    |
+| Host socket close and reconnect within 3 s (KV writes counted)      | 0    |
+| Session end                                                         | 1    |
+| Membership removed with an open session                             | 2    |
+| Session ended by the sign-out trigger, copied by the event delivery | 1    |
+| Host deleted (host, 2 memberships, 1 session)                       | 4    |
+| Compare on an empty copy (3 tables, host, 2 memberships)            | 9    |
+| Compare, first difference (difference table, count, repair)         | 4    |
+| Compare, next difference (count, repair)                            | 2    |
+| Read mode: valid read, slow read, sampled verify with no difference | 0    |
+| Read mode: first stale mark (mark table 2, mark 1)                  | 3    |
 
 D1 writes: 0 on each normal action. 1 counter upsert for each compare that finds a difference. 1
 outbox insert (and 1 counter upsert in the same batch) only when an object call fails, or when a
@@ -306,11 +306,11 @@ session start get their answer from the objects, with no D1 query. It is `off` i
 `apps/auth-api/src/server/ticket-truth.ts`. E2E: `apps/auth-api/scripts/ticket-truth-e2e.ts`
 (`bun run test:ticket-truth`).
 
-| Route | D1 statements in `off` | Object answer in `read` | Writes that stay in D1 |
-| --- | --- | --- | --- |
-| Session ticket (`POST /v2/remote/sessions/<sessionId>/ticket` and the browser API) | One `signedInSessionSql` read on the replica, then on the primary when the replica has no settled row. | HostState `readTruthSession`: the open session, the active membership, the role, `auth_epoch` and `signal_home`. AccountLive `sessionTruthTicket`: the caller (token hash or access-token session ID) and the sign-in that owns the remote session. | `last_used_at` at most once a UTC day (`updateSessionActivity`). |
-| Session start (`POST /v2/remote/sessions` and the browser API) | `START_SESSION_MEMBERSHIP_SQL` on the replica, then on the primary. For a new session: one batch (`UPDATE` of expired sessions, `INSERT OR IGNORE`). | HostState `readTruthStart`: the active membership and role, and the open sessions of this user and sign-in. AccountLive `sessionTruthTicket`: the sign-in is valid. | The batch for a new session: one row for each session start. |
-| Host ticket (`POST /v2/remote/hosts/<hostId>/ticket`) | No change in this step. The HostState credential copy (`HOST_STATE_MODE`) and the host truth read mode already answer the credential. | None in this step. | None. |
+| Route                                                                              | D1 statements in `off`                                                                                                                               | Object answer in `read`                                                                                                                                                                                                                             | Writes that stay in D1                                           |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Session ticket (`POST /v2/remote/sessions/<sessionId>/ticket` and the browser API) | One `signedInSessionSql` read on the replica, then on the primary when the replica has no settled row.                                               | HostState `readTruthSession`: the open session, the active membership, the role, `auth_epoch` and `signal_home`. AccountLive `sessionTruthTicket`: the caller (token hash or access-token session ID) and the sign-in that owns the remote session. | `last_used_at` at most once a UTC day (`updateSessionActivity`). |
+| Session start (`POST /v2/remote/sessions` and the browser API)                     | `START_SESSION_MEMBERSHIP_SQL` on the replica, then on the primary. For a new session: one batch (`UPDATE` of expired sessions, `INSERT OR IGNORE`). | HostState `readTruthStart`: the active membership and role, and the open sessions of this user and sign-in. AccountLive `sessionTruthTicket`: the sign-in is valid.                                                                                 | The batch for a new session: one row for each session start.     |
+| Host ticket (`POST /v2/remote/hosts/<hostId>/ticket`)                              | No change in this step. The HostState credential copy (`HOST_STATE_MODE`) and the host truth read mode already answer the credential.                | None in this step.                                                                                                                                                                                                                                  | None.                                                            |
 
 The session ticket request has no host ID. The Worker finds the host in a session directory: the
 session ID gives the host ID, the user ID and the sign-in hash. These 3 values of a remote session
@@ -377,12 +377,12 @@ object source is on only when the value is `object` or `drain`, `HOST_TRUTH_MODE
 
 ### Data that the object owns
 
-| Data | Write | Read in the object source |
-| --- | --- | --- |
-| Open remote sessions (start, end) | HostState first (`startTruthSession`, `endTruthSession`), in one SQLite transaction with an outbox row. | HostState only. |
-| Host credential (`auth_epoch`, token hash, device key, Signal home) | D1 first, then the inline sync, as in `read`. | HostState only. |
-| Memberships and roles | D1 first, then the inline sync, as in `read`. | HostState only. |
-| Accounts and sign-ins (`users`, `auth_sessions`) | D1 (account data). | D1 replica, then primary. |
+| Data                                                                | Write                                                                                                   | Read in the object source |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------- |
+| Open remote sessions (start, end)                                   | HostState first (`startTruthSession`, `endTruthSession`), in one SQLite transaction with an outbox row. | HostState only.           |
+| Host credential (`auth_epoch`, token hash, device key, Signal home) | D1 first, then the inline sync, as in `read`.                                                           | HostState only.           |
+| Memberships and roles                                               | D1 first, then the inline sync, as in `read`.                                                           | HostState only.           |
+| Accounts and sign-ins (`users`, `auth_sessions`)                    | D1 (account data).                                                                                      | D1 replica, then primary. |
 
 The host name, logo and other display columns stay in D1. `authenticateHost` reads them from the
 replica after the object accepted the credential.

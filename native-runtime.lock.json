@@ -313,7 +313,7 @@
       "licenseSha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
       "patch": {
         "path": "vendor/remote-desktop/patches/sunshine-v2026.516.143833-zopb.patch",
-        "sha256": "6ea8088f6590399b42eea8c14656e98b8dbfa1737e2310400c7e00c114155565"
+        "sha256": "ab5a7555b43e8affd52b5ec52296461d4d8665cea3245c6983b37f42fbb63e91"
       },
       "overrides": [],
       "submodules": {
@@ -355,7 +355,7 @@
       "licenseSha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b",
       "patch": {
         "path": "vendor/remote-desktop/patches/moonlight-web-stream-v2.10.0-zopb.patch",
-        "sha256": "a219999052403d7fc1a97e8a2d4ad9ccd6a271f375dee898def1849de81dc800"
+        "sha256": "af28ce0873a82e96311185390cf2b47fb6c54bc938014a3bd5755a0d3cccbd74"
       },
       "overrides": [],
       "submodules": {},
@@ -400,8 +400,8 @@
     },
     "artifactRelease": {
       "repository": "cvsz/zopb",
-      "tag": "remote-desktop-runtime-bbb899936a79699677c324f1fbb6501bcb23c2a7e2609bfec77a02760aaabe74",
-      "inputDigest": "bbb899936a79699677c324f1fbb6501bcb23c2a7e2609bfec77a02760aaabe74",
+      "tag": "remote-desktop-runtime-c52320b0a71971cb942cde01aa04ae8cced66cc9a0e28415c20c50f1893f75d8",
+      "inputDigest": "c52320b0a71971cb942cde01aa04ae8cced66cc9a0e28415c20c50f1893f75d8",
       "manifestAsset": "remote-desktop-runtime-manifest.json",
       "manifestSha256": "1138f436ee2d34bde0e9ab4e8f2b73b474f52063ec1e4a19927aa5a6dc2f325c"
     }

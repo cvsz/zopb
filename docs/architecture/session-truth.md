@@ -17,12 +17,12 @@ stop the poll.
 
 ## Modes
 
-| `SESSION_TRUTH_MODE` | What it does |
-| --- | --- |
-| `off` (default) | Nothing. No object call, no D1 row in the `session_truth_*` tables. |
-| `shadow` | Copies each committed session write to the object. Runs the outbox, the user-delete check and the backfill sweep on the crons. |
-| `compare` | `shadow`, and also compares 1 in `SESSION_TRUTH_COMPARE_SAMPLE` (default 100) D1 session reads with the object. |
-| `read` | `compare`, and the access-token check reads the session from the object first (see [Read](#read)). |
+| `SESSION_TRUTH_MODE` | What it does                                                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `off` (default)      | Nothing. No object call, no D1 row in the `session_truth_*` tables.                                                            |
+| `shadow`             | Copies each committed session write to the object. Runs the outbox, the user-delete check and the backfill sweep on the crons. |
+| `compare`            | `shadow`, and also compares 1 in `SESSION_TRUTH_COMPARE_SAMPLE` (default 100) D1 session reads with the object.                |
+| `read`               | `compare`, and the access-token check reads the session from the object first (see [Read](#read)).                             |
 
 `SESSION_TRUTH_SOURCE` (`d1` default, or `object`) selects the source of the session checks. With
 `object`, the copy is on also when `SESSION_TRUTH_MODE` is `off`.
@@ -35,33 +35,33 @@ the `ACCOUNT_LIVE` binding. `env.preview` has no binding, so the copy is off the
 
 ## Parts
 
-| Part | File |
-| --- | --- |
-| Worker side: snapshot, sync, outbox, sweep, user delete, compare | `apps/auth-api/src/server/session-truth.ts` |
-| Object side: `truth_sessions`, `truth_profile`, `truth_differences` | `apps/auth-api/src/server/session-truth-store.ts` |
-| RPC methods `sessionTruthSync`, `sessionTruthTouch`, `sessionTruthCheck`, `sessionTruthRead`, `sessionTruthWatchRead`, `sessionTruthStale`, and the prune alarm | `apps/auth-api/src/server/account-live-object.ts` |
-| Token directory: owner lookup, create entries, directory walk | `apps/auth-api/src/server/session-directory.ts` |
-| D1 table `session_token_directory` | `apps/auth-api/migrations/0102_session_token_directory.sql` |
-| Cached answer for an object outage (`recent`, 60 s) | `apps/auth-api/src/server/session-cache.ts` |
-| Read with a D1 fallback | `apps/auth-api/src/server/d1-auth-repository.ts` (`#readSession`) |
-| Change guard (`changedAfter`) | `apps/auth-api/src/server/session-cache.ts` |
-| D1 tables `session_truth_outbox`, `session_truth_counters`, `session_truth_progress` | `apps/auth-api/migrations/0092_session_truth_shadow.sql` |
-| E2E | `apps/auth-api/scripts/session-truth-shadow-e2e.ts` (`bun run test:session-truth-shadow`) |
-| Activity truth: mode, D1 copy SQL | `apps/auth-api/src/server/activity-truth.ts` |
-| Activity truth: queue `truth_activity`, RPC `sessionTruthUse`, copy alarm | `apps/auth-api/src/server/session-truth-store.ts`, `apps/auth-api/src/server/account-live-object.ts` |
-| Activity truth E2E | `apps/auth-api/scripts/activity-truth-e2e.ts` (`bun run test:activity-truth`) |
+| Part                                                                                                                                                            | File                                                                                                 |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Worker side: snapshot, sync, outbox, sweep, user delete, compare                                                                                                | `apps/auth-api/src/server/session-truth.ts`                                                          |
+| Object side: `truth_sessions`, `truth_profile`, `truth_differences`                                                                                             | `apps/auth-api/src/server/session-truth-store.ts`                                                    |
+| RPC methods `sessionTruthSync`, `sessionTruthTouch`, `sessionTruthCheck`, `sessionTruthRead`, `sessionTruthWatchRead`, `sessionTruthStale`, and the prune alarm | `apps/auth-api/src/server/account-live-object.ts`                                                    |
+| Token directory: owner lookup, create entries, directory walk                                                                                                   | `apps/auth-api/src/server/session-directory.ts`                                                      |
+| D1 table `session_token_directory`                                                                                                                              | `apps/auth-api/migrations/0102_session_token_directory.sql`                                          |
+| Cached answer for an object outage (`recent`, 60 s)                                                                                                             | `apps/auth-api/src/server/session-cache.ts`                                                          |
+| Read with a D1 fallback                                                                                                                                         | `apps/auth-api/src/server/d1-auth-repository.ts` (`#readSession`)                                    |
+| Change guard (`changedAfter`)                                                                                                                                   | `apps/auth-api/src/server/session-cache.ts`                                                          |
+| D1 tables `session_truth_outbox`, `session_truth_counters`, `session_truth_progress`                                                                            | `apps/auth-api/migrations/0092_session_truth_shadow.sql`                                             |
+| E2E                                                                                                                                                             | `apps/auth-api/scripts/session-truth-shadow-e2e.ts` (`bun run test:session-truth-shadow`)            |
+| Activity truth: mode, D1 copy SQL                                                                                                                               | `apps/auth-api/src/server/activity-truth.ts`                                                         |
+| Activity truth: queue `truth_activity`, RPC `sessionTruthUse`, copy alarm                                                                                       | `apps/auth-api/src/server/session-truth-store.ts`, `apps/auth-api/src/server/account-live-object.ts` |
+| Activity truth E2E                                                                                                                                              | `apps/auth-api/scripts/activity-truth-e2e.ts` (`bun run test:activity-truth`)                        |
 
 ## Token directory
 
 `session_token_directory` (migration 0102) is an insert-only D1 table:
 
-| Column | Value |
-| --- | --- |
-| `token_hash` | Primary key. The SHA-256 of the session or watch token. |
-| `user_id` | The owner. `ON DELETE CASCADE` from `users`. Indexed. |
-| `kind` | `auth` (web, desktop or phone) or `watch`. |
+| Column       | Value                                                    |
+| ------------ | -------------------------------------------------------- |
+| `token_hash` | Primary key. The SHA-256 of the session or watch token.  |
+| `user_id`    | The owner. `ON DELETE CASCADE` from `users`. Indexed.    |
+| `kind`       | `auth` (web, desktop or phone) or `watch`.               |
 | `session_id` | `auth_sessions.id` or `watch_sessions.watch_session_id`. |
-| `created_at` | The create time of the session. |
+| `created_at` | The create time of the session.                          |
 
 Each statement batch that creates a session also runs `INSERT OR IGNORE ... SELECT` from the new
 session row, in the same batch: email sign-in, team ticket, phone link, server claim, owner
@@ -254,12 +254,12 @@ writes the last use of a session. It needs the `ACCOUNT_LIVE` binding.
 
 ### Writes
 
-| Write | `off` | `object` |
-| --- | --- | --- |
+| Write                                                                                                            | `off`                                                               | `object`                                      |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------- |
 | Web, desktop and phone session check (`d1-auth-repository.ts`: the cached session, the D1 read, the object read) | `auth_sessions.last_used_at` when the D1 value is more than 6 h old | No D1 write. `sessionTruthUse` in `waitUntil` |
-| Remote control plane: session ticket, session start, signed-in session (`remote-control-plane.ts`) | `auth_sessions.last_used_at` on the 6 h step | No D1 write. `sessionTruthUse` in `waitUntil` |
-| Watch ticket (`watch-sessions.ts`) | `watch_sessions.last_used_at` on each ticket | No D1 write. `sessionTruthUse` in `waitUntil` |
-| The 6 h copy of a new object day of B2 (`SESSION_TRUTH_SOURCE` `object`) | `auth_sessions.last_used_at` | No D1 write. The queue copies it |
+| Remote control plane: session ticket, session start, signed-in session (`remote-control-plane.ts`)               | `auth_sessions.last_used_at` on the 6 h step                        | No D1 write. `sessionTruthUse` in `waitUntil` |
+| Watch ticket (`watch-sessions.ts`)                                                                               | `watch_sessions.last_used_at` on each ticket                        | No D1 write. `sessionTruthUse` in `waitUntil` |
+| The 6 h copy of a new object day of B2 (`SESSION_TRUTH_SOURCE` `object`)                                         | `auth_sessions.last_used_at`                                        | No D1 write. The queue copies it              |
 
 `hosted_servers.last_active_at` and `mobile_connect_links` do not change.
 
@@ -284,13 +284,13 @@ queued rows.
 
 ### Readers and their bounds
 
-| Reader | Source | Bound |
-| --- | --- | --- |
-| Session check of the object source (idle limit) | `truth_sessions.used_at` | Exact to the day |
-| Session list `/v1/me/sessions`, device list `/v1/mobile-auth/devices` | D1 `last_used_at` | The value of the last copy: at most 5 min plus the alarm delay after the first use of the day. Before the copy it shows the value of an earlier day, never a time after the real last use |
-| D1 idle filter (180 days) in the session reads with `SESSION_TRUTH_SOURCE` `d1` | D1 `last_used_at` | The same. The 180-day limit can end a session at most 1 day early, as with the B2 rule |
-| Mobile connect link idle check, support queries, retention prune | D1 `last_used_at` | The same |
-| `watch_sessions.last_used_at` | D1 | No user-facing reader. The copy keeps it for a rollback |
+| Reader                                                                          | Source                   | Bound                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Session check of the object source (idle limit)                                 | `truth_sessions.used_at` | Exact to the day                                                                                                                                                                          |
+| Session list `/v1/me/sessions`, device list `/v1/mobile-auth/devices`           | D1 `last_used_at`        | The value of the last copy: at most 5 min plus the alarm delay after the first use of the day. Before the copy it shows the value of an earlier day, never a time after the real last use |
+| D1 idle filter (180 days) in the session reads with `SESSION_TRUTH_SOURCE` `d1` | D1 `last_used_at`        | The same. The 180-day limit can end a session at most 1 day early, as with the B2 rule                                                                                                    |
+| Mobile connect link idle check, support queries, retention prune                | D1 `last_used_at`        | The same                                                                                                                                                                                  |
+| `watch_sessions.last_used_at`                                                   | D1                       | No user-facing reader. The copy keeps it for a rollback                                                                                                                                   |
 
 A session cache hit (10 minutes) records no use, in both modes.
 
@@ -304,12 +304,12 @@ value and that the session list shows it.
 
 From `.zopb-build/activity-truth/report.json`:
 
-| Action | Object rows | D1 `last_used_at` writes |
-| --- | --- | --- |
-| First use of a session on a new UTC day | 2 (+2 for the lazy `CREATE TABLE` of the queue) | 0 |
-| Same-day use | 0 | 0 |
-| Copy of the queue | 1 for each copied row | 1 statement for each 100 rows of a kind |
-| `off`, for comparison | 0 | 1 for each session each 6 h, 1 for each watch ticket |
+| Action                                  | Object rows                                     | D1 `last_used_at` writes                             |
+| --------------------------------------- | ----------------------------------------------- | ---------------------------------------------------- |
+| First use of a session on a new UTC day | 2 (+2 for the lazy `CREATE TABLE` of the queue) | 0                                                    |
+| Same-day use                            | 0                                               | 0                                                    |
+| Copy of the queue                       | 1 for each copied row                           | 1 statement for each 100 rows of a kind              |
+| `off`, for comparison                   | 0                                               | 1 for each session each 6 h, 1 for each watch ticket |
 
 ### Known gaps of activity truth
 
@@ -323,35 +323,35 @@ From `.zopb-build/activity-truth/report.json`:
 
 A sampled D1 read compares its result with the object in `waitUntil`:
 
-| Read | Kind |
-| --- | --- |
-| Token or session ID check that reaches D1 (`authenticateAccessToken` and the session reads) | `auth` |
-| Device and session lists | `list` |
-| Watch token check before a watch ticket | `watch` |
+| Read                                                                                        | Kind    |
+| ------------------------------------------------------------------------------------------- | ------- |
+| Token or session ID check that reaches D1 (`authenticateAccessToken` and the session reads) | `auth`  |
+| Device and session lists                                                                    | `list`  |
+| Watch token check before a watch ticket                                                     | `watch` |
 
 A read that the session cache answers does not reach D1 and is not compared. Sessions that were
 made or revoked in the last 60 s are skipped. The object counts each difference in
 `truth_differences`. The Worker counts in `session_truth_counters (day, kind, count)`:
 
-| Kind | Meaning |
-| --- | --- |
-| `diff.auth.missing`, `diff.watch.missing`, `diff.list.missing` | D1 says valid, the object says not valid |
-| `diff.auth.extra`, `diff.watch.extra`, `diff.list.extra` | the object says valid, D1 says not valid |
-| `diff.auth.mobile` | both say valid, but only one of them says that it is a phone session |
-| `compare.auth`, `compare.list`, `compare.watch` | compared reads |
-| `compare.unsynced` | the object had no copy yet (then a lazy sync) |
-| `compare.failed` | the compare did not complete |
-| `sync.failed`, `sync.queued`, `sync.lost` | direct calls that failed, outbox rows, outbox writes that failed |
-| `outbox.delivered`, `outbox.retried`, `outbox.dropped`, `outbox.failed` | outbox runs |
-| `users.failed`, `sweep.failed` | cron runs that failed |
-| `read.valid` | the object answered the read |
-| `read.fallback.unsynced`, `read.fallback.stale`, `read.fallback.changed`, `read.fallback.<state>` | D1 answered the read; the reason. A session that is not in the object counts as `missing` (before B2a, `invalid`). |
-| `read.failed.<reason>` | the object call failed; D1 answered |
-| `read.slow` | the object did not answer in the read wait |
-| `cache.hit`, `cache.miss` | with `TRUTH_LOCAL_CACHE` `on`: the local answer cache answered, or the read asked the object |
-| `read.verified` | object answers checked against the D1 primary |
-| `diff.read.missing`, `diff.read.revoked`, `diff.read.expired`, `diff.read.user`, `diff.read.mobile` | an object answer that the D1 primary does not agree with |
-| `stale.marked`, `stale.failed` | stale marks set, and stale marks that failed |
+| Kind                                                                                                | Meaning                                                                                                            |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `diff.auth.missing`, `diff.watch.missing`, `diff.list.missing`                                      | D1 says valid, the object says not valid                                                                           |
+| `diff.auth.extra`, `diff.watch.extra`, `diff.list.extra`                                            | the object says valid, D1 says not valid                                                                           |
+| `diff.auth.mobile`                                                                                  | both say valid, but only one of them says that it is a phone session                                               |
+| `compare.auth`, `compare.list`, `compare.watch`                                                     | compared reads                                                                                                     |
+| `compare.unsynced`                                                                                  | the object had no copy yet (then a lazy sync)                                                                      |
+| `compare.failed`                                                                                    | the compare did not complete                                                                                       |
+| `sync.failed`, `sync.queued`, `sync.lost`                                                           | direct calls that failed, outbox rows, outbox writes that failed                                                   |
+| `outbox.delivered`, `outbox.retried`, `outbox.dropped`, `outbox.failed`                             | outbox runs                                                                                                        |
+| `users.failed`, `sweep.failed`                                                                      | cron runs that failed                                                                                              |
+| `read.valid`                                                                                        | the object answered the read                                                                                       |
+| `read.fallback.unsynced`, `read.fallback.stale`, `read.fallback.changed`, `read.fallback.<state>`   | D1 answered the read; the reason. A session that is not in the object counts as `missing` (before B2a, `invalid`). |
+| `read.failed.<reason>`                                                                              | the object call failed; D1 answered                                                                                |
+| `read.slow`                                                                                         | the object did not answer in the read wait                                                                         |
+| `cache.hit`, `cache.miss`                                                                           | with `TRUTH_LOCAL_CACHE` `on`: the local answer cache answered, or the read asked the object                       |
+| `read.verified`                                                                                     | object answers checked against the D1 primary                                                                      |
+| `diff.read.missing`, `diff.read.revoked`, `diff.read.expired`, `diff.read.user`, `diff.read.mobile` | an object answer that the D1 primary does not agree with                                                           |
+| `stale.marked`, `stale.failed`                                                                      | stale marks set, and stale marks that failed                                                                       |
 
 `diff.*` and the failure kinds are written at once. The other counts collect in the isolate. With
 `TRUTH_COUNTER_SINK` `d1`, the isolate writes them by the `*/1` cron or by the next count after
@@ -368,16 +368,16 @@ The isolate counts (`read.*`, `compare.*` and the other kinds that are not writt
 through one object, `TruthCounterSink`, before they go to D1. The host truth read counters use the
 same object (see [host truth counter sink](host-truth-shadow.md#counter-sink)).
 
-| Part | Location |
-| --- | --- |
+| Part                                                                                           | Location                                                                |
+| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Object class `TruthCounterSink`, binding `TRUTH_COUNTERS`, one instance named `truth-counters` | `apps/auth-api/src/server/truth-counter-sink-object.ts`, objects Worker |
-| Send with D1 fallback, upsert SQL | `apps/auth-api/src/server/truth-counters.ts` |
+| Send with D1 fallback, upsert SQL                                                              | `apps/auth-api/src/server/truth-counters.ts`                            |
 
 `TRUTH_COUNTER_SINK` selects the path:
 
-| Value | Effect |
-| --- | --- |
-| `d1` (`preview`) | Each isolate writes its counts to D1 with one upsert. This is the earlier behaviour. |
+| Value                                              | Effect                                                                                                                                                                  |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `d1` (`preview`)                                   | Each isolate writes its counts to D1 with one upsert. This is the earlier behaviour.                                                                                    |
 | `object` (production since 2026-12-05, and `test`) | Each isolate sends its counts to the sink after 60 s, or by the `*/1` cron. The sink adds them and writes all of them to D1 with one batch about once a minute (alarm). |
 
 - The sink uses the same upsert SQL and the same tables (`session_truth_counters`,
@@ -402,16 +402,16 @@ same object (see [host truth counter sink](host-truth-shadow.md#counter-sink)).
 
 Rows written in the E2E (`.zopb-build/session-truth-shadow/report.json`):
 
-| Action | Object rows | Extra D1 writes |
-| --- | --- | --- |
-| First session of a user (2 lazy `CREATE TABLE`, 2 each, then 1 session row and 1 profile row) | 6 | 0 |
-| Session create, revoke, phone create, phone revoke, watch create, watch revoke (1 session row and 1 profile row) | 2 | 0 |
-| First use on a new UTC day | 1 | 0 |
-| First read of a user with no profile row (sync) | 1 | 0 |
-| Read, ping, reconnect | 0 | 0 |
-| Compare with no difference | 0 | 0 (the `compare.*` counts are written once a minute) |
-| First difference (lazy `CREATE TABLE` counts as 2) | 3 | 1 counter row |
-| Failed object call | 0 | 1 outbox row + 2 counter rows |
+| Action                                                                                                           | Object rows | Extra D1 writes                                      |
+| ---------------------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------- |
+| First session of a user (2 lazy `CREATE TABLE`, 2 each, then 1 session row and 1 profile row)                    | 6           | 0                                                    |
+| Session create, revoke, phone create, phone revoke, watch create, watch revoke (1 session row and 1 profile row) | 2           | 0                                                    |
+| First use on a new UTC day                                                                                       | 1           | 0                                                    |
+| First read of a user with no profile row (sync)                                                                  | 1           | 0                                                    |
+| Read, ping, reconnect                                                                                            | 0           | 0                                                    |
+| Compare with no difference                                                                                       | 0           | 0 (the `compare.*` counts are written once a minute) |
+| First difference (lazy `CREATE TABLE` counts as 2)                                                               | 3           | 1 counter row                                        |
+| Failed object call                                                                                               | 0           | 1 outbox row + 2 counter rows                        |
 
 ## Known gaps
 

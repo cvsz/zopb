@@ -209,9 +209,21 @@ interface StoredMember extends TeamMemberSummary {
 }
 
 // packages/contracts/src/ipc.ts:85-116, abridged
-interface JoinServerInput { inviteUrl: string; username: string; password: string }
-interface LoginServerInput { serverId: string; username: string; password: string }
-interface ConfigureHostInput { serverName: string; username: string; password: string }
+interface JoinServerInput {
+  inviteUrl: string;
+  username: string;
+  password: string;
+}
+interface LoginServerInput {
+  serverId: string;
+  username: string;
+  password: string;
+}
+interface ConfigureHostInput {
+  serverName: string;
+  username: string;
+  password: string;
+}
 ```
 
 The repository uses TypeScript, explicit IPC contracts in `packages/contracts/src/ipc.ts`,
@@ -236,21 +248,21 @@ interface ApiErrorResponse {
 
 The minimum endpoints:
 
-| Method and path | Auth | Input | Result |
-|---|---|---|---|
-| `POST /v1/auth/register` | none | `{email,password}` | `202`; generic message |
-| `POST /v1/auth/verify-email` | none | `{token}` | `204` |
-| `POST /v1/auth/login` | none | `{email,password}` | central session token + user |
-| `POST /v1/auth/logout` | session | none | `204`; revokes the current session |
-| `GET /v1/auth/sessions` | session | none | the user's active sessions |
-| `DELETE /v1/auth/sessions/:id` | session | path id | `204`; revokes the named session |
-| `POST /v1/auth/password/forgot` | none | `{email}` | `202`; generic message |
-| `POST /v1/auth/password/reset` | none | `{token,password}` | `204`; revokes every session |
-| `GET /v1/me` | session | none | `CentralUserSummary` |
-| `POST /v1/host-tickets` | session | `{hostId}` | `{token,expiresAt}` |
-| `GET /.well-known/jwks.json` | none | none | the public JWK, no private key |
-| `GET /health/live` | none | none | the process is running |
-| `GET /health/ready` | none | none | the DB and the key are ready |
+| Method and path                 | Auth    | Input              | Result                             |
+| ------------------------------- | ------- | ------------------ | ---------------------------------- |
+| `POST /v1/auth/register`        | none    | `{email,password}` | `202`; generic message             |
+| `POST /v1/auth/verify-email`    | none    | `{token}`          | `204`                              |
+| `POST /v1/auth/login`           | none    | `{email,password}` | central session token + user       |
+| `POST /v1/auth/logout`          | session | none               | `204`; revokes the current session |
+| `GET /v1/auth/sessions`         | session | none               | the user's active sessions         |
+| `DELETE /v1/auth/sessions/:id`  | session | path id            | `204`; revokes the named session   |
+| `POST /v1/auth/password/forgot` | none    | `{email}`          | `202`; generic message             |
+| `POST /v1/auth/password/reset`  | none    | `{token,password}` | `204`; revokes every session       |
+| `GET /v1/me`                    | session | none               | `CentralUserSummary`               |
+| `POST /v1/host-tickets`         | session | `{hostId}`         | `{token,expiresAt}`                |
+| `GET /.well-known/jwks.json`    | none    | none               | the public JWK, no private key     |
+| `GET /health/live`              | none    | none               | the process is running             |
+| `GET /health/ready`             | none    | none               | the DB and the key are ready       |
 
 The central API stores no teams, agents, host roles or memberships. Nor does it
 check whether a user is on a host's whitelist. The token narrows the `audience`,
@@ -343,15 +355,15 @@ The local Team API on the Mac must still listen on `127.0.0.1` only.
 
 ## Commands
 
-| Goal | Command | Expected result |
-|---|---|---|
-| Input state | `bun --version` | exactly `1.3.11` |
-| Install after a dependency change | `bun install` | exit 0 and a changed `bun.lock` |
-| API types | `bun run auth:typecheck` | exit 0, no errors |
-| API tests | `bun run auth:test` | exit 0, every test passes |
-| Test database migrations | `bun run auth:db:migrate` | exit 0, every migration applied once |
-| Full gate | `bun run check` | exit 0 |
-| Lockfile | `bun install --frozen-lockfile` | exit 0, no change to `bun.lock` |
+| Goal                              | Command                         | Expected result                      |
+| --------------------------------- | ------------------------------- | ------------------------------------ |
+| Input state                       | `bun --version`                 | exactly `1.3.11`                     |
+| Install after a dependency change | `bun install`                   | exit 0 and a changed `bun.lock`      |
+| API types                         | `bun run auth:typecheck`        | exit 0, no errors                    |
+| API tests                         | `bun run auth:test`             | exit 0, every test passes            |
+| Test database migrations          | `bun run auth:db:migrate`       | exit 0, every migration applied once |
+| Full gate                         | `bun run check`                 | exit 0                               |
+| Lockfile                          | `bun install --frozen-lockfile` | exit 0, no change to `bun.lock`      |
 
 If the root scripts carry different names after an accepted contract change, fix
 this table before writing code. Do not skip the equivalents of these checks.

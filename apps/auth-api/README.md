@@ -1,4 +1,4 @@
-# Zopb Auth API
+﻿# Zopb Auth API
 
 This TanStack Start and Solid 2 package is the central Zopb account API. It
 runs on Cloudflare Workers, stores account and authentication records in D1,

@@ -41,14 +41,14 @@ message is in the queue. With `--wait`, it prints the turn's answer when the tur
 of the message (see `POST /v1/agents/:agentId/messages`); without it each run sends a new message.
 With `--json`, the output is one JSON object, also for a failure (`{ "ok": false, "exitCode", "error" }`).
 
-| Exit code | Meaning |
-| --- | --- |
-| 0 | Done. For `run --wait`, the turn completed. |
-| 1 | The turn failed, was stopped or was cancelled, Zopb refused the request, or the delivery is unknown. |
-| 2 | The command line is wrong, or two agents have the name. |
-| 3 | The agent waits for a person: a question, an approval or a browser takeover, also of an earlier turn that this task waits behind. Answer it in Zopb or through the routes below, then use `status`. |
-| 4 | The wait timed out. The agent continues. |
-| 5 | Zopb is not running, no agent has Local scripts on, or the agent was not found. |
+| Exit code | Meaning                                                                                                                                                                                             |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0         | Done. For `run --wait`, the turn completed.                                                                                                                                                         |
+| 1         | The turn failed, was stopped or was cancelled, Zopb refused the request, or the delivery is unknown.                                                                                                |
+| 2         | The command line is wrong, or two agents have the name.                                                                                                                                             |
+| 3         | The agent waits for a person: a question, an approval or a browser takeover, also of an earlier turn that this task waits behind. Answer it in Zopb or through the routes below, then use `status`. |
+| 4         | The wait timed out. The agent continues.                                                                                                                                                            |
+| 5         | Zopb is not running, no agent has Local scripts on, or the agent was not found.                                                                                                                     |
 
 The command reads the files below each time and sends the token only in a request header. When
 Zopb restarts during a wait, the command reads the new files and continues the wait.
@@ -80,10 +80,10 @@ so it can start a long command in the background and ask to be woken when it end
 While at least one agent allows local scripts, Zopb listens on `127.0.0.1` on a free port and
 writes three files in `<userData>/automation/`:
 
-| File | Contents |
-| --- | --- |
-| `url` | `http://127.0.0.1:<port>` |
-| `token` | The bearer token |
+| File      | Contents                                                |
+| --------- | ------------------------------------------------------- |
+| `url`     | `http://127.0.0.1:<port>`                               |
+| `token`   | The bearer token                                        |
 | `headers` | `Authorization: Bearer <token>`, for `curl -H @headers` |
 
 The folder is `0700` and the files are `0600`, so only the same OS user can read them. Zopb
@@ -140,16 +140,16 @@ Answer: `202 { "runId": string, "deliveryId": string | null }`.
 its usage limit, the run waits in the queue, with its payload, and starts after the reset. A routine
 set to skip at the limit drops the run instead, and its run history shows it as cancelled.
 
-| Status | Reason |
-| --- | --- |
-| 400 | The body is not JSON, `payload` is not a string, or `waitId` is not a wait ID. |
-| 401 | The token is missing or wrong. |
-| 403 | The request has an `Origin` header or a foreign `Host`, or the agent does not allow local scripts. |
-| 404 | The agent or the routine does not exist. |
-| 409 | The agent cannot take the run now, for example while it is being deleted. |
-| 413 | The body is larger than 32 KiB, or the payload is longer than 4,000 characters. |
-| 415 | `Content-Type` is not `application/json`. |
-| 429 | The agent got its limit of messages and runs from local scripts in the last hour (30 by default). |
+| Status | Reason                                                                                             |
+| ------ | -------------------------------------------------------------------------------------------------- |
+| 400    | The body is not JSON, `payload` is not a string, or `waitId` is not a wait ID.                     |
+| 401    | The token is missing or wrong.                                                                     |
+| 403    | The request has an `Origin` header or a foreign `Host`, or the agent does not allow local scripts. |
+| 404    | The agent or the routine does not exist.                                                           |
+| 409    | The agent cannot take the run now, for example while it is being deleted.                          |
+| 413    | The body is larger than 32 KiB, or the payload is longer than 4,000 characters.                    |
+| 415    | `Content-Type` is not `application/json`.                                                          |
+| 429    | The agent got its limit of messages and runs from local scripts in the last hour (30 by default).  |
 
 An agent can have at most 20 open waits. `zopb.list_waits` shows an agent's open waits with their
 IDs, and `zopb.close_wait` closes one by ID. With `agentId`, both tools act on another local
@@ -215,12 +215,20 @@ returned. The response has three arrays:
 
 ```json
 {
-  "prompts": [{
-    "requestId": "opaque-request-id",
-    "requiresZopb": false,
-    "questions": [{ "id": "build", "header": "Build", "question": "Which build?",
-      "options": [{ "label": "Debug", "description": "Use debug settings" }] }]
-  }],
+  "prompts": [
+    {
+      "requestId": "opaque-request-id",
+      "requiresZopb": false,
+      "questions": [
+        {
+          "id": "build",
+          "header": "Build",
+          "question": "Which build?",
+          "options": [{ "label": "Debug", "description": "Use debug settings" }]
+        }
+      ]
+    }
+  ],
   "approvals": [],
   "browserTakeovers": []
 }

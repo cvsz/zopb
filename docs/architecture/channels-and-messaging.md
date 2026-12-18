@@ -578,20 +578,20 @@ the person asks for another member or for help, or when a part clearly needs ano
 
 `ChannelHistory.prepare` (`src/backend/channel-history.ts`) makes the packet of each turn.
 
-| Step | Value | Where |
-| --- | --- | --- |
-| Packet budget | 120,000 characters (`CONTEXT_CHARACTERS`) | `channel-history.ts` |
-| Transcript part | budget / 4 (`TRANSCRIPT_SHARE`), newest first | `newest()` |
-| Summary in `prepare` | when the recent messages are more than the transcript part; it keeps the newest half of that part | `summarize` |
-| Summary after a turn | at 0.75 of that threshold (`AHEAD_SHARE`), in the background | `ChannelService.#summarizeAhead` |
-| Assignment again at the end | when 2,000 characters or less | `REPEATED_ASSIGNMENT_CHARACTERS` |
-| Provider compaction | at 80% of the context window, or before a turn whose input would fill it over 80% | `ContextCompaction` |
-| `channel_history` page | 24,000 characters (`HISTORY_PAGE_CHARACTERS`); a longer message is cut at 16,000 | `boundedHistoryPage` |
-| Handoff of an agent in the packet | 24,000 characters (`HANDOFF_INSTRUCTION_CHARACTERS`): 18,000 first and 6,000 last | `cutInstruction` |
-| Instruction of a task this task waits for | 500 characters (`DEPENDENCY_INSTRUCTION_CHARACTERS`) | `channel-history.ts` |
-| Compaction stops | after 2 compactions in a row that leave 70% or more; a `context_compaction_ineffective` notice. A session under 70% starts the count again | `ContextCompaction` |
-| Compaction stops after failures | after 2 compactions in a row that fail or time out; a `context_compaction_stopped` notice. A completed compaction or a session under 80% starts the count again | `ContextCompaction` |
-| Retry notice | at the 3rd provider retry; at 50% or more, a compaction before the next turn | `TurnLifecycle` |
+| Step                                      | Value                                                                                                                                                           | Where                            |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Packet budget                             | 120,000 characters (`CONTEXT_CHARACTERS`)                                                                                                                       | `channel-history.ts`             |
+| Transcript part                           | budget / 4 (`TRANSCRIPT_SHARE`), newest first                                                                                                                   | `newest()`                       |
+| Summary in `prepare`                      | when the recent messages are more than the transcript part; it keeps the newest half of that part                                                               | `summarize`                      |
+| Summary after a turn                      | at 0.75 of that threshold (`AHEAD_SHARE`), in the background                                                                                                    | `ChannelService.#summarizeAhead` |
+| Assignment again at the end               | when 2,000 characters or less                                                                                                                                   | `REPEATED_ASSIGNMENT_CHARACTERS` |
+| Provider compaction                       | at 80% of the context window, or before a turn whose input would fill it over 80%                                                                               | `ContextCompaction`              |
+| `channel_history` page                    | 24,000 characters (`HISTORY_PAGE_CHARACTERS`); a longer message is cut at 16,000                                                                                | `boundedHistoryPage`             |
+| Handoff of an agent in the packet         | 24,000 characters (`HANDOFF_INSTRUCTION_CHARACTERS`): 18,000 first and 6,000 last                                                                               | `cutInstruction`                 |
+| Instruction of a task this task waits for | 500 characters (`DEPENDENCY_INSTRUCTION_CHARACTERS`)                                                                                                            | `channel-history.ts`             |
+| Compaction stops                          | after 2 compactions in a row that leave 70% or more; a `context_compaction_ineffective` notice. A session under 70% starts the count again                      | `ContextCompaction`              |
+| Compaction stops after failures           | after 2 compactions in a row that fail or time out; a `context_compaction_stopped` notice. A completed compaction or a session under 80% starts the count again | `ContextCompaction`              |
+| Retry notice                              | at the 3rd provider retry; at 50% or more, a compaction before the next turn                                                                                    | `TurnLifecycle`                  |
 
 - The packet starts with the current assignment. A short assignment comes again at the end, because
   a provider can cut a long message (#3630).

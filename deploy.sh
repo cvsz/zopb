@@ -1,7 +1,7 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -euo pipefail
 
-# deploy.sh — Deploy zopb to Cloudflare (zopb.zeaz.dev)
+# deploy.sh โ€” Deploy zopb to Cloudflare (zopb.zeaz.dev)
 # Run from a NON-WSL environment (WSL2 cannot install node_modules due to UNC path limits)
 #
 # Prerequisites:

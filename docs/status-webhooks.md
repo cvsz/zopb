@@ -16,18 +16,23 @@ The subscriptions are in the `STATUS_WEBHOOKS` repository secret, as one JSON li
 [
   { "id": "oncall", "url": "https://example.com/hooks/status", "secret": "<at least 32 characters>" },
   { "id": "team-slack", "url": "https://hooks.slack.com/services/…", "format": "slack" },
-  { "id": "ops-discord", "url": "https://discord.com/api/webhooks/…", "format": "discord", "events": ["incident.created", "service.changed"] }
+  {
+    "id": "ops-discord",
+    "url": "https://discord.com/api/webhooks/…",
+    "format": "discord",
+    "events": ["incident.created", "service.changed"]
+  }
 ]
 ```
 
-| Field | Necessary | Meaning |
-| --- | --- | --- |
-| `id` | Yes | A name of 1 to 40 lowercase letters, digits and `-`. The log and the job summary show it in place of the URL. Do not change it: the waiting deliveries and the delivery IDs use it. |
-| `url` | Yes | The address. It must use `https`. |
-| `secret` | For `json` | The signing key, at least 32 characters. Make one with `openssl rand -hex 32`. |
-| `format` | No | `json` (the default), `slack` (an incoming webhook) or `discord` (a channel webhook). |
-| `events` | No | The event types to send. Without it, all incident and maintenance events. |
-| `paused` | No | `true` stops the deliveries. The waiting deliveries are removed. |
+| Field    | Necessary  | Meaning                                                                                                                                                                             |
+| -------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`     | Yes        | A name of 1 to 40 lowercase letters, digits and `-`. The log and the job summary show it in place of the URL. Do not change it: the waiting deliveries and the delivery IDs use it. |
+| `url`    | Yes        | The address. It must use `https`.                                                                                                                                                   |
+| `secret` | For `json` | The signing key, at least 32 characters. Make one with `openssl rand -hex 32`.                                                                                                      |
+| `format` | No         | `json` (the default), `slack` (an incoming webhook) or `discord` (a channel webhook).                                                                                               |
+| `events` | No         | The event types to send. Without it, all incident and maintenance events.                                                                                                           |
+| `paused` | No         | `true` stops the deliveries. The waiting deliveries are removed.                                                                                                                    |
 
 To change the list, replace the whole secret:
 `gh secret set STATUS_WEBHOOKS -R cvsz/zopb < webhooks.json`. Then delete `webhooks.json`.
@@ -40,19 +45,19 @@ event to each active status webhook**. Each subscription that is not paused gets
 
 ## Events
 
-| Type | When |
-| --- | --- |
-| `incident.created` | A new incident issue. |
-| `incident.updated` | A new comment on an incident. A comment with the stage `Resolved` is not sent alone: `incident.resolved` carries it. |
-| `incident.resolved` | An incident issue closes. It carries the final update. |
-| `incident.removed` | An open incident leaves the page, for example a false alarm closed as not planned, or an issue without the `status` label. |
-| `maintenance.scheduled` | A new maintenance issue. |
-| `maintenance.started` | The maintenance window starts. |
-| `maintenance.updated` | A new comment on a maintenance issue. |
-| `maintenance.completed` | The maintenance window ends, or the issue closes before the end. |
-| `maintenance.cancelled` | A maintenance that has not ended leaves the page, for example an issue closed before the start. |
-| `service.changed` | The result of a service check changes, for example from `ok` to `down`. Only on request. |
-| `test` | A test from the workflow input. Always sent. |
+| Type                    | When                                                                                                                       |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `incident.created`      | A new incident issue.                                                                                                      |
+| `incident.updated`      | A new comment on an incident. A comment with the stage `Resolved` is not sent alone: `incident.resolved` carries it.       |
+| `incident.resolved`     | An incident issue closes. It carries the final update.                                                                     |
+| `incident.removed`      | An open incident leaves the page, for example a false alarm closed as not planned, or an issue without the `status` label. |
+| `maintenance.scheduled` | A new maintenance issue.                                                                                                   |
+| `maintenance.started`   | The maintenance window starts.                                                                                             |
+| `maintenance.updated`   | A new comment on a maintenance issue.                                                                                      |
+| `maintenance.completed` | The maintenance window ends, or the issue closes before the end.                                                           |
+| `maintenance.cancelled` | A maintenance that has not ended leaves the page, for example an issue closed before the start.                            |
+| `service.changed`       | The result of a service check changes, for example from `ok` to `down`. Only on request.                                   |
+| `test`                  | A test from the workflow input. Always sent.                                                                               |
 
 `service.changed` is not in the defaults. A check can fail for one run because of a network error,
 and 2 failed runs open an automatic incident, which sends `incident.created`.
@@ -107,12 +112,12 @@ nobody, even if the incident text contains `@everyone`.
 
 ## Headers and signature
 
-| Header | Value |
-| --- | --- |
-| `x-zopb-event` | The event type. |
+| Header               | Value                                                                              |
+| -------------------- | ---------------------------------------------------------------------------------- |
+| `x-zopb-event`       | The event type.                                                                    |
 | `x-zopb-delivery-id` | 32 hexadecimal characters. The same for each try of one event to one subscription. |
-| `x-zopb-timestamp` | The send time, in Unix seconds. |
-| `x-zopb-signature` | `sha256=<hex>`, when the subscription has a secret. |
+| `x-zopb-timestamp`   | The send time, in Unix seconds.                                                    |
+| `x-zopb-signature`   | `sha256=<hex>`, when the subscription has a secret.                                |
 
 The signature is the HMAC-SHA256, with the secret as key, of `<timestamp>.<delivery>.<body>`. This
 is the same format as [Zopb webhook routines](webhooks.md#headers-and-signature). A receiver must:

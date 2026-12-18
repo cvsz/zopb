@@ -27,12 +27,12 @@ The Remote API and team client carry authentication, framing, reconnect, relay, 
 
 ## Commands you will need
 
-| Purpose | Command | Expected result |
-|---|---|---|
-| Signal E2E | `bun run test:signal` | report passes and artifact is written |
-| Team API E2E | `bun run test:team-api-routes` | report passes and artifact is written |
-| Remote typecheck | `bun run typecheck:remote` | exit 0 |
-| Team client typecheck | `bun run typecheck:team-client` | exit 0 |
+| Purpose               | Command                         | Expected result                       |
+| --------------------- | ------------------------------- | ------------------------------------- |
+| Signal E2E            | `bun run test:signal`           | report passes and artifact is written |
+| Team API E2E          | `bun run test:team-api-routes`  | report passes and artifact is written |
+| Remote typecheck      | `bun run typecheck:remote`      | exit 0                                |
+| Team client typecheck | `bun run typecheck:team-client` | exit 0                                |
 
 ## Scope
 

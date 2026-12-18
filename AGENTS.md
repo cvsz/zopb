@@ -1,4 +1,4 @@
-# Repository guidance
+﻿# Repository guidance
 
 ## Communication
 
@@ -357,7 +357,7 @@ in each store. Tests use the `pool-test-<NN>` machines.
 When a dev command or the dev app does not behave as expected, read
 [Development environment](docs/development-environment.md) before you report a product bug.
 
-See [README.md — Commands](README.md#commands) for the flags these commands take, and
+See [README.md โ€” Commands](README.md#commands) for the flags these commands take, and
 [docs/architecture/change-rules.md](docs/architecture/change-rules.md#change-rules) for why the registry works this way, when a dev command
 does not behave as expected.
 
@@ -375,19 +375,19 @@ string, or when a term in the code disagrees with the UI.
 Read the instruction file for each directory you change. Use the
 [workspace map](docs/architecture/structure.md#workspace-map) to find its owner.
 
-| File | Scope |
-| --- | --- |
-| [src/renderer/AGENTS.md](src/renderer/AGENTS.md) | SolidJS, stores, components, palette |
-| [src/main/AGENTS.md](src/main/AGENTS.md) | Renderer-to-main boundary and main-process ownership |
-| [src/main/ipc/AGENTS.md](src/main/ipc/AGENTS.md) | Handler binding and endpoint registration |
-| [src/backend/AGENTS.md](src/backend/AGENTS.md) | SQLite migrations and database creation |
-| [packages/contracts/AGENTS.md](packages/contracts/AGENTS.md) | Frozen Team API protocols and IPC mirrors |
-| [apps/auth-api/AGENTS.md](apps/auth-api/AGENTS.md) | Account Worker and D1 deployment races |
-| [src/preload/AGENTS.md](src/preload/AGENTS.md) | Preload bridge and payload decoding |
-| [packages/ui/AGENTS.md](packages/ui/AGENTS.md) | Shared SolidJS controls and feature components |
-| [packages/team-client/AGENTS.md](packages/team-client/AGENTS.md) | Team WebRTC client and framing |
-| [apps/mobile/AGENTS.md](apps/mobile/AGENTS.md) | Expo and build/simulator permissions |
-| [remote/api/AGENTS.md](remote/api/AGENTS.md) | Signal and TURN credentials |
+| File                                                             | Scope                                                |
+| ---------------------------------------------------------------- | ---------------------------------------------------- |
+| [src/renderer/AGENTS.md](src/renderer/AGENTS.md)                 | SolidJS, stores, components, palette                 |
+| [src/main/AGENTS.md](src/main/AGENTS.md)                         | Renderer-to-main boundary and main-process ownership |
+| [src/main/ipc/AGENTS.md](src/main/ipc/AGENTS.md)                 | Handler binding and endpoint registration            |
+| [src/backend/AGENTS.md](src/backend/AGENTS.md)                   | SQLite migrations and database creation              |
+| [packages/contracts/AGENTS.md](packages/contracts/AGENTS.md)     | Frozen Team API protocols and IPC mirrors            |
+| [apps/auth-api/AGENTS.md](apps/auth-api/AGENTS.md)               | Account Worker and D1 deployment races               |
+| [src/preload/AGENTS.md](src/preload/AGENTS.md)                   | Preload bridge and payload decoding                  |
+| [packages/ui/AGENTS.md](packages/ui/AGENTS.md)                   | Shared SolidJS controls and feature components       |
+| [packages/team-client/AGENTS.md](packages/team-client/AGENTS.md) | Team WebRTC client and framing                       |
+| [apps/mobile/AGENTS.md](apps/mobile/AGENTS.md)                   | Expo and build/simulator permissions                 |
+| [remote/api/AGENTS.md](remote/api/AGENTS.md)                     | Signal and TURN credentials                          |
 
 Write release notes in a new `changelog.d/<branch>.md` file, not in `CHANGELOG.md`, as
 [docs/RELEASING.md](docs/RELEASING.md#release-notes) says. Notes for the iPhone app go in

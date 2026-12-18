@@ -1794,11 +1794,11 @@ such as one of an account after the first, before the agent's next turn.
 A proxy such as [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI), which signs in to many
 accounts and shares the requests between them, is one use:
 
-| Provider | Variables | Requests |
-| --- | --- | --- |
-| Claude | `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, and an empty `ANTHROPIC_API_KEY` | `POST /v1/messages` |
-| Codex | `OPENAI_BASE_URL` (with `/v1`) and `OPENAI_API_KEY` | `POST /v1/responses` |
-| Gemini | `AGY_LLM_GATEWAY_URL` and `AGY_LLM_GATEWAY_API_KEY` | `/v1beta/models/...`, and the model list from `/v1/models` and `/v1beta/models` |
+| Provider | Variables                                                                      | Requests                                                                        |
+| -------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| Claude   | `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, and an empty `ANTHROPIC_API_KEY` | `POST /v1/messages`                                                             |
+| Codex    | `OPENAI_BASE_URL` (with `/v1`) and `OPENAI_API_KEY`                            | `POST /v1/responses`                                                            |
+| Gemini   | `AGY_LLM_GATEWAY_URL` and `AGY_LLM_GATEWAY_API_KEY`                            | `/v1beta/models/...`, and the model list from `/v1/models` and `/v1beta/models` |
 
 Each sends the key as `Authorization: Bearer`. The token of Claude Code comes before a claude.ai
 sign-in, and Claude Code then reports itself signed in, also on a server with no Claude login. With
@@ -1962,13 +1962,13 @@ lets them hold 20 accounts, and `provider-many-accounts-v2`
 lets them hold 100. The rows keep their frozen shapes. `peerProviderAccountLimit` gives the limit of a
 peer from its capabilities.
 
-| Peer | Rule |
-| --- | --- |
-| Client with `provider-many-accounts-v2` | Reads and sends lists of up to 100 accounts of one provider. Settings allows 100 accounts. |
-| Client with only `provider-many-accounts-v1` | Works while each provider has 20 accounts or fewer. When a list would hold more, or an add would make the 21st account, the host refuses it with 409 `error.team.providerAccountListNeedsUpdate` before it changes anything. |
-| Client with neither | Works while each provider has 10 accounts or fewer. When a list would hold more, or a sign-in, a code sign-in, a key, a saved Claude API key or a relay sign-in would add the 11th account, the host refuses it with 409 `error.team.providerAccountListNeedsUpdate` before it changes anything (`requireProviderAccountsFit` in [`route-provider-accounts.ts`](../../src/main/team-api/route-provider-accounts.ts)). |
-| Current client, host without `provider-many-accounts-v2` | Settings allows 20 accounts when the host has `provider-many-accounts-v1`, and 10 when it has neither. The host keeps its own limit. |
-| Older app on the same computer | Does not delete or change an account file with more accounts than its limit: its store reads the `accounts` list without a limit, and opens the file read-only if a pool leaves out more accounts than its limit (10 or 20). But its preload decoder refuses an agent status with more accounts of one provider than its limit ("Invalid agent status response."), so that app cannot show agent status until it is updated again. |
+| Peer                                                     | Rule                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Client with `provider-many-accounts-v2`                  | Reads and sends lists of up to 100 accounts of one provider. Settings allows 100 accounts.                                                                                                                                                                                                                                                                                                                                         |
+| Client with only `provider-many-accounts-v1`             | Works while each provider has 20 accounts or fewer. When a list would hold more, or an add would make the 21st account, the host refuses it with 409 `error.team.providerAccountListNeedsUpdate` before it changes anything.                                                                                                                                                                                                       |
+| Client with neither                                      | Works while each provider has 10 accounts or fewer. When a list would hold more, or a sign-in, a code sign-in, a key, a saved Claude API key or a relay sign-in would add the 11th account, the host refuses it with 409 `error.team.providerAccountListNeedsUpdate` before it changes anything (`requireProviderAccountsFit` in [`route-provider-accounts.ts`](../../src/main/team-api/route-provider-accounts.ts)).              |
+| Current client, host without `provider-many-accounts-v2` | Settings allows 20 accounts when the host has `provider-many-accounts-v1`, and 10 when it has neither. The host keeps its own limit.                                                                                                                                                                                                                                                                                               |
+| Older app on the same computer                           | Does not delete or change an account file with more accounts than its limit: its store reads the `accounts` list without a limit, and opens the file read-only if a pool leaves out more accounts than its limit (10 or 20). But its preload decoder refuses an agent status with more accounts of one provider than its limit ("Invalid agent status response."), so that app cannot show agent status until it is updated again. |
 
 Run `bun run test:provider-many-accounts` to check the limits through the Team API and the account store.
 

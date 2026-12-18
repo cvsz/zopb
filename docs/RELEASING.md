@@ -682,7 +682,7 @@ Users can verify a downloaded artifact with
 
 The publish jobs wait for every platform job, so a failed attempt publishes nothing.
 
-1. Read only the failed log: `gh run view <run-id> --log-failed`. Search for ` FAIL ` and `Z error: `.
+1. Read only the failed log: `gh run view <run-id> --log-failed`. Search for `FAIL` and `Z error: `.
    A search for a tool name such as `hdiutil` also finds the text of the workflow script.
 2. When the cause is transient (a download that failed after its retries, a runner or GitHub
    Actions error), wait until the run ends, then run `gh run rerun <run-id> --failed` once. It keeps
@@ -1058,7 +1058,7 @@ Before creating the first tag or any later release:
 9. test first voice use, download progress, retry after a stopped download, transcription, and cached
    offline use;
 10. build a signed and notarized canary and test an update from the official `0.1.21` application on
-   macOS 26 with a separate `userData` directory;
+    macOS 26 with a separate `userData` directory;
 11. confirm the canary update does not crash in `CFURLConnectionSynchronous`, preserves data, starts
     the new version, and can run three provider downloads with restricted memory;
 12. on Windows 10 and 11 x64, confirm that normal exit, restart, and sign-out do not start NSIS, while

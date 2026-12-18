@@ -6,26 +6,26 @@ changes, and respect the `STOP` conditions.
 
 ## Order and state
 
-| Plan | Title | Priority | Size | Dependencies | State |
-|------|-------|----------|------|--------------|-------|
-| 001 | Add a central account API and a host whitelist | P1 | L | — | SUPERSEDED BY 002 |
-| 002 | TanStack Start, Solid 2, Cloudflare Workers and D1 | P1 | L | — | IN PROGRESS |
-| 003 | MCP is robust and future-proof | P1 | M | — | DONE |
-| 004 | Fade the mobile search results and notices in and out | MEDIUM | S | — | DONE |
-| 005 | An invitation cannot disconnect a host or revive a removed member | P1 | M | maintainer decision (revoked member) | DONE |
-| 006 | A provider process exit ends only the work of that process | P1 | S | — | DONE |
-| 007 | The web client keeps only the latest page of a conversation that is not open | P2 | S | — | DONE |
-| 008 | Mailbox reads of one delivery do not sort or scan the whole mailbox | P2 | S | — | DONE |
-| 009 | An HTTPS sign-out or session revoke also closes the browser views of that session | P2 | S | — | DONE |
-| 010 | Branch a conversation from a message | P1 | L | — | IN PROGRESS |
-| 011 | Upgrades, migrations and team protocol stay safe for the long term | P1 | L | — | IN PROGRESS |
-| 012 | A pool server whose plan ended goes to an archive in B2 | P2 | L | — | IN PROGRESS |
-| 013 | Workflows are typed, portable and future proof | P1 | L | — | DONE |
-| 014 | Enforce agent ownership in conversation reads | P1 | S | — | DONE |
-| 015 | Check generated plugin catalogs in CI | P1 | S | — | DONE |
-| 016 | Batch channel summary queries | P1 | M | — | PARTIAL: batched unread counts were 2-100x slower; reverted |
-| 017 | Add direct remote protocol coverage | P1 | M | — | DONE |
-| 018 | Pin contract decoder edge behavior | P2 | M | — | DONE |
+| Plan | Title                                                                             | Priority | Size | Dependencies                         | State                                                       |
+| ---- | --------------------------------------------------------------------------------- | -------- | ---- | ------------------------------------ | ----------------------------------------------------------- |
+| 001  | Add a central account API and a host whitelist                                    | P1       | L    | —                                    | SUPERSEDED BY 002                                           |
+| 002  | TanStack Start, Solid 2, Cloudflare Workers and D1                                | P1       | L    | —                                    | IN PROGRESS                                                 |
+| 003  | MCP is robust and future-proof                                                    | P1       | M    | —                                    | DONE                                                        |
+| 004  | Fade the mobile search results and notices in and out                             | MEDIUM   | S    | —                                    | DONE                                                        |
+| 005  | An invitation cannot disconnect a host or revive a removed member                 | P1       | M    | maintainer decision (revoked member) | DONE                                                        |
+| 006  | A provider process exit ends only the work of that process                        | P1       | S    | —                                    | DONE                                                        |
+| 007  | The web client keeps only the latest page of a conversation that is not open      | P2       | S    | —                                    | DONE                                                        |
+| 008  | Mailbox reads of one delivery do not sort or scan the whole mailbox               | P2       | S    | —                                    | DONE                                                        |
+| 009  | An HTTPS sign-out or session revoke also closes the browser views of that session | P2       | S    | —                                    | DONE                                                        |
+| 010  | Branch a conversation from a message                                              | P1       | L    | —                                    | IN PROGRESS                                                 |
+| 011  | Upgrades, migrations and team protocol stay safe for the long term                | P1       | L    | —                                    | IN PROGRESS                                                 |
+| 012  | A pool server whose plan ended goes to an archive in B2                           | P2       | L    | —                                    | IN PROGRESS                                                 |
+| 013  | Workflows are typed, portable and future proof                                    | P1       | L    | —                                    | DONE                                                        |
+| 014  | Enforce agent ownership in conversation reads                                     | P1       | S    | —                                    | DONE                                                        |
+| 015  | Check generated plugin catalogs in CI                                             | P1       | S    | —                                    | DONE                                                        |
+| 016  | Batch channel summary queries                                                     | P1       | M    | —                                    | PARTIAL: batched unread counts were 2-100x slower; reverted |
+| 017  | Add direct remote protocol coverage                                               | P1       | M    | —                                    | DONE                                                        |
+| 018  | Pin contract decoder edge behavior                                                | P2       | M    | —                                    | DONE                                                        |
 
 Allowed states: `TODO`, `IN PROGRESS`, `DONE`, `BLOCKED: <reason>`,
 `REJECTED: <reason>`.
@@ -122,13 +122,13 @@ selection by leverage. The audit did not modify source code.
 
 ### Vetted findings
 
-| Finding | Category | Impact | Effort | Risk | Evidence |
-|---|---|---|---|---|---|
-| Conversation reads do not enforce thread ownership | security | A mismatched agent/thread pair can return another agent's message bodies | S | LOW | `src/backend/database/conversation-queries.ts:66-96,301-350` |
-| Generated plugin catalog has no CI freshness check | dx | Renderer, Worker, mobile, and snapshot listings can drift | S | LOW | `scripts/build-plugin-catalog.ts:634-636`, `docs/plugin-distribution.md:470-473` |
-| Channel summary listing repeats correlated database scans | perf | Large channel lists can block sidebar refreshes | M | MED | `src/backend/channel-store.ts:289-340` |
-| Remote API and team-client lack direct package protocol tests | tests | Standalone Signal or client regressions can bypass desktop E2E coverage | M | LOW/MED | `remote/api/package.json`, `packages/team-client/package.json` |
-| Contract decoders lack direct edge-case fixtures | tests | Malformed or legacy wire behavior can change without a boundary failure | M | LOW | `packages/contracts/src/team-protocol/v1.ts`, `provider-aware-codec.ts` |
+| Finding                                                       | Category | Impact                                                                   | Effort | Risk    | Evidence                                                                         |
+| ------------------------------------------------------------- | -------- | ------------------------------------------------------------------------ | ------ | ------- | -------------------------------------------------------------------------------- |
+| Conversation reads do not enforce thread ownership            | security | A mismatched agent/thread pair can return another agent's message bodies | S      | LOW     | `src/backend/database/conversation-queries.ts:66-96,301-350`                     |
+| Generated plugin catalog has no CI freshness check            | dx       | Renderer, Worker, mobile, and snapshot listings can drift                | S      | LOW     | `scripts/build-plugin-catalog.ts:634-636`, `docs/plugin-distribution.md:470-473` |
+| Channel summary listing repeats correlated database scans     | perf     | Large channel lists can block sidebar refreshes                          | M      | MED     | `src/backend/channel-store.ts:289-340`                                           |
+| Remote API and team-client lack direct package protocol tests | tests    | Standalone Signal or client regressions can bypass desktop E2E coverage  | M      | LOW/MED | `remote/api/package.json`, `packages/team-client/package.json`                   |
+| Contract decoders lack direct edge-case fixtures              | tests    | Malformed or legacy wire behavior can change without a boundary failure  | M      | LOW     | `packages/contracts/src/team-protocol/v1.ts`, `provider-aware-codec.ts`          |
 
 ### Direction options
 

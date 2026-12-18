@@ -26,12 +26,12 @@
 
 ## Commands you will need
 
-| Purpose | Command | Expected result |
-|---|---|---|
-| Baseline benchmark | `bun run dev:bench:hotspots` or the narrow channel benchmark used by the repository | records current channel-list timing |
-| Focused tests | `bun run test:related -- src/backend/channel-store.ts` | all related tests pass |
-| Node types | `bun run typecheck:node` | exit 0 |
-| Changed-file lint | `bunx biome check --max-diagnostics=none src/backend/channel-store.ts <new-test-file>` | exit 0 |
+| Purpose            | Command                                                                                | Expected result                     |
+| ------------------ | -------------------------------------------------------------------------------------- | ----------------------------------- |
+| Baseline benchmark | `bun run dev:bench:hotspots` or the narrow channel benchmark used by the repository    | records current channel-list timing |
+| Focused tests      | `bun run test:related -- src/backend/channel-store.ts`                                 | all related tests pass              |
+| Node types         | `bun run typecheck:node`                                                               | exit 0                              |
+| Changed-file lint  | `bunx biome check --max-diagnostics=none src/backend/channel-store.ts <new-test-file>` | exit 0                              |
 
 ## Scope
 

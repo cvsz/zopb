@@ -10,11 +10,11 @@ query. With a cold cache it removes about 90 % of the D1 queries of the access-t
 check is a small part of the D1 load. The host list, the ticket checks and the owner transfers stay
 on D1.
 
-| Value | `compare` | `read` |
-| --- | --- | --- |
-| D1 queries per 1k requests, warm cache, production mix | 722.9 | 720.1 |
-| D1 queries per 1k `/v1/me`, cold cache (first check of a session) | 1,004 to 1,219 | 106 to 123 |
-| Projected D1 queries per minute at 10x (production peak 24k/min) | 240,000 | 175,000 to 239,000 |
+| Value                                                             | `compare`      | `read`             |
+| ----------------------------------------------------------------- | -------------- | ------------------ |
+| D1 queries per 1k requests, warm cache, production mix            | 722.9          | 720.1              |
+| D1 queries per 1k `/v1/me`, cold cache (first check of a session) | 1,004 to 1,219 | 106 to 123         |
+| Projected D1 queries per minute at 10x (production peak 24k/min)  | 240,000        | 175,000 to 239,000 |
 
 D1 refused queries at about 23k/min on 2026-11-27. The projection at 10x is 7 to 10 times that
 value in both modes.
@@ -32,14 +32,14 @@ value in both modes.
 3. The mix has the hot production reads. The weights (issue 32, session ticket 30, host list 17,
    `/v1/me` 9, host ticket 4, live 3) come from the D1 query log of 7 hours:
 
-   | Route | Production query |
-   | --- | --- |
-   | `POST /v1/auth/access-token` (issue) | session read with a session token |
-   | `GET /v1/me` | session read with an access token |
-   | `GET /v2/remote/hosts/` (host list) | host list, memberships, owner transfers |
-   | `POST /v2/remote/sessions/<id>/ticket` (session ticket) | remote session ticket check |
-   | `POST /v2/remote/hosts/<id>/ticket` (host ticket) | host truth lookup |
-   | `GET /v1/live` (WebSocket, held 2 s) | live object |
+   | Route                                                   | Production query                        |
+   | ------------------------------------------------------- | --------------------------------------- |
+   | `POST /v1/auth/access-token` (issue)                    | session read with a session token       |
+   | `GET /v1/me`                                            | session read with an access token       |
+   | `GET /v2/remote/hosts/` (host list)                     | host list, memberships, owner transfers |
+   | `POST /v2/remote/sessions/<id>/ticket` (session ticket) | remote session ticket check             |
+   | `POST /v2/remote/hosts/<id>/ticket` (host ticket)       | host truth lookup                       |
+   | `GET /v1/live` (WebSocket, held 2 s)                    | live object                             |
 
 4. The warm run ramps the mix from 6k to 48k requests per minute with 300 users.
 5. The cold run (`--only-cold`) uses 3,000 users that each call `/v1/me` one time, with a session
@@ -67,14 +67,14 @@ Run `04c324c2`: 280,922 requests in 33 minutes, 300 users, 60 hosts.
 
 D1 queries per 1k requests of each route:
 
-| Route | `compare` | `read` |
-| --- | --- | --- |
-| issue | 3 | 11 |
-| `/v1/me` | 61.9 | 34.7 |
-| host list | 2,016.8 | 2,023.9 |
-| session ticket | 1,005 | 1,002.3 |
-| host ticket | 1,001.7 | 1,013.9 |
-| live | 1.7 | 533.8 |
+| Route          | `compare` | `read`  |
+| -------------- | --------- | ------- |
+| issue          | 3         | 11      |
+| `/v1/me`       | 61.9      | 34.7    |
+| host list      | 2,016.8   | 2,023.9 |
+| session ticket | 1,005     | 1,002.3 |
+| host ticket    | 1,001.7   | 1,013.9 |
+| live           | 1.7       | 533.8   |
 
 The session cache answers most access-token checks, so read mode has little to remove. In read
 mode, the live route is higher because each first read of an object with no copy starts a repair
@@ -82,14 +82,14 @@ sync (`read.fallback.unsynced` 116, `read.valid` 76).
 
 Client p50/p99 in ms at 48k requests per minute:
 
-| Route | `compare` | `read` |
-| --- | --- | --- |
-| issue | 44 / 605 | 44 / 517 |
-| `/v1/me` | 45 / 606 | 43 / 566 |
-| host ticket | 78 / 596 | 77 / 555 |
+| Route          | `compare`   | `read`      |
+| -------------- | ----------- | ----------- |
+| issue          | 44 / 605    | 44 / 517    |
+| `/v1/me`       | 45 / 606    | 43 / 566    |
+| host ticket    | 78 / 596    | 77 / 555    |
 | session ticket | 120 / 1,016 | 165 / 1,677 |
-| host list | 128 / 1,126 | 176 / 1,800 |
-| live | 157 / 1,890 | 156 / 674 |
+| host list      | 128 / 1,126 | 176 / 1,800 |
+| live           | 157 / 1,890 | 156 / 674   |
 
 At 24k per minute, the two modes are almost equal (p50 issue 45, `/v1/me` 42 to 44, session ticket
 77 to 78, host list 82 to 84).
@@ -110,13 +110,13 @@ Two runs with 3,000 new users for each mode: `65e3e6bf` (about 19k requests, val
 only, because the report step failed) and `6ec37da4` (11,996 requests, full report). Each user
 calls the route one time in one minute (3,000 per minute).
 
-| Value | `compare` | `read` |
-| --- | --- | --- |
-| D1 queries per 1k `/v1/me` | 1,219 / 1,004 | 123 / 106.4 |
-| Durable Object requests per 1k `/v1/me` | 99 / 80.5 | 980 / 997.7 |
-| Client p50 / p99 of `/v1/me` in ms (`6ec37da4`) | 74 / 2,301 | 91 / 3,704 |
-| Worker wall time p50 / p99 of `/v1/me` in ms (`65e3e6bf`) | 41 / 197 | 60 / 414 |
-| D1 queries per 1k issue (first use of the day) | ~5,540 / 5,577 | ~5,540 / 5,520 |
+| Value                                                     | `compare`      | `read`         |
+| --------------------------------------------------------- | -------------- | -------------- |
+| D1 queries per 1k `/v1/me`                                | 1,219 / 1,004  | 123 / 106.4    |
+| Durable Object requests per 1k `/v1/me`                   | 99 / 80.5      | 980 / 997.7    |
+| Client p50 / p99 of `/v1/me` in ms (`6ec37da4`)           | 74 / 2,301     | 91 / 3,704     |
+| Worker wall time p50 / p99 of `/v1/me` in ms (`65e3e6bf`) | 41 / 197       | 60 / 414       |
+| D1 queries per 1k issue (first use of the day)            | ~5,540 / 5,577 | ~5,540 / 5,520 |
 
 Read mode removes about 90 % of the D1 queries of a cold access-token check. It adds one object
 call for each check, about 17 ms to the p50, and a longer p99 when the object of the user is not in

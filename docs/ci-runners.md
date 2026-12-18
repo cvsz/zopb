@@ -8,11 +8,11 @@ self-hosted runners with the label `zopb-ci`. The files are in
 
 ## Which job runs where
 
-| Runners | Jobs |
-| --- | --- |
-| `zopb-ci` (self-hosted, Linux VMs) | All CI jobs except `detect`, `all-checks-pass`, `mobile-runtime` and `deploy-production`, and except the overflow lanes when the self-hosted queue is long (see below). Also Changelog, and Vulnerability scan except its daily run and its `track` job |
-| `ubuntu-latest` (GitHub) | `detect`, `all-checks-pass` and `mobile-runtime` (each takes less than 20 s, and a self-hosted queue before the first and after the last job adds to each run), `deploy-production` (production secrets), CLA and Contribution policy (`pull_request_target`), the NorbiAI `authorize` job, scheduled runs, all other workflows |
-| `self-hosted` Macs | NorbiAI review, Provider live E2E |
+| Runners                            | Jobs                                                                                                                                                                                                                                                                                                                            |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `zopb-ci` (self-hosted, Linux VMs) | All CI jobs except `detect`, `all-checks-pass`, `mobile-runtime` and `deploy-production`, and except the overflow lanes when the self-hosted queue is long (see below). Also Changelog, and Vulnerability scan except its daily run and its `track` job                                                                         |
+| `ubuntu-latest` (GitHub)           | `detect`, `all-checks-pass` and `mobile-runtime` (each takes less than 20 s, and a self-hosted queue before the first and after the last job adds to each run), `deploy-production` (production secrets), CLA and Contribution policy (`pull_request_target`), the NorbiAI `authorize` job, scheduled runs, all other workflows |
+| `self-hosted` Macs                 | NorbiAI review, Provider live E2E                                                                                                                                                                                                                                                                                               |
 
 The `detect` job in `.github/workflows/ci.yml` runs on `ubuntu-latest`. It sets the output
 `ci_runner` to `zopb-ci` only when the repository variable `CI_SELF_HOSTED` is `true` and the run is a push, a manual run, or
@@ -118,12 +118,12 @@ Macs.
 The Hetzner hosts also run a validator or a node. Do not stop or change those services. `zopb-ci-4` runs only the runners. The runners get
 what is left after the peak memory use of the last 7 days (sysstat), with headroom.
 
-| SSH host | CPU, memory | Also runs | `SLOTS` | `BIG_SLOTS` | `SLICE_MEMORY_MAX` | `RUNNER_PREFIX` |
-| --- | --- | --- | --- | --- | --- | --- |
-| `zopb-ci` | Ryzen 9 5950X, 128 GB | IOTA node (peak 27 GB) | 25 | 6 | `90G` | `zopb-ci-1` |
-| `zopb-ci-2` | Ryzen 7 3700X, 64 GB | IOTA node (peak 20 GB) | 9 | 3 | `33G` | `zopb-ci-2` |
-| `zopb-ci-3` | Ryzen 7 1700X, 64 GB, SATA | Canton validator (peak 18 GB, caps 20 + 8 GB) | 10 | 0 | `32G` | `zopb-ci-3` |
-| `zopb-ci-4` | Contabo Cloud VDS XXL (`V16`): EPYC 7282, 12 cores and 24 threads, 94 GB, NVMe | nothing | 12 | 6 | `80G` | `zopb-ci-4` |
+| SSH host    | CPU, memory                                                                    | Also runs                                     | `SLOTS` | `BIG_SLOTS` | `SLICE_MEMORY_MAX` | `RUNNER_PREFIX` |
+| ----------- | ------------------------------------------------------------------------------ | --------------------------------------------- | ------- | ----------- | ------------------ | --------------- |
+| `zopb-ci`   | Ryzen 9 5950X, 128 GB                                                          | IOTA node (peak 27 GB)                        | 25      | 6           | `90G`              | `zopb-ci-1`     |
+| `zopb-ci-2` | Ryzen 7 3700X, 64 GB                                                           | IOTA node (peak 20 GB)                        | 9       | 3           | `33G`              | `zopb-ci-2`     |
+| `zopb-ci-3` | Ryzen 7 1700X, 64 GB, SATA                                                     | Canton validator (peak 18 GB, caps 20 + 8 GB) | 10      | 0           | `32G`              | `zopb-ci-3`     |
+| `zopb-ci-4` | Contabo Cloud VDS XXL (`V16`): EPYC 7282, 12 cores and 24 threads, 94 GB, NVMe | nothing                                       | 12      | 6           | `80G`              | `zopb-ci-4`     |
 
 There are two VM sizes. Slots 1 to `BIG_SLOTS` have `BIG_MEMORY_MB` (7 GB) and only the label
 `zopb-ci-big`, so other jobs cannot take them; the other slots have `MEMORY_MB` (4 GB). Three
@@ -200,17 +200,17 @@ VMs of a host share one address, and with `curl -f` each VM waited about 70 s af
 
 Time between two jobs on one slot, p50 on 2026-12-03 (84 VMs, all three hosts):
 
-| Step | Before | After |
-| --- | --- | --- |
-| `jit` + `disk` | 1.1 s | 1.1 s |
-| `boot` (firmware, kernel, systemd) | 6 s | 5.6–7.6 s |
-| `net` | up to 69 s | 0.2–0.4 s |
-| runner start to `Listening for Jobs` | not measured | 2.9–3.6 s |
-| `wait_job` (includes the line above) | 20–69 s | 6.0–7.5 s |
-| `shutdown` and the slot noticing it | 8–9 s | 0.1–1.6 s |
-| unit restart | 2–3 s | 2.1 s, then 1.1 s with `RestartSec=1` |
-| VMs that ran no job | 7–20 % | 0 % |
-| Total | about 85 s | 15–20 s |
+| Step                                 | Before       | After                                 |
+| ------------------------------------ | ------------ | ------------------------------------- |
+| `jit` + `disk`                       | 1.1 s        | 1.1 s                                 |
+| `boot` (firmware, kernel, systemd)   | 6 s          | 5.6–7.6 s                             |
+| `net`                                | up to 69 s   | 0.2–0.4 s                             |
+| runner start to `Listening for Jobs` | not measured | 2.9–3.6 s                             |
+| `wait_job` (includes the line above) | 20–69 s      | 6.0–7.5 s                             |
+| `shutdown` and the slot noticing it  | 8–9 s        | 0.1–1.6 s                             |
+| unit restart                         | 2–3 s        | 2.1 s, then 1.1 s with `RestartSec=1` |
+| VMs that ran no job                  | 7–20 %       | 0 %                                   |
+| Total                                | about 85 s   | 15–20 s                               |
 
 The slot waits for the VM with `wait -n`, so it sees the end at once and not at its next 10 s poll.
 The guest stops with a forced poweroff after it writes its report: its disk is deleted, so a clean
@@ -222,13 +222,13 @@ downloads use `curl --retry`, because the CI VMs of the host share its address a
 
 Measured on 2026-12-03 (10 Lilith slots and three developers):
 
-| Item | Value |
-| --- | --- |
-| CI runs in a busy hour (10:00 to 18:00) | about 33, at most 43 |
-| Self-hosted slot time in a busy hour | about 2400 slot-minutes, at most 3028 |
+| Item                                                                      | Value                                                |
+| ------------------------------------------------------------------------- | ---------------------------------------------------- |
+| CI runs in a busy hour (10:00 to 18:00)                                   | about 33, at most 43                                 |
+| Self-hosted slot time in a busy hour                                      | about 2400 slot-minutes, at most 3028                |
 | Slot time of a full run (all lanes, including 35 s of setup for each job) | about 89 minutes (94 before the faster `i18n:check`) |
-| One slot at 90 % use | 54 slot-minutes an hour |
-| Slots on 2026-12-03 evening | 56 (25, 9, 10 and 12) |
+| One slot at 90 % use                                                      | 54 slot-minutes an hour                              |
+| Slots on 2026-12-03 evening                                               | 56 (25, 9, 10 and 12)                                |
 
 Three times the pull requests need about 7200 slot-minutes in a busy hour: about 133 slots, or
 fewer when a run costs less. The GitHub overflow adds up to 18 GitHub-hosted jobs. Size a new host

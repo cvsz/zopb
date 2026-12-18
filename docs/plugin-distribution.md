@@ -34,13 +34,13 @@ This document answers three questions:
 
 ## Decisions already made
 
-| Decision | Value |
-| --- | --- |
-| Catalog source | A static catalog on `zopb.zeaz.dev`. The app gets it and keeps a copy. |
-| Not used | The Worker and D1 route that the skills and agents marketplaces use. |
-| Submissions | Out of scope in this round. A plugin is added in the repository. |
+| Decision       | Value                                                                                                            |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Catalog source | A static catalog on `zopb.zeaz.dev`. The app gets it and keeps a copy.                                           |
+| Not used       | The Worker and D1 route that the skills and agents marketplaces use.                                             |
+| Submissions    | Out of scope in this round. A plugin is added in the repository.                                                 |
 | Install target | The app (the MCP server) is host-global. The skills go to the agent whose chat is open, else to the first agent. |
-| Scope | Catalog delivery and the public share link. |
+| Scope          | Catalog delivery and the public share link.                                                                      |
 
 `projection_mcp_servers` does not change. No migration is necessary for this work.
 
@@ -76,11 +76,11 @@ marketplace/plugin-catalog/
 
 The Account Worker (`apps/auth-api`) serves the catalog from its own bundle. The catalog is public, so requests do not use a session token.
 
-| URL | Content | Cache-Control |
-| --- | --- | --- |
-| `https://zopb.zeaz.dev/plugins/catalog.json` | The index: one summary for each plugin, with `detailSha256` | `public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400`, and a strong `ETag` |
-| `https://zopb.zeaz.dev/plugins/<slug>/<version>.json` | One detail: prompts, apps, skills, links | `public, max-age=31536000, immutable` |
-| `https://zopb.zeaz.dev/plugins/assets/<name>.<sha8>.<ext>` | Icons and avatars | `public, max-age=31536000, immutable` |
+| URL                                                        | Content                                                     | Cache-Control                                                                                 |
+| ---------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `https://zopb.zeaz.dev/plugins/catalog.json`               | The index: one summary for each plugin, with `detailSha256` | `public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400`, and a strong `ETag` |
+| `https://zopb.zeaz.dev/plugins/<slug>/<version>.json`      | One detail: prompts, apps, skills, links                    | `public, max-age=31536000, immutable`                                                         |
+| `https://zopb.zeaz.dev/plugins/assets/<name>.<sha8>.<ext>` | Icons and avatars                                           | `public, max-age=31536000, immutable`                                                         |
 
 The version is in the detail path and the content hash is in the asset name. Thus `immutable` is
 correct: a change to the content gives a different URL.
@@ -161,14 +161,14 @@ step, no R2 step and no admin token. This is the reason for the static route.
 
 The build script refuses:
 
-| Condition | Reason |
-| --- | --- |
-| A value that looks like a secret | A public file must hold no secret. |
-| `workingDirectory` in a server | ACP drops a server that has one (`src/backend/mcp-provider-shapes.ts`). |
-| A name in `RESERVED_MCP_SERVER_NAMES` | The machine keeps those names. |
-| A config that `mcpConfigErrors(normalizeMcpConfig(config))` rejects | The catalog must not describe a server that the settings form refuses. |
-| A skill `versionId` that is not published | The install would fail for all users. |
-| More than one app in a plugin | Version 1 keeps the install simple. The array stays for later. |
+| Condition                                                           | Reason                                                                  |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| A value that looks like a secret                                    | A public file must hold no secret.                                      |
+| `workingDirectory` in a server                                      | ACP drops a server that has one (`src/backend/mcp-provider-shapes.ts`). |
+| A name in `RESERVED_MCP_SERVER_NAMES`                               | The machine keeps those names.                                          |
+| A config that `mcpConfigErrors(normalizeMcpConfig(config))` rejects | The catalog must not describe a server that the settings form refuses.  |
+| A skill `versionId` that is not published                           | The install would fail for all users.                                   |
+| More than one app in a plugin                                       | Version 1 keeps the install simple. The array stays for later.          |
 
 A `--check` mode fails when the generated module is not the same as a fresh build. No CI job runs it
 now, so CI does not stop a hand-edited generated file.
@@ -195,15 +195,15 @@ A new `src/main/plugin-catalog-service.ts` owns this. `src/main/application-serv
 It does not use `CentralAuthManager`, because the browse path must work when the user is not signed
 in.
 
-| Item | Decision |
-| --- | --- |
-| Cache file | `userData/plugin-catalog.json`, written to a temporary file and then renamed. It holds the `ETag`, `fetchedAt`, the index, and the last 100 details. |
-| No new table | The catalog is a remote cache. The database is the source of truth, not a cache. A migration is irreversible, and a cache file can be deleted and built again. |
-| Freshness | `If-None-Match` with the stored `ETag`. A soft limit of 6 hours. A timeout of 10 seconds. |
-| Refresh | On the first list after the app starts, on a list when the copy is old, and when the user asks. There is no background timer. |
-| Details | Read when the user opens a listing. The hash is checked. A wrong hash is a hard failure. |
+| Item              | Decision                                                                                                                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cache file        | `userData/plugin-catalog.json`, written to a temporary file and then renamed. It holds the `ETag`, `fetchedAt`, the index, and the last 100 details.                                          |
+| No new table      | The catalog is a remote cache. The database is the source of truth, not a cache. A migration is irreversible, and a cache file can be deleted and built again.                                |
+| Freshness         | `If-None-Match` with the stored `ETag`. A soft limit of 6 hours. A timeout of 10 seconds.                                                                                                     |
+| Refresh           | On the first list after the app starts, on a list when the copy is old, and when the user asks. There is no background timer.                                                                 |
+| Details           | Read when the user opens a listing. The hash is checked. A wrong hash is a hard failure.                                                                                                      |
 | First run offline | The snapshot in `resources/plugin-catalog/` ships with the app through `extraResources` in `electron-builder.yml`. The app uses the newer of the snapshot and the cache, by `catalogVersion`. |
-| Logs | Status codes and `catalogVersion` only. Never a response body. |
+| Logs              | Status codes and `catalogVersion` only. Never a response body.                                                                                                                                |
 
 The renderer shows three failure states:
 
@@ -287,10 +287,10 @@ stated in the confirmation instead. A receipt store (3.1) would allow the narrow
 
 ### 3.4 Known limits
 
-| Limit | Effect |
-| --- | --- |
-| Codex accepts `stdio` only | An `http` app does nothing on a Codex agent, and gives no error. Show this on the listing. |
-| `mcp-servers-v1` is frozen | The install writes local records only. A team server is out of scope. |
+| Limit                            | Effect                                                                                                                     |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Codex accepts `stdio` only       | An `http` app does nothing on a Codex agent, and gives no error. Show this on the listing.                                 |
+| `mcp-servers-v1` is frozen       | The install writes local records only. A team server is out of scope.                                                      |
 | A skill download needs a session | A plugin that has skills needs a signed-in account. A plugin that has an app only installs when the user is not signed in. |
 
 ## 4. The public share link
@@ -362,13 +362,13 @@ A new `src/main/deep-link-router.ts` holds the kinds:
 export type DeepLink = { kind: "invite"; url: string } | { kind: "plugin"; slug: string };
 ```
 
-| Kind | Custom scheme | Effect |
-| --- | --- | --- |
-| `invite` | `zopb://join?…` | Opens the join dialog, as today. |
-| `plugin` | `zopb://plugins/<slug>` | Opens the marketplace listing. |
-| `agent-template` | `zopb://agents/<id>` | Opens the agent template preview. See [architecture/agents.md](architecture/agents.md#agent-templates). |
-| `mcp-auth`, `slack-workspace`, `discord-guild` | `zopb://mcp-auth?…`, `zopb://slack-workspace?…`, `zopb://discord-guild?…` | Returns an MCP sign-in or a Slack or Discord grant to the app. |
-| other | — | The URL is dropped without a message, as today. |
+| Kind                                           | Custom scheme                                                             | Effect                                                                                                  |
+| ---------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `invite`                                       | `zopb://join?…`                                                           | Opens the join dialog, as today.                                                                        |
+| `plugin`                                       | `zopb://plugins/<slug>`                                                   | Opens the marketplace listing.                                                                          |
+| `agent-template`                               | `zopb://agents/<id>`                                                      | Opens the agent template preview. See [architecture/agents.md](architecture/agents.md#agent-templates). |
+| `mcp-auth`, `slack-workspace`, `discord-guild` | `zopb://mcp-auth?…`, `zopb://slack-workspace?…`, `zopb://discord-guild?…` | Returns an MCP sign-in or a Slack or Discord grant to the app.                                          |
+| other                                          | —                                                                         | The URL is dropped without a message, as today.                                                         |
 
 The invite parser runs first, so an invite URL never reaches the plugin parser. `src/main/index.ts`
 keeps one pending link and one ready flag. The existing "take pending invite" request gives a value
@@ -412,27 +412,27 @@ never opens a window. This design adds nothing to the navigation policy.
 
 ## 5. Security
 
-| Attack | Control |
-| --- | --- |
-| A link installs a plugin without agreement | The link opens the listing only. The install is a separate press with an agent choice. A test enforces this. |
-| A path attack, such as `zopb://plugins/../join?…` | One path segment, and the slug pattern. The invite parser owns `join`. |
-| Extra fields in the link, such as `?install=1` | The search and the hash must be empty. |
-| A similar host, such as `zopb.app` or `zopb.zeaz.dev.example.com` | The origin is compared as a whole string. No `endsWith` and no expression on the host name. |
-| A `javascript:` or `file:` URL in catalog data | `safeBrowserUrl` accepts `http:` and `https:` only, and the share URL is built and not read. |
-| The slug used as a file path | The slug is checked at the IPC boundary, and it never builds a path. |
-| Many links raise the window | One pending link is kept. A second link replaces the first. |
-| The page learns that the app is installed | The page has no timer, no automatic redirect and no hidden frame. |
-| A secret in a URL | A plugin link has no secret. This is the reason that the page, unlike `/join`, is indexable. |
+| Attack                                                            | Control                                                                                                      |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| A link installs a plugin without agreement                        | The link opens the listing only. The install is a separate press with an agent choice. A test enforces this. |
+| A path attack, such as `zopb://plugins/../join?…`                 | One path segment, and the slug pattern. The invite parser owns `join`.                                       |
+| Extra fields in the link, such as `?install=1`                    | The search and the hash must be empty.                                                                       |
+| A similar host, such as `zopb.app` or `zopb.zeaz.dev.example.com` | The origin is compared as a whole string. No `endsWith` and no expression on the host name.                  |
+| A `javascript:` or `file:` URL in catalog data                    | `safeBrowserUrl` accepts `http:` and `https:` only, and the share URL is built and not read.                 |
+| The slug used as a file path                                      | The slug is checked at the IPC boundary, and it never builds a path.                                         |
+| Many links raise the window                                       | One pending link is kept. A second link replaces the first.                                                  |
+| The page learns that the app is installed                         | The page has no timer, no automatic redirect and no hidden frame.                                            |
+| A secret in a URL                                                 | A plugin link has no secret. This is the reason that the page, unlike `/join`, is indexable.                 |
 
 Degraded conditions:
 
-| Condition | Result |
-| --- | --- |
-| `zopb.zeaz.dev` is not available, and the plugin is in the cache | The listing opens from the cache. There is no request. |
-| `zopb.zeaz.dev` is not available, and the plugin is not in the cache | The `offline` state, with "Try again". |
-| The plugin is no longer in the catalog | The `missing` state. |
-| The reader has no app | The page stays readable, and offers the download. |
-| The app is older than the link kind | The URL is dropped without a message, as today. |
+| Condition                                                            | Result                                                 |
+| -------------------------------------------------------------------- | ------------------------------------------------------ |
+| `zopb.zeaz.dev` is not available, and the plugin is in the cache     | The listing opens from the cache. There is no request. |
+| `zopb.zeaz.dev` is not available, and the plugin is not in the cache | The `offline` state, with "Try again".                 |
+| The plugin is no longer in the catalog                               | The `missing` state.                                   |
+| The reader has no app                                                | The page stays readable, and offers the download.      |
+| The app is older than the link kind                                  | The URL is dropped without a message, as today.        |
 
 ## 6. Tests that are mandatory
 
@@ -440,8 +440,8 @@ This work changes the renderer-to-main boundary and the IPC contracts, so `AGENT
 mandatory. Check the link forms, the page, the install and the uninstall end to end with
 `bun run dev:automation`; the ones below are vitest files.
 
-| File | What it proves |
-| --- | --- |
+| File                                    | What it proves                                                                      |
+| --------------------------------------- | ----------------------------------------------------------------------------------- |
 | `src/main/ipc-channel-coverage.test.ts` | Exists. It fails until the channels are in the contracts, the preload and the mock. |
 
 ## 7. Open questions

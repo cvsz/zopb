@@ -20,13 +20,13 @@ and the other `billing_*` tables stay on the main D1.
 
 ## Modes
 
-| `BILLING_D1_MODE` | Billing writes | Billing reads | Copy |
-| --- | --- | --- | --- |
-| `off` (default) | main | main | none; the cron closes the capture gate and deletes the outbox |
-| `shadow` | main | main | main triggers fill `billing_d1_changes`; the `*/1` cron copies them |
-| `compare` | main | main; 1 in `BILLING_D1_COMPARE_SAMPLE` reads is queued for a compare | as `shadow` |
-| `read` | main | display reads from `BILLING_DB` when it is synced, else main | as `compare` |
-| `write` | `BILLING_DB` after the cutover | `BILLING_DB` after the cutover, no fallback | before the cutover as `shadow`; after it, `BILLING_DB` triggers fill the reverse outbox and the main D1 gets no copy |
+| `BILLING_D1_MODE` | Billing writes                 | Billing reads                                                        | Copy                                                                                                                 |
+| ----------------- | ------------------------------ | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `off` (default)   | main                           | main                                                                 | none; the cron closes the capture gate and deletes the outbox                                                        |
+| `shadow`          | main                           | main                                                                 | main triggers fill `billing_d1_changes`; the `*/1` cron copies them                                                  |
+| `compare`         | main                           | main; 1 in `BILLING_D1_COMPARE_SAMPLE` reads is queued for a compare | as `shadow`                                                                                                          |
+| `read`            | main                           | display reads from `BILLING_DB` when it is synced, else main         | as `compare`                                                                                                         |
+| `write`           | `BILLING_DB` after the cutover | `BILLING_DB` after the cutover, no fallback                          | before the cutover as `shadow`; after it, `BILLING_DB` triggers fill the reverse outbox and the main D1 gets no copy |
 
 Each mode uses one database for a billing statement. No transaction, batch or join uses both
 databases: the routed handle refuses a batch that mixes billing and main statements while the truth
@@ -34,20 +34,20 @@ is `BILLING_DB` (`billing_d1_mixed_batch`).
 
 ## Parts
 
-| Part | File |
-| --- | --- |
-| Mode, sampled decision handle, display read handle | `apps/auth-api/src/server/billing-d1.ts` |
-| Display reads with readiness and fallback | `apps/auth-api/src/server/billing-d1-reads.ts` |
-| Copy engine (lease, backfill, drain, compare, `synced_at`) | `apps/auth-api/src/server/billing-d1-copy.ts` |
-| Aggregate check SQL (row count, content length, sums) | `apps/auth-api/src/server/billing-d1-verify.ts` |
-| Truth routing, `billing_d1_moved` retry | `apps/auth-api/src/server/billing-d1-route.ts` |
-| Main capture triggers and outbox | `apps/auth-api/migrations/0093_billing_d1_capture.sql` |
-| Main fence, audit triggers with the copy guard | `apps/auth-api/migrations/0101_billing_d1_fence.sql` |
-| `synced_at` | `apps/auth-api/migrations-billing/0002_billing_d1_synced.sql` |
-| Truth, fence, reverse outbox, audit triggers | `apps/auth-api/migrations-billing/0003_billing_d1_truth.sql` |
-| Hold after a failed cutover or rollback | `apps/auth-api/migrations-billing/0004_billing_d1_hold.sql` |
-| Check script | `apps/auth-api/scripts/billing-d1-check.ts` (`bun run api:billing-d1:check`) |
-| E2E | `apps/auth-api/scripts/billing-d1-dual-write-e2e.ts` (`bun run test:billing-d1-dual-write`) |
+| Part                                                       | File                                                                                        |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Mode, sampled decision handle, display read handle         | `apps/auth-api/src/server/billing-d1.ts`                                                    |
+| Display reads with readiness and fallback                  | `apps/auth-api/src/server/billing-d1-reads.ts`                                              |
+| Copy engine (lease, backfill, drain, compare, `synced_at`) | `apps/auth-api/src/server/billing-d1-copy.ts`                                               |
+| Aggregate check SQL (row count, content length, sums)      | `apps/auth-api/src/server/billing-d1-verify.ts`                                             |
+| Truth routing, `billing_d1_moved` retry                    | `apps/auth-api/src/server/billing-d1-route.ts`                                              |
+| Main capture triggers and outbox                           | `apps/auth-api/migrations/0093_billing_d1_capture.sql`                                      |
+| Main fence, audit triggers with the copy guard             | `apps/auth-api/migrations/0101_billing_d1_fence.sql`                                        |
+| `synced_at`                                                | `apps/auth-api/migrations-billing/0002_billing_d1_synced.sql`                               |
+| Truth, fence, reverse outbox, audit triggers               | `apps/auth-api/migrations-billing/0003_billing_d1_truth.sql`                                |
+| Hold after a failed cutover or rollback                    | `apps/auth-api/migrations-billing/0004_billing_d1_hold.sql`                                 |
+| Check script                                               | `apps/auth-api/scripts/billing-d1-check.ts` (`bun run api:billing-d1:check`)                |
+| E2E                                                        | `apps/auth-api/scripts/billing-d1-dual-write-e2e.ts` (`bun run test:billing-d1-dual-write`) |
 
 ## Read mode
 
@@ -291,11 +291,11 @@ These numbers are estimates. They come from the production D1 statement counts o
 over 7 hours (about 211,000 personal balance reads and 131,000 server balance reads), and from the
 E2E counts per request. They are not measured after a deploy.
 
-| Mode | Main D1 queries/min removed | Main D1 rows written/day removed |
-| --- | --- | --- |
-| `compare` (now) | 0 | 0 |
-| `read` | about 815 balance reads, plus the activity reads | 0: writes and the capture stay on the main D1 |
-| `write` | all billing statements and the capture rows (one truth read per request goes to `BILLING_DB`) | all billing writes, plus about 1.4 to 3.5 million capture and copy rows |
+| Mode            | Main D1 queries/min removed                                                                   | Main D1 rows written/day removed                                        |
+| --------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `compare` (now) | 0                                                                                             | 0                                                                       |
+| `read`          | about 815 balance reads, plus the activity reads                                              | 0: writes and the capture stay on the main D1                           |
+| `write`         | all billing statements and the capture rows (one truth read per request goes to `BILLING_DB`) | all billing writes, plus about 1.4 to 3.5 million capture and copy rows |
 
 In the E2E, one `GET /v1/me/credits` reads about 104 rows on the main D1 in `compare` and about 4
 rows in `read`. One transfer sends 12 statements and writes 28 rows on the main D1 in `off`, and 12
@@ -312,13 +312,13 @@ billing truth database (the main D1, or `BILLING_DB` in `write`). Only the perso
 
 ### Where each value lives
 
-| Value | Place | Used for |
-| --- | --- | --- |
-| Ledger, grants, holds, purchases | billing truth D1 | each spend, hold, transfer, redeem, grant and webhook |
-| Personal wallet: `balance_tenths`, `welcome_tenths`, `expiring_tenths`, `expiring_at`, `welcome_issued` | copy in the `AccountLive` object of the user (table `billing_copy`, 1 row) | display only (`getState(userId, "replica")`) |
-| Copy time: `read_at` (time of the truth read), `stale_at` (stale mark) | same row | freshness |
-| Locked currency, server wallets, member roles, plan entitlements, activity | D1, as before | display and decisions |
-| Last answer for an outage | Cache API and an isolate memo (`truth-answers`, key `billing-wallet:<user>`), at most 60 s old | answer when the object does not answer |
+| Value                                                                                                   | Place                                                                                          | Used for                                              |
+| ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Ledger, grants, holds, purchases                                                                        | billing truth D1                                                                               | each spend, hold, transfer, redeem, grant and webhook |
+| Personal wallet: `balance_tenths`, `welcome_tenths`, `expiring_tenths`, `expiring_at`, `welcome_issued` | copy in the `AccountLive` object of the user (table `billing_copy`, 1 row)                     | display only (`getState(userId, "replica")`)          |
+| Copy time: `read_at` (time of the truth read), `stale_at` (stale mark)                                  | same row                                                                                       | freshness                                             |
+| Locked currency, server wallets, member roles, plan entitlements, activity                              | D1, as before                                                                                  | display and decisions                                 |
+| Last answer for an outage                                                                               | Cache API and an isolate memo (`truth-answers`, key `billing-wallet:<user>`), at most 60 s old | answer when the object does not answer                |
 
 A spend never reads the copy. The debit SQL checks the balance in the same statement that writes
 the ledger (the B6 rule). The E2E proves it with a copy that is too high (the spend gets `409
@@ -326,11 +326,11 @@ credits_not_enough`) and a copy that is too low (the spend goes through).
 
 ### Modes
 
-| `BILLING_OBJECT_MODE` | Answer | Object calls |
-| --- | --- | --- |
-| `off` (default) | D1, as before | none; the writer notice does nothing |
-| `compare` | D1, as before | 1 in `BILLING_OBJECT_COMPARE_SAMPLE` reads compares the copy with a primary truth read, after the answer; writer notices keep the copy in step |
-| `read` | the copy when it is valid; else 1 primary truth read, and the copy is filled again | each read; writer notices keep the copy in step |
+| `BILLING_OBJECT_MODE` | Answer                                                                             | Object calls                                                                                                                                   |
+| --------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `off` (default)       | D1, as before                                                                      | none; the writer notice does nothing                                                                                                           |
+| `compare`             | D1, as before                                                                      | 1 in `BILLING_OBJECT_COMPARE_SAMPLE` reads compares the copy with a primary truth read, after the answer; writer notices keep the copy in step |
+| `read`                | the copy when it is valid; else 1 primary truth read, and the copy is filled again | each read; writer notices keep the copy in step                                                                                                |
 
 The mode is `off` when the Worker has no `ACCOUNT_LIVE` binding.
 
@@ -376,21 +376,21 @@ In `session_truth_counters`. The rows that show a problem are written at once:
 `billing.read.unavailable` and `billing.stale.failed`. The other counts stay in the isolate and go
 out with the `*/1` cron, or after 300 s (60 s with the counter sink object).
 
-| Prefix | Values |
-| --- | --- |
-| `billing.compare.` | `same`, `different`, `newer`, `missing`, `stale`, `old`, `changed`, `expired`, `truth_failed`, `object_failed` |
-| `billing.diff.` | `balance_tenths`, `welcome_tenths`, `expiring_tenths`, `expiring_at`, `welcome_issued` |
-| `billing.read.` | `object`, `missing`, `stale`, `old`, `changed`, `expired`, `budget`, `truth_failed`, `object_failed`, `cached`, `unavailable` |
-| `billing.sync.` | `written`, `refreshed`, `confirmed`, `older`, `unsure`, `marked_stale` |
+| Prefix             | Values                                                                                                                        |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `billing.compare.` | `same`, `different`, `newer`, `missing`, `stale`, `old`, `changed`, `expired`, `truth_failed`, `object_failed`                |
+| `billing.diff.`    | `balance_tenths`, `welcome_tenths`, `expiring_tenths`, `expiring_at`, `welcome_issued`                                        |
+| `billing.read.`    | `object`, `missing`, `stale`, `old`, `changed`, `expired`, `budget`, `truth_failed`, `object_failed`, `cached`, `unavailable` |
+| `billing.sync.`    | `written`, `refreshed`, `confirmed`, `older`, `unsure`, `marked_stale`                                                        |
 
 ### Parts
 
-| Part | File |
-| --- | --- |
-| Mode, compare, read with fallback, writer notice, counts | `apps/auth-api/src/server/billing-copy.ts` |
-| Object table and versions | `apps/auth-api/src/server/billing-copy-store.ts` |
-| Writer notice hook (no imports, so writers have no cycle) | `apps/auth-api/src/server/billing-copy-notice.ts` |
-| E2E | `apps/auth-api/scripts/billing-object-e2e.ts` (`bun run test:billing-object`) |
+| Part                                                      | File                                                                          |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Mode, compare, read with fallback, writer notice, counts  | `apps/auth-api/src/server/billing-copy.ts`                                    |
+| Object table and versions                                 | `apps/auth-api/src/server/billing-copy-store.ts`                              |
+| Writer notice hook (no imports, so writers have no cycle) | `apps/auth-api/src/server/billing-copy-notice.ts`                             |
+| E2E                                                       | `apps/auth-api/scripts/billing-object-e2e.ts` (`bun run test:billing-object`) |
 
 ### Stages
 
@@ -407,19 +407,19 @@ out with the `*/1` cron, or after 300 s (60 s with the counter sink object).
 
 From `.zopb-build/billing-object/report.json` (17 checks, all pass):
 
-| Action | Wallet reads on D1 | Object rows written |
-| --- | --- | --- |
-| `off`: 2 reads | 3 | 0 |
-| `compare`: first read (copy missing) | 2 | 3 (table and row) |
-| `compare`: read, copy agrees | 2 | 0 |
-| `compare`: read, copy differs (repaired) | 2 | 1 |
-| `read`: 3 reads from a valid copy | 0 | 0 |
-| `read`: transfer of 3 credits, copy below the truth | 2 | 1 |
-| `read`: 2 reads after the debit | 0 or 1 (1 when a read comes before the sync) | 0 |
-| `read`: read with a stale copy | 1 | 1 |
-| `read`: read with a copy older than 120 s | 1 | 1 |
-| `read`: 2 reads with the object down (cached answer, then 503) | 0 | 0 |
-| `read`: read with the object down, answer older than 60 s (503) | 0 | 0 |
+| Action                                                          | Wallet reads on D1                           | Object rows written |
+| --------------------------------------------------------------- | -------------------------------------------- | ------------------- |
+| `off`: 2 reads                                                  | 3                                            | 0                   |
+| `compare`: first read (copy missing)                            | 2                                            | 3 (table and row)   |
+| `compare`: read, copy agrees                                    | 2                                            | 0                   |
+| `compare`: read, copy differs (repaired)                        | 2                                            | 1                   |
+| `read`: 3 reads from a valid copy                               | 0                                            | 0                   |
+| `read`: transfer of 3 credits, copy below the truth             | 2                                            | 1                   |
+| `read`: 2 reads after the debit                                 | 0 or 1 (1 when a read comes before the sync) | 0                   |
+| `read`: read with a stale copy                                  | 1                                            | 1                   |
+| `read`: read with a copy older than 120 s                       | 1                                            | 1                   |
+| `read`: 2 reads with the object down (cached answer, then 503)  | 0                                            | 0                   |
+| `read`: read with the object down, answer older than 60 s (503) | 0                                            | 0                   |
 
 ### Gaps before a switch to `read`
 
