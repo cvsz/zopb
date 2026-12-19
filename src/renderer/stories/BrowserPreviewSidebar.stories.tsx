@@ -1,3 +1,4 @@
+import type { BrowserTab } from "@zopb/contracts/ipc";
 import { onSettled } from "solid-js";
 import { fn } from "storybook/test";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
@@ -63,7 +64,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const MultipleCards: Story = {};
+export const MultipleCards: Story = { args: { tabs: tabs as BrowserTab[] } };
 export const Loading: Story = { args: { suspended: true } };
 export const FailedCapture: Story = { args: { tabs: [tabs[1]] } };
 export const Empty: Story = { args: { tabs: [] } };

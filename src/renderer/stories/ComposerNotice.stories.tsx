@@ -60,10 +60,10 @@ export const SigningIn: Story = {
 export const SigningInWithCodeFallback: Story = {
   args: { onSignInWithCode: fn() },
   render: (args) => {
-    const [signingIn, setSigningIn] = createSignal(false);
+    const [, setSigningIn] = createSignal(false);
     return (
       <ComposerStack>
-        <ComposerSignInNotice {...args} signingIn={signingIn()} onSignIn={() => setSigningIn(true)} />
+        <ComposerSignInNotice {...args} onSignIn={() => setSigningIn(true)} />
       </ComposerStack>
     );
   },

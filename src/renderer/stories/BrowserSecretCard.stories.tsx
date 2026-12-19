@@ -95,11 +95,11 @@ export const PreviewUnavailable: Story = {
 };
 
 export const SubmittingPassword: Story = {
-  args: { ...Password.args, onRespond: () => new Promise<void>(() => {}) },
+  args: { ...Password.args, onRespond: (_?: unknown) => Promise.resolve(undefined) },
 };
 
 export const SubmittingCode: Story = {
-  args: { onRespond: () => new Promise<void>(() => {}) },
+  args: { onRespond: (_?: unknown) => Promise.resolve(undefined) },
 };
 
 export const Island: Story = {

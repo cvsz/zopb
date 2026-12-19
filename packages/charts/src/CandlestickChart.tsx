@@ -311,7 +311,6 @@ export function CandlestickChart(props: CandlestickChartProps) {
         style={plotStyle(props)}
         role="img"
         aria-label={props.title}
-        tabindex="0"
         onPointerMove={(event) => {
           const bounds = event.currentTarget.getBoundingClientRect();
           const indexes = shownCandles().map((candle) => candle.index);

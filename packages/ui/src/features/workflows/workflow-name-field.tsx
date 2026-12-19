@@ -478,8 +478,6 @@ export function NameField(props: NameFieldProps) {
   };
   return (
     <div class="wfn-name-box">
-      {/* biome-ignore lint/a11y/useFocusableInteractive: Solid 2 uses the lowercase tabindex DOM attribute. */}
-      {/* biome-ignore lint/a11y/useAriaActivedescendantWithTabindex: Solid 2 uses the lowercase tabindex DOM attribute. */}
       <div
         ref={(element: HTMLDivElement) => {
           field = element;
@@ -529,6 +527,7 @@ export function NameField(props: NameFieldProps) {
         }}
         onPointerUp={() => look()}
         onBlur={() => setQuery(null)}
+        tabIndex="0"
       />
       <Show when={available().length > 0}>
         <IconButton

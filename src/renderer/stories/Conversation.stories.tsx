@@ -1311,7 +1311,15 @@ export const ContextCompactionFailed: Story = {
   args: {
     ...ContextIndication.args,
     contextState: {
-      ...ContextIndication.args.contextState,
+      agentId: "chief",
+      threadId: "thread-chief",
+      usage: {
+        usedTokens: 1000,
+        windowTokens: 50000,
+        autoCompactAt: null,
+        nativeManaged: false,
+        estimated: false,
+      },
       compaction: {
         id: "story-context-failed",
         startedAt: Date.now() - 10000,

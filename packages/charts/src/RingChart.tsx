@@ -225,7 +225,6 @@ export function RingChart(props: RingChartProps) {
           style={plotStyle({ height: props.height ?? DEFAULT_HEIGHT })}
           role="img"
           aria-label={props.title}
-          tabindex="0"
           onPointerMove={(event) => {
             const bounds = event.currentTarget.getBoundingClientRect();
             const x = event.clientX - bounds.left;

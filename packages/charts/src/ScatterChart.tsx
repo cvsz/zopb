@@ -316,7 +316,6 @@ export function ScatterChart(props: ScatterChartProps) {
         style={plotStyle(props)}
         role="img"
         aria-label={props.title}
-        tabindex="0"
         onPointerMove={(event) => {
           const bounds = event.currentTarget.getBoundingClientRect();
           hover.select(nearest(event.clientX - bounds.left, event.clientY - bounds.top), null);

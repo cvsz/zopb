@@ -242,7 +242,6 @@ export function FunnelChart(props: FunnelChartProps) {
         })}
         role="img"
         aria-label={props.title}
-        tabindex="0"
         onPointerMove={(event) => {
           const bounds = event.currentTarget.getBoundingClientRect();
           setPointer({ x: event.clientX - bounds.left, y: event.clientY - bounds.top });

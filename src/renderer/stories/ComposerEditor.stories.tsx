@@ -1,7 +1,7 @@
 import { serializeAttachmentReference } from "@zopb/contracts/attachment-references";
 import { serializeChatTagReference } from "@zopb/contracts/chat-tag-references";
 import type { DraftAttachment, InstalledSkill } from "@zopb/contracts/ipc";
-import type { ComposerBrowserTab, ComposerThread } from "@zopb/ui/data";
+import type { ComposerBrowserTab, ComposerSkill, ComposerThread } from "@zopb/ui/data";
 import { ComposerEditor } from "@zopb/ui/features/conversation/ComposerEditor";
 import { createSignal } from "solid-js";
 import { fn } from "storybook/test";
@@ -242,11 +242,15 @@ export const SkillPickerDuplicateNames: Story = {
     skills: [
       ...installedSkills,
       {
-        ...installedSkills[0],
         skillId: "workspace:release-notes-team",
         slug: "release-notes-team",
+        name: "Release notes team",
+        state: "installed",
+        enabled: true,
         origin: "workspace",
-      },
+        description: "Release notes team skill",
+        problem: undefined,
+      } as ComposerSkill,
     ],
     skillPickerRequest: 1,
   },

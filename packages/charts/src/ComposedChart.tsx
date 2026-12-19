@@ -404,7 +404,6 @@ export function ComposedChart(props: ComposedChartProps) {
         style={plotStyle(props)}
         role="img"
         aria-label={props.title}
-        tabindex="0"
         onPointerMove={(event) => {
           const bounds = event.currentTarget.getBoundingClientRect();
           hover.select(nearestIndex(layout().centers, event.clientX - bounds.left), event.clientY - bounds.top);

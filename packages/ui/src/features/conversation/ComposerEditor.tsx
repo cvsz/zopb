@@ -1112,7 +1112,6 @@ export function ComposerEditor(props: ComposerEditorProps) {
         </span>
       </Show>
       {/* biome-ignore lint/a11y/useSemanticElements: contenteditable is required for inline agent chips. */}
-      {/* biome-ignore lint/a11y/useFocusableInteractive: Solid 2 uses the lowercase tabindex DOM attribute. */}
       <div
         ref={(element) => (editor = element)}
         class="composer-editor-surface"

@@ -279,13 +279,13 @@ export const ProviderAccounts: Story = {
       {
         id: "codex",
         name: "Codex",
-        state: "available",
+        state: "checking",
         accounts: [
           {
             id: "default",
             label: "Work",
             email: "person@example.com",
-            state: "available",
+            state: "checking",
             message: null,
             usedBy: ["Ada"],
           },
@@ -293,7 +293,7 @@ export const ProviderAccounts: Story = {
             id: "a0123456789abcdef",
             label: null,
             email: "person@home.example",
-            state: "available",
+            state: "checking",
             message: null,
             usedBy: ["Rex", "Mila"],
           },
@@ -302,10 +302,10 @@ export const ProviderAccounts: Story = {
       {
         id: "claude",
         name: "Claude",
-        state: "available",
+        state: "checking",
         email: "person@example.com",
         accounts: [
-          { id: "default", label: null, email: "person@example.com", state: "available", message: null },
+          { id: "default", label: null, email: "person@example.com", state: "checking", message: null },
           { id: "a00000000000000002", label: null, email: null, state: "connecting", message: null },
         ],
       },

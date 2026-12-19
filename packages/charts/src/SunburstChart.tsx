@@ -361,7 +361,6 @@ export function SunburstChart(props: SunburstChartProps) {
         style={{ "max-width": `${props.size ?? DEFAULT_SIZE}px` }}
         role="img"
         aria-label={props.title}
-        tabindex="0"
         onKeyDown={onKeyDown}
         onBlur={() => setHoveredId(null)}
         onClick={onPlotClick}

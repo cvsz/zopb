@@ -263,7 +263,6 @@ export function RadarChart(props: RadarChartProps) {
         style={plotStyle({ height: props.height, aspectRatio: props.aspectRatio ?? DEFAULT_ASPECT })}
         role="img"
         aria-label={props.title}
-        tabindex="0"
         onPointerMove={(event) => {
           const bounds = event.currentTarget.getBoundingClientRect();
           hover.select(metricAt(event.clientX - bounds.left, event.clientY - bounds.top), null);

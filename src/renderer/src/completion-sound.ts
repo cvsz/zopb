@@ -53,7 +53,7 @@ export function playCompletionSoundForAgentEvent(
 
 export function playSoundChoice(choice: TaskSoundChoice): void {
   if (choice === "classic") void playClassicTone();
-  else if (choice !== "off") play("success", { theme: choice, force: true });
+  else if (choice !== "off") play("tick", { theme: choice });
 }
 
 export function unlockCompletionSound(): void {

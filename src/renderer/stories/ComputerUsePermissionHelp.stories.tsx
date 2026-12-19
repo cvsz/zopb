@@ -42,20 +42,25 @@ type Story = StoryObj<typeof meta>;
 
 export const ScreenRecording: Story = {
   render: () => <MockedHelp permission="screen-recording" />,
+  args: { permission: "screen-recording" },
 };
 
 export const Accessibility: Story = {
   render: () => <MockedHelp permission="accessibility" />,
+  args: { permission: "accessibility" },
 };
 
 export const Granted: Story = {
   render: () => <MockedHelp permission="accessibility" granted={["accessibility"]} />,
+  args: { permission: "accessibility", sunshine: true },
 };
 
 export const WithoutApplication: Story = {
   render: () => <MockedHelp permission="screen-recording" app={null} />,
+  args: { permission: "screen-recording", app: null },
 };
 
 export const Sunshine: Story = {
   render: () => <MockedHelp permission="accessibility" app="Sunshine" sunshine />,
+  args: { permission: "accessibility", app: "Sunshine", sunshine: true },
 };

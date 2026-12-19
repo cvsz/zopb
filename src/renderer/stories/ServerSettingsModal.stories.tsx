@@ -44,7 +44,6 @@ const meta = {
   title: "Settings/ServerSettingsModal",
   component: ServerSettingsModal,
   render: (args) => <ServerSettingsStory settings={args} />,
-  args: serverSettingsArgs(),
   parameters: {
     layout: "fullscreen",
     a11y: { test: "error" },

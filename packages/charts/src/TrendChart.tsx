@@ -558,7 +558,6 @@ export function TrendChart(props: TrendChartProps & Readonly<{ variant: "line" |
         style={plotStyle(props)}
         role="img"
         aria-label={props.title}
-        tabindex="0"
         onPointerMove={(event) => {
           const bounds = event.currentTarget.getBoundingClientRect();
           const indexes = hoverable();

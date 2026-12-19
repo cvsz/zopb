@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+﻿import { useQuery } from "@tanstack/react-query";
 import {
   isNewerMobileVersion,
   MOBILE_CHANGELOG_PATH,

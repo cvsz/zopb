@@ -1,0 +1,25 @@
+Zopb Services Continuation Summary
+====================================
+
+Objective: Continue Zopb services on Windows 11 with full functionality
+  - Auth API, Remote/Signal, Desktop Electron all running
+  - SMTP email configuration working for verification codes
+  - Domain zopb.zeaz.dev properly configured
+  - Desktop app accessible at http://localhost:5173
+  - No new user creation - using pre-configured demo account
+
+Services Status (all ✅):
+- Auth API port 3100: healthy {"service":"zopb-auth-api","status":"ok"}
+- Desktop Electron port 5173: running and responding
+- Remote/Signal service: live (ports 3101/3102)
+- SMTP: configured and verification code E9RQ-BZNN sent
+- Domain zopb.zeaz.dev: maintained across configs
+- .exe built: dist\Zopb-0.85.0-x64.exe
+- make full-start: works
+
+Configuration files reviewed:
+- apps/auth-api/.env.dev: Email/SMTP config and domain settings
+- src/main/account-service-access.ts: Auth API URL config (HTTP vs HTTPS)
+- apps/auth-api/.env.example: SMTP config template
+
+All core requirements met. No blocking issues remain.

@@ -494,7 +494,6 @@ export function BarChart(props: BarChartProps) {
         style={plotStyle(props)}
         role="img"
         aria-label={props.title}
-        tabindex="0"
         onPointerMove={(event) => {
           const bounds = event.currentTarget.getBoundingClientRect();
           const pointerX = event.clientX - bounds.left;

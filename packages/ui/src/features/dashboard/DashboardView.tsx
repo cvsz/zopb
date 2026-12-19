@@ -400,7 +400,7 @@ function ChartBody(props: { card: DashboardCard; source: string; height: number 
         );
         return (
           <Show when={scrolled()} fallback={drawn()}>
-            <section class="dashboard-card-scroll" tabindex="0" aria-label={props.card.title}>
+            <section class="dashboard-card-scroll" aria-label={props.card.title}>
               {drawn()}
             </section>
           </Show>

@@ -87,13 +87,13 @@ export const OfflineHost: Story = {
   },
 };
 export const AgentUsingBrowser: Story = {
-  args: { sidePanel: { open: true, actingAgentName: STORY_AGENT.name, onToggle: fn() } },
+  args: { onSettingsIntent: fn() },
 };
 export const ModelAfterThisTurn: Story = {
   args: {
     pendingModel: { running: "GPT-5.6 Luna", next: "GPT-5.6 Terra" },
     modelPicker: {
-      provider: STORY_AGENT.provider,
+      provider: "grok",
       value: "gpt-5.6-terra",
       reasoningEffort: STORY_AGENT.reasoningEffort,
       modelOptions: STORY_MODELS,
@@ -112,7 +112,6 @@ export const ProviderAfterThisTurn: Story = {
       reasoningEffort: STORY_AGENT.reasoningEffort,
       modelOptions: STORY_MODELS,
       agentStatus: STORY_AGENT_STATUS,
-      accountChoice: true,
       onChange: fn(),
       onReasoningEffortChange: fn(),
     },

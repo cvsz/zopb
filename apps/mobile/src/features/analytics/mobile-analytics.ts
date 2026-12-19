@@ -1,4 +1,4 @@
-import type { TrackHandlerPayload } from "@openpanel/react-native";
+﻿import type { TrackHandlerPayload } from "@openpanel/react-native";
 import { ANALYTICS_GENERATIONS } from "@zopb/telemetry";
 import { Platform } from "react-native";
 import { nativeApplication, nativeApplicationVersion, nativeBuildVersion } from "@/shared/lib/native-application";

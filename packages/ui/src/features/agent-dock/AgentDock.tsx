@@ -962,7 +962,7 @@ export function AgentDock(props: AgentDockProps) {
       const top = stageTop();
       const above = view.top - top + SEAT_FADE - pointerY;
       const below = pointerY - (view.bottom - top - SEAT_FADE);
-      const step = above > 0 ? -above : below > 0 ? below : 0;
+      const step = above > 0 ? -above : Math.max(below, 0);
       const before = seatScroll.scrollTop;
       if (step !== 0) seatScroll.scrollTop = before + step * SEAT_DRAG_SCROLL;
       if (seatScroll.scrollTop !== before) follow();

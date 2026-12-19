@@ -1,4 +1,4 @@
-import { Share } from "react-native";
+﻿import { Share } from "react-native";
 import { supportLog, supportLogValue } from "@/features/support/model/support-log";
 import { isIOS } from "@/shared/lib/platform";
 

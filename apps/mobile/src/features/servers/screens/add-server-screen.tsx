@@ -1,4 +1,4 @@
-import { type InviteLinkOptions, parseInviteUrl, selfHostedApiOrigin } from "@zopb/contracts/invite-links";
+﻿import { type InviteLinkOptions, parseInviteUrl, selfHostedApiOrigin } from "@zopb/contracts/invite-links";
 import type { AppFormat, MobileTranslate } from "@zopb/i18n/mobile";
 import { runTeamEffect } from "@zopb/team-client";
 import type { RemoteInvitePreview } from "@zopb/team-client/remote-directory";
@@ -28,7 +28,7 @@ import { haptics } from "@/shared/lib/haptics";
 import { isIOS } from "@/shared/lib/platform";
 import { currentText, useText } from "@/shared/lib/text";
 
-const INVITE_PLACEHOLDER = "https://zopb.zeaz.dev/join?…";
+const INVITE_PLACEHOLDER = "https://zopb.zeaz.dev/join?โ€ฆ";
 
 function normalizeInviteUrl(value: string, options: InviteLinkOptions): string | null {
   const invite = value.trim();

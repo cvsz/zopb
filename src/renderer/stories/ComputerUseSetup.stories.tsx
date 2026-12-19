@@ -47,10 +47,12 @@ type Story = StoryObj<typeof meta>;
 
 export const PermissionsRequired: Story = {
   render: () => <MockedSetup />,
+  args: { variant: "compact" },
 };
 
 export const PartlyGranted: Story = {
   render: () => <MockedSetup state={{ ...permissionsRequired, permissions: permissions(["screen-recording"]) }} />,
+  args: { variant: "compact" },
 };
 
 export const Ready: Story = {
@@ -59,6 +61,7 @@ export const Ready: Story = {
       state={{ status: "ready", permissions: permissions(["screen-recording", "accessibility"]), message: null }}
     />
   ),
+  args: { variant: "compact" },
 };
 
 export const RestartRequired: Story = {
@@ -71,10 +74,12 @@ export const RestartRequired: Story = {
       }}
     />
   ),
+  args: { variant: "compact" },
 };
 
 export const Loading: Story = {
   render: () => <MockedSetup loading />,
+  args: { variant: "compact" },
 };
 
 export const DriverMissing: Story = {
@@ -87,10 +92,12 @@ export const DriverMissing: Story = {
       }}
     />
   ),
+  args: { variant: "compact" },
 };
 
 export const ReadyWithoutPermissions: Story = {
   render: () => <MockedSetup state={{ status: "ready", permissions: [], message: null }} />,
+  args: { variant: "compact" },
 };
 
 export const ReadyWithoutInput: Story = {
@@ -104,8 +111,10 @@ export const ReadyWithoutInput: Story = {
       }}
     />
   ),
+  args: { variant: "compact" },
 };
 
 export const Failure: Story = {
   render: () => <MockedSetup error={new Error("Zopb could not check Computer Use.")} />,
+  args: { variant: "compact" },
 };

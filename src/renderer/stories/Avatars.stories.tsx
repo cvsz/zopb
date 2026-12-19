@@ -2,6 +2,7 @@ import { BloubBot, POSES } from "@norbert_bodziony/bloub";
 import type { AvatarMood } from "@zopb/brand/bloub-avatar-motion";
 import { Button } from "@zopb/ui";
 import { bloubAvatarProfile } from "@zopb/ui/bloub-avatar";
+import type { AgentProfile } from "@zopb/ui/data";
 import { AgentAvatar } from "@zopb/ui/features/agents/AgentAvatar";
 import { TeamPersonAvatar } from "@zopb/ui/features/team/TeamPersonAvatar";
 import { createStore, For, Show } from "solid-js";
@@ -89,7 +90,7 @@ export const IndependentMotion: AgentStory = {
 };
 
 export const CustomImageFallback: AgentStory = {
-  args: { agent: { ...STORY_AGENTS[2], avatarUrl: "mock-avatar://missing" } },
+  args: { agent: { ...STORY_AGENTS[2], avatarUrl: "mock-avatar://missing" } as AgentProfile },
 };
 
 const AVATAR_SIZES = [16, 18, 24, 32, 36, 42, 62] as const;

@@ -710,7 +710,6 @@ export function GanttChart(props: GanttChartProps) {
             style={{ height: `${rows().length * rowHeight()}px` }}
             role="img"
             aria-label={props.title}
-            tabindex="0"
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={endDrag}

@@ -131,6 +131,7 @@ type Story = StoryObj<typeof meta>;
 
 export const ChannelSettings: Story = {
   render: () => <ChannelPanelStory title="Channel settings" body={() => <ChannelPanelBody />} />,
+  args: { id: "channel-settings", label: "Channel", width: 296, maxWidth: 640, onResize: fn(), onResizeEnd: fn() },
 };
 
 export const ChannelSettingsWithoutMembers: Story = {
@@ -158,8 +159,17 @@ export const ChannelSettingsWithoutMembers: Story = {
       )}
     />
   ),
+  args: {
+    id: "channel-settings-no-members",
+    label: "Channel",
+    width: 296,
+    maxWidth: 640,
+    onResize: fn(),
+    onResizeEnd: fn(),
+  },
 };
 
 export const AgentSettingsForComparison: Story = {
   render: () => <AgentPanelStory />,
+  args: { id: "agent-settings", label: "Agent", width: 296, maxWidth: 640, onResize: fn(), onResizeEnd: fn() },
 };

@@ -92,7 +92,14 @@ export const AgentErrors: Story = {
   args: {
     showErrors: true,
     takenAgentIds: ["goose"],
-    draft: { agentId: "goose", displayName: "", command: "", args: "", env: [{ name: "1BAD", value: "x" }] },
+    draft: {
+      agentId: "goose",
+      displayName: "",
+      command: "",
+      args: "",
+      env: [{ name: "1BAD", value: "x" }],
+      usagePrompt: "",
+    },
   },
 };
 

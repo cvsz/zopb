@@ -27,23 +27,25 @@ const meta = {
   title: "Web/Workspace",
   component: WebWorkspace,
   parameters: { layout: "fullscreen" },
-  args: {
-    accountId: "preview-account",
-    accountEmail: "you@example.com",
-    accountName: "Preview User",
-    accountFetch,
-    onSessionCheck: async () => {},
-    onLogout: async () => {},
-    createRuntime: createMockWebRuntime,
-    language: "system",
-    onChangeLanguage: () => {},
+  render: (args) => {
+    const defaultArgs = {
+      accountId: "preview-account",
+      accountEmail: "you@example.com",
+      accountName: "Preview User",
+      accountFetch,
+      onSessionCheck: async () => {},
+      onLogout: async () => {},
+      createRuntime: createMockWebRuntime,
+      language: "system",
+      onChangeLanguage: () => {},
+    };
+    return (
+      <div class="web-app">
+        <Toaster />
+        <WebWorkspace {...{ ...defaultArgs, ...args }} />
+      </div>
+    );
   },
-  render: (args) => (
-    <div class="web-app">
-      <Toaster />
-      <WebWorkspace {...args} />
-    </div>
-  ),
 } satisfies Meta<typeof WebWorkspace>;
 export default meta;
 type Story = StoryObj<typeof meta>;

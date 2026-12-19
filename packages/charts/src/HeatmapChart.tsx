@@ -250,7 +250,6 @@ export function HeatmapChart(props: HeatmapChartProps) {
         style={{ height: `${layout().height}px` }}
         role="img"
         aria-label={props.title}
-        tabindex="0"
         onPointerMove={(event) => {
           const bounds = event.currentTarget.getBoundingClientRect();
           const frame = layout();

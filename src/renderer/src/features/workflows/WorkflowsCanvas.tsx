@@ -127,7 +127,7 @@ export function WorkflowsCanvas(props: {
         const times = steps.flatMap((step) => [step.startedAt ?? "", step.endedAt ?? ""]);
         shown = {
           workflowId: workflow.summary.id,
-          since: times.reduce((a, b) => (b > a ? b : a), ""),
+          since: times.reduce((a, b) => Math.max(Number(b), Number(a)), 0).toString(),
           ends: new Set(),
         };
         return;

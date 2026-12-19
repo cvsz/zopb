@@ -120,7 +120,6 @@ export function DiagramCanvas(props: { url: string; title: string }) {
         class="message-preview-canvas-viewport"
         role="application"
         aria-label={t("chat.preview.canvasLabel", { title: props.title })}
-        tabindex="0"
         onDblClick={(event: MouseEvent) => {
           if (camera.scale > fitScale() * 1.05) move(fitted(), true);
           else move(zoomAround(Math.min(fitScale() * DOUBLE_CLICK_ZOOM, MAX_SCALE), local(event)), true);

@@ -266,23 +266,6 @@ function SettingsModalStory(props: {
 const meta = {
   title: "Settings/SettingsModal",
   component: SettingsModal,
-  args: {
-    open: false,
-    value: storyGeneralSettings,
-    onValueChange: fn(),
-    appInfo: storyAppInfo,
-    updateStatus: storyUpdateStatus,
-    onUpdateAction: fn(async () => undefined),
-    account: storyAccount,
-    onUpdateAccountName: fn(async () => undefined),
-    onUpdateAccountAvatar: fn(async () => undefined),
-    onSetChatColor: fn(async () => undefined),
-    onCreateMobileConnect: fn(async () => ({
-      qrData:
-        "zopb://mobile-connect?api=https%3A%2F%2Fapi.zopb.zeaz.dev&ticket=storybook-mobile-ticket_1234567890abcdef",
-      expiresAt: Date.now() + 120_000,
-    })),
-  },
   parameters: {
     layout: "fullscreen",
     a11y: { test: "error" },

@@ -1,4 +1,4 @@
-import Constants from "expo-constants";
+﻿import Constants from "expo-constants";
 import * as Updates from "expo-updates";
 import { Typography } from "heroui-native";
 import { useState } from "react";
@@ -20,7 +20,7 @@ export function AboutSettingsScreen() {
   const version = Constants.expoConfig?.version ?? t("mobile.settings.about.development");
   const build = nativeBuildVersion();
   const update = Updates.isEmbeddedLaunch ? null : Updates.updateId?.slice(0, 8);
-  const versionLabel = [build ? `${version} (${build})` : version, ...(update ? [update] : [])].join(" · ");
+  const versionLabel = [build ? `${version} (${build})` : version, ...(update ? [update] : [])].join(" ยท ");
   const [error, setError] = useState<string | null>(null);
   function open(url: string) {
     setError(null);

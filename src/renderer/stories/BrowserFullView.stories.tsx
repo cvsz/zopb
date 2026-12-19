@@ -1,10 +1,4 @@
-import type {
-  BrowserControlSession,
-  BrowserDockIsland,
-  BrowserLiveViewDialog,
-  BrowserLiveViewEvent,
-  BrowserTab,
-} from "@zopb/contracts/ipc";
+import type { BrowserDockIsland, BrowserLiveViewDialog, BrowserLiveViewEvent, BrowserTab } from "@zopb/contracts/ipc";
 import { BrowserDock } from "@zopb/ui/features/browser/BrowserDock";
 import BrowserFullView from "@zopb/ui/features/browser/BrowserFullView";
 import type { BrowserViewRuntime } from "@zopb/ui/features/browser/BrowserLiveView";
@@ -39,17 +33,6 @@ const tabs: BrowserTab[] = [
     ownerAgentId: null,
   },
 ];
-
-const control: BrowserControlSession = {
-  id: "browser-session-1",
-  threadId: "thread-chief",
-  turnId: "turn-1",
-  callId: "call-1",
-  tabId: tab.id,
-  action: "click",
-  phase: "acting",
-  startedAt: new Date("2026-10-17T09:00:00.000Z").toISOString(),
-};
 
 const meta = {
   title: "Conversation/BrowserFullView",
@@ -145,8 +128,6 @@ function StoryDock(props: { island: BrowserDockIsland; working: boolean }) {
 
 export const AgentActing: Story = {
   args: {
-    controlForTab: (entry: BrowserTab) => (entry.id === tab.id ? control : undefined),
-    controllerForTab: (entry: BrowserTab) => (entry.id === tab.id ? chief : undefined),
     dock: <StoryDock island={{ kind: "activity", control: "agent", label: "Clicking “Sign in”" }} working />,
   },
 };

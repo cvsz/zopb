@@ -70,8 +70,6 @@
   }
 
   @variant dark {
-    /* biome-ignore lint/suspicious/noDuplicateCustomProperties: Theme variants intentionally share semantic token names. */
-    --zopb-bg-canvas: #1a1a1a;
     --zopb-bg-native-canvas: #141414;
     --zopb-bg-native-sidebar: #141414;
     --zopb-bg-sidebar: #1a1a1a;
