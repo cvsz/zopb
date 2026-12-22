@@ -1,4 +1,4 @@
-﻿{
+{
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "zopb-mobile-updates",
   "main": "src/index.ts",

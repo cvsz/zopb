@@ -102,7 +102,13 @@ const config: KnipConfig = {
         "src/features/share/extension/share-sender.ts",
       ],
       project: ["src/**/*.{ts,tsx}", "plugins/**/*.{js,ts}"],
-      ignoreDependencies: ["zopb-original-react-native", "@expo/config-plugins", "expo-device-hub", "@expo/plist"],
+      ignoreDependencies: [
+        "zopb-original-react-native",
+        "@expo/config-plugins",
+        "@expo/metro",
+        "expo-device-hub",
+        "@expo/plist",
+      ],
     },
     "remote/api": {
       entry: ["src/capacity-report.ts"],

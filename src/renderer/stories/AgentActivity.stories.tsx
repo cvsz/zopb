@@ -1,4 +1,3 @@
-import type { AgentProfile } from "@zopb/ui/data";
 import { AgentActivityIndicator } from "@zopb/ui/features/conversation/AgentActivity";
 import { createSignal, onSettled } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
@@ -88,14 +87,14 @@ const CUSTOM_AVATAR =
 
 export const CustomImage: IndicatorStory = {
   args: {
-    agent: { ...STORY_AGENTS[0], avatarUrl: CUSTOM_AVATAR } as AgentProfile,
+    agent: { ...STORY_AGENTS[0], avatarUrl: CUSTOM_AVATAR },
     label: "Connecting the dots…",
   },
 };
 
 export const CustomImageUnavailable: IndicatorStory = {
   args: {
-    agent: { ...STORY_AGENTS[0], avatarUrl: "zopb-avatar://agent/chief?v=missing" } as AgentProfile,
+    agent: { ...STORY_AGENTS[0], avatarUrl: "zopb-avatar://agent/chief?v=missing" },
     label: "Connecting the dots…",
   },
 };
