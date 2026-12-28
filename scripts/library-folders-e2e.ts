@@ -8,6 +8,7 @@ import { AGENT_PROVIDERS, LIBRARY_FOLDER_LIMITS, libraryFolderPath, STORAGE_LIMI
 import { Effect } from "effect";
 import { z } from "zod";
 import type { AgentBrowserHost } from "../src/backend/agent/turn-lifecycle";
+import { parseCompletedJsonLines } from "./library-folders-log";
 
 const OUT = resolve(import.meta.dirname, "../.zopb-build/library-folders-e2e");
 const root = await mkdtemp(join(tmpdir(), "zopb-library-folders-"));
@@ -190,13 +191,11 @@ function toolLogs(): ToolLog[] {
   let text = "";
   try {
     text = readFileSync(fakeLog, "utf8");
-  } catch {
-    return [];
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") return [];
+    throw error;
   }
-  return text
-    .split("\n")
-    .filter(Boolean)
-    .map((line) => JSON.parse(line));
+  return parseCompletedJsonLines<ToolLog>(text, JSON.parse);
 }
 
 function pass(name: string, condition: boolean, detail?: string) {

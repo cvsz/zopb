@@ -124,8 +124,8 @@ interface ReleasedSchema {
 
 type Item = number | string;
 
-function encode(base: readonly Item[], list: readonly Item[]): (Item | [number, number])[] {
-  const encoded: (Item | [number, number])[] = [];
+function encode<T extends Item>(base: readonly T[], list: readonly T[]): (T | [number, number])[] {
+  const encoded: (T | [number, number])[] = [];
   for (let index = 0; index < list.length; ) {
     let longest = { start: 0, length: 0 };
     base.forEach((_, start) => {
