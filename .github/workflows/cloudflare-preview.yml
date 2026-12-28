@@ -6,12 +6,14 @@ name: Cloudflare preview
 # runs pull request code: it reads only the built files and the generated wrangler.json, and
 # `scripts/check-preview-worker-config.ts` requires that config to match the one `main` builds.
 #
-# GitHub runs a `workflow_run` workflow only from the default branch, so a change to this file
-# takes effect after it merges.
+# Run this workflow manually from main with the exact successful CI run ID.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Completed successful CI run ID for the current pull request head.
+        required: true
+        type: string
 
 permissions: {}
 
@@ -21,10 +23,7 @@ jobs:
   # the upload of a valid run.
   source:
     name: Find the pull request build
-    if: >-
-      github.event.workflow_run.event == 'pull_request' &&
-      github.event.workflow_run.head_repository.full_name == github.repository &&
-      github.event.workflow_run.conclusion != 'cancelled'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -32,16 +31,28 @@ jobs:
       pull-requests: read
     outputs:
       pr_number: ${{ steps.source.outputs.pr_number }}
+      head_sha: ${{ steps.source.outputs.head_sha }}
+      run_id: ${{ steps.source.outputs.run_id }}
     env:
       GH_TOKEN: ${{ github.token }}
-      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-      RUN_ID: ${{ github.event.workflow_run.id }}
+      RUN_ID: ${{ inputs.run_id }}
     steps:
       - name: Find the pull request and its build
         id: source
         shell: bash
         run: |
-          pr_number="$(jq -r '.workflow_run.pull_requests[0].number // empty' "$GITHUB_EVENT_PATH")"
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[1-9][0-9]*$ ]] || exit 1
+          run="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}")"
+          workflow_id="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml" --jq '.id')"
+          jq -e --arg repo "$GITHUB_REPOSITORY" --arg id "$RUN_ID" --arg workflow "$workflow_id" '
+            (.id | tostring) == $id and (.workflow_id | tostring) == $workflow and
+            .repository.full_name == $repo and .head_repository.full_name == $repo and
+            .event == "pull_request" and .status == "completed" and .conclusion == "success" and
+            (.pull_requests | length) == 1 and (.head_sha | test("^[a-f0-9]{40}$"))
+          ' <<< "$run" >/dev/null
+          HEAD_SHA="$(jq -r '.head_sha' <<< "$run")"
+          pr_number="$(jq -r '.pull_requests[0].number // empty' <<< "$run")"
           if [[ ! "$pr_number" =~ ^[0-9]+$ ]]; then
             echo "The CI run names no pull request."
             exit 0
@@ -53,18 +64,21 @@ jobs:
             echo "Pull request #${pr_number} is closed or has a newer commit."
             exit 0
           fi
-          artifact_count="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/artifacts" \
-            --jq '[.artifacts[] | select(.name == "cloudflare-preview" and (.expired | not))] | length')"
+          artifacts="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/artifacts?per_page=100")"
+          jq -e '.total_count == (.artifacts | length) and .total_count <= 100' <<< "$artifacts" >/dev/null
+          artifact_count="$(jq -r '[.artifacts[] | select(.name == "cloudflare-preview" and (.expired | not))] | length' <<< "$artifacts")"
           if [[ "$artifact_count" != "1" ]]; then
             echo "CI run ${RUN_ID} has no preview build."
             exit 0
           fi
           echo "pr_number=$pr_number" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$HEAD_SHA" >> "$GITHUB_OUTPUT"
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
 
   upload:
     name: Upload Cloudflare preview
     needs: source
-    if: needs.source.outputs.pr_number
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.source.outputs.pr_number != '' && needs.source.outputs.head_sha != ''
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: cloudflare-preview
@@ -77,7 +91,7 @@ jobs:
       pull-requests: write
     env:
       GH_TOKEN: ${{ github.token }}
-      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      HEAD_SHA: ${{ needs.source.outputs.head_sha }}
       PR_NUMBER: ${{ needs.source.outputs.pr_number }}
     steps:
       - name: Check out main
@@ -101,7 +115,7 @@ jobs:
         with:
           name: cloudflare-preview
           path: apps/auth-api/dist
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ needs.source.outputs.run_id }}
           github-token: ${{ github.token }}
 
       - name: Require the main Worker config
@@ -117,6 +131,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_DEPLOY_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          set -euo pipefail
+          current="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}" --jq '[.state,.head.sha,.head.repo.full_name] | @tsv')"
+          read -r state sha repo <<< "$current"
+          [[ "$state" == open && "$sha" == "$HEAD_SHA" && "$repo" == "$GITHUB_REPOSITORY" ]] || exit 1
           wrangler_log="$RUNNER_TEMP/wrangler-versions-upload.log"
           bun x wrangler versions upload --config dist/server/wrangler.json --preview-alias "pr-${PR_NUMBER}" \
             | tee "$wrangler_log"

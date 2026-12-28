@@ -205,7 +205,7 @@ a binary, license, source manifest, checksum, platform signature, or notarizatio
 
 Use this source build only to make or reproduce a runtime version. The
 `.github/workflows/remote-desktop-runtime.yml` workflow builds macOS ARM64, macOS x64, Windows x64 and Linux x64
-when the recipe or a pinned input changes. It publishes an immutable GitHub prerelease named
+when the recipe or a pinned input changes. Normal pushes do not publish. An explicitly approved manual run can publish an immutable GitHub prerelease named
 `remote-desktop-runtime-<input-digest>`. The prerelease contains the four deterministic archives, SPDX
 SBOMs, build provenance, and `remote-desktop-runtime-manifest.json`. It is not an Zopb application
 update and it must never contain `latest.yml`.
@@ -223,10 +223,10 @@ is refused.
 So a branch that changes the recipe pins by hand, and must, or merging it leaves `main` with an
 unpinned lock -- which is not a degraded state but a broken one, because
 `prepare-remote-desktop-runtime.ts` throws and takes every `package`, `dist:mac`, `dist:win` and `dist:linux` run
-with it. From the branch:
+with it. Before any manual runtime publication, the repository owner must configure the protected `runtime-release` environment with an independent required reviewer and enable the `ZOPB_RUNTIME_PUBLISH_ENABLED` repository variable. Use the exact reviewed branch commit, not an unrelated ref. From the reviewed branch:
 
 ```bash
-gh workflow run remote-desktop-runtime.yml --ref <branch>
+gh workflow run remote-desktop-runtime.yml --ref <branch> -f publish=true -f expected_sha=<reviewed-40-character-sha>
 # once Publish and Verify published are green:
 gh release download remote-desktop-runtime-<input-digest> --pattern remote-desktop-runtime-manifest.json
 bun scripts/pin-remote-desktop-runtime.ts remote-desktop-runtime-manifest.json
@@ -632,10 +632,12 @@ Before the merge of the preparation, the release-upgrade-safety skill starts the
 workflow on that branch (Step 2c). It sends one real message to each provider
 ([Live provider test](provider-live-e2e.md)). Do not push the tag when it has a stop.
 
-The tag must point to a commit on `origin/main` (`Require release commit on main`). When `main` moved
-after the preparation merged, tag the merge commit of the preparation.
+The tag must point to the current verified commit on `origin/main` (`Require release commit on main`).
+If main moves after preparation, review and validate the new candidate before making a release tag.
 
-Pushing the version tag runs `.github/workflows/release.yml`.
+Pushing a version tag does not publish the release. After approval, manually run `Release desktop`
+from the verified tag with mode `publish`. The default mode is `dry-run`. Do not run an old tag
+that contains the previous publication workflow.
 The tag workflow builds nothing until `https://zopb.zeaz.dev/join` and the Apple association file return
 direct `200` responses: `/join` with `Cache-Control: no-store`, and the association file as
 `application/json` with the exact app IDs and paths: `/join` for the desktop app, and `/join` and
@@ -817,7 +819,7 @@ such as the SHA-512 or the size of a file.
 
 ### Release to all installs
 
-1. Push the tag. The release goes to 10% of the installs.
+1. Push the verified tag and manually dispatch publication. The staged release goes to 10% of installs.
 2. Wait about one day. Then examine the release:
    - Run the [release regression report](../.agents/skills/openpanel/SKILL.md#release-regression-report):
      `gh workflow run release-regression.yml`. It posts to the private Discord channel. It compares
@@ -937,9 +939,9 @@ How the apps use it:
 
 ## Browser extension
 
-Each release tag also releases the Chrome extension. `.github/workflows/release-extension.yml` runs
-on the tag push, builds the zip from the tag, and `scripts/chrome-web-store-release.ts` uploads it to
-the Chrome Web Store and submits it with automatic publish. The store reviews the version, then
+A release tag builds the Chrome extension package. To submit it to the Chrome Web Store, manually
+run `Release browser extension` from the approved tag with `publish` selected. The tag push alone
+does not upload or submit the extension. The store reviews the version, then
 publishes it to all users. Chrome updates each install within a few hours. The extension version is
 the release version.
 
@@ -1084,14 +1086,14 @@ Before creating the first tag or any later release:
     and `curl -fsS https://signal2.zopb.zeaz.dev/health/live`, not from `signal.zopb.zeaz.dev`, which reaches only
     the entry machine. If a commit is missing or `unknown`, or if `git diff --quiet <running commit> <new tag> -- remote packages/contracts/src/signal-protocol`
     finds changes for either commit, deploy Signal from the local tag before you push the tag. Compare with the running
-    commit, not with the previous tag: an earlier release can have left Signal behind. Pushing the tag starts the
+    commit, not with the previous tag: an earlier release can have left Signal behind. Manual publication starts the
     release workflow, and nothing in it waits for Signal. Use the Signal-only procedure in
     [remote-session-deployment.md](remote-session-deployment.md#deployment-procedure--requires-separate-approval);
     the `.agents/skills/signal-deploy/` skill adds the checks before and after it.
     Confirm that `/health/live` of `signal1.zopb.zeaz.dev` and of `signal2.zopb.zeaz.dev` shows the tag commit. A client
     that needs a newer Signal fails until then: v0.33.0 shipped webhook routines while Signal was older
     than #1520, so every webhook route answered 404 (#1661);
-17. push the tag.
+17. push the verified tag; after explicit approval, dispatch the desktop release with mode `publish`.
 
 The macOS ZIP must be smaller than 800,000,000 bytes and smaller than the official `0.1.21` ZIP.
 Do not publish when either size gate fails, the `0.1.21` canary update crashes, or Windows starts NSIS

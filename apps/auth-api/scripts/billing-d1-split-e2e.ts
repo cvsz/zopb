@@ -6,6 +6,8 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { formatCreditCode } from "@zopb/contracts/credits";
 import { Schema } from "effect";
+import { decodeD1JsonStdout, runLocalCommand } from "./local-command-output";
+import { stopLocalWorkerProcess } from "./local-worker-process";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const OUT = join(ROOT, ".zopb-build", "billing-d1-split");
@@ -241,17 +243,7 @@ async function run(
   cwd: string,
   env: NodeJS.ProcessEnv = process.env,
 ): Promise<string> {
-  const child = spawn(command, args, { cwd, env, stdio: ["ignore", "pipe", "pipe"] });
-  let output = "";
-  child.stdout.on("data", (chunk) => {
-    output += chunk;
-  });
-  child.stderr.on("data", (chunk) => {
-    output += chunk;
-  });
-  const code = await new Promise<number | null>((done) => child.once("exit", done));
-  if (code !== 0) throw new Error(`${command} ${args.join(" ")} failed:\n${output.slice(-4_000)}`);
-  return output;
+  return (await runLocalCommand(command, args, cwd, env)).stdout;
 }
 
 async function testVars(): Promise<Record<string, string>> {
@@ -375,10 +367,7 @@ async function startWorker(app: string, config: string, gatewayConfig: string, s
 }
 
 async function stopWorker(worker: Worker): Promise<void> {
-  if (worker.process.exitCode !== null) return;
-  const exited = new Promise((done) => worker.process.once("exit", done));
-  worker.process.kill("SIGTERM");
-  await exited;
+  await stopLocalWorkerProcess(worker.process);
 }
 
 async function takeCounts(worker: Worker): Promise<Counts> {
@@ -396,7 +385,7 @@ async function d1(worker: Worker, args: readonly string[]): Promise<string> {
 
 async function query(worker: Worker, sql: string): Promise<readonly JsonObject[]> {
   const output = await d1(worker, ["--json", "--command", sql]);
-  return decodeRows(output.slice(output.indexOf("["))).flatMap((entry) => entry.results);
+  return decodeD1JsonStdout(output, decodeRows).flatMap((entry) => entry.results);
 }
 
 interface Step {

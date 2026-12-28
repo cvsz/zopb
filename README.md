@@ -11,12 +11,10 @@ OpenCode, Gemini, [Cursor CLI](https://cursor.com/cli), [Cline CLI](https://clin
 conversation, and provides local queues, file transfers, an embedded browser, and agent-to-agent
 messaging in one desktop app.
 
-Zopb is ready for production use. A new release ships almost every day.
+This checkout is a development candidate. Production readiness requires successful CI, approved publication, verified signed artifacts, and any required commercial license.
 
 > [!WARNING]
-> Agents run with `danger-full-access` and `approvalPolicy: never`. They can read and modify files,
-> run commands, use the network, and control the embedded browser without per-action confirmations
-> after the explicit first-launch consent.
+> Agents with full access can read and modify files, run commands, use the network, and control the embedded browser. Codex workspace access selects `workspace-write`; the normal Codex approval policy is `on-request` or `untrusted` when the full-access agent asks first. Provider enforcement differs. Workspace access is not a network isolation guarantee.
 > Run only agents and tasks you trust, keep backups, and review [Security](#security) before use.
 
 ## What works
@@ -740,9 +738,12 @@ Copyright 2026 Synthetify Labs spรณลka z ograniczonฤ… odpowiedzialno
 
 Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). You may use, modify, and
 distribute the code for permitted noncommercial purposes. Commercial use requires a separate license
-from the copyright owner. Buy a commercial license in Settings โ’ Billing (Starter for 1 user, or
-Team for 2 to 25 users), or contact [licenses@zopb.zeaz.dev](mailto:licenses@zopb.zeaz.dev). Versions up to and including 0.1.11 remain
-available under Apache-2.0.
+from the copyright owner. Confirm that the license covers the exact revision, legal entity, intended
+hosting, distribution, branding, and offline use before commercial deployment. An individual seat
+does not establish redistribution or embedding rights. The [upstream commercial terms](https://openbot.run/commercial-license)
+are not proof of a separate grant for this fork. The historical upstream OpenBot tag
+[v0.1.11](https://github.com/made-to-fit-ai/OpenBot/blob/v0.1.11/LICENSE) uses Apache-2.0; this does not
+change the license of the current Zopb source.
 See [NOTICE](NOTICE) for attribution and third-party notices.
 
 Zopb is an independent source-available project and is not affiliated with, endorsed by, or

@@ -70,6 +70,7 @@
   }
 
   @variant dark {
+    /* biome-ignore lint/suspicious/noDuplicateCustomProperties: Separate light and dark variants intentionally define the same tokens. */
     --zopb-bg-native-canvas: #141414;
     --zopb-bg-native-sidebar: #141414;
     --zopb-bg-sidebar: #1a1a1a;

@@ -131,10 +131,14 @@ function pluginDiagnostics(plugin: string, fixture: string, extension: string): 
     const target = resolve(workspace, `fixture.${extension}`);
     writeFileSync(target, readFileSync(fixture));
     const result = spawnSync(
-      resolve(import.meta.dirname, "../node_modules/.bin/biome"),
+      process.platform === "win32"
+        ? resolve(import.meta.dirname, "../node_modules/@biomejs", `cli-win32-${process.arch}`, "biome.exe")
+        : resolve(import.meta.dirname, "../node_modules/.bin/biome"),
       ["check", target, `--config-path=${workspace}`, "--reporter=json"],
       { encoding: "utf8" },
     );
+    if (result.error) throw result.error;
+    if (!result.stdout) throw new Error(`Biome returned no JSON: ${result.stderr}`);
     const report: { diagnostics: PluginDiagnostic[] } = JSON.parse(result.stdout);
     const diagnostics = report.diagnostics.filter((item) => item.category === "plugin");
     expect(diagnostics.filter((item) => item.message.includes("errored"))).toEqual([]);

@@ -1,10 +1,16 @@
-﻿import { type ChildProcess, spawn } from "node:child_process";
+import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { join, resolve } from "node:path";
 import { watchTicketProofMessage } from "@zopb/contracts/signal-protocol/watch-relay";
 import { Schema } from "effect";
+import {
+  describeLocalWorkerError,
+  removeLocalWorkerFixture,
+  stopLocalWorkerAfterFailure,
+  stopLocalWorkerProcess,
+} from "./local-worker-process";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const OUT = join(ROOT, ".zopb-build", "activity-truth");
@@ -486,26 +492,27 @@ async function startWorker(app: string, config: string, state: string, stage: St
     output += chunk;
   });
   const origin = `http://127.0.0.1:${port}`;
-  const deadline = Date.now() + 90_000;
-  while (Date.now() < deadline) {
-    if (child.exitCode !== null) throw new Error(`wrangler dev stopped:\n${output.slice(-4_000)}`);
-    const ready = await fetch(`${origin}/v1/me`).then(
-      (response) => response.status === 401,
-      () => false,
-    );
-    if (ready) return { process: child, origin, config, state, app, stage, output: () => output };
-    await new Promise((done) => setTimeout(done, 250));
+  try {
+    const deadline = Date.now() + 90_000;
+    while (Date.now() < deadline) {
+      if (child.exitCode !== null || child.signalCode !== null)
+        throw new Error(`wrangler dev stopped:\n${output.slice(-4_000)}`);
+      const ready = await fetch(`${origin}/v1/me`).then(
+        (response) => response.status === 401,
+        () => false,
+      );
+      if (ready) return { process: child, origin, config, state, app, stage, output: () => output };
+      await new Promise((done) => setTimeout(done, 250));
+    }
+    throw new Error(`wrangler dev did not answer:\n${output.slice(-4_000)}`);
+  } catch (error) {
+    return stopLocalWorkerAfterFailure(child, error);
   }
-  child.kill("SIGTERM");
-  throw new Error(`wrangler dev did not answer:\n${output.slice(-4_000)}`);
 }
 
 async function stopWorker(worker: Worker): Promise<void> {
   await writeFile(join(OUT, `worker-${worker.stage}.log`), worker.output());
-  if (worker.process.exitCode !== null) return;
-  const exited = new Promise((done) => worker.process.once("exit", done));
-  worker.process.kill("SIGTERM");
-  await exited;
+  await stopLocalWorkerProcess(worker.process);
 }
 
 async function d1(worker: Worker, sql: string): Promise<readonly Record<string, Json>[]> {
@@ -1216,7 +1223,7 @@ async function main() {
   let migrated = false;
   const start = async (stage: Stage, keepCache = false) => {
     if (current) await stopWorker(current);
-    if (!keepCache) await rm(join(state, "v3", "cache"), { recursive: true, force: true });
+    if (!keepCache) await removeLocalWorkerFixture(join(state, "v3", "cache"));
     const config = await prepareConfig(app, directory, stage, vars);
     if (!migrated) {
       await run(
@@ -1240,9 +1247,14 @@ async function main() {
     failure =
       error instanceof Error ? `${error.name}: ${error.message}\n${error.stack ?? ""}` : `thrown: ${String(error)}`;
   } finally {
-    if (current) await stopWorker(current);
-    await rm(probe, { force: true });
-    await rm(directory, { recursive: true, force: true });
+    try {
+      if (current) await stopWorker(current);
+      await rm(probe, { force: true });
+      await removeLocalWorkerFixture(directory);
+    } catch (error) {
+      // A cleanup error must fail the run without hiding the scenario error or its report.
+      check("local worker fixture cleanup", false, describeLocalWorkerError(error));
+    }
   }
   if (failure !== null) check("the scenario ran to the end", false, failure);
   const passed = checks.every((entry) => entry.passed);
