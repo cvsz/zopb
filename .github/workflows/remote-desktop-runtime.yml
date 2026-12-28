@@ -274,6 +274,7 @@ jobs:
             mingw-w64-ucrt-x86_64-curl-winssl
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-graphviz
+            mingw-w64-ucrt-x86_64-libatomic
             mingw-w64-ucrt-x86_64-MinHook
             mingw-w64-ucrt-x86_64-miniupnpc
             mingw-w64-ucrt-x86_64-ninja
@@ -323,6 +324,13 @@ jobs:
           "$native_perl" -e 'die "Windows Perl is required\n" unless $^O eq "MSWin32";'
           export OPENSSL_SRC_PERL="$(cygpath -w "$native_perl")"
           export PATH="$PATH:$(cygpath "$OPENBOT_BUN_DIR"):$(cygpath "$OPENBOT_CARGO_DIR"):$(cygpath "$OPENBOT_NODE_DIR")"
+          # Sunshine links statically; GCC 16 ships libatomic as an optional UCRT64 package.
+          pacman -Q mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-libatomic || exit 1
+          atomic_archive="$(g++ -print-file-name=libatomic.a)"
+          if [[ -z "$atomic_archive" || "$atomic_archive" == "libatomic.a" || ! -f "$(cygpath -u "$atomic_archive")" ]]; then
+            echo "UCRT64 GCC cannot resolve static libatomic.a; install the matching libatomic package." >&2
+            exit 1
+          fi
           bun run build:remote-desktop-runtime
 
       - name: Verify runtime
