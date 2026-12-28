@@ -1111,7 +1111,7 @@ export function ComposerEditor(props: ComposerEditorProps) {
           {props.placeholder}
         </span>
       </Show>
-      {/* biome-ignore lint/a11y/useSemanticElements: contenteditable is required for inline agent chips. */}
+      {/* biome-ignore lint/a11y/useSemanticElements lint/a11y/useFocusableInteractive: The editable textbox uses tabindex 0 when enabled and -1 when disabled. */}
       <div
         ref={(element) => (editor = element)}
         class="composer-editor-surface"

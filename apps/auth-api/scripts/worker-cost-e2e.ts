@@ -5,6 +5,7 @@ import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { Option, Schema } from "effect";
+import { stopLocalWorkerProcess } from "./local-worker-process";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const OUT = join(ROOT, ".zopb-build", "worker-cost");
@@ -374,10 +375,7 @@ async function startWorker(app: string, config: string, state: string): Promise<
 }
 
 async function stopWorker(worker: Worker): Promise<void> {
-  if (worker.process.exitCode !== null) return;
-  const exited = new Promise((done) => worker.process.once("exit", done));
-  worker.process.kill("SIGTERM");
-  await exited;
+  await stopLocalWorkerProcess(worker.process);
 }
 
 interface CallInit {

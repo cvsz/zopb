@@ -16,7 +16,11 @@ import {
   parseWorkflowVersion,
 } from "./workflow-inputs";
 
-const node = (id: string, fields: object = {}) => ({ id, kind: "prompt", at: { x: 0, y: 0 }, fields });
+interface FixtureFields {
+  text?: string | { toString: string };
+}
+
+const node = (id: string, fields: FixtureFields = {}) => ({ id, kind: "prompt", at: { x: 0, y: 0 }, fields });
 const save = (graph: unknown) => ({ workflowId: "workflow-1", baseRevision: 0, graph });
 
 describe("workflow payloads from the renderer", () => {

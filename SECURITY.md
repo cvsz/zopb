@@ -2,8 +2,7 @@
 
 ## Supported versions
 
-Zopb ships a new release almost every day. Security fixes are made on `main` and included in the
-next release. No older release line is guaranteed to receive backports.
+Security fixes are made on `main`. A release requires independent review, successful verification and explicit publication. No older release line is guaranteed to receive backports.
 
 | Version                 | Supported               |
 | ----------------------- | ----------------------- |
@@ -30,9 +29,7 @@ public disclosure.
 
 ## Current security model
 
-Zopb is local-first but not sandboxed from the host on behalf of the user. Agents currently run with
-`danger-full-access` and `approvalPolicy: never`; they may access local files, execute commands, use
-the network, and control the embedded browser. This documented behavior alone is not a vulnerability.
+Zopb is local-first. A full-access coding agent may access local files, execute commands, use the network, and control the embedded browser. Codex workspace access selects `workspace-write` and enables network access; its normal approval policy is `on-request`, or `untrusted` for an agent with full access and Ask First enabled. Other providers can enforce workspace access differently. Do not treat workspace mode as proof of process or network isolation. Verify effective restrictions for each provider before using it with sensitive data.
 
 Security boundaries that should hold include:
 

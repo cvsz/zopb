@@ -8,33 +8,19 @@ self-hosted runners with the label `zopb-ci`. The files are in
 
 ## Which job runs where
 
-| Runners                            | Jobs                                                                                                                                                                                                                                                                                                                            |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `zopb-ci` (self-hosted, Linux VMs) | All CI jobs except `detect`, `all-checks-pass`, `mobile-runtime` and `deploy-production`, and except the overflow lanes when the self-hosted queue is long (see below). Also Changelog, and Vulnerability scan except its daily run and its `track` job                                                                         |
-| `ubuntu-latest` (GitHub)           | `detect`, `all-checks-pass` and `mobile-runtime` (each takes less than 20 s, and a self-hosted queue before the first and after the last job adds to each run), `deploy-production` (production secrets), CLA and Contribution policy (`pull_request_target`), the NorbiAI `authorize` job, scheduled runs, all other workflows |
-| `self-hosted` Macs                 | NorbiAI review, Provider live E2E                                                                                                                                                                                                                                                                                               |
+The CI detection job selects GitHub-hosted runners for every pull request and for any run outside
+main. Trusted main pushes and manual main runs can use `zopb-ci` when `CI_SELF_HOSTED` is true.
+Production deployments and the manual pull request review preflight use GitHub-hosted runners.
 
-The `detect` job in `.github/workflows/ci.yml` runs on `ubuntu-latest`. It sets the output
-`ci_runner` to `zopb-ci` only when the repository variable `CI_SELF_HOSTED` is `true` and the run is a push, a manual run, or
-a pull request from a branch of this repository that Dependabot did not open. In all other cases it
-is `ubuntu-latest`. The other jobs use `ci_runner`.
+Keep the self-hosted runner group limited to the repository. Install
+`scripts/ci-runners/job-guard.sh` as the job-started hook before enabling these runners. It
+rejects every pull request, any ref other than main, unknown events, and other repositories.
+A workflow change alone does not update the installed hook. Keep self-hosted runners off until
+the installed hook and group restrictions have been verified.
 
-To stop using the self-hosted runners, set `CI_SELF_HOSTED` to `false`. The next runs use
-`ubuntu-latest`. Do this when the host is down, or jobs wait for an `zopb-ci` runner that does
-not come.
-
-A pull request from a fork runs the workflow files of the fork, so it can ask for `zopb-ci`
-itself. The Default runner group, which has these runners and the Macs, accepts only
-`cvsz/zopb` (organization settings, Actions, Runner groups). Each VM also checks each
-job before it starts: the runner calls
-`job-guard.sh` (`ACTIONS_RUNNER_HOOK_JOB_STARTED`), which accepts only `cvsz/zopb` and
-only a push, a manual run, or a pull request from a branch of this repository that Dependabot did
-not open. For all other jobs it stops the job before the first step. Keep the repository setting
-"Require approval for all external contributors" for fork pull request workflows too.
-
-The `zopb-ci` runners have only the label `zopb-ci`. They do not have `self-hosted`, so the
-NorbiAI review (`runs-on: [self-hosted]`) never runs on them, and the CI jobs never run on the
-Macs.
+Keep approval for all external contributors enabled. Require an independent human review and
+successful CI before every merge. Do not use a self-hosted runner or a model with access to
+repository credentials to review an untrusted pull request.
 
 ## Speed
 

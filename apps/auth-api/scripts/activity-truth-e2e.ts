@@ -1,10 +1,11 @@
-﻿import { type ChildProcess, spawn } from "node:child_process";
+import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { join, resolve } from "node:path";
 import { watchTicketProofMessage } from "@zopb/contracts/signal-protocol/watch-relay";
 import { Schema } from "effect";
+import { stopLocalWorkerProcess } from "./local-worker-process";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const OUT = join(ROOT, ".zopb-build", "activity-truth");
@@ -502,10 +503,7 @@ async function startWorker(app: string, config: string, state: string, stage: St
 
 async function stopWorker(worker: Worker): Promise<void> {
   await writeFile(join(OUT, `worker-${worker.stage}.log`), worker.output());
-  if (worker.process.exitCode !== null) return;
-  const exited = new Promise((done) => worker.process.once("exit", done));
-  worker.process.kill("SIGTERM");
-  await exited;
+  await stopLocalWorkerProcess(worker.process);
 }
 
 async function d1(worker: Worker, sql: string): Promise<readonly Record<string, Json>[]> {

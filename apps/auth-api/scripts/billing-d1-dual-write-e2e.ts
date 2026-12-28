@@ -8,6 +8,7 @@ import { CREDIT_METADATA, CREDIT_METADATA_KIND, creditStopAt, formatCreditCode }
 import { Schema } from "effect";
 import { BILLING_D1_TABLES } from "../src/server/billing-d1-tables";
 import { checkBillingD1 } from "./billing-d1-check";
+import { stopLocalWorkerProcess } from "./local-worker-process";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const OUT = join(ROOT, ".zopb-build", "billing-d1-dual-write");
@@ -558,10 +559,7 @@ async function startWorker(app: string, config: string, gatewayConfig: string, s
 }
 
 async function stopWorker(worker: Worker): Promise<void> {
-  if (worker.process.exitCode !== null) return;
-  const exited = new Promise((done) => worker.process.once("exit", done));
-  worker.process.kill("SIGTERM");
-  await exited;
+  await stopLocalWorkerProcess(worker.process);
 }
 
 async function probePost(worker: Worker, path: string, body: Json): Promise<Response> {

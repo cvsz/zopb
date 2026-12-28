@@ -1,16 +1,19 @@
 // @vitest-environment node
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { releasedDatabaseCases } from "./migration-harness";
 import { migration as senderModeMigration } from "./migrations/0069-messaging-sender-mode";
-import type * as Registry from "./migrations/registry";
-import { LATEST_SCHEMA_VERSION, migrateZopbDatabase, NewerDatabaseError } from "./zopb-database-schema";
+import { MIGRATIONS } from "./migrations/registry";
+import {
+  createZopbMigrationRunner,
+  LATEST_SCHEMA_VERSION,
+  migrateZopbDatabase,
+  NewerDatabaseError,
+} from "./zopb-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
   for (const db of databases.splice(0)) db.close();
-  vi.doUnmock("./migrations/registry");
-  vi.resetModules();
 });
 
 const SOURCES = Array.from({ length: 18 }, (_, index) => index + 51);
@@ -147,7 +150,7 @@ describe("messaging sender mode migration", () => {
     expect(columns(db)).toEqual(columnsBefore);
   });
 
-  it("makes a release before the sender mode refuse a database with a read-only sender", async () => {
+  it("makes a release before the sender mode refuse a database with a read-only sender", () => {
     const olderNewest = Math.max(
       ...releasedDatabaseCases()
         .filter((release) => !release.migrations.includes(senderModeMigration.version))
@@ -161,14 +164,9 @@ describe("messaging sender mode migration", () => {
     db.exec("UPDATE projection_messaging_allowed_senders SET mode='read' WHERE kind='group'");
     const after = contents(db);
 
-    vi.resetModules();
-    vi.doMock("./migrations/registry", async (importOriginal) => {
-      const registry = await importOriginal<typeof Registry>();
-      return { ...registry, MIGRATIONS: registry.MIGRATIONS.filter((entry) => entry.version <= olderNewest) };
-    });
-    const older = await import("./zopb-database-schema");
-    expect(older.LATEST_SCHEMA_VERSION).toBe(olderNewest);
-    expect(() => older.migrateZopbDatabase(db)).toThrow(older.NewerDatabaseError);
+    const older = createZopbMigrationRunner(MIGRATIONS.filter((entry) => entry.version <= olderNewest));
+    expect(older.latestSchemaVersion).toBe(olderNewest);
+    expect(() => older.migrate(db)).toThrow(NewerDatabaseError);
     expect(contents(db)).toEqual(after);
   });
 

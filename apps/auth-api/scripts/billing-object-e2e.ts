@@ -1,9 +1,10 @@
-﻿import { type ChildProcess, spawn } from "node:child_process";
+import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { join, resolve } from "node:path";
 import { Option, Schema } from "effect";
+import { stopLocalWorkerProcess } from "./local-worker-process";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const OUT = join(ROOT, ".zopb-build", "billing-object");
@@ -456,10 +457,7 @@ async function startWorker(app: string, config: string, state: string, stage: St
 
 async function stopWorker(worker: Worker, label: string): Promise<void> {
   await writeFile(join(OUT, `worker-${label}.log`), worker.output());
-  if (worker.process.exitCode !== null) return;
-  const exited = new Promise((done) => worker.process.once("exit", done));
-  worker.process.kill("SIGTERM");
-  await exited;
+  await stopLocalWorkerProcess(worker.process);
 }
 
 function jsonArrayIn(output: string): string {
