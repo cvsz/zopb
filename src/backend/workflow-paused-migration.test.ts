@@ -1,16 +1,19 @@
 // @vitest-environment node
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { releasedDatabaseCases } from "./migration-harness";
 import { migration as pausedMigration } from "./migrations/0068-workflow-paused";
-import type * as Registry from "./migrations/registry";
-import { LATEST_SCHEMA_VERSION, migrateZopbDatabase, NewerDatabaseError } from "./zopb-database-schema";
+import { MIGRATIONS } from "./migrations/registry";
+import {
+  createZopbMigrationRunner,
+  LATEST_SCHEMA_VERSION,
+  migrateZopbDatabase,
+  NewerDatabaseError,
+} from "./zopb-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
   for (const db of databases.splice(0)) db.close();
-  vi.doUnmock("./migrations/registry");
-  vi.resetModules();
 });
 
 const SOURCES = Array.from({ length: 22 }, (_, index) => index + 46);
@@ -136,7 +139,7 @@ describe("workflow paused migration", () => {
     expect(columns(db)).toEqual(columnsBefore);
   });
 
-  it("makes a release before the paused state refuse a database with a paused workflow", async () => {
+  it("makes a release before the paused state refuse a database with a paused workflow", () => {
     const olderNewest = Math.max(
       ...releasedDatabaseCases()
         .filter((release) => !release.migrations.includes(pausedMigration.version))
@@ -150,14 +153,9 @@ describe("workflow paused migration", () => {
     db.exec("UPDATE workflows SET paused=1 WHERE workflow_id='workflow-1'");
     const after = contents(db);
 
-    vi.resetModules();
-    vi.doMock("./migrations/registry", async (importOriginal) => {
-      const registry = await importOriginal<typeof Registry>();
-      return { ...registry, MIGRATIONS: registry.MIGRATIONS.filter((entry) => entry.version <= olderNewest) };
-    });
-    const older = await import("./zopb-database-schema");
-    expect(older.LATEST_SCHEMA_VERSION).toBe(olderNewest);
-    expect(() => older.migrateZopbDatabase(db)).toThrow(older.NewerDatabaseError);
+    const older = createZopbMigrationRunner(MIGRATIONS.filter((entry) => entry.version <= olderNewest));
+    expect(older.latestSchemaVersion).toBe(olderNewest);
+    expect(() => older.migrate(db)).toThrow(NewerDatabaseError);
     expect(contents(db)).toEqual(after);
   });
 

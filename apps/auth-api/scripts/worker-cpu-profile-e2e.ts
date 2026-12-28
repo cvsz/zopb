@@ -4,6 +4,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:net";
 import { join, resolve } from "node:path";
 import { Option, Schema } from "effect";
+import { stopLocalWorkerProcess } from "./local-worker-process";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const APP = join(ROOT, "apps", "auth-api");
@@ -325,10 +326,7 @@ async function startWorker(
 }
 
 async function stopWorker(worker: Worker): Promise<void> {
-  if (worker.process.exitCode !== null) return;
-  const exited = new Promise((done) => worker.process.once("exit", done));
-  worker.process.kill("SIGTERM");
-  await exited;
+  await stopLocalWorkerProcess(worker.process);
 }
 
 async function api(worker: Worker, path: string, init: RequestInit & { token?: string; browser?: boolean } = {}) {

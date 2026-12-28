@@ -1,16 +1,19 @@
 // @vitest-environment node
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { releasedDatabaseCases } from "./migration-harness";
 import { migration as compactionMigration } from "./migrations/0064-provider-history-compaction";
-import type * as Registry from "./migrations/registry";
-import { LATEST_SCHEMA_VERSION, migrateZopbDatabase, NewerDatabaseError } from "./zopb-database-schema";
+import { MIGRATIONS } from "./migrations/registry";
+import {
+  createZopbMigrationRunner,
+  LATEST_SCHEMA_VERSION,
+  migrateZopbDatabase,
+  NewerDatabaseError,
+} from "./zopb-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
   for (const db of databases.splice(0)) db.close();
-  vi.doUnmock("./migrations/registry");
-  vi.resetModules();
 });
 
 const NOW = "2026-11-18T10:00:00.000Z";
@@ -130,7 +133,7 @@ describe("provider history compaction marker migration", () => {
     expect(markers(db)).toEqual([]);
   });
 
-  it("makes a release before compaction refuse a database with a compacted item", async () => {
+  it("makes a release before compaction refuse a database with a compacted item", () => {
     const olderNewest = Math.max(
       ...releasedDatabaseCases()
         .filter((release) => !release.migrations.includes(compactionMigration.version))
@@ -145,14 +148,9 @@ describe("provider history compaction marker migration", () => {
     db.prepare("UPDATE provider_history_staging SET item_json = ?").run(JSON.stringify(`sha256:${"0".repeat(64)}`));
     const after = contents(db);
 
-    vi.resetModules();
-    vi.doMock("./migrations/registry", async (importOriginal) => {
-      const registry = await importOriginal<typeof Registry>();
-      return { ...registry, MIGRATIONS: registry.MIGRATIONS.filter((entry) => entry.version <= olderNewest) };
-    });
-    const older = await import("./zopb-database-schema");
-    expect(older.LATEST_SCHEMA_VERSION).toBe(olderNewest);
-    expect(() => older.migrateZopbDatabase(db)).toThrow(older.NewerDatabaseError);
+    const older = createZopbMigrationRunner(MIGRATIONS.filter((entry) => entry.version <= olderNewest));
+    expect(older.latestSchemaVersion).toBe(olderNewest);
+    expect(() => older.migrate(db)).toThrow(NewerDatabaseError);
     expect(contents(db)).toEqual(after);
   });
 

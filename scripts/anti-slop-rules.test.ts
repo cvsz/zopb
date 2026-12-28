@@ -7,7 +7,10 @@ import { describe, expect, it } from "vitest";
 const repositoryRoot = resolve(import.meta.dirname, "..");
 const rulesDirectory = join(repositoryRoot, "tools/biome/anti-slop/rules");
 const fixturesDirectory = join(repositoryRoot, "tools/biome/anti-slop/fixtures");
-const biomeBinary = join(repositoryRoot, "node_modules/.bin/biome");
+const biomeBinary =
+  process.platform === "win32"
+    ? join(repositoryRoot, "node_modules", "@biomejs", `cli-win32-${process.arch}`, "biome.exe")
+    : join(repositoryRoot, "node_modules/.bin/biome");
 
 const ruleNames = readdirSync(rulesDirectory)
   .filter((entry) => entry.endsWith(".grit"))
@@ -89,6 +92,8 @@ function runRule(rule: string, source: string): readonly BiomeDiagnostic[] {
   const result = spawnSync(biomeBinary, ["check", fixture, `--config-path=${workspace}`, "--reporter=json"], {
     encoding: "utf8",
   });
+  if (result.error) throw result.error;
+  if (!result.stdout) throw new Error(`Biome returned no JSON: ${result.stderr}`);
   const report: { readonly diagnostics?: readonly BiomeDiagnostic[] } = JSON.parse(result.stdout);
   return (report.diagnostics ?? []).filter((diagnostic) => diagnostic.category === "plugin");
 }

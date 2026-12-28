@@ -478,6 +478,7 @@ export function NameField(props: NameFieldProps) {
   };
   return (
     <div class="wfn-name-box">
+      {/* biome-ignore lint/a11y/useAriaActivedescendantWithTabindex lint/a11y/useFocusableInteractive: Solid uses the lowercase tabindex property; this combobox has tabindex 0. */}
       <div
         ref={(element: HTMLDivElement) => {
           field = element;
@@ -527,7 +528,6 @@ export function NameField(props: NameFieldProps) {
         }}
         onPointerUp={() => look()}
         onBlur={() => setQuery(null)}
-        tabIndex="0"
       />
       <Show when={available().length > 0}>
         <IconButton

@@ -57,7 +57,18 @@ const config: KnipConfig = {
   ],
   workspaces: {
     ".": {
-      entry: ["scripts/**/*.ts", "tools/**/*.ts", "src/renderer/stories/prototype-support.tsx"],
+      entry: [
+        "scripts/**/*.ts",
+        "tools/**/*.ts",
+        "src/renderer/stories/prototype-support.tsx",
+        "src/renderer/src/index.tsx",
+        "src/renderer/src/helper.tsx",
+        "src/renderer/src/features/browser/browser-pip.tsx",
+        "src/renderer/src/features/browser/browser-pip-controls.tsx",
+        "src/renderer/src/features/browser/browser-window.tsx",
+        "src/renderer/src/features/team/team-webrtc.ts",
+        "src/renderer/src/server-setup.tsx",
+      ],
       project: ["src/**/*.{ts,tsx,css}", "scripts/**/*.ts", "tools/**/*.ts"],
       ignoreDependencies: [
         "@speed-highlight/core",
@@ -87,11 +98,11 @@ const config: KnipConfig = {
       entry: ["src/x-content.ts"],
     },
     "apps/site-router": {
-      project: ["src/**/*.ts"],
+      project: ["src/**/*.{ts,css}"],
     },
     "apps/mobile-updates": {
       entry: ["scripts/*.ts"],
-      project: ["src/**/*.ts", "scripts/**/*.ts"],
+      project: ["src/**/*.{ts,css}", "scripts/**/*.ts"],
     },
     "apps/mobile": {
       entry: [
@@ -101,7 +112,7 @@ const config: KnipConfig = {
         "global.css",
         "src/features/share/extension/share-sender.ts",
       ],
-      project: ["src/**/*.{ts,tsx}", "plugins/**/*.{js,ts}"],
+      project: ["src/**/*.{ts,tsx,css}", "plugins/**/*.{js,ts}"],
       ignoreDependencies: [
         "zopb-original-react-native",
         "@expo/config-plugins",
@@ -112,7 +123,7 @@ const config: KnipConfig = {
     },
     "remote/api": {
       entry: ["src/capacity-report.ts"],
-      project: ["src/**/*.ts"],
+      project: ["src/**/*.{ts,css}"],
     },
     "packages/i18n": {
       entry: ["src/lazy-catalogs.ts", "src/mobile-catalogs.native.ts", "src/source-catalogs.native.ts"],
@@ -120,7 +131,7 @@ const config: KnipConfig = {
     },
     "packages/whatsapp": {
       entry: ["src/*.ts", "scripts/*.ts"],
-      project: ["src/**/*.ts", "scripts/*.ts"],
+      project: ["src/**/*.{ts,css}", "scripts/*.ts"],
       ignoreDependencies: [
         "@cacheable/node-cache",
         "@hapi/boom",

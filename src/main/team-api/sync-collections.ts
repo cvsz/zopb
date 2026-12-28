@@ -52,6 +52,19 @@ export interface TeamSyncViewer {
   readonly capabilities: ReadonlySet<string>;
 }
 
+type TeamSyncResponse =
+  | ReturnType<typeof visiblePeerChannels>
+  | ReturnType<TeamApiAgents["listAgents"]>
+  | ReturnType<typeof visibleSnapshot>
+  | ReturnType<TeamApiSidebarPins["snapshot"]>
+  | ReturnType<TeamApiAgentNotificationLevels["snapshot"]>
+  | ReturnType<TeamApiSidebarLayout["getSnapshot"]>
+  | ReturnType<typeof visibleConversationReads>
+  | ReturnType<TeamApiAgents["listRoutines"]>
+  | { workflows: Awaited<ReturnType<typeof visibleWorkflowSummaries>> }
+  | { customers: CrmCustomer[]; next: null }
+  | ReturnType<typeof queueResponse>;
+
 export interface TeamSyncSources {
   agents(): Pick<TeamApiAgents, "listAgents" | "listConversationReads" | "listRoutines" | "listQueue">;
   agentsReady(): Promise<void> | null;
@@ -62,7 +75,7 @@ export interface TeamSyncSources {
   sidebarLayout(): Pick<TeamApiSidebarLayout, "getSnapshot">;
   workflows(): Pick<TeamApiWorkflows, "listWithGraphs"> | undefined;
   crm(): Pick<TeamApiCrm, "customers"> | undefined;
-  response(viewer: TeamSyncViewer, method: string, path: string, value: object): unknown;
+  response(viewer: TeamSyncViewer, method: string, path: string, value: TeamSyncResponse): unknown;
 }
 
 export function teamSyncViewerKey(viewer: TeamSyncViewer): string {
@@ -118,7 +131,7 @@ async function allCrmCustomers(crm: Pick<TeamApiCrm, "customers">): Promise<CrmC
 }
 
 export function teamSyncCollections(sources: TeamSyncSources): SyncHostCollection<TeamSyncViewer>[] {
-  const encode = (viewer: TeamSyncViewer, method: string, path: string, value: object) =>
+  const encode = (viewer: TeamSyncViewer, method: string, path: string, value: TeamSyncResponse) =>
     sources.response(viewer, method, path, value);
   const conversationReadRows = (viewer: TeamSyncViewer, agentIds?: ReadonlySet<string>) => {
     const reads = visibleConversationReads(

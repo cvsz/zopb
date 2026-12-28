@@ -11,9 +11,65 @@ updates:
     cooldown:
       default-days: 3
     groups:
-      compatible-updates:
+      solid-renderer:
         patterns:
-          - "*"
+          - "solid-js"
+          - "@solidjs/*"
+          - "@kobalte/*"
+          - "lucide-solid"
+          - "solid-*"
+          - "storybook*"
+          - "@storybook/*"
+        update-types:
+          - minor
+          - patch
+      native-mobile:
+        patterns:
+          - "expo"
+          - "expo-*"
+          - "@expo/*"
+          - "@bacons/*"
+          - "@config-plugins/*"
+          - "react"
+          - "react-dom"
+          - "react-native"
+          - "react-native-*"
+          - "@react-native-*/*"
+          - "lucide-react-native"
+          - "uniwind"
+          - "heroui-native"
+          - "@shopify/react-native-*"
+        update-types:
+          - minor
+          - patch
+      cloudflare-runtime:
+        patterns:
+          - "wrangler"
+          - "@cloudflare/*"
+        update-types:
+          - minor
+          - patch
+      code-rendering:
+        patterns:
+          - "@paper-design/shaders"
+          - "@fontsource-variable/inter"
+          - "@speed-highlight/core"
+          - "katex"
+          - "marked"
+          - "marked-cjk-friendly"
+          - "mermaid"
+          - "pdfjs-dist"
+        update-types:
+          - minor
+          - patch
+      desktop-runtime:
+        patterns:
+          - "electron"
+          - "electron-*"
+          - "@electron/*"
+          - "@lydell/node-pty"
+          - "node-datachannel"
+          - "koffi"
         update-types:
           - minor
           - patch

@@ -17,7 +17,19 @@ export interface ZopbMigrationOptions {
 
 const logger = createZopbLogger("zopb-database-schema");
 
-export const LATEST_SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1]?.version ?? BASELINE_SCHEMA_VERSION;
+const currentMigrationRunner = createZopbMigrationRunner(MIGRATIONS);
+export const LATEST_SCHEMA_VERSION = currentMigrationRunner.latestSchemaVersion;
+
+export function createZopbMigrationRunner(migrations: readonly ZopbMigration[]) {
+  const registry = [...migrations];
+  const latestSchemaVersion = registry.at(-1)?.version ?? BASELINE_SCHEMA_VERSION;
+  return {
+    latestSchemaVersion,
+    migrate(db: DatabaseSync, options: ZopbMigrationOptions = {}): void {
+      migrateWithRegistry(db, options, registry, latestSchemaVersion);
+    },
+  };
+}
 
 export function zopbDatabaseNeedsMigration(db: DatabaseSync): boolean {
   if (!hasExistingSchema(db)) return true;
@@ -26,14 +38,23 @@ export function zopbDatabaseNeedsMigration(db: DatabaseSync): boolean {
 }
 
 export function migrateZopbDatabase(db: DatabaseSync, options: ZopbMigrationOptions = {}): void {
-  validateMigrationRegistry();
+  currentMigrationRunner.migrate(db, options);
+}
+
+function migrateWithRegistry(
+  db: DatabaseSync,
+  options: ZopbMigrationOptions,
+  registry: readonly ZopbMigration[],
+  latestSchemaVersion: number,
+): void {
+  validateMigrationRegistry(registry);
   const appliedAt = options.appliedAt ?? new Date().toISOString();
   const isNewDatabase = !hasExistingSchema(db);
   const appliedVersions = readAppliedVersions(db);
-  validateAppliedVersions(appliedVersions);
+  validateAppliedVersions(appliedVersions, latestSchemaVersion);
   const currentVersion = latestAppliedVersion(appliedVersions);
-  const throughVersion = options.throughVersion ?? LATEST_SCHEMA_VERSION;
-  const pending = MIGRATIONS.filter(
+  const throughVersion = options.throughVersion ?? latestSchemaVersion;
+  const pending = registry.filter(
     (migration) => migration.version > currentVersion && migration.version <= throughVersion,
   );
   let violations: Map<string, number> | undefined;
@@ -64,9 +85,9 @@ export function migrateZopbDatabase(db: DatabaseSync, options: ZopbMigrationOpti
   if (pending.length > 0 || !options.closedCleanly) assertQuickCheck(db);
 }
 
-function validateMigrationRegistry(): void {
+function validateMigrationRegistry(registry: readonly ZopbMigration[]): void {
   let expectedVersion = BASELINE_SCHEMA_VERSION;
-  for (const migration of MIGRATIONS) {
+  for (const migration of registry) {
     if (!Number.isInteger(migration.version) || migration.version !== expectedVersion) {
       throw new Error(
         `Zopb database migrations must be contiguous from version ${BASELINE_SCHEMA_VERSION}; expected ${expectedVersion}.`,
@@ -104,10 +125,10 @@ export class NewerDatabaseError extends Error {
   }
 }
 
-function validateAppliedVersions(versions: number[]): void {
+function validateAppliedVersions(versions: number[], latestSchemaVersion: number): void {
   const newestVersion = versions.at(-1) ?? 0;
-  if (newestVersion > LATEST_SCHEMA_VERSION) {
-    throw new NewerDatabaseError(newestVersion, LATEST_SCHEMA_VERSION);
+  if (newestVersion > latestSchemaVersion) {
+    throw new NewerDatabaseError(newestVersion, latestSchemaVersion);
   }
 
   const baselineAndLater = versions.filter((version) => version >= BASELINE_SCHEMA_VERSION);

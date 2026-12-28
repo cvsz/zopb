@@ -34,6 +34,14 @@ on:
       - "vendor/remote-desktop/**"
   workflow_dispatch:
     inputs:
+      publish:
+        description: Publish the built immutable runtime and verify it.
+        type: boolean
+        default: false
+      expected_sha:
+        description: Exact independently reviewed commit SHA for manual runtime publication.
+        type: string
+        required: false
       verify_only:
         description: Verify an existing immutable runtime release without rebuilding or publishing
         type: boolean
@@ -81,8 +89,25 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          set -euo pipefail
           changed="$(git diff --name-only "$BASE_SHA" "$GITHUB_SHA")"
-          if printf '%s\n' "$changed" | grep -Eq '^(\.github/workflows/remote-desktop-runtime\.yml|scripts/build-remote-desktop-runtime\.ts|scripts/create-remote-desktop-release-manifest\.ts|scripts/mac-runtime-dylibs\.ts|scripts/native-runtime-lock\.ts|scripts/package-remote-desktop-runtime\.ts|scripts/remote-desktop-runtime-release\.ts)$'; then
+          recipe_changed=false
+          if printf '%s\n' "$changed" | grep -Eq '^(scripts/build-remote-desktop-runtime\.ts|scripts/create-remote-desktop-release-manifest\.ts|scripts/mac-runtime-dylibs\.ts|scripts/native-runtime-lock\.ts|scripts/package-remote-desktop-runtime\.ts|scripts/remote-desktop-runtime-release\.ts)$'; then
+            recipe_changed=true
+          fi
+          if printf '%s\n' "$changed" | grep -Fxq 'scripts/runtime-workflow-recipe.ts' && git cat-file -e "$BASE_SHA:scripts/runtime-workflow-recipe.ts" 2>/dev/null; then
+            recipe_changed=true
+          fi
+          if printf '%s\n' "$changed" | grep -Fxq '.github/workflows/remote-desktop-runtime.yml'; then
+            git show "$BASE_SHA:.github/workflows/remote-desktop-runtime.yml" > "$RUNNER_TEMP/base-runtime-workflow.yml"
+            workflow_changed="$(bun scripts/runtime-workflow-recipe.ts "$RUNNER_TEMP/base-runtime-workflow.yml" .github/workflows/remote-desktop-runtime.yml)"
+            case "$workflow_changed" in
+              true) recipe_changed=true ;;
+              false) ;;
+              *) exit 1 ;;
+            esac
+          fi
+          if [[ "$recipe_changed" == "true" ]]; then
             current="$(jq -r '.remoteDesktop.recipeVersion' native-runtime.lock.json)"
             base="$(git show "$BASE_SHA:native-runtime.lock.json" 2>/dev/null | jq -r '.remoteDesktop.recipeVersion // 0' || echo 0)"
             if (( current <= base )); then
@@ -249,6 +274,7 @@ jobs:
             mingw-w64-ucrt-x86_64-curl-winssl
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-graphviz
+            mingw-w64-ucrt-x86_64-libatomic
             mingw-w64-ucrt-x86_64-MinHook
             mingw-w64-ucrt-x86_64-miniupnpc
             mingw-w64-ucrt-x86_64-ninja
@@ -298,6 +324,13 @@ jobs:
           "$native_perl" -e 'die "Windows Perl is required\n" unless $^O eq "MSWin32";'
           export OPENSSL_SRC_PERL="$(cygpath -w "$native_perl")"
           export PATH="$PATH:$(cygpath "$OPENBOT_BUN_DIR"):$(cygpath "$OPENBOT_CARGO_DIR"):$(cygpath "$OPENBOT_NODE_DIR")"
+          # Sunshine links statically; GCC 16 ships libatomic as an optional UCRT64 package.
+          pacman -Q mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-libatomic || exit 1
+          atomic_archive="$(g++ -print-file-name=libatomic.a)"
+          if [[ -z "$atomic_archive" || "$atomic_archive" == "libatomic.a" || ! -f "$(cygpath -u "$atomic_archive")" ]]; then
+            echo "UCRT64 GCC cannot resolve static libatomic.a; install the matching libatomic package." >&2
+            exit 1
+          fi
           bun run build:remote-desktop-runtime
 
       - name: Verify runtime
@@ -363,8 +396,9 @@ jobs:
 
   publish:
     name: Publish immutable runtime prerelease
+    environment: runtime-release
     needs: [prepare, build]
-    if: github.event_name != 'pull_request' && always() && needs.prepare.result == 'success' && needs.build.result == 'success'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish == true && inputs.verify_only != true && github.repository == 'cvsz/zopb' && github.ref_type == 'branch' && inputs.expected_sha == github.sha && vars.ZOPB_RUNTIME_PUBLISH_ENABLED == 'true' && always() && needs.prepare.result == 'success' && needs.build.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

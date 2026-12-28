@@ -1,16 +1,19 @@
 // @vitest-environment node
 import { DatabaseSync, type SQLOutputValue } from "node:sqlite";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { HARNESS_APPLIED_AT, healthProblems, releasedDatabaseCases } from "./migration-harness";
 import { migration as stabilitySearchMigration } from "./migrations/0073-stability-indexes-and-search";
-import type * as Registry from "./migrations/registry";
-import { LATEST_SCHEMA_VERSION, migrateZopbDatabase, NewerDatabaseError } from "./zopb-database-schema";
+import { MIGRATIONS } from "./migrations/registry";
+import {
+  createZopbMigrationRunner,
+  LATEST_SCHEMA_VERSION,
+  migrateZopbDatabase,
+  NewerDatabaseError,
+} from "./zopb-database-schema";
 
 const databases: DatabaseSync[] = [];
 afterEach(() => {
   for (const db of databases.splice(0)) db.close();
-  vi.doUnmock("./migrations/registry");
-  vi.resetModules();
 });
 
 const PREVIOUS = stabilitySearchMigration.version - 1;
@@ -338,7 +341,7 @@ describe("stability indexes and search migration", () => {
     expect(searchObjects(db)).toEqual([]);
   });
 
-  it("makes a release before version 73 refuse the upgraded database and keep its rows", async () => {
+  it("makes a release before version 73 refuse the upgraded database and keep its rows", () => {
     const olderNewest = Math.max(
       ...releasedDatabaseCases()
         .filter((release) => !release.migrations.includes(stabilitySearchMigration.version))
@@ -351,14 +354,9 @@ describe("stability indexes and search migration", () => {
     migrateZopbDatabase(db, { appliedAt: HARNESS_APPLIED_AT });
     const after = contents(db);
 
-    vi.resetModules();
-    vi.doMock("./migrations/registry", async (importOriginal) => {
-      const registry = await importOriginal<typeof Registry>();
-      return { ...registry, MIGRATIONS: registry.MIGRATIONS.filter((entry) => entry.version <= olderNewest) };
-    });
-    const older = await import("./zopb-database-schema");
-    expect(older.LATEST_SCHEMA_VERSION).toBe(olderNewest);
-    expect(() => older.migrateZopbDatabase(db)).toThrow(older.NewerDatabaseError);
+    const older = createZopbMigrationRunner(MIGRATIONS.filter((entry) => entry.version <= olderNewest));
+    expect(older.latestSchemaVersion).toBe(olderNewest);
+    expect(() => older.migrate(db)).toThrow(NewerDatabaseError);
     expect(contents(db)).toEqual(after);
   });
 });

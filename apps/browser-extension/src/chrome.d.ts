@@ -31,11 +31,29 @@ declare namespace chrome {
       url?: string;
       origin?: string;
     }
-    function sendMessage(message: object): Promise<unknown>;
+    interface RuntimeMessage {
+      readonly kind: string;
+    }
+    type RuntimeValue =
+      | string
+      | number
+      | boolean
+      | null
+      | undefined
+      | readonly RuntimeValue[]
+      | { [key: string]: RuntimeValue };
+    type RuntimeResponse =
+      | { [key: string]: RuntimeValue }
+      | import("./x-messages").XStatus
+      | import("./x-messages").XStatusAnswer
+      | import("./x-messages").XSendResult
+      | import("@zopb/contracts/team-protocol/client-browser-v1").ClientBrowserAnswer
+      | import("@zopb/contracts/team-protocol/client-browser-v1").ClientBrowserPresence;
+    function sendMessage<Message extends RuntimeMessage>(message: Message): Promise<unknown>;
     type MessageListener = (
       message: unknown,
       sender: MessageSender,
-      sendResponse: (response: object) => void,
+      sendResponse: (response: RuntimeResponse) => void,
     ) => boolean | undefined;
     const onMessage: {
       addListener(listener: MessageListener): void;
